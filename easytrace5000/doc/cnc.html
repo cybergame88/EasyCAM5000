@@ -170,6 +170,7 @@
             <li><a href="#workflow-export" draggable="false">7. Export</a></li>
           </ol>
         </li>
+        <li><a href="#double-sided" draggable="false">Double-Sided PCB</a></li>
         <li>
           <a href="#operations" draggable="false">Operation Settings</a>
           <ol>
@@ -365,6 +366,34 @@
           <h4>Tool numbers are yours to manage</h4>
           <p>Nothing here can know which slot a cutter is physically in, and it will not pretend to. Assign the numbers, keep them matched to the machine, and check them before you run. An operation that needs a tool number and has none refuses to generate rather than picking one for you.</p>
         </div>
+      </section>
+
+      <section id="double-sided">
+        <h2>Double-Sided PCB Milling</h2>
+        <p>When milling copper on both sides of a board, both sides must share the exact same physical reference on the machine bed. EasyTrace5000 automates this with selective per-side mirroring, on-axis alignment pins, and separated two-stage G-code export.</p>
+        <ol>
+          <li><strong>Enable Double-Sided PCB</strong> in <em>Board Placement</em> and pick <strong>Horizontal (Mirror X)</strong> or <strong>Vertical (Mirror Y)</strong> as your flip axis.</li>
+          <li><strong>Check the <code>TOP</code> / <code>BOT</code> badges</strong> in the Operations tree. Top copper runs on Side 1; bottom copper, through-hole drills, and board cutout default to Side 2 (<code>BOT</code>).</li>
+          <li><strong>Choose an Alignment Method:</strong>
+            <ul>
+              <li><em>Alignment Pins (Drill Holes):</em> Click <em>Create Alignment Pins</em> to place two dowel holes directly along the flip axis outside the board bounds. Because they lie on the symmetry axis, flipping the board maps each hole onto itself. Enable <em>Asymmetric (+5mm anti-rotation)</em> so the board cannot be inserted backwards.</li>
+              <li><em>Fixed Jig / Fence Stops:</em> Use a fixed L-square or fence on the bed without drilling alignment holes. Set <em>Side 1 Corner</em> (e.g. <code>(0, 0)</code>) for the first side, then flip the PCB against the opposite stop at <em>Side 2 Corner</em> (e.g. <code>(200, 0)</code>).</li>
+            </ul>
+          </li>
+          <li><strong>Run Side 1 (<code>side1-top</code>):</strong> Drill the alignment pin holes into both the PCB and the spoilboard underneath, then mill the top copper.</li>
+          <li><strong>Flip the PCB:</strong> Insert precision dowel pins into the spoilboard holes, flip the PCB along the chosen axis onto the pins, and clamp it down. Do not re-zero X or Y.</li>
+          <li><strong>Run Side 2 (<code>side2-bottom-flipped</code>):</strong> Mill the mirrored bottom copper, drill component holes, and run the cutout last.</li>
+        </ol>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
+          <figcaption>Alignment pins on the flip symmetry axis with an asymmetric +5mm offset to prevent 180&deg; rotation errors.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-jig.svg"></div>
+          <figcaption>Fixed jig stops: Side 1 seats at (0, 0), Side 2 flips the same physical corner to (200, 0).</figcaption>
+        </figure>
       </section>
 
       <section id="operations">

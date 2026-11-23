@@ -432,13 +432,17 @@
 
     /**
      * Returns the current workspace transform from the scene.
+     * When double-sided mode is enabled, resolves the transform for the
+     * operation's assigned machining side ('top' | 'bottom').
      */
-    getTransforms() {
-      const t = this.core.scene.transform;
+    getTransforms(operation = null) {
+      const t = this.core.scene.getEffectiveTransform(operation?.side || 'top');
 
       // Workspace matrix (rotation + mirror, NO origin) - still published
       // separately because GraphicsExporter composes origin itself.
-      const wsMatrix = TransformMath.clone(this.core.scene.getWorkspaceMatrix());
+      const wsMatrix = this.core.scene.doubleSided?.enabled
+        ? TransformMath.composeWorkspace(t)
+        : TransformMath.clone(this.core.scene.getWorkspaceMatrix());
 
       // The machine matrix: T(-origin) x workspace. The only transform
       // the toolpath pipeline applies, once, in GeometryTranslator.
@@ -458,7 +462,7 @@
         matrix: wsMatrix,
         machineMatrix: machineMatrix,
         machineIsIdentity: TransformMath.isIdentity(machineMatrix),
-        windingFlipped: this.core.scene.windingFlipped()
+        windingFlipped: TransformMath.windingFlipped(wsMatrix)
       };
     }
 
@@ -516,7 +520,7 @@
       const offsetDistances = (operation.offsets || []).map(o => o.distance);
 
       // Transform Values
-      const transforms = this.getTransforms();
+      const transforms = this.getTransforms(operation);
       const surfaceZ = this.resolveSurfaceZ(operation);
 
       // Laser context (null for CNC pipeline)

@@ -627,7 +627,9 @@
      * bounds.
      */
     updateBoardBounds() {
-      const merged = GeometryUtils.mergeBounds(this.operations.map(op => op.bounds));
+      const pcbOps = this.operations.filter(op => !op.isAlignmentPin);
+      const sourceOps = pcbOps.length > 0 ? pcbOps : this.operations;
+      const merged = GeometryUtils.mergeBounds(sourceOps.map(op => op.bounds));
       if (merged) this.scene.setBoardBounds(merged);
       else this.scene.initializeEmptyBoardBounds();
     }
@@ -681,13 +683,19 @@
       const router = ops.filter((op) => this.machineClassOf(op) === 'router');
       const board = router.filter((op) => op.type !== 'stencil');
       const splitIds = new Set(intent.splitDrillOpIds || []);
-      if (intent.singleFile && board.length > 0) {
-        sharedFile('__combined__', 'router', 'gcode', board, []);
-      } else {
-        for (const op of board) {
+      const isDoubleSided = !!this.scene?.doubleSided?.enabled;
+
+      const emitBoardOps = (groupOps, sideParts) => {
+        for (const op of groupOps) {
           const splits = splitIds.has(op.id) ? DrillHandler.splitDrillFiles(op) : [];
           if (splits.length < 2) {
-            ownFile(op, 'router');
+            drafts.push({
+              key: op.id,
+              route: 'router',
+              format: this.exportFormatOf(op),
+              operationIds: [op.id],
+              parts: [...sideParts, op.type, stemOf(op)],
+            });
             continue;
           }
           for (const split of splits) {
@@ -697,10 +705,30 @@
               format: 'gcode',
               operationIds: [op.id],
               splitKey: split.key,
-              parts: [split.key.replace(/_/g, '-'), stemOf(op)],
+              parts: [...sideParts, split.key.replace(/_/g, '-'), stemOf(op)],
             });
           }
         }
+      };
+
+      let canCombineBoard = board.length > 1;
+      if (isDoubleSided) {
+        const side1 = board
+          .filter((op) => op.side !== 'bottom')
+          .sort((a, b) => (b.isAlignmentPin ? 1 : 0) - (a.isAlignmentPin ? 1 : 0));
+        const side2 = board.filter((op) => op.side === 'bottom');
+        canCombineBoard = side1.length > 1 || side2.length > 1;
+        if (intent.singleFile) {
+          if (side1.length > 0) sharedFile('__combined_top__', 'router', 'gcode', side1, ['side1-top']);
+          if (side2.length > 0) sharedFile('__combined_bottom__', 'router', 'gcode', side2, ['side2-bottom-flipped']);
+        } else {
+          emitBoardOps(side1, ['side1-top']);
+          emitBoardOps(side2, ['side2-bottom-flipped']);
+        }
+      } else if (intent.singleFile && board.length > 0) {
+        sharedFile('__combined__', 'router', 'gcode', board, []);
+      } else {
+        emitBoardOps(board, []);
       }
       for (const op of router) {
         if (op.type === 'stencil') ownFile(op, 'router');
@@ -742,7 +770,7 @@
       });
       return {
         baseName,
-        canCombine: board.length > 1 || raster.length > 1 || vector.length > 1,
+        canCombine: canCombineBoard || raster.length > 1 || vector.length > 1,
         files,
       };
     }
@@ -824,7 +852,8 @@
       const ids = intent.operationIds || [];
       return JSON.stringify({
         // Order is meaningful: the drag order is the cut order.
-        ops: ids.map((id) => `${id}:${JSON.stringify(this.store.currentStamp(id))}`),
+        ops: ids.map((id) => `${id}:${this.store.getOperation(id)?.side || 'top'}:${JSON.stringify(this.store.currentStamp(id))}`),
+        doubleSided: this.scene?.getDoubleSided ? this.scene.getDoubleSided() : null,
         singleFile: !!intent.singleFile,
         splitDrillOpIds: [...(intent.splitDrillOpIds || [])].sort(),
         optimize: intent.optimize ?? true,

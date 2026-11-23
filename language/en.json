@@ -257,7 +257,25 @@
       "notLoaded": "Not loaded",
       "xOffset": "X value in millimeters",
       "yOffset": "Y value in millimeters",
-      "rotation": "Board Rotation in degrees"
+      "rotation": "Board Rotation in degrees",
+      "doubleSided": {
+        "enable": "Double-Sided PCB",
+        "flipAxis": "Flip Axis",
+        "flipHorizontal": "Horizontal (Mirror X)",
+        "flipVertical": "Vertical (Mirror Y)",
+        "viewSide": "View Side",
+        "top": "Top",
+        "bottomFlipped": "Bottom (Flipped)",
+        "alignmentMode": "Alignment Method",
+        "modePins": "Alignment Pins (Drill Holes)",
+        "modeJig": "Fixed Jig / Fence Stops",
+        "alignmentPins": "Alignment Pins",
+        "asymmetricPins": "Asymmetric (+5mm anti-rotation)",
+        "createPins": "Create Alignment Pins",
+        "jigSide1": "Side 1 Corner (Top)",
+        "jigSide2": "Side 2 Corner (Flipped)",
+        "jigHint": "Side 1 seats the board corner at Side 1; after flipping, the same corner seats at Side 2."
+      }
     },
     "stock": {
       "title": "Stock Setup",

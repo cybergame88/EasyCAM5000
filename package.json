@@ -1,6 +1,15 @@
 {
   "name": "easycam5000",
   "private": true,
+  "scripts": {
+    "dev": "node scripts/dev-server.js --port 5500",
+    "build": "node .github/scripts/build.js --src . --dist ./dist",
+    "build:prod": "node .github/scripts/build.js --src . --dist ./dist --minify",
+    "serve:dist": "node scripts/dev-server.js --root ./dist --port 5501",
+    "build:run": "npm run build && npm run serve:dist",
+    "tauri:dev": "npx --yes @tauri-apps/cli@2 dev",
+    "tauri:build": "npx --yes @tauri-apps/cli@2 build"
+  },
   "devDependencies": {
     "@babel/parser": "^7.29.7",
     "@babel/traverse": "^7.29.7",

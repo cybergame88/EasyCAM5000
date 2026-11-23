@@ -403,6 +403,87 @@
               </div>
             </div>
           </div>
+
+          <div class="double-sided-section">
+            <div class="property-field">
+              <label class="checkbox-label" for="double-sided-toggle">
+                <input type="checkbox" id="double-sided-toggle">
+                <span data-i18n="panels.placement.doubleSided.enable">Double-Sided PCB</span>
+              </label>
+            </div>
+            <div id="double-sided-controls" class="double-sided-controls hidden">
+              <div class="property-field">
+                <label for="double-sided-flip-axis" data-i18n="panels.placement.doubleSided.flipAxis">Flip Axis</label>
+                <select id="double-sided-flip-axis">
+                  <option value="horizontal" data-i18n="panels.placement.doubleSided.flipHorizontal">Horizontal (Mirror X)</option>
+                  <option value="vertical" data-i18n="panels.placement.doubleSided.flipVertical">Vertical (Mirror Y)</option>
+                </select>
+              </div>
+              <div class="property-field">
+                <label data-i18n="panels.placement.doubleSided.viewSide">View Side</label>
+                <div class="origin-buttons view-side-buttons">
+                  <button class="btn btn--compact btn--secondary btn--active" id="view-side-top-btn" type="button" data-i18n="panels.placement.doubleSided.top">Top</button>
+                  <button class="btn btn--compact btn--secondary" id="view-side-bottom-btn" type="button" data-i18n="panels.placement.doubleSided.bottomFlipped">Bottom (Flipped)</button>
+                </div>
+              </div>
+              <div class="property-field">
+                <label for="double-sided-alignment-mode" data-i18n="panels.placement.doubleSided.alignmentMode">Alignment Method</label>
+                <select id="double-sided-alignment-mode">
+                  <option value="pins" data-i18n="panels.placement.doubleSided.modePins">Alignment Pins (Drill Holes)</option>
+                  <option value="jig" data-i18n="panels.placement.doubleSided.modeJig">Fixed Jig / Fence Stops</option>
+                </select>
+              </div>
+              <div id="ds-pins-panel" class="property-field">
+                <label data-i18n="panels.placement.doubleSided.alignmentPins">Alignment Pins</label>
+                <div class="input-stack">
+                  <div class="input-unit">
+                    <input type="number" id="alignment-pin-diameter" value="3.0" min="0.5" max="10" step="0.1" aria-label="Pin diameter in mm">
+                    <span class="unit">Ø mm</span>
+                  </div>
+                  <div class="input-unit">
+                    <input type="number" id="alignment-pin-margin" value="5.0" min="1" max="50" step="0.5" aria-label="Pin margin in mm">
+                    <span class="unit">Margin mm</span>
+                  </div>
+                  <div class="input-unit">
+                    <input type="number" id="alignment-pin-depth" value="3.5" min="0.5" max="20" step="0.5" aria-label="Pin drill depth in mm">
+                    <span class="unit">Depth mm</span>
+                  </div>
+                </div>
+                <label class="checkbox-label" for="alignment-pin-asymmetric">
+                  <input type="checkbox" id="alignment-pin-asymmetric" checked>
+                  <span data-i18n="panels.placement.doubleSided.asymmetricPins">Asymmetric (+5mm anti-rotation)</span>
+                </label>
+                <div class="origin-buttons">
+                  <button class="btn btn--compact btn--primary" id="create-alignment-pins-btn" type="button" data-i18n="panels.placement.doubleSided.createPins">Create Alignment Pins</button>
+                </div>
+              </div>
+              <div id="ds-jig-panel" class="property-field hidden">
+                <label data-i18n="panels.placement.doubleSided.jigSide1">Side 1 Corner (Top)</label>
+                <div class="input-stack">
+                  <div class="input-unit">
+                    <input type="number" id="jig-side1-x" value="0" step="0.1" aria-label="Side 1 jig X in mm">
+                    <span class="unit">X mm</span>
+                  </div>
+                  <div class="input-unit">
+                    <input type="number" id="jig-side1-y" value="0" step="0.1" aria-label="Side 1 jig Y in mm">
+                    <span class="unit">Y mm</span>
+                  </div>
+                </div>
+                <label data-i18n="panels.placement.doubleSided.jigSide2">Side 2 Corner (Flipped)</label>
+                <div class="input-stack">
+                  <div class="input-unit">
+                    <input type="number" id="jig-side2-x" value="200" step="0.1" aria-label="Side 2 jig X in mm">
+                    <span class="unit">X mm</span>
+                  </div>
+                  <div class="input-unit">
+                    <input type="number" id="jig-side2-y" value="0" step="0.1" aria-label="Side 2 jig Y in mm">
+                    <span class="unit">Y mm</span>
+                  </div>
+                </div>
+                <small class="field-hint" data-i18n="panels.placement.doubleSided.jigHint">Side 1 seats the board corner at Side 1; after flipping, the same corner seats at Side 2.</small>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -569,6 +650,7 @@
       <div class="file-node-content">
         <span class="file-icon"><svg class="cam-icon" width="14" height="14"><use href="#icon-file"></use></svg></span>
         <span class="file-label"></span>
+        <button class="side-badge hidden" type="button" title="Toggle Side (Top / Bottom)"></button>
         <span class="unsaved-indicator hidden" title="Unsaved changes" data-i18n-attr="title:panels.operations.unsaved">●</span>
         <button class="btn btn--icon btn--compact visibility-btn" aria-label="Toggle Visibility" data-i18n-attr="aria-label:common.toggleVisibility">
           <svg class="cam-icon icon-eye" width="12" height="12"><use href="#icon-eye"></use></svg>
@@ -1490,6 +1572,11 @@
         console.error('Check browser console for script loading errors');
       }
     });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && !window.__TAURI_INTERNALS__ && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
   </script>
 </body>
 </html>

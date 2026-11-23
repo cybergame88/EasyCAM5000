@@ -37,3 +37,4 @@ project.config.js
 
 # Notes
 WebGPU_device_loss.md
+src-tauri/target/

@@ -88,6 +88,9 @@
         error: null,
         warnings: null,
         machineClass: this.machineClassForType(operationType),
+        side: 'top',
+        sideExplicit: false,
+        isAlignmentPin: false,
         // Bumped by the panel when a parameter in that stage changes.
         // Artifacts record the values they were built from.
         revisions: { geometry: 0, strategy: 0, machine: 0, output: 0 },
@@ -142,6 +145,19 @@
     // O(1) operation lookup by ID. Returns undefined if not found.
     getOperation(id) {
       return this.operationIndex.get(id);
+    }
+
+    /**
+     * Assigns a physical machining side ('top' | 'bottom') to an operation
+     * for double-sided PCB workflows and invalidates its cached toolpaths.
+     */
+    setOperationSide(operationId, side) {
+      const op = this.getOperation(operationId);
+      if (!op || (side !== 'top' && side !== 'bottom')) return false;
+      op.side = side;
+      op.sideExplicit = true;
+      this.toolpaths.delete(operationId);
+      return true;
     }
 
     /**

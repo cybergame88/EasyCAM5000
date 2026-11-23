@@ -268,6 +268,79 @@
       this.ui.updateStatistics();
     }
 
+    /**
+     * Creates or updates a Side 1 ('top') drill operation with alignment pin
+     * holes lying directly on the double-sided flip axis.
+     */
+    async generateAlignmentPins({ diameter = 3.0, margin = 5.0, depth = 3.5, asymmetric = true } = {}) {
+      const b = this.core.scene?.getBoardBounds();
+      if (!b || !(b.maxX > b.minX && b.maxY > b.minY)) {
+        this.ui.setStatus('Load PCB geometry before creating alignment pins.', 'error');
+        return null;
+      }
+
+      const ds = this.core.scene.getDoubleSided();
+      const center = this.core.scene.getEffectiveFlipCenter();
+      const radius = Math.max(0.25, diameter / 2);
+      const asymOffset = asymmetric ? 5.0 : 0;
+
+      // Place pins directly on the flip symmetry axis so flipping maps each pin to itself.
+      const points = ds.flipAxis === 'vertical'
+        ? [
+            { x: b.minX - margin, y: center.y },
+            { x: b.maxX + margin + asymOffset, y: center.y }
+          ]
+        : [
+            { x: center.x, y: b.minY - margin },
+            { x: center.x, y: b.maxY + margin + asymOffset }
+          ];
+
+      // Replace any previous alignment pin operation so re-clicking updates cleanly.
+      const existing = this.core.operations.find(op => op.isAlignmentPin);
+      if (existing) {
+        this.core.detachOperation(existing.id);
+        this.ui.navTreePanel?.removeFileNode(existing.id);
+      }
+
+      const op = this.core.store.createOperation('drill', { label: 'Alignment Pins' });
+      op.side = 'top';
+      op.sideExplicit = true;
+      op.isAlignmentPin = true;
+      op.warnings = [];
+      op.primitives = points.map((pt, idx) => new CirclePrimitive(
+        { x: pt.x, y: pt.y },
+        radius,
+        {
+          role: 'drill_hole',
+          diameter,
+          isAlignmentPin: true,
+          operationId: op.id,
+          operationType: 'drill',
+          shapeKey: `pin_${idx}`
+        }
+      ));
+      op.bounds = this.core.ingest.recalculateBounds(op.primitives);
+      this.core.getHandler('drill').postParsePrimitives(op);
+
+      // Configure depth and tool diameter in parameterStore.
+      this.parameterStore.setParameter(op.id, 'cutDepth', -Math.abs(depth));
+      this.parameterStore.setParameter(op.id, 'toolDiameter', diameter);
+
+      const fileId = this.ui.navTreePanel?.addFileNode(op);
+      if (this.ui.traceOperationPanel) {
+        await this.ui.traceOperationPanel.runGeneration(op.id);
+        await this.ui.traceOperationPanel.runPreview(op.id);
+      }
+      if (fileId) this.ui.navTreePanel.updateFileGeometries(fileId, op);
+      this.ui.navTreePanel?.refreshSideBadges();
+      this.core.updateBoardBounds();
+      await this.ui.rebuildLayers();
+      this.ui.updateStatistics();
+      this.refresh3D();
+      this.ui.setStatus(`Created ${points.length} alignment pins (Ø${diameter}mm, depth -${Math.abs(depth)}mm) on Side 1 (Top).`, 'success');
+      return op;
+    }
+
     handleClosurePrompt(operation) {
       if (!this.modalManager) return;
       const info = operation.closureInfo;

@@ -45,6 +45,7 @@ const CONFIG = {
     'NOTICE',
     'node_modules',
     'dist',
+    'src-tauri',
     'scripts',
     '*.md',
     'CITATION.cff',

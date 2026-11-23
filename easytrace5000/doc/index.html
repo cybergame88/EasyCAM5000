@@ -324,6 +324,47 @@
         </div>
       </section>
 
+      <section id="double-sided-pcb">
+        <h2>Double-Sided PCB Milling Workflow</h2>
+        <p>EasyTrace5000 supports two-sided PCB milling with automatic layer side detection, alignment pin generation, per-side mirroring, and separated two-stage G-code export.</p>
+
+        <div class="callout callout--info">
+          <h3>How Two-Stage Flipping Works</h3>
+          <p>EDA tools export both top (<code>.gtl</code>) and bottom (<code>.gbl</code>) Gerber layers as viewed from the top of the board. In <strong>Double-Sided PCB</strong> mode, <strong>Side 1 (Top)</strong> operations are exported unflipped, while <strong>Side 2 (Bottom)</strong> operations are automatically mirrored across your chosen flip axis around the board centre.</p>
+        </div>
+
+        <ol>
+          <li><strong>Load your board files:</strong> Import Top copper (<code>.gtl</code>), Bottom copper (<code>.gbl</code>), Drill (<code>.drl</code>), and Board Cutout (<code>.gko</code>). Copper files are auto-tagged <code>TOP</code> or <code>BOT</code> from Gerber X2 attributes, file extensions, or filenames.</li>
+          <li><strong>Enable Double-Sided PCB mode:</strong> In <em>Board Placement</em>, check <strong>Double-Sided PCB</strong> and choose your <strong>Flip Axis</strong>:
+            <ul>
+              <li><strong>Horizontal (Mirror X):</strong> Flip the physical board left-to-right like turning a page.</li>
+              <li><strong>Vertical (Mirror Y):</strong> Flip the physical board top-to-bottom.</li>
+            </ul>
+          </li>
+          <li><strong>Verify operation sides:</strong> Click the <code>TOP</code> / <code>BOT</code> badge on any file in the Operations tree to switch its machining stage. Keep <em>Drill</em> and <em>Board Cutout</em> on <strong>BOT (Side 2)</strong> so the board stays rigid until the final cut.</li>
+          <li><strong>Choose an Alignment Method:</strong>
+            <ul>
+              <li><strong>Alignment Pins (Drill Holes):</strong> Set pin diameter (e.g. <code>3.0 mm</code>), margin outside the board, and depth into the spoilboard (e.g. <code>3.5 mm</code>), then click <strong>Create Alignment Pins</strong>. Two pins are placed directly on the flip symmetry axis (with an optional <code>+5 mm</code> asymmetric offset to prevent 180&deg; rotation errors) and assigned to <strong>Side 1 (Top)</strong>.</li>
+              <li><strong>Fixed Jig / Fence Stops:</strong> No spoilboard drilling required. Set <strong>Side 1 Corner</strong> (e.g. <code>(0, 0)</code>) where the board's bottom-left corner seats when milling Side 1, and <strong>Side 2 Corner</strong> (e.g. <code>(200, 0)</code>) where that same physical corner seats against the opposite stop after flipping.</li>
+            </ul>
+          </li>
+          <li><strong>Inspect both views:</strong> Use <strong>View Side</strong> (<em>Top</em> / <em>Bottom (Flipped)</em>) to verify trace alignment before generating offsets, previews, and toolpaths.</li>
+          <li><strong>Export &amp; machine in two stages:</strong> Open the <em>Export Manager</em>. Files are automatically separated into <code>side1-top</code> (Alignment Pins + Top Copper) and <code>side2-bottom-flipped</code> (Bottom Copper + Drill + Cutout). Run Side 1, flip the board onto the dowel pins in the spoilboard, then run Side 2 without re-zeroing X/Y.</li>
+        </ol>
+
+        <p>See the <a href="cnc#double-sided" draggable="false">Double-Sided section in the CNC Guide</a> for spoilboard and pin-alignment tips.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
+          <figcaption>Method 1: Alignment pins placed on the flip symmetry axis map onto themselves when flipping.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-jig.svg"></div>
+          <figcaption>Method 2: Fixed jig stops align the same physical board corner at (0, 0) on Side 1 and (200, 0) on Side 2.</figcaption>
+        </figure>
+      </section>
+
       <section id="accessibility">
         <h2>Controls &amp; Accessibility</h2>
         <p>Everything in EasyTrace5000 is done with buttons, menus and the tree - the shortcuts below are there once you know your way around, and for anyone who cannot use a pointer. The app is built to be fully keyboard-operable and targets WCAG 2.1 Level AA. <kbd>F6</kbd> cycles between the four workspace zones so you never have to tab through a whole sidebar, modals trap focus and release it correctly, and status updates are announced through live regions. The <a href="accessibility" draggable="false">Accessibility Guide</a> has the complete list and the current per-guideline status.</p>

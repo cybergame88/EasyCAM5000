@@ -421,6 +421,20 @@
         mirrorY: false,
         mirrorCenter: { x: 0, y: 0 }
       };
+      // Double-sided PCB workspace state.
+      // When enabled, Side 1 ('top') is machined unflipped and Side 2 ('bottom')
+      // is mirrored along flipAxis around getEffectiveFlipCenter().
+      this.doubleSided = {
+        enabled: false,
+        alignmentMode: 'pins',  // 'pins' | 'jig'
+        flipAxis: 'horizontal', // 'horizontal' (mirror X) | 'vertical' (mirror Y)
+        viewSide: 'top',        // 'top' | 'bottom'
+        flipCenter: null,       // optional locked { x, y } for 'pins' mode; null tracks boardBounds center
+        jig: {
+          side1: { x: 0, y: 0 },   // fixed reference corner in machine coords for Side 1 (Top)
+          side2: { x: 200, y: 0 }  // fixed reference corner in machine coords for Side 2 (Bottom)
+        }
+      };
       // Aggregate AABB of all geometry in file space. Set by the
       // controller after parse (EasyTrace) or after addShapesFromPlot
       // (EasyShape). Drives rotation/mirror centres and zoomFit.
@@ -773,6 +787,91 @@
       return true;
     }
 
+    getDoubleSided() {
+      return {
+        ...this.doubleSided,
+        flipCenter: this.doubleSided.flipCenter ? { ...this.doubleSided.flipCenter } : null,
+        jig: {
+          side1: { ...this.doubleSided.jig.side1 },
+          side2: { ...this.doubleSided.jig.side2 }
+        }
+      };
+    }
+
+    getEffectiveFlipCenter() {
+      return this.doubleSided.flipCenter || this.transform.mirrorCenter || { x: 0, y: 0 };
+    }
+
+    setDoubleSided(patch = {}) {
+      if (patch.enabled !== undefined) this.doubleSided.enabled = !!patch.enabled;
+      if (patch.alignmentMode === 'pins' || patch.alignmentMode === 'jig') {
+        this.doubleSided.alignmentMode = patch.alignmentMode;
+      }
+      if (patch.flipAxis === 'horizontal' || patch.flipAxis === 'vertical') {
+        this.doubleSided.flipAxis = patch.flipAxis;
+      }
+      if (patch.viewSide === 'top' || patch.viewSide === 'bottom') {
+        this.doubleSided.viewSide = patch.viewSide;
+      }
+      if (patch.flipCenter !== undefined) {
+        this.doubleSided.flipCenter = patch.flipCenter
+          ? { x: patch.flipCenter.x, y: patch.flipCenter.y }
+          : null;
+      }
+      if (patch.jig) {
+        if (patch.jig.side1 && Number.isFinite(patch.jig.side1.x) && Number.isFinite(patch.jig.side1.y)) {
+          this.doubleSided.jig.side1 = { x: patch.jig.side1.x, y: patch.jig.side1.y };
+        }
+        if (patch.jig.side2 && Number.isFinite(patch.jig.side2.x) && Number.isFinite(patch.jig.side2.y)) {
+          this.doubleSided.jig.side2 = { x: patch.jig.side2.x, y: patch.jig.side2.y };
+        }
+      }
+      this.notifyTransformChange('setDoubleSided');
+      return true;
+    }
+
+    /**
+     * Effective workspace transform params for a given side ('top' | 'bottom').
+     * When doubleSided is disabled, returns this.transform as-is.
+     * In 'jig' mode, Side 1 places the board's bottom-left corner at jig.side1
+     * and Side 2 flips the board so that same physical corner sits at jig.side2.
+     */
+    getEffectiveTransform(side = null) {
+      if (!this.doubleSided.enabled) return this.transform;
+      const targetSide = side || this.doubleSided.viewSide || 'top';
+      const flipped = targetSide === 'bottom';
+      const mirrorX = flipped && this.doubleSided.flipAxis === 'horizontal';
+      const mirrorY = flipped && this.doubleSided.flipAxis === 'vertical';
+
+      if (this.doubleSided.alignmentMode === 'jig' && this.boardBounds) {
+        let b = this.boardBounds;
+        if (this.transform.rotation && this.transform.rotation !== 0) {
+          const rc = this.transform.rotationCenter || { x: b.centerX, y: b.centerY };
+          const effAngle = mirrorX !== mirrorY ? -this.transform.rotation : this.transform.rotation;
+          b = TransformMath.transformBounds(TransformMath.rotationAbout(effAngle, rc.x, rc.y), b);
+        }
+        const stop = flipped ? this.doubleSided.jig.side2 : this.doubleSided.jig.side1;
+        return {
+          ...this.transform,
+          origin: { x: b.minX - stop.x, y: b.minY - stop.y },
+          mirrorX,
+          mirrorY,
+          mirrorCenter: { x: b.minX, y: b.minY }
+        };
+      }
+
+      return {
+        ...this.transform,
+        mirrorX,
+        mirrorY,
+        mirrorCenter: this.getEffectiveFlipCenter()
+      };
+    }
+
+    getWorkspaceMatrixForSide(side = null) {
+      return TransformMath.composeWorkspace(this.getEffectiveTransform(side));
+    }
+
     /**
      * Called by the controller after geometry is loaded. Sets the
      * aggregate AABB and updates default rotation/mirror centres.
@@ -849,7 +948,11 @@
     // operation layers, the renderer applies getWorkspaceMatrix()
     // once per frame, and per-node transforms stay identity/hidden.
     getWorkspaceMatrix() {
-      if (!this.wsMatrix) this.wsMatrix = TransformMath.composeWorkspace(this.transform);
+      if (!this.wsMatrix) {
+        this.wsMatrix = this.doubleSided.enabled
+          ? this.getWorkspaceMatrixForSide(this.doubleSided.viewSide)
+          : TransformMath.composeWorkspace(this.transform);
+      }
       return this.wsMatrix;
     }
 

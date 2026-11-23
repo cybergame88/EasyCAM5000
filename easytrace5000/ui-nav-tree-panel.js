@@ -89,6 +89,7 @@
 
       const content = nodeElement.querySelector('.file-node-content');
       const label = nodeElement.querySelector('.file-label');
+      const sideBadge = nodeElement.querySelector('.side-badge');
       const deleteBtn = nodeElement.querySelector('.delete-btn');
       const visBtn = nodeElement.querySelector('.visibility-btn');
 
@@ -124,6 +125,14 @@
 
       label.textContent = operation.file.name;
       label.title = operation.file.name;
+
+      if (sideBadge) {
+        this.applySideBadge(sideBadge, operation);
+        sideBadge.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.emit('toggleSide', { id: operation.id });
+        });
+      }
 
       // Content click → select
       content.addEventListener('click', (e) => {
@@ -162,6 +171,25 @@
       }
 
       return fileId;
+    }
+
+    applySideBadge(badge, operation) {
+      if (!badge || !operation) return;
+      const enabled = !!this.core.scene?.doubleSided?.enabled;
+      badge.classList.toggle('hidden', !enabled);
+      const isBottom = operation.side === 'bottom';
+      badge.textContent = isBottom ? 'BOT' : 'TOP';
+      badge.classList.toggle('side-badge--bottom', isBottom);
+      badge.classList.toggle('side-badge--top', !isBottom);
+      badge.setAttribute('aria-label', `Machining side: ${isBottom ? 'Bottom' : 'Top'}. Click to switch.`);
+    }
+
+    refreshSideBadges() {
+      for (const node of this.nodes.values()) {
+        if (node.type !== 'file') continue;
+        const badge = node.element?.querySelector('.side-badge');
+        if (badge) this.applySideBadge(badge, node.operation);
+      }
     }
 
     updateFileGeometries(fileId, operation) {

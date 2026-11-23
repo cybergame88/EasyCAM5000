@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">Double-Sided PCB Milling with On-Axis Alignment Pins</title>
+  <desc id="desc">Two alignment pin holes lie directly on the flip symmetry axis so flipping the PCB onto dowel pins in the spoilboard aligns Side 1 and Side 2 without re-zeroing.</desc>
+  <style>
+    svg{
+      --bg:var(--color-bg-primary,#0f0f0f);
+      --panel:var(--color-bg-secondary,#1a1a1a);
+      --panel2:var(--color-bg-tertiary,#242424);
+      --line:var(--color-border-secondary,#3a3a3a);
+      --text:var(--color-text-primary,#e5e5e5);
+      --muted:var(--color-text-secondary,#a0a0a0);
+      --accent:var(--color-accent-primary,#2563eb);
+      --on:var(--color-geometry-offset-on,#bcbc02);
+      --toolpath:var(--color-geometry-toolpath,#00ffff);
+      --copper:var(--color-geometry-source-isolation,#ff8844);
+      --drillc:var(--color-operation-drill,#4488ff);
+      --ok:var(--color-primitive-peck-mark-good,#16d329);
+    }
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+    .pcb{fill:var(--panel2);stroke:var(--muted);stroke-width:2}
+    .axis{stroke:var(--on);stroke-width:1.5;stroke-dasharray:6 4}
+    .pin{fill:var(--drillc);stroke:var(--text);stroke-width:1.5}
+    .trace1{fill:none;stroke:var(--copper);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .trace2{fill:none;stroke:var(--toolpath);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .pad1{fill:var(--copper)}
+    .pad2{fill:var(--toolpath)}
+    .t{fill:var(--text);font:13px system-ui,sans-serif}
+    .tb{fill:var(--text);font:bold 14px system-ui,sans-serif}
+    .tm{fill:var(--muted);font:12px system-ui,sans-serif}
+    .tok{fill:var(--ok);font:bold 12px system-ui,sans-serif}
+  </style>
+
+  <rect class="bg" width="800" height="320"/>
+  <text class="tb" x="24" y="32">Method 1: Alignment Pins on the Flip Symmetry Axis</text>
+
+  <!-- Panel 1: Side 1 (Top) -->
+  <rect class="panel" x="24" y="50" width="280" height="236" rx="6"/>
+  <text class="tb" x="164" y="74" text-anchor="middle">Side 1: Top + Pin Drill</text>
+
+  <!-- Flip Axis -->
+  <line class="axis" x1="164" y1="84" x2="164" y2="262"/>
+
+  <!-- PCB -->
+  <rect class="pcb" x="84" y="114" width="160" height="112" rx="3"/>
+  <!-- Top copper artwork (asymmetric so flip is obvious) -->
+  <path class="trace1" d="M110 144 H145 L165 164 H208"/>
+  <path class="trace1" d="M110 192 H152"/>
+  <circle class="pad1" cx="110" cy="144" r="5"/>
+  <circle class="pad1" cx="208" cy="164" r="5"/>
+  <circle class="pad1" cx="110" cy="192" r="5"/>
+  <circle class="pad1" cx="152" cy="192" r="5"/>
+
+  <!-- Pins on axis -->
+  <circle class="pin" cx="164" cy="96" r="6"/>
+  <circle class="pin" cx="164" cy="244" r="6"/>
+  <text class="tm" x="176" y="99">+5mm asymmetric</text>
+  <text class="tm" x="176" y="248">spoilboard pin</text>
+
+  <!-- Center arrow between panels -->
+  <path d="M324 168 C350 132, 430 132, 456 168" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+  <polygon points="456,168 446,162 451,155" fill="var(--accent)"/>
+  <text class="t" x="390" y="128" text-anchor="middle">Flip Horizontally</text>
+  <text class="tm" x="390" y="188" text-anchor="middle">Seat onto dowel pins</text>
+  <text class="tok" x="390" y="206" text-anchor="middle">Keep X/Y zero!</text>
+
+  <!-- Panel 2: Side 2 (Bottom - Flipped) -->
+  <rect class="panel" x="476" y="50" width="300" height="236" rx="6"/>
+  <text class="tb" x="626" y="74" text-anchor="middle">Side 2: Bottom (Mirrored) + Drill + Cutout</text>
+
+  <!-- Flip Axis -->
+  <line class="axis" x1="626" y1="84" x2="626" y2="262"/>
+
+  <!-- PCB -->
+  <rect class="pcb" x="546" y="114" width="160" height="112" rx="3"/>
+  <!-- Mirrored artwork (X flipped around x=626) -->
+  <path class="trace2" d="M680 144 H645 L625 164 H582"/>
+  <path class="trace2" d="M680 192 H638"/>
+  <circle class="pad2" cx="680" cy="144" r="5"/>
+  <circle class="pad2" cx="582" cy="164" r="5"/>
+  <circle class="pad2" cx="680" cy="192" r="5"/>
+  <circle class="pad2" cx="638" cy="192" r="5"/>
+
+  <!-- Pins on same axis -->
+  <circle class="pin" cx="626" cy="96" r="6"/>
+  <circle class="pin" cx="626" cy="244" r="6"/>
+  <text class="tm" x="638" y="99">same pin</text>
+  <text class="tm" x="638" y="248">same pin</text>
+
+  <text class="tm" x="24" y="306">Because both pins lie on the flip axis, flipping maps each hole onto itself. Asymmetric offset (+5mm) prevents 180&#176; rotation mistakes.</text>
+</svg>

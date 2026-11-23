@@ -55,6 +55,7 @@
         onClick('apply-set-origin-btn', () => this.commitOrigin());
         this.setupRotationControls();
         this.setupMirrorControls();
+        this.setupDoubleSidedControls();
         this.debug('EasyTraceUI initialized');
         return true;
       } catch (error) {
@@ -140,6 +141,17 @@
         const geoData = fileData?.geometries.get(geometryId);
         if (geoData) this.handleDeleteGeometry(fileId, fileData.operation, geoData.type);
       });
+      this.navTreePanel.on('toggleSide', async ({ id }) => {
+        const op = this.core.store.getOperation(id);
+        if (!op) return;
+        const nextSide = op.side === 'bottom' ? 'top' : 'bottom';
+        this.core.store.setOperationSide(id, nextSide);
+        this.core.bumpSettingsRevision({ source: 'doubleSided', action: 'toggleSide', operationId: id });
+        this.navTreePanel.refreshSideBadges();
+        await this.rebuildLayers();
+        this.ctrl.refresh3D();
+        this.setStatus(`${op.file.name}: ${nextSide === 'bottom' ? 'Side 2 (Bottom - Flipped)' : 'Side 1 (Top)'}`, 'info');
+      });
     }
 
     // ────────────────────────────────────────────────────────────────────
@@ -193,10 +205,123 @@
 
     syncMirrorCheckboxes() {
       const t = this.scene.transform;
+      const dsEnabled = !!this.scene.doubleSided?.enabled;
       const toggleX = document.getElementById('mirror-x-toggle');
       const toggleY = document.getElementById('mirror-y-toggle');
-      if (toggleX && toggleX.checked !== t.mirrorX) toggleX.checked = t.mirrorX;
-      if (toggleY && toggleY.checked !== t.mirrorY) toggleY.checked = t.mirrorY;
+      if (toggleX) {
+        if (toggleX.checked !== t.mirrorX) toggleX.checked = t.mirrorX;
+        toggleX.disabled = dsEnabled;
+      }
+      if (toggleY) {
+        if (toggleY.checked !== t.mirrorY) toggleY.checked = t.mirrorY;
+        toggleY.disabled = dsEnabled;
+      }
+    }
+
+    setupDoubleSidedControls() {
+      const toggle = document.getElementById('double-sided-toggle');
+      const panel = document.getElementById('double-sided-controls');
+      const modeSelect = document.getElementById('double-sided-alignment-mode');
+      const pinsPanel = document.getElementById('ds-pins-panel');
+      const jigPanel = document.getElementById('ds-jig-panel');
+      const jig1X = document.getElementById('jig-side1-x');
+      const jig1Y = document.getElementById('jig-side1-y');
+      const jig2X = document.getElementById('jig-side2-x');
+      const jig2Y = document.getElementById('jig-side2-y');
+      const flipSelect = document.getElementById('double-sided-flip-axis');
+      const topBtn = document.getElementById('view-side-top-btn');
+      const bottomBtn = document.getElementById('view-side-bottom-btn');
+      const createPinsBtn = document.getElementById('create-alignment-pins-btn');
+
+      const syncUI = () => {
+        const ds = this.scene.getDoubleSided();
+        if (toggle && toggle.checked !== ds.enabled) toggle.checked = ds.enabled;
+        if (panel) panel.classList.toggle('hidden', !ds.enabled);
+        if (modeSelect && modeSelect.value !== ds.alignmentMode) modeSelect.value = ds.alignmentMode;
+        if (pinsPanel) pinsPanel.classList.toggle('hidden', ds.alignmentMode !== 'pins');
+        if (jigPanel) jigPanel.classList.toggle('hidden', ds.alignmentMode !== 'jig');
+        if (jig1X && document.activeElement !== jig1X) jig1X.value = ds.jig.side1.x;
+        if (jig1Y && document.activeElement !== jig1Y) jig1Y.value = ds.jig.side1.y;
+        if (jig2X && document.activeElement !== jig2X) jig2X.value = ds.jig.side2.x;
+        if (jig2Y && document.activeElement !== jig2Y) jig2Y.value = ds.jig.side2.y;
+        if (flipSelect && flipSelect.value !== ds.flipAxis) flipSelect.value = ds.flipAxis;
+        if (topBtn) topBtn.classList.toggle('btn--active', ds.viewSide === 'top');
+        if (bottomBtn) bottomBtn.classList.toggle('btn--active', ds.viewSide === 'bottom');
+        this.syncMirrorCheckboxes();
+        this.navTreePanel?.refreshSideBadges();
+      };
+
+      const commitJig = () => {
+        const x1 = parseFloat(jig1X?.value);
+        const y1 = parseFloat(jig1Y?.value);
+        const x2 = parseFloat(jig2X?.value);
+        const y2 = parseFloat(jig2Y?.value);
+        this.scene.setDoubleSided({
+          jig: {
+            side1: { x: Number.isFinite(x1) ? x1 : 0, y: Number.isFinite(y1) ? y1 : 0 },
+            side2: { x: Number.isFinite(x2) ? x2 : 200, y: Number.isFinite(y2) ? y2 : 0 }
+          }
+        });
+        this.updateOriginDisplay();
+        this.ctrl.refresh3D();
+      };
+
+      modeSelect?.addEventListener('change', (e) => {
+        this.scene.setDoubleSided({ alignmentMode: e.target.value });
+        syncUI();
+        this.updateOriginDisplay();
+        this.ctrl.refresh3D();
+      });
+
+      [jig1X, jig1Y, jig2X, jig2Y].forEach(el => el?.addEventListener('change', commitJig));
+
+      toggle?.addEventListener('change', async (e) => {
+        const enabled = e.target.checked;
+        this.scene.setDoubleSided({ enabled });
+        if (enabled) {
+          for (const op of this.core.operations) {
+            if (!op.sideExplicit && (op.type === 'drill' || op.type === 'cutout')) {
+              op.side = 'bottom';
+            }
+          }
+        }
+        syncUI();
+        this.updateOriginDisplay();
+        await this.rebuildLayers();
+        this.ctrl.refresh3D();
+        this.setStatus(enabled ? 'Double-Sided PCB mode enabled' : 'Double-Sided PCB mode disabled', 'info');
+      });
+
+      flipSelect?.addEventListener('change', (e) => {
+        this.scene.setDoubleSided({ flipAxis: e.target.value });
+        this.updateOriginDisplay();
+        this.ctrl.refresh3D();
+      });
+
+      topBtn?.addEventListener('click', () => {
+        this.scene.setDoubleSided({ viewSide: 'top' });
+        syncUI();
+        this.updateOriginDisplay();
+        this.ctrl.refresh3D();
+      });
+
+      bottomBtn?.addEventListener('click', () => {
+        this.scene.setDoubleSided({ viewSide: 'bottom' });
+        syncUI();
+        this.updateOriginDisplay();
+        this.ctrl.refresh3D();
+      });
+
+      createPinsBtn?.addEventListener('click', async () => {
+        const diameter = parseFloat(document.getElementById('alignment-pin-diameter')?.value) || 3.0;
+        const margin = parseFloat(document.getElementById('alignment-pin-margin')?.value) || 5.0;
+        const depth = parseFloat(document.getElementById('alignment-pin-depth')?.value) || 3.5;
+        const asymmetric = !!document.getElementById('alignment-pin-asymmetric')?.checked;
+        await this.ctrl.generateAlignmentPins({ diameter, margin, depth, asymmetric });
+      });
+
+      this.scene.addTransformListener(syncUI);
+      syncUI();
     }
 
     centerOrigin() {

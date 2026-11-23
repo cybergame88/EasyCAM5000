@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">Double-Sided PCB Milling with Fixed Jig / Fence Stops</title>
+  <desc id="desc">Using fixed jig stops at (0,0) for Side 1 and (200,0) for Side 2 aligns both sides without drilling alignment holes.</desc>
+  <style>
+    svg{
+      --bg:var(--color-bg-primary,#0f0f0f);
+      --panel:var(--color-bg-secondary,#1a1a1a);
+      --panel2:var(--color-bg-tertiary,#242424);
+      --line:var(--color-border-secondary,#3a3a3a);
+      --text:var(--color-text-primary,#e5e5e5);
+      --muted:var(--color-text-secondary,#a0a0a0);
+      --accent:var(--color-accent-primary,#2563eb);
+      --on:var(--color-geometry-offset-on,#bcbc02);
+      --toolpath:var(--color-geometry-toolpath,#00ffff);
+      --copper:var(--color-geometry-source-isolation,#ff8844);
+      --ok:var(--color-primitive-peck-mark-good,#16d329);
+    }
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+    .pcb{fill:var(--panel2);stroke:var(--muted);stroke-width:2}
+    .jig{fill:none;stroke:var(--on);stroke-width:5;stroke-linecap:square}
+    .trace1{fill:none;stroke:var(--copper);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .trace2{fill:none;stroke:var(--toolpath);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .pad1{fill:var(--copper)}
+    .pad2{fill:var(--toolpath)}
+    .corner{fill:var(--ok);stroke:var(--text);stroke-width:1.5}
+    .t{fill:var(--text);font:13px system-ui,sans-serif}
+    .tb{fill:var(--text);font:bold 14px system-ui,sans-serif}
+    .tm{fill:var(--muted);font:12px system-ui,sans-serif}
+    .tok{fill:var(--ok);font:bold 12px system-ui,sans-serif}
+  </style>
+
+  <rect class="bg" width="800" height="320"/>
+  <text class="tb" x="24" y="32">Method 2: Fixed Jig / Fence Stops — Example (0, 0) &#8594; (200, 0)</text>
+
+  <!-- Panel 1: Side 1 at (0,0) -->
+  <rect class="panel" x="24" y="50" width="320" height="236" rx="6"/>
+  <text class="tb" x="184" y="74" text-anchor="middle">Side 1: Seated at Left Stop (0, 0)</text>
+
+  <!-- L-shaped Left Jig -->
+  <path class="jig" d="M64 102 V236 H294"/>
+  <!-- PCB pushed to bottom-left (64, 236) -->
+  <rect class="pcb" x="67" y="122" width="160" height="111" rx="2"/>
+  <path class="trace1" d="M87 203 H130 L152 175 H196"/>
+  <circle class="pad1" cx="87" cy="203" r="5"/>
+  <circle class="pad1" cx="196" cy="175" r="5"/>
+  <!-- Reference Corner -->
+  <circle class="corner" cx="67" cy="233" r="6"/>
+  <text class="tok" x="64" y="256">(0, 0)</text>
+  <text class="tm" x="87" y="190">Pad (+10, +20)</text>
+  <text class="tm" x="87" y="224">&#8594; Machine (10, 20)</text>
+
+  <!-- Flip Arrow -->
+  <path d="M356 168 H434" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+  <polygon points="444,168 432,162 432,174" fill="var(--accent)"/>
+  <text class="t" x="398" y="154" text-anchor="middle">Flip</text>
+  <text class="tm" x="398" y="190" text-anchor="middle">Left &#8594; Right</text>
+
+  <!-- Panel 2: Side 2 at (200,0) -->
+  <rect class="panel" x="456" y="50" width="320" height="236" rx="6"/>
+  <text class="tb" x="616" y="74" text-anchor="middle">Side 2: Seated at Right Stop (200, 0)</text>
+
+  <!-- L-shaped Right Jig -->
+  <path class="jig" d="M496 236 H726 V102"/>
+  <!-- PCB pushed to bottom-right (723, 236) -->
+  <rect class="pcb" x="563" y="122" width="160" height="111" rx="2"/>
+  <path class="trace2" d="M703 203 H660 L638 175 H594"/>
+  <circle class="pad2" cx="703" cy="203" r="5"/>
+  <circle class="pad2" cx="594" cy="175" r="5"/>
+  <!-- Same physical corner now at (200, 0) -->
+  <circle class="corner" cx="723" cy="233" r="6"/>
+  <text class="tok" x="692" y="256">(200, 0)</text>
+  <text class="tm" x="610" y="190">Mirrored Pad</text>
+  <text class="tm" x="598" y="224">&#8594; Machine (190, 20)</text>
+
+  <text class="tm" x="24" y="306">The green corner is the same physical PCB corner: seated at (0, 0) for Side 1, then flipped onto the opposite stop at (200, 0) for Side 2.</text>
+</svg>

@@ -1,0 +1,17 @@
+[package]
+name = "easycam5000"
+version = "1.0.0"
+description = "EasyCAM5000 - Browser & Desktop CAM Suite (EasyTrace5000 & EasyShape5000)"
+authors = ["Eltryus - Ricardo Marques"]
+license = "AGPL-3.0-or-later"
+edition = "2021"
+
+[lib]
+name = "easycam5000_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

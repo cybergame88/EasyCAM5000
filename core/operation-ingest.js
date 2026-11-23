@@ -48,6 +48,29 @@
         return match ? match[1] : '';
       }
 
+      /**
+       * Infers PCB machining side ('top' | 'bottom') from Gerber X2 FileFunction
+       * attributes, file extensions, or filename conventions.
+       */
+      detectOperationSide(fileName, content = '', operationType = '') {
+        if (typeof content === 'string' && content.length > 0) {
+          const head = content.slice(0, 8192);
+          const x2 = head.match(/%TF\.FileFunction,[^*%]*\b(Top|Bot)\b/i);
+          if (x2) return x2[1].toLowerCase() === 'bot' ? 'bottom' : 'top';
+        }
+        const ext = this.getFileExtension(fileName);
+        if (ext === '.gbl' || ext === '.gbp' || ext === '.gbs') return 'bottom';
+        if (ext === '.gtl' || ext === '.gtp' || ext === '.gts') return 'top';
+        const lower = String(fileName || '').toLowerCase();
+        if (/(?:^|[._-])(bottom|bot|b_cu|b\.cu|back|b_mask|b_paste)(?:[._-]|$)/.test(lower)) {
+          return 'bottom';
+        }
+        if (operationType === 'drill' || operationType === 'cutout') {
+          return this.core.scene?.doubleSided?.enabled ? 'bottom' : 'top';
+        }
+        return 'top';
+      }
+
       validateFileType(fileName, operationType) {
         const extension = this.getFileExtension(fileName);
         const registry = this.core.registry;
@@ -118,6 +141,9 @@
           }
 
           let primitives = plotResult.primitives;
+          if (!operation.sideExplicit) {
+            operation.side = this.detectOperationSide(operation.file.name, operation.file.content, operation.type);
+          }
 
           if (debugState.enabled) {
             const polarityCounts = primitives.reduce((acc, p) => {
