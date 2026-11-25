@@ -58,6 +58,22 @@
       "extensions": [".gbr", ".ger", ".gtp", ".gbp", ".gts", ".gbs", ".svg"],
       "defaultTool": "em_0.5mm_flat",
       "machineClasses": { "router": "2.5d", "knife": "2d" }
+    },
+    "silkscreen": {
+      "handler": "TraceSilkscreenHandler",
+      "toolSizing": "effective",
+      "extensions": [".gto", ".gbo", ".gbr", ".ger", ".svg"],
+      "defaultTool": "vbit_45deg_0.2mm",
+      "machineClasses": { "router": "2.5d", "laser": "2d" },
+      "defaults": { "cutDepth": -0.05 }
+    },
+    "soldermask": {
+      "handler": "TraceSolderMaskHandler",
+      "toolSizing": "effective",
+      "extensions": [".gts", ".gbs", ".gbr", ".ger", ".svg"],
+      "defaultTool": "em_0.5mm_flat",
+      "machineClasses": { "router": "2.5d", "laser": "2d" },
+      "defaults": { "cutDepth": -0.05 }
     }
   },
   "examples": {
@@ -85,7 +101,7 @@
     }
   },
   "ui": {
-    "exportOrder": ["isolation", "clearing", "drill", "cutout", "stencil"],
+    "exportOrder": ["isolation", "clearing", "soldermask", "silkscreen", "drill", "cutout", "stencil"],
     "categories": [
       "post",
       "stock",
@@ -145,7 +161,7 @@
       "stage": "geometry",
       "category": "tool",
       "conditional": "!drillMultiTool",
-      "operationTypes": ["isolation", "clearing", "cutout", "drill", "stencil"]
+      "operationTypes": ["isolation", "clearing", "cutout", "drill", "stencil", "silkscreen", "soldermask"]
     },
     "toolNumber": {
       "type": "number",
@@ -157,7 +173,7 @@
       "step": 1,
       "invalidates": false,
       "conditional": "!drillMultiTool",
-      "operationTypes": ["isolation", "clearing", "cutout", "drill", "stencil"]
+      "operationTypes": ["isolation", "clearing", "cutout", "drill", "stencil", "silkscreen", "soldermask"]
     },
     "toolDiameter": {
       "type": "number",
@@ -168,7 +184,7 @@
       "stage": "geometry",
       "category": "tool",
       "conditional": "!drillMultiTool",
-      "operationTypes": ["isolation", "clearing", "cutout", "drill", "stencil"]
+      "operationTypes": ["isolation", "clearing", "cutout", "drill", "stencil", "silkscreen", "soldermask"]
     },
     "passes": {
       "type": "number",
@@ -188,7 +204,7 @@
       "step": 5,
       "stage": "geometry",
       "category": "offset",
-      "operationTypes": ["isolation", "clearing"],
+      "operationTypes": ["isolation", "clearing", "soldermask"],
       "default": 50
     },
     "combineOffsets": {
@@ -221,14 +237,14 @@
       "negate": true,
       "stage": "strategy",
       "category": "depth",
-      "operationTypes": ["isolation", "clearing", "cutout", "drill", "stencil"]
+      "operationTypes": ["isolation", "clearing", "cutout", "drill", "stencil", "silkscreen", "soldermask"]
     },
     "multiDepth": {
       "type": "checkbox",
       "default": true,
       "stage": "strategy",
       "category": "depth",
-      "operationTypes": ["isolation", "clearing", "cutout", "stencil"]
+      "operationTypes": ["isolation", "clearing", "cutout", "stencil", "silkscreen", "soldermask"]
     },
     "depthPerPass": {
       "type": "number",
@@ -239,7 +255,7 @@
       "default": 0.1,
       "stage": "strategy",
       "category": "depth",
-      "operationTypes": ["isolation", "clearing", "cutout", "stencil"],
+      "operationTypes": ["isolation", "clearing", "cutout", "stencil", "silkscreen", "soldermask"],
       "conditional": "multiDepth"
     },
     "entryType": {
@@ -247,7 +263,7 @@
       "stage": "strategy",
       "category": "strategy",
       "default": "plunge",
-      "operationTypes": ["isolation", "clearing", "cutout", "stencil"],
+      "operationTypes": ["isolation", "clearing", "cutout", "stencil", "silkscreen", "soldermask"],
       "options": [
         { "value": "plunge" }
       ]
@@ -453,7 +469,7 @@
       "stage": "geometry",
       "category": "laser_strategy",
       "machineClasses": ["laser"],
-      "operationTypes": ["isolation", "clearing"],
+      "operationTypes": ["isolation", "clearing", "soldermask"],
       "options": [
         { "value": "filled" },
         { "value": "offset" },
@@ -469,7 +485,7 @@
       "stage": "geometry",
       "category": "laser_strategy",
       "machineClasses": ["laser"],
-      "operationTypes": ["isolation", "clearing"],
+      "operationTypes": ["isolation", "clearing", "soldermask"],
       "conditional": "laserClearStrategy:offset,hatch",
       "readOnly": true
     },
@@ -479,7 +495,7 @@
       "stage": "geometry",
       "category": "laser_strategy",
       "machineClasses": ["laser"],
-      "operationTypes": ["isolation", "clearing"],
+      "operationTypes": ["isolation", "clearing", "soldermask"],
       "conditional": "laserClearStrategy:offset,hatch",
       "options": [
         { "value": "stepover" },
@@ -497,7 +513,7 @@
       "stage": "geometry",
       "category": "laser_strategy",
       "machineClasses": ["laser"],
-      "operationTypes": ["isolation", "clearing"],
+      "operationTypes": ["isolation", "clearing", "soldermask"],
       "conditional": "laserClearStrategy:offset,hatch&&laserSpacingMode:stepover"
     },
     "laserLinesPerCm": {
@@ -510,7 +526,7 @@
       "stage": "geometry",
       "category": "laser_strategy",
       "machineClasses": ["laser"],
-      "operationTypes": ["isolation", "clearing"],
+      "operationTypes": ["isolation", "clearing", "soldermask"],
       "conditional": "laserClearStrategy:offset,hatch&&laserSpacingMode:lpcm"
     },
     "laserLinesPerInch": {
@@ -523,7 +539,7 @@
       "stage": "geometry",
       "category": "laser_strategy",
       "machineClasses": ["laser"],
-      "operationTypes": ["isolation", "clearing"],
+      "operationTypes": ["isolation", "clearing", "soldermask"],
       "conditional": "laserClearStrategy:offset,hatch&&laserSpacingMode:lpi"
     },
     "laserHatchPasses": {
@@ -535,7 +551,7 @@
       "stage": "geometry",
       "category": "laser_strategy",
       "machineClasses": ["laser"],
-      "operationTypes": ["isolation", "clearing"],
+      "operationTypes": ["isolation", "clearing", "soldermask"],
       "conditional": "laserClearStrategy:hatch"
     },
     "laserHatchAngle": {
@@ -548,7 +564,7 @@
       "stage": "geometry",
       "category": "laser_strategy",
       "machineClasses": ["laser"],
-      "operationTypes": ["isolation", "clearing"],
+      "operationTypes": ["isolation", "clearing", "soldermask"],
       "conditional": "laserClearStrategy:hatch"
     },
     "laserCutSide": {

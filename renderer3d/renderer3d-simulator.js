@@ -45,6 +45,7 @@ export class Simulator3D {
     this.marker = null;
     this.trail = null;
     this._segCursor = 0; // monotonic playback hint for segment search
+    this.onUpdate = null; // optional ({ time, duration, playing }) callback for UI HUD
   }
 
   // ─── Loading ─────────────────────────────────────────────────────
@@ -193,12 +194,14 @@ export class Simulator3D {
     this.group.visible = true;
     if (this.core.toolpaths) this.core.toolpaths.group.visible = false;
     this.core.startAnimation((dt) => this.tick(dt));
+    this.onUpdate?.({ time: this.time, duration: this.duration, playing: this.playing });
   }
 
   pause() {
     if (!this.playing) return;
     this.playing = false;
     this.core.stopAnimation();
+    this.onUpdate?.({ time: this.time, duration: this.duration, playing: this.playing });
   }
 
   /** Stops playback and restores the static toolpath view. */
@@ -208,6 +211,7 @@ export class Simulator3D {
     this.group.visible = false;
     if (this.core.toolpaths) this.core.toolpaths.group.visible = true;
     this.core.requestRender();
+    this.onUpdate?.({ time: this.time, duration: this.duration, playing: this.playing });
   }
 
   /** @param {number} mult - playback speed multiplier (1 = realtime) */
@@ -265,6 +269,7 @@ export class Simulator3D {
       const count = (seg.kind === 'cut') ? seg.cutVertexEnd : prevEnd;
       this.trail.geometry.setDrawRange(0, count);
     }
+    this.onUpdate?.({ time: this.time, duration: this.duration, playing: this.playing });
   }
 
   /**

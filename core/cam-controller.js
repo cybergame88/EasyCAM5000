@@ -310,7 +310,7 @@
     exit3DMode() {
       const container = document.getElementById('viewport-3d');
       const hadFocus = !!container && container.contains(document.activeElement);
-      // this.renderer3D?.simulator.stop();
+      this.renderer3D?.simulator?.stop();
       // this.renderer3D?.setActive(false);
       const shell = document.querySelector('.canvas-container');
       if (container) container.hidden = true;
@@ -453,6 +453,7 @@
           solidWidth,
           isOffset: layer.type === 'offset' || layer.isOffset === true,
           operationType: layer.operationType || layer.type || null,
+          side: op?.side || 'top',
           role: layer.role || null,
           machineClass: op ? this.core.machineClassOf(op) : this.core.machineClassForType(layer.operationType || layer.type),
           metadata: layer.metadata || null,
@@ -464,6 +465,8 @@
       const colors = this.ui.renderer.colors;
       view.geometry.setLayers(defs, {
         baseZ: topZ,
+        thickness: box ? box.thickness : 0,
+        doubleSided: this.core.scene?.getDoubleSided ? this.core.scene.getDoubleSided() : null,
         worldToMachine: w2m,
         palette: {
           good: colors.primitives.peckMarkGood,
@@ -482,6 +485,19 @@
         if (vis?.generated !== false && vis?.toolpath !== false) plans.push(...entry.plans);
       }
       view.setPlans(plans);
+      if (view.simulator && !view.simulator.playing) {
+        const rapidFeedRate = this.core.settings?.machine?.speeds?.rapidFeed || 1500;
+        const firstTool = plans[0]?.metadata?.tool;
+        view.simulator.load(plans, {
+          rapidFeedRate,
+          tool: {
+            shape: firstTool?.type === 'vbit' ? 'vbit' : firstTool?.type === 'ball' ? 'ball' : 'flat',
+            diameter: firstTool?.diameter || 1.0,
+            vbitAngle: firstTool?.vbitAngle || 60
+          }
+        });
+        this.ui?.syncSimulatorHUD?.(view.simulator);
+      }
       view.setFrameAxis(frameAxis);
     }
 

@@ -71,6 +71,10 @@
       "label": "Main toolbar",
       "actions": "Actions",
       "openFiles": "Import Files…",
+      "saveProject": "Save Project (.easytrace.json)",
+      "loadProject": "Open Project…",
+      "clearUnusedCopper": "Clear Unused Copper",
+      "runDrc": "Run CAM DRC Check",
       "exportManager": "Export Files…",
       "exportCanvas": "Export Canvas SVG",
       "undo": "Undo",
@@ -190,7 +194,9 @@
         "drill": "Click to add Drill file",
         "clearing": "Click to add Clearing file",
         "cutout": "Click to add Cutout file",
-        "stencil": "Click to add Stencil file"
+        "stencil": "Click to add Stencil file",
+        "soldermask": "Click to add Solder Mask file",
+        "silkscreen": "Click to add Silkscreen file"
       },
       "unsaved": "Unsaved changes",
       "deleteGeometry": "Delete Geometry",
@@ -275,6 +281,11 @@
         "jigSide1": "Side 1 Corner (Top)",
         "jigSide2": "Side 2 Corner (Flipped)",
         "jigHint": "Side 1 seats the board corner at Side 1; after flipping, the same corner seats at Side 2."
+      },
+      "panelize": {
+        "title": "Panelization (Board Array)",
+        "apply": "Apply Panel",
+        "reset": "Reset 1x1"
       }
     },
     "stock": {
@@ -1496,6 +1507,16 @@
       "label": "Solder Stencil",
       "short": "Stencil",
       "generate": "Generate Stencil"
+    },
+    "soldermask": {
+      "label": "Solder Mask (.gts/.gbs)",
+      "short": "Solder Mask",
+      "generate": "Generate Mask Openings"
+    },
+    "silkscreen": {
+      "label": "Silkscreen (.gto/.gbo)",
+      "short": "Silkscreen",
+      "generate": "Generate Silkscreen"
     },
     "profile": {
       "label": "Profile Cut",

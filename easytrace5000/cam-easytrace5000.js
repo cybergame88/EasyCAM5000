@@ -26,6 +26,8 @@
       // Copper drawn in 3D with every cutter removed, keyed by operation
       // id; `inputs` are the arrays it was computed from.
       this.copper3D = { inputs: null, byOp: new Map(), pending: null };
+      this.panelConfig = null;
+      this.history = typeof EasyTraceFeatures !== 'undefined' ? new EasyTraceFeatures.TraceHistory(this) : null;
     }
 
     // ────────────────────────────────────────────────────────────────────
@@ -49,7 +51,7 @@
       // a type that routes it: the two lists are kept by hand, so a mismatch is reported.
       this.core.ingest.registerParser('.svg', new SVGParser());
       const gerber = new GerberParser();
-      for (const ext of ['.gbr', '.ger', '.gtl', '.gbl', '.gbx', '.gts', '.gbs', '.gtp', '.gbp', '.gko', '.gml', '.gm1']) {
+      for (const ext of ['.gbr', '.ger', '.gtl', '.gbl', '.gbx', '.gts', '.gbs', '.gtp', '.gbp', '.gto', '.gbo', '.gko', '.gml', '.gm1']) {
         this.core.ingest.registerParser(ext, gerber);
       }
       const excellon = new ExcellonParser();
@@ -202,6 +204,44 @@
       document.getElementById('toolbar-add-files')?.addEventListener('click', () => {
         this.modalManager.showModal('quickstart');
         this.closeDropdown();
+      });
+      document.getElementById('toolbar-save-project')?.addEventListener('click', () => {
+        EasyTraceFeatures?.exportProjectFile(this);
+        this.closeDropdown();
+      });
+      document.getElementById('toolbar-load-project')?.addEventListener('click', () => {
+        this.closeDropdown();
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.easytrace.json,.json';
+        input.addEventListener('change', async () => {
+          const f = input.files?.[0];
+          if (!f) return;
+          try {
+            await EasyTraceFeatures.importProjectJSON(this, await f.text());
+          } catch (err) {
+            this.ui.setStatus(`Failed to open project: ${err.message}`, 'error');
+          }
+        });
+        input.click();
+      });
+      document.getElementById('toolbar-clear-unused-copper')?.addEventListener('click', async () => {
+        this.closeDropdown();
+        await EasyTraceFeatures?.createUnusedCopperClearing(this);
+      });
+      document.getElementById('toolbar-run-drc')?.addEventListener('click', () => {
+        this.closeDropdown();
+        EasyTraceFeatures?.runCamDRC(this);
+      });
+      document.getElementById('btn-undo')?.addEventListener('click', () => this.history?.undo());
+      document.getElementById('btn-redo')?.addEventListener('click', () => this.history?.redo());
+      document.addEventListener('keydown', (e) => {
+        if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const k = e.key.toLowerCase();
+        if (k === 'z' && !e.shiftKey) { e.preventDefault(); this.history?.undo(); }
+        else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); this.history?.redo(); }
       });
     }
 

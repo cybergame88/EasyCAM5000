@@ -29,7 +29,7 @@
 import * as THREE from "three/webgpu";
 import { ToolpathLayer3D } from "./renderer3d-toolpath.js";
 import { StockLayer3D } from "./renderer3d-stock.js";
-// import { Simulator3D } from "./renderer3d-simulator.js";
+import { Simulator3D } from "./renderer3d-simulator.js";
 import { GeometryLayer3D } from "./renderer3d-geometry.js";
 import { Orbit3DTool } from "./renderer3d-orbit-tool.js";
 import { OrientationCue3D } from "./renderer3d-orientation.js";
@@ -137,7 +137,7 @@ export class Renderer3D {
     this.toolpaths = new ToolpathLayer3D(this);
     this.stock = new StockLayer3D(this);
     this.workholding = new WorkholdingLayer3D(this);
-    // this.simulator = new Simulator3D(this);
+    this.simulator = new Simulator3D(this);
     this.geometry = new GeometryLayer3D(this);
     this.orientation = new OrientationCue3D(this);
     this.transformCue = new TransformCue3D(this);

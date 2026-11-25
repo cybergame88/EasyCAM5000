@@ -1,0 +1,512 @@
+/*!
+ * @file        easytrace5000/trace-features.js
+ * @description Extended EasyTrace5000 features:
+ *              - Unused Copper (Non-Copper) Clearing
+ *              - Board Panelization (MxN array with gap)
+ *              - Project Save / Load (.easytrace.json)
+ *              - Undo / Redo History
+ *              - CAM DRC (Design Rule Check & visual overlay)
+ * @license     AGPL-3.0-or-later
+ */
+
+(function() {
+  'use strict';
+
+  const ROOT = globalThis;
+
+  /**
+   * Snapshot-based Undo/Redo manager for EasyTrace5000 workspace state
+   * (board transform, double-sided state, operation sides & panelization).
+   */
+  class TraceHistory {
+    constructor(ctrl, maxDepth = 30) {
+      this.ctrl = ctrl;
+      this.maxDepth = maxDepth;
+      this.undoStack = [];
+      this.redoStack = [];
+      this._restoring = false;
+    }
+
+    capture() {
+      const scene = this.ctrl.core.scene;
+      return {
+        transform: scene.getTransform(),
+        doubleSided: scene.getDoubleSided(),
+        panelConfig: this.ctrl.panelConfig ? { ...this.ctrl.panelConfig } : null,
+        operations: this.ctrl.core.operations.map(op => ({
+          id: op.id,
+          type: op.type,
+          side: op.side,
+          sideExplicit: !!op.sideExplicit,
+          isAlignmentPin: !!op.isAlignmentPin,
+          fileName: op.file?.name || op.type,
+          content: op.file?.content || null,
+          params: this.ctrl.parameterStore.getAllParameters(op.id),
+          layerVisibility: { ...(op.layerVisibility || {}) }
+        }))
+      };
+    }
+
+    push(label = 'Change') {
+      if (this._restoring) return;
+      this.undoStack.push({ label, state: this.capture() });
+      if (this.undoStack.length > this.maxDepth) this.undoStack.shift();
+      this.redoStack.length = 0;
+      this.syncButtons();
+    }
+
+    async undo() {
+      if (this.undoStack.length === 0) return false;
+      const entry = this.undoStack.pop();
+      this.redoStack.push({ label: entry.label, state: this.capture() });
+      await this.restore(entry.state);
+      this.syncButtons();
+      this.ctrl.ui?.setStatus(`Undo: ${entry.label}`, 'info');
+      return true;
+    }
+
+    async redo() {
+      if (this.redoStack.length === 0) return false;
+      const entry = this.redoStack.pop();
+      this.undoStack.push({ label: entry.label, state: this.capture() });
+      await this.restore(entry.state);
+      this.syncButtons();
+      this.ctrl.ui?.setStatus(`Redo: ${entry.label}`, 'info');
+      return true;
+    }
+
+    async restore(snapshot) {
+      this._restoring = true;
+      try {
+        const scene = this.ctrl.core.scene;
+        const t = snapshot.transform;
+        if (t) {
+          scene.transform.origin = { ...t.origin };
+          scene.transform.rotation = t.rotation;
+          scene.transform.rotationCenter = { ...t.rotationCenter };
+          scene.transform.mirrorX = !!t.mirrorX;
+          scene.transform.mirrorY = !!t.mirrorY;
+          scene.transform.mirrorCenter = { ...t.mirrorCenter };
+        }
+        if (snapshot.doubleSided) {
+          scene.setDoubleSided(snapshot.doubleSided);
+        } else {
+          scene.notifyTransformChange('historyRestore');
+        }
+        for (const savedOp of snapshot.operations || []) {
+          const op = this.ctrl.core.store.getOperation(savedOp.id);
+          if (!op) continue;
+          op.side = savedOp.side;
+          op.sideExplicit = savedOp.sideExplicit;
+          op.layerVisibility = { ...(savedOp.layerVisibility || {}) };
+          for (const [k, v] of Object.entries(savedOp.params || {})) {
+            this.ctrl.parameterStore.setParameter(op.id, k, v);
+          }
+        }
+        if (this.ctrl.panelConfig && !snapshot.panelConfig) {
+          await EasyTraceFeatures.unpanelizeBoard(this.ctrl, { recordHistory: false });
+        } else if (snapshot.panelConfig) {
+          await EasyTraceFeatures.panelizeBoard(this.ctrl, { ...snapshot.panelConfig, recordHistory: false });
+        }
+        this.ctrl.ui?.updateOriginDisplay();
+        this.ctrl.ui?.navTreePanel?.refreshSideBadges();
+        await this.ctrl.ui?.rebuildLayers();
+        this.ctrl.refresh3D();
+      } finally {
+        this._restoring = false;
+      }
+    }
+
+    syncButtons() {
+      if (typeof document === 'undefined') return;
+      const undoBtn = document.getElementById('btn-undo');
+      const redoBtn = document.getElementById('btn-redo');
+      if (undoBtn) undoBtn.disabled = this.undoStack.length === 0;
+      if (redoBtn) redoBtn.disabled = this.redoStack.length === 0;
+    }
+  }
+
+  const EasyTraceFeatures = {
+    TraceHistory,
+
+    /**
+     * 1. Unused Copper (Non-Copper / Full-Board) Clearing
+     */
+    async createUnusedCopperClearing(ctrl, { margin = 0.2 } = {}) {
+      const core = ctrl.core;
+      const activeSide = core.scene?.doubleSided?.enabled ? core.scene.doubleSided.viewSide : 'top';
+      const isoOps = core.operations.filter(
+        op => op.type === 'isolation' && op.primitives?.length > 0 && (!core.scene?.doubleSided?.enabled || op.side === activeSide)
+      );
+      if (isoOps.length === 0) {
+        ctrl.ui?.setStatus('Load an Isolation copper file before clearing unused copper.', 'warning');
+        return null;
+      }
+
+      const copperPrimitives = isoOps.flatMap(op => op.primitives);
+      const cutoutOp = core.operations.find(op => op.type === 'cutout' && op.primitives?.length > 0);
+      let outlinePrimitives = cutoutOp?.primitives || null;
+
+      // Fall back to boardBounds rectangle if no cutout file is loaded
+      if (!outlinePrimitives) {
+        const b = core.scene.getBoardBounds();
+        if (!b) return null;
+        const pad = 1.0;
+        const pts = [
+          { x: b.minX - pad, y: b.minY - pad },
+          { x: b.maxX + pad, y: b.minY - pad },
+          { x: b.maxX + pad, y: b.maxY + pad },
+          { x: b.minX - pad, y: b.maxY + pad }
+        ];
+        outlinePrimitives = [new PolygonPrimitive([{ points: pts, isHole: false }], { isRegion: true, polarity: 'dark' })];
+      }
+
+      const unusedPolys = await core.generateUnusedCopperPolygon(copperPrimitives, outlinePrimitives, margin);
+      if (!unusedPolys || unusedPolys.length === 0) {
+        ctrl.ui?.setStatus('No unused copper area found to clear.', 'info');
+        return null;
+      }
+
+      ctrl.history?.push('Clear Unused Copper');
+      const sideLabel = activeSide === 'bottom' ? 'Bottom' : 'Top';
+      const label = `Unused Copper (${sideLabel})`;
+
+      // Replace existing unused copper op on the same side
+      const existing = core.operations.find(op => op.isUnusedCopper && op.side === activeSide);
+      if (existing) {
+        core.detachOperation(existing.id);
+        ctrl.ui?.navTreePanel?.removeFileNode(existing.id);
+      }
+
+      const op = core.store.createOperation('clearing', { label });
+      op.side = activeSide;
+      op.sideExplicit = true;
+      op.isUnusedCopper = true;
+      op.warnings = [];
+      op.primitives = unusedPolys.map((p, idx) => {
+        p.properties ||= {};
+        p.properties.operationId = op.id;
+        p.properties.operationType = 'clearing';
+        p.properties.shapeKey = `unused_${idx}`;
+        return p;
+      });
+      op.bounds = core.ingest.recalculateBounds(op.primitives);
+
+      const fileId = ctrl.ui?.navTreePanel?.addFileNode(op);
+      if (fileId) ctrl.ui.navTreePanel.updateFileGeometries(fileId, op);
+      ctrl.ui?.navTreePanel?.refreshSideBadges();
+      core.updateBoardBounds();
+      await ctrl.ui?.rebuildLayers();
+      ctrl.ui?.updateStatistics();
+      ctrl.refresh3D();
+      ctrl.ui?.setStatus(`Generated unused copper clearing (${unusedPolys.length} region(s)) for ${sideLabel}.`, 'success');
+      return op;
+    },
+
+    /**
+     * 2. Board Panelization (M x N array)
+     */
+    async panelizeBoard(ctrl, { cols = 2, rows = 1, gapX = 5, gapY = 5, recordHistory = true } = {}) {
+      const c = Math.max(1, Math.min(10, Math.floor(Number(cols) || 1)));
+      const r = Math.max(1, Math.min(10, Math.floor(Number(rows) || 1)));
+      const gx = Math.max(0, Number(gapX) || 0);
+      const gy = Math.max(0, Number(gapY) || 0);
+
+      const targetOps = ctrl.core.operations.filter(op => !op.isAlignmentPin && op.primitives?.length > 0);
+      if (targetOps.length === 0) {
+        ctrl.ui?.setStatus('Load PCB files before panelizing.', 'warning');
+        return false;
+      }
+
+      if (recordHistory) ctrl.history?.push(`Panelize ${c}x${r}`);
+
+      // Snapshot originals once so repeated panelize calls always start from 1x1
+      for (const op of targetOps) {
+        if (!op._prePanelPrimitives) {
+          op._prePanelPrimitives = op.primitives;
+          op._prePanelBounds = op.bounds ? { ...op.bounds } : null;
+        }
+      }
+
+      const baseBounds = GeometryUtils.mergeBounds(targetOps.map(op => op._prePanelBounds || op.bounds));
+      if (!baseBounds) return false;
+      const stepX = (baseBounds.maxX - baseBounds.minX) + gx;
+      const stepY = (baseBounds.maxY - baseBounds.minY) + gy;
+
+      for (const op of targetOps) {
+        const basePrims = op._prePanelPrimitives;
+        if (c === 1 && r === 1) {
+          op.primitives = basePrims;
+        } else {
+          const tiled = [];
+          for (let row = 0; row < r; row++) {
+            for (let col = 0; col < c; col++) {
+              const dx = col * stepX;
+              const dy = row * stepY;
+              const m = TransformMath.translation(dx, dy);
+              for (const prim of basePrims) {
+                const clone = (col === 0 && row === 0)
+                  ? prim
+                  : GeometryUtils.transformPrimitive(prim, m);
+                if (clone) tiled.push(clone);
+              }
+            }
+          }
+          op.primitives = tiled;
+        }
+        op.bounds = ctrl.core.ingest.recalculateBounds(op.primitives);
+        if (op.type === 'drill') ctrl.core.getHandler('drill').postParsePrimitives(op);
+        ctrl.core.store.resetOperationState(op.id);
+        const fn = ctrl.ui?.navTreePanel?.getNodeByOperationId(op.id);
+        if (fn) ctrl.ui.navTreePanel.updateFileGeometries(fn.id, op);
+      }
+
+      ctrl.panelConfig = (c === 1 && r === 1) ? null : { cols: c, rows: r, gapX: gx, gapY: gy };
+      ctrl.core.updateBoardBounds();
+      await ctrl.ui?.rebuildLayers();
+      ctrl.ui?.updateOriginDisplay();
+      ctrl.ui?.updateStatistics();
+      ctrl.refresh3D();
+      ctrl.ui?.setStatus(
+        c === 1 && r === 1 ? 'Panelization reset to 1x1.' : `Panelized board to ${c}x${r} (gap ${gx}x${gy} mm).`,
+        'success'
+      );
+      return true;
+    },
+
+    async unpanelizeBoard(ctrl, { recordHistory = true } = {}) {
+      return this.panelizeBoard(ctrl, { cols: 1, rows: 1, gapX: 0, gapY: 0, recordHistory });
+    },
+
+    /**
+     * 3. Save / Load Project (.easytrace.json)
+     */
+    serializeProject(ctrl) {
+      const core = ctrl.core;
+      return {
+        format: 'easytrace-project',
+        version: 1,
+        savedAt: new Date().toISOString(),
+        machineClass: core.machineClass,
+        userSettings: core.userSettings || {},
+        transform: core.scene.getTransform(),
+        doubleSided: core.scene.getDoubleSided(),
+        panelConfig: ctrl.panelConfig || null,
+        operations: core.operations.map(op => ({
+          type: op.type,
+          fileName: op.file?.name || op.type,
+          content: op.file?.content || null,
+          side: op.side || 'top',
+          sideExplicit: !!op.sideExplicit,
+          isAlignmentPin: !!op.isAlignmentPin,
+          isUnusedCopper: !!op.isUnusedCopper,
+          params: ctrl.parameterStore.getAllParameters(op.id),
+          layerVisibility: { ...(op.layerVisibility || {}) }
+        }))
+      };
+    },
+
+    exportProjectFile(ctrl) {
+      const payload = this.serializeProject(ctrl);
+      const firstOp = ctrl.core.operations[0];
+      const base = (firstOp?.file?.name || 'project').replace(/\.[^.]+$/, '');
+      const filename = `${base}.easytrace.json`;
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      ctrl.ui?.setStatus(`Saved project to ${filename}`, 'success');
+      return payload;
+    },
+
+    async importProjectJSON(ctrl, jsonText) {
+      const data = typeof jsonText === 'string' ? JSON.parse(jsonText) : jsonText;
+      if (!data || data.format !== 'easytrace-project') {
+        throw new Error('Invalid EasyTrace5000 project file.');
+      }
+
+      ctrl.clearWorkspace();
+      if (data.machineClass) ctrl.setMachineClass(data.machineClass);
+      if (data.userSettings) {
+        for (const [k, v] of Object.entries(data.userSettings)) {
+          ctrl.core.setSetting?.(k, v);
+        }
+      }
+
+      for (const item of data.operations || []) {
+        if (!item.content) continue; // synthetic ops (pins/unused copper) can be regenerated
+        const op = ctrl.core.store.createOperation(item.type, { label: item.fileName });
+        op.file.content = item.content;
+        op.side = item.side || 'top';
+        op.sideExplicit = !!item.sideExplicit;
+        op.layerVisibility = { ...(item.layerVisibility || {}) };
+        ctrl.ui?.navTreePanel?.addFileNode(op);
+        await ctrl.core.ingest.parseOperation(op);
+        for (const [k, v] of Object.entries(item.params || {})) {
+          ctrl.parameterStore.setParameter(op.id, k, v);
+        }
+        const fn = ctrl.ui?.navTreePanel?.getNodeByOperationId(op.id);
+        if (fn) ctrl.ui.navTreePanel.updateFileGeometries(fn.id, op);
+      }
+
+      if (data.panelConfig) {
+        await this.panelizeBoard(ctrl, { ...data.panelConfig, recordHistory: false });
+      }
+      ctrl.core.updateBoardBounds();
+
+      const scene = ctrl.core.scene;
+      if (data.transform) {
+        scene.setOrigin(data.transform.origin.x, data.transform.origin.y);
+        scene.setRotation(data.transform.rotation || 0, data.transform.rotationCenter);
+        scene.setMirrorX(!!data.transform.mirrorX);
+        scene.setMirrorY(!!data.transform.mirrorY);
+      }
+      if (data.doubleSided) scene.setDoubleSided(data.doubleSided);
+
+      ctrl.ui?.navTreePanel?.refreshSideBadges();
+      await ctrl.ui?.rebuildLayers();
+      ctrl.ui?.updateOriginDisplay();
+      ctrl.ui?.updateStatistics();
+      ctrl.refresh3D();
+      ctrl.ui?.setStatus(`Loaded project (${ctrl.core.operations.length} operation(s)).`, 'success');
+      return true;
+    },
+
+    /**
+     * 4. CAM DRC (Trace Isolation & Depth Rule Checker)
+     */
+    runCamDRC(ctrl) {
+      const core = ctrl.core;
+      const issues = [];
+      const markers = [];
+      const stockThickness = core.settings?.machine?.stock?.thickness || 1.6;
+
+      for (const op of core.operations) {
+        const params = ctrl.parameterStore.getAllParameters(op.id);
+        const toolDia = Number(params.toolDiameter) || 0.2;
+        const cutDepth = Number(params.cutDepth) || 0;
+
+        // 1. Through-cut depth check for drill and cutout
+        if ((op.type === 'drill' || op.type === 'cutout') && Math.abs(cutDepth) < stockThickness) {
+          issues.push({
+            severity: 'warning',
+            operation: op.file.name,
+            message: `Cut depth (${cutDepth.toFixed(2)} mm) is shallower than board thickness (${stockThickness.toFixed(2)} mm).`
+          });
+        }
+
+        // 2. Isolation DRC: unisolated copper, invalidated offsets, narrow trace / pad clearance
+        if (op.type === 'isolation' && op.primitives?.length > 0) {
+          if (!op.offsets || op.offsets.length === 0) {
+            issues.push({
+              severity: 'warning',
+              operation: op.file.name,
+              message: 'Isolation offsets have not been generated yet.'
+            });
+          } else if (op.isInvalidated) {
+            issues.push({
+              severity: 'error',
+              operation: op.file.name,
+              message: 'Generated offsets are invalidated; regenerate before export.'
+            });
+          }
+
+          // Check minimum trace width vs effective tool diameter & close pad spacing
+          const padCenters = [];
+          for (const p of op.primitives) {
+            const w = p.properties?.strokeWidth || p.properties?.width || 0;
+            if (p.properties?.isTrace && w > 0 && w < toolDia * 0.6) {
+              const b = p.bounds || p.getBounds?.();
+              const cx = b ? (b.minX + b.maxX) / 2 : 0;
+              const cy = b ? (b.minY + b.maxY) / 2 : 0;
+              issues.push({
+                severity: 'warning',
+                operation: op.file.name,
+                message: `Thin trace (${w.toFixed(3)} mm) may be over-cut or lifted by Ø${toolDia.toFixed(3)} mm tool.`
+              });
+              markers.push(new CirclePrimitive({ x: cx, y: cy }, Math.max(toolDia * 1.5, 0.8), {
+                role: 'drc_marker',
+                stroke: true,
+                strokeWidth: 0.15
+              }));
+              break; // cap per-op repetitive trace warnings
+            }
+            if ((p.properties?.isPad || p.properties?.isFlash) && p.center && p.radius > 0) {
+              padCenters.push({ x: p.center.x, y: p.center.y, r: p.radius });
+            }
+          }
+
+          // Pairwise pad-to-pad clearance check (capped for performance)
+          const limit = Math.min(padCenters.length, 300);
+          let clearanceHits = 0;
+          for (let i = 0; i < limit && clearanceHits < 10; i++) {
+            const a = padCenters[i];
+            for (let j = i + 1; j < limit && clearanceHits < 10; j++) {
+              const b = padCenters[j];
+              const gap = Math.hypot(b.x - a.x, b.y - a.y) - a.r - b.r;
+              if (gap > 0.005 && gap < toolDia) {
+                clearanceHits++;
+                const mx = (a.x + b.x) / 2;
+                const my = (a.y + b.y) / 2;
+                issues.push({
+                  severity: 'error',
+                  operation: op.file.name,
+                  message: `Pad clearance (${gap.toFixed(3)} mm) is smaller than tool diameter (Ø${toolDia.toFixed(3)} mm) at (${mx.toFixed(1)}, ${my.toFixed(1)}).`
+                });
+                markers.push(new CirclePrimitive({ x: mx, y: my }, Math.max(toolDia, 0.7), {
+                  role: 'drc_marker',
+                  stroke: true,
+                  strokeWidth: 0.18
+                }));
+              }
+            }
+          }
+        }
+      }
+
+      // Render DRC markers on a dedicated 2D overlay layer
+      if (ctrl.ui?.renderer) {
+        ctrl.ui.renderer.layers.delete('drc_warnings');
+        if (markers.length > 0) {
+          ctrl.ui.renderer.addLayer('drc_warnings', markers, {
+            type: 'drc',
+            visible: true,
+            color: '#ff3b30',
+            zIndex: 900
+          });
+        }
+        ctrl.ui.renderer.render();
+      }
+
+      const errorCount = issues.filter(i => i.severity === 'error').length;
+      const warnCount = issues.filter(i => i.severity === 'warning').length;
+      if (issues.length === 0) {
+        ctrl.ui?.setStatus('CAM DRC passed: no trace or depth issues detected.', 'success');
+      } else {
+        ctrl.ui?.setStatus(`CAM DRC found ${errorCount} error(s), ${warnCount} warning(s).`, errorCount > 0 ? 'error' : 'warning');
+        if (ctrl.modalManager?.showWarning) {
+          const listHTML = issues.map(i =>
+            `<li style="margin-bottom:6px;"><strong style="color:${i.severity === 'error' ? 'var(--color-error,#ff4444)' : 'var(--color-warning,#eab308)'}">[${i.severity.toUpperCase()}]</strong> <em>${i.operation}</em>: ${i.message}</li>`
+          ).join('');
+          ctrl.modalManager.showWarning('CAM DRC Report', null, {
+            bodyHTML: `<p>Found <strong>${errorCount}</strong> error(s) and <strong>${warnCount}</strong> warning(s). Flagged locations are marked in red on the 2D canvas.</p><ul style="max-height:260px;overflow:auto;padding-left:18px;">${listHTML}</ul>`,
+            confirmText: 'Clear Markers',
+            cancelText: 'Keep Markers',
+            onConfirm: () => {
+              ctrl.ui?.renderer?.layers.delete('drc_warnings');
+              ctrl.ui?.renderer?.render();
+            }
+          });
+        }
+      }
+      return { ok: errorCount === 0, errorCount, warnCount, issues, markerCount: markers.length };
+    }
+  };
+
+  ROOT.EasyTraceFeatures = EasyTraceFeatures;
+})();

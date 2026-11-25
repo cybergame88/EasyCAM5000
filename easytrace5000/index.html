@@ -211,6 +211,20 @@
             <svg class="cam-icon" width="16" height="16"><use href="#icon-folder-open"></use></svg> <span data-i18n="app.toolbar.openFiles">Add Files...</span>
           </button>
           <div class="menu-divider"></div>
+          <button class="menu-item" id="toolbar-save-project">
+            <svg class="cam-icon" width="16" height="16"><use href="#icon-file"></use></svg> <span data-i18n="app.toolbar.saveProject">Save Project (.easytrace.json)</span>
+          </button>
+          <button class="menu-item" id="toolbar-load-project">
+            <svg class="cam-icon" width="16" height="16"><use href="#icon-folder-open"></use></svg> <span data-i18n="app.toolbar.loadProject">Open Project...</span>
+          </button>
+          <div class="menu-divider"></div>
+          <button class="menu-item" id="toolbar-clear-unused-copper">
+            <svg class="cam-icon" width="16" height="16"><use href="#icon-op-clearing"></use></svg> <span data-i18n="app.toolbar.clearUnusedCopper">Clear Unused Copper</span>
+          </button>
+          <button class="menu-item" id="toolbar-run-drc">
+            <svg class="cam-icon" width="16" height="16"><use href="#icon-check"></use></svg> <span data-i18n="app.toolbar.runDrc">Run CAM DRC Check</span>
+          </button>
+          <div class="menu-divider"></div>
           <button class="menu-item" id="toolbar-export-manager">
             <svg class="cam-icon" width="16" height="16"><use href="#icon-wrench"></use></svg> <span data-i18n="app.toolbar.exportManager">Manage Toolpaths</span>
           </button>
@@ -219,6 +233,9 @@
           </button>
         </div>
       </div>
+      <div class="toolbar-separator separator"></div>
+      <button class="btn--tool btn" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>&#8630;</button>
+      <button class="btn--tool btn" id="btn-redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>&#8631;</button>
     </div>
 
     <div class="toolbar-section toolbar-center">
@@ -321,6 +338,32 @@
             </div>
             <div class="category-files" role="group"></div>
           </div>
+
+          <div class="operation-category" data-op-type="soldermask">
+            <div class="category-header" title="Click to add Solder Mask file" aria-label="Click to add Solder Mask file" data-i18n-attr="title:panels.operations.add.soldermask;aria-label:panels.operations.add.soldermask">
+              <span class="category-icon">
+                <svg class="cam-icon" width="20" height="20"><use href="#icon-op-clearing"></use></svg>
+              </span>
+              <span class="category-label" data-i18n="ops.soldermask.label">Solder Mask (.gts/.gbs)</span>
+              <span class="category-action-icon" aria-hidden="true">
+                <svg class="cam-icon" width="16" height="16"><use href="#icon-add"></use></svg>
+              </span>
+            </div>
+            <div class="category-files" role="group"></div>
+          </div>
+
+          <div class="operation-category" data-op-type="silkscreen">
+            <div class="category-header" title="Click to add Silkscreen file" aria-label="Click to add Silkscreen file" data-i18n-attr="title:panels.operations.add.silkscreen;aria-label:panels.operations.add.silkscreen">
+              <span class="category-icon">
+                <svg class="cam-icon" width="20" height="20"><use href="#icon-op-isolation"></use></svg>
+              </span>
+              <span class="category-label" data-i18n="ops.silkscreen.label">Silkscreen (.gto/.gbo)</span>
+              <span class="category-action-icon" aria-hidden="true">
+                <svg class="cam-icon" width="16" height="16"><use href="#icon-add"></use></svg>
+              </span>
+            </div>
+            <div class="category-files" role="group"></div>
+          </div>
         </div>
       </div>
     </aside>
@@ -330,6 +373,18 @@
       <div class="canvas-container">
         <canvas id="preview-canvas" tabindex="0" aria-label="2D rendering canvas" data-i18n-attr="aria-label:app.canvas.view2d"></canvas>
         <div id="viewport-3d" class="viewport-3d" tabindex="-1" role="region" aria-label="3D viewport. Arrow keys orbit, Shift and arrows pan, plus and minus zoom, Home fits." hidden data-i18n-attr="aria-label:app.canvas.view3d"></div>
+        <div id="sim3d-bar" class="sim3d-bar hidden" role="group" aria-label="3D Toolpath Simulator">
+          <button class="btn btn--compact btn--primary" id="sim3d-play-btn" type="button">▶ Play</button>
+          <button class="btn btn--compact btn--secondary" id="sim3d-stop-btn" type="button">■ Stop</button>
+          <input type="range" id="sim3d-scrub" min="0" max="1000" value="0" aria-label="Simulation progress">
+          <select id="sim3d-speed" aria-label="Playback speed">
+            <option value="1">1x</option>
+            <option value="5" selected>5x</option>
+            <option value="15">15x</option>
+            <option value="50">50x</option>
+          </select>
+          <span id="sim3d-time" class="sim3d-time">00:00 / 00:00</span>
+        </div>
       </div>
     </main>
 
@@ -482,6 +537,34 @@
                 </div>
                 <small class="field-hint" data-i18n="panels.placement.doubleSided.jigHint">Side 1 seats the board corner at Side 1; after flipping, the same corner seats at Side 2.</small>
               </div>
+            </div>
+          </div>
+
+          <div class="panelize-section">
+            <div class="property-field">
+              <label data-i18n="panels.placement.panelize.title">Panelization (Board Array)</label>
+              <div class="input-stack">
+                <div class="input-unit">
+                  <input type="number" id="panel-cols" value="2" min="1" max="10" step="1" aria-label="Panel columns">
+                  <span class="unit">Cols</span>
+                </div>
+                <div class="input-unit">
+                  <input type="number" id="panel-rows" value="1" min="1" max="10" step="1" aria-label="Panel rows">
+                  <span class="unit">Rows</span>
+                </div>
+                <div class="input-unit">
+                  <input type="number" id="panel-gap-x" value="5" min="0" max="50" step="0.5" aria-label="Panel X gap in mm">
+                  <span class="unit">Gap X</span>
+                </div>
+                <div class="input-unit">
+                  <input type="number" id="panel-gap-y" value="5" min="0" max="50" step="0.5" aria-label="Panel Y gap in mm">
+                  <span class="unit">Gap Y</span>
+                </div>
+              </div>
+            </div>
+            <div class="origin-buttons">
+              <button class="btn btn--compact btn--primary" id="apply-panelize-btn" type="button" data-i18n="panels.placement.panelize.apply">Apply Panel</button>
+              <button class="btn btn--compact btn--secondary" id="reset-panelize-btn" type="button" data-i18n="panels.placement.panelize.reset">Reset 1x1</button>
             </div>
           </div>
         </div>
@@ -1486,6 +1569,9 @@
   <script defer src="../operations/trace-clearing-handler.js"></script>
   <script defer src="../operations/trace-cutout-handler.js"></script>
   <script defer src="../operations/trace-stencil-handler.js"></script>
+  <script defer src="../operations/trace-silkscreen-handler.js"></script>
+  <script defer src="../operations/trace-soldermask-handler.js"></script>
+  <script defer src="trace-features.js"></script>
   <script defer src="../export/processors/makera-processor.js"></script>
   <script defer src="../export/processors/roland-processor.js"></script>
   <script defer src="../export/processors/fanuc-processor.js"></script>

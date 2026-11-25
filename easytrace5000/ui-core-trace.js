@@ -56,6 +56,8 @@
         this.setupRotationControls();
         this.setupMirrorControls();
         this.setupDoubleSidedControls();
+        this.setupPanelizationControls();
+        this.setupSimulatorControls();
         this.debug('EasyTraceUI initialized');
         return true;
       } catch (error) {
@@ -93,6 +95,12 @@
           return this.readCSSVar('--color-geometry-source-drill');
         case 'cutout':
           return this.readCSSVar('--color-geometry-source-cutout');
+        case 'silkscreen':
+          return this.readCSSVar('--color-text-primary') || '#f8fafc';
+        case 'soldermask':
+          return '#22c55e';
+        case 'drc':
+          return '#ff3b30';
       }
       return layer.color || this.readCSSVar('--color-geometry-source-isolation');
     }
@@ -144,6 +152,7 @@
       this.navTreePanel.on('toggleSide', async ({ id }) => {
         const op = this.core.store.getOperation(id);
         if (!op) return;
+        this.ctrl.history?.push(`Toggle side: ${op.file.name}`);
         const nextSide = op.side === 'bottom' ? 'top' : 'bottom';
         this.core.store.setOperationSide(id, nextSide);
         this.core.bumpSettingsRevision({ source: 'doubleSided', action: 'toggleSide', operationId: id });
@@ -322,6 +331,73 @@
 
       this.scene.addTransformListener(syncUI);
       syncUI();
+    }
+
+    setupPanelizationControls() {
+      document.getElementById('apply-panelize-btn')?.addEventListener('click', async () => {
+        const cols = parseInt(document.getElementById('panel-cols')?.value, 10) || 1;
+        const rows = parseInt(document.getElementById('panel-rows')?.value, 10) || 1;
+        const gapX = parseFloat(document.getElementById('panel-gap-x')?.value) || 0;
+        const gapY = parseFloat(document.getElementById('panel-gap-y')?.value) || 0;
+        await EasyTraceFeatures?.panelizeBoard(this.ctrl, { cols, rows, gapX, gapY });
+      });
+      document.getElementById('reset-panelize-btn')?.addEventListener('click', async () => {
+        await EasyTraceFeatures?.unpanelizeBoard(this.ctrl);
+      });
+    }
+
+    setupSimulatorControls() {
+      const playBtn = document.getElementById('sim3d-play-btn');
+      const stopBtn = document.getElementById('sim3d-stop-btn');
+      const scrub = document.getElementById('sim3d-scrub');
+      const speedSel = document.getElementById('sim3d-speed');
+
+      playBtn?.addEventListener('click', () => {
+        const sim = this.ctrl.renderer3D?.simulator;
+        if (!sim || sim.duration <= 0) return;
+        sim.setSpeed(parseFloat(speedSel?.value) || 5);
+        if (sim.playing) sim.pause();
+        else sim.play();
+      });
+
+      stopBtn?.addEventListener('click', () => {
+        this.ctrl.renderer3D?.simulator?.stop();
+      });
+
+      scrub?.addEventListener('input', (e) => {
+        const sim = this.ctrl.renderer3D?.simulator;
+        if (!sim || sim.duration <= 0) return;
+        sim.seek((parseFloat(e.target.value) || 0) / 1000);
+      });
+
+      speedSel?.addEventListener('change', (e) => {
+        const sim = this.ctrl.renderer3D?.simulator;
+        if (sim) sim.setSpeed(parseFloat(e.target.value) || 5);
+      });
+    }
+
+    syncSimulatorHUD(sim) {
+      const bar = document.getElementById('sim3d-bar');
+      if (!bar) return;
+      const in3D = this.ctrl.renderMode === '3d';
+      const hasJob = !!(sim && sim.duration > 0);
+      bar.classList.toggle('hidden', !(in3D && hasJob));
+      if (!sim) return;
+
+      const fmt = (sec) => {
+        const s = Math.max(0, Math.floor(sec || 0));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      };
+      const updateHUD = ({ time, duration, playing }) => {
+        const playBtn = document.getElementById('sim3d-play-btn');
+        const scrub = document.getElementById('sim3d-scrub');
+        const timeEl = document.getElementById('sim3d-time');
+        if (playBtn) playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+        if (scrub && duration > 0) scrub.value = String(Math.round((time / duration) * 1000));
+        if (timeEl) timeEl.textContent = `${fmt(time)} / ${fmt(duration)}`;
+      };
+      sim.onUpdate = updateHUD;
+      updateHUD({ time: sim.time, duration: sim.duration, playing: sim.playing });
     }
 
     centerOrigin() {

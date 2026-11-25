@@ -474,12 +474,31 @@
       return { plans, warnings, metrics };
     }
 
-    /*
-     * TO-DO
-     * Generates the full-board clearance polygon to remove all unused copper - requires a cutout file for an outer-edge.
-     * Implement a dedicated operation handler extension to trace-cutout?
-     * async generateUnusedCopperPolygon() {}
+    /**
+     * Generates the full-board unused copper polygons (board outline minus
+     * fused copper expanded by clearanceMargin) for non-copper clearing.
+     * @param {Array} copperPrimitives - source primitives from isolation layer(s)
+     * @param {Array} outlinePrimitives - board cutout primitives (or fallback rect)
+     * @param {number} [clearanceMargin=0.2] - extra clearance around copper in mm
+     * @returns {Promise<Array>} PolygonPrimitive[] representing unused copper areas
      */
+    async generateUnusedCopperPolygon(copperPrimitives, outlinePrimitives, clearanceMargin = 0.2) {
+      if (!this.geometryProcessor) throw new Error('GeometryProcessor not initialized');
+      if (!outlinePrimitives?.length) return [];
+      const boardOutline = await this.geometryProcessor.fuseGeometry(outlinePrimitives);
+      if (!boardOutline?.length) return [];
+      if (!copperPrimitives?.length) return boardOutline;
+      let copperPolys = await this.geometryProcessor.fuseGeometry(copperPrimitives);
+      if (clearanceMargin > 0 && copperPolys.length > 0) {
+        const expanded = await this.geometryProcessor.offsetGeometry(copperPolys, clearanceMargin, {
+          joinType: 'round',
+          endType: 'polygon'
+        });
+        if (expanded?.length) copperPolys = expanded;
+      }
+      const unused = await this.geometryProcessor.difference(boardOutline, copperPolys);
+      return unused || [];
+    }
 
     /**
      * Executes the full toolpath pipeline for a set of operation/context

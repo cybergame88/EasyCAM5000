@@ -59,10 +59,10 @@
           if (x2) return x2[1].toLowerCase() === 'bot' ? 'bottom' : 'top';
         }
         const ext = this.getFileExtension(fileName);
-        if (ext === '.gbl' || ext === '.gbp' || ext === '.gbs') return 'bottom';
-        if (ext === '.gtl' || ext === '.gtp' || ext === '.gts') return 'top';
+        if (ext === '.gbl' || ext === '.gbp' || ext === '.gbs' || ext === '.gbo') return 'bottom';
+        if (ext === '.gtl' || ext === '.gtp' || ext === '.gts' || ext === '.gto') return 'top';
         const lower = String(fileName || '').toLowerCase();
-        if (/(?:^|[._-])(bottom|bot|b_cu|b\.cu|back|b_mask|b_paste)(?:[._-]|$)/.test(lower)) {
+        if (/(?:^|[._-])(bottom|bot|b_cu|b\.cu|back|b_mask|b_paste|b_silks)(?:[._-]|$)/.test(lower)) {
           return 'bottom';
         }
         if (operationType === 'drill' || operationType === 'cutout') {

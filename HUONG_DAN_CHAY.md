@@ -114,3 +114,17 @@ Truy cập `http://localhost:5501/easytrace5000/` để kiểm tra bản đã đ
    - Kiểm tra/chuyển đổi mặt gia công cho từng file bằng badge `TOP` / `BOT` trên cây Operations.
    - Chuyển góc nhìn **View Side** (`Top` / `Bottom (Flipped)`) để kiểm tra trước khi xuất.
 4. Mở **Export Manager** để xuất G-code: hệ thống tự động tách rõ file cho **Side 1 (`side1-top`)** (khoan chốt định vị + phay mặt trên) và **Side 2 (`side2-bottom-flipped`)** (đã mirror đúng trục lật).
+
+---
+
+## 8. Các tính năng nâng cao trên EasyTrace5000
+
+- **Xóa sạch toàn bộ đồng thừa (Unused Copper Clearing):** Chọn **Actions → Clear Unused Copper** để tự động tính vùng đồng thừa (`Cutout − Isolation`) và tạo operation `clearing` cho mặt đang hiển thị.
+- **Panelization (Ghép mảng nhiều board):** Trong **Board Placement → Panelization (Board Array)**, nhập số cột (`Cols`), số hàng (`Rows`), khoảng cách (`Gap X`, `Gap Y`) rồi bấm **Apply Panel** (hoặc **Reset 1x1** để khôi phục).
+- **Lưu / Mở Project & Undo/Redo:**
+  - Chọn **Actions → Save Project (`.easytrace.json`)** để lưu toàn bộ file nguồn, thông số dao, vị trí board, chế độ 2 mặt và cấu hình ghép mảng; chọn **Actions → Open Project…** để mở lại.
+  - Dùng nút `↶` / `↷` trên thanh công cụ hoặc phím tắt `Ctrl+Z` / `Ctrl+Y` để hoàn tác / làm lại.
+- **Khắc Silkscreen (`.gto`/`.gbo`) & Mở Solder Mask (`.gts`/`.gbs`):** Nạp trực tiếp từ 2 nhóm mới trong cây Operations bên trái; hệ thống tự động nhận diện mặt `TOP` / `BOT`.
+- **3D Toolpath Simulator:** Khi chuyển sang chế độ 3D (`F2`) sau khi tính toolpath, thanh điều khiển nổi ở đáy màn hình cho phép bấm **Play/Pause**, **Stop**, kéo thanh tua tiến độ và chọn tốc độ (`1x`–`50x`).
+- **Hiển thị 2 lớp đồng Trên/Dưới trong 3D:** Khi bật **Double-Sided PCB**, lớp đồng/silkscreen/soldermask của mặt đối diện tự động hiển thị ở mặt dưới phôi FR4 trong chế độ 3D.
+- **Cảnh báo lỗi đường mạch (CAM DRC):** Chọn **Actions → Run CAM DRC Check** để phát hiện khe hở pad nhỏ hơn đường kính dao, đường mạch quá mảnh, độ sâu khoan/cutout nông hơn độ dày phôi hoặc offset lỗi thời; các vị trí lỗi được khoanh đỏ trực tiếp trên canvas 2D.

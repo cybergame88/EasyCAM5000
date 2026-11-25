@@ -268,6 +268,16 @@
               <td>Solder-paste apertures from your pad geometry</td>
               <td>&#10003;</td><td>&#10003;</td><td>&#10003;</td>
             </tr>
+            <tr>
+              <td><strong>Solder Mask</strong></td>
+              <td>Clears UV solder mask openings (<code>.gts</code> / <code>.gbs</code>) to expose copper pads</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>Silkscreen</strong></td>
+              <td>Engraves component legends and outlines (<code>.gto</code> / <code>.gbo</code>) on the board surface</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
           </tbody>
         </table>
         <p>Full descriptions and the parameters each one uses are on the <a href="operations" draggable="false">Operation Guide</a> and the <a href="parameters" draggable="false">Parameter Guide</a>.</p>
@@ -363,6 +373,32 @@
           <div class="doc-figure" data-figure="fig-double-sided-jig.svg"></div>
           <figcaption>Method 2: Fixed jig stops align the same physical board corner at (0, 0) on Side 1 and (200, 0) on Side 2.</figcaption>
         </figure>
+      </section>
+
+      <section id="extended-tools">
+        <h2>Extended PCB Tools</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Unused Copper Clearing</h3>
+            <p>Use <strong>Actions &rarr; Clear Unused Copper</strong> to subtract isolated copper from the board outline and automatically generate a full-board clearing operation.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Board Panelization</h3>
+            <p>Array a board into an <code>M &times; N</code> grid with custom X/Y gaps under <em>Board Placement &rarr; Panelization</em>, or reset back to <code>1 &times; 1</code> at any time.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Project Save/Load &amp; Undo/Redo</h3>
+            <p>Save your workspace (files, parameters, double-sided setup, panel config) as <code>.easytrace.json</code> via <strong>Actions</strong>, and use <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> to undo or redo changes.</p>
+          </div>
+          <div class="feature-card">
+            <h3>3D Simulator &amp; Dual-Layer Copper</h3>
+            <p>In 3D view (<kbd>F2</kbd>), play back toolpaths with speed and scrub controls. Double-sided projects display top and bottom copper on opposite faces of the 3D PCB stock.</p>
+          </div>
+          <div class="feature-card">
+            <h3>CAM DRC Check</h3>
+            <p>Run <strong>Actions &rarr; Run CAM DRC Check</strong> to flag pad clearances smaller than the cutter, thin traces, shallow through-cuts, and invalidated offsets directly on the 2D canvas.</p>
+          </div>
+        </div>
       </section>
 
       <section id="accessibility">

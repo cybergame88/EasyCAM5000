@@ -329,11 +329,13 @@ export class GeometryLayer3D {
   }
 
   /** Rebuilds the mirrored 2D geometry from LayerRenderer snapshots. */
-  setLayers(layerDefs, { baseZ, worldToMachine: w2m, palette: pal }) {
+  setLayers(layerDefs, { baseZ, thickness = 0, doubleSided = null, worldToMachine: w2m, palette: pal }) {
     this.clear();
-    const z = baseZ + SURFACE_Z_EPSILON;
     const resolveStatus = (toolRelation, fallback) => window.resolveToolRelationColor(toolRelation, pal, fallback);
     for (const def of layerDefs) {
+      const isSurfaceOp = def.operationType === 'isolation' || def.operationType === 'clearing' || def.operationType === 'silkscreen' || def.operationType === 'soldermask';
+      const isOppositeFace = !!(doubleSided?.enabled && thickness > 0 && isSurfaceOp && def.side && def.side !== (doubleSided.viewSide || 'top'));
+      const z = isOppositeFace ? (baseZ - thickness - SURFACE_Z_EPSILON) : (baseZ + SURFACE_Z_EPSILON);
       const t = def.transform;
       // Local primitive coords → shape world matrix → machine coords
       const mapXY = (x, y) => w2m(t ? { x: t.a * x + t.c * y + t.e, y: t.b * x + t.d * y + t.f } : { x, y });
