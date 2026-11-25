@@ -1509,12 +1509,12 @@
       "generate": "Generate Stencil"
     },
     "soldermask": {
-      "label": "Solder Mask (.gts/.gbs)",
+      "label": "Solder Mask",
       "short": "Solder Mask",
       "generate": "Generate Mask Openings"
     },
     "silkscreen": {
-      "label": "Silkscreen (.gto/.gbo)",
+      "label": "Silkscreen",
       "short": "Silkscreen",
       "generate": "Generate Silkscreen"
     },
