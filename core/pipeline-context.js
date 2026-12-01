@@ -317,6 +317,16 @@
           // No targetWidth - handler loop runs until geometry collapses.
           passes = 500;
           break;
+        case 'soldermask':
+          // Mask openings are cleared like copper pours: concentric inward
+          // offsets until the opening collapses, not a single outline.
+          combineOffsets = true;
+          passes = 500;
+          break;
+        case 'silkscreen':
+          passes = 1;
+          cutSide = 'on';
+          break;
         case 'cutout':
           passes = 1;
           cutSide = isLaser ? params.laserCutSide || 'outside' : params.cutSide || 'outside';
