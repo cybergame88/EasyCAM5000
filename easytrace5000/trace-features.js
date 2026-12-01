@@ -306,20 +306,23 @@
       };
     },
 
-    exportProjectFile(ctrl) {
+    async exportProjectFile(ctrl) {
       const payload = this.serializeProject(ctrl);
       const firstOp = ctrl.core.operations[0];
       const base = (firstOp?.file?.name || 'project').replace(/\.[^.]+$/, '');
       const filename = `${base}.easytrace.json`;
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      try {
+        const saved = await ctrl.saveBlob(blob, filename);
+        if (!saved) {
+          ctrl.ui?.setStatus('Project save cancelled.', 'info');
+          return null;
+        }
+      } catch (error) {
+        console.error('[TraceFeatures] Project save failed:', error);
+        ctrl.ui?.setStatus(`Project save failed: ${error.message || error}`, 'error');
+        return null;
+      }
       ctrl.ui?.setStatus(`Saved project to ${filename}`, 'success');
       return payload;
     },

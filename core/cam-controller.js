@@ -807,18 +807,24 @@
      * @returns {Promise<{success: boolean, message: string,
      *  failures: Array<{filename: string, reason: Object|string}>}>}
      */
-    async executeExports(intent) {
+    async executeExports(intent, target = null) {
       const { plan, files, failures } = await this.core.buildExportFiles(intent, this.parameterStore);
       const skipped = failures.map(f => i18n.t('messages.export.skippedFile', { file: f.filename, reason: f.reason }));
       if (files.length === 0) {
+        await this.discardSaveTarget(target);
         return {
           success: false,
           failures,
           message: skipped.length ? i18n.t('messages.export.nothingExported', { files: skipped }) : i18n.t('messages.export.noFiles')
         };
       }
-      const archiveName = intent.zip && files.length > 1 ? `${plan.baseName}.zip` : null;
-      await this.deliverFiles(files, archiveName);
+      // A file the user already picked as a .zip stays a .zip, even if
+      // failures left only one file to put in it.
+      const pickedZip = target?.kind === 'file' && target.zip;
+      const archiveName = pickedZip
+        ? target.handle.name
+        : intent.zip && files.length > 1 ? `${plan.baseName}.zip` : null;
+      await this.deliverFiles(files, archiveName, target);
       const written = archiveName
         ? i18n.t('messages.export.archive', { name: archiveName, count: files.length })
         : files.length === 1 ? files[0].filename : i18n.t('messages.export.fileCount', { count: files.length });
@@ -836,7 +842,20 @@
      * the first unless they are paced. An archive is one download, so it
      * needs no pacing anywhere.
      */
-    async deliverFiles(files, archiveName = null) {
+    async deliverFiles(files, archiveName = null, target = null) {
+      if (target?.kind === 'file') {
+        const blob = archiveName ? await ZipWriter.build(files) : files[0].blob;
+        await this.writeBlobToHandle(target.handle, blob);
+        return;
+      }
+      if (target?.kind === 'dir') {
+        if (archiveName) {
+          await this.writeFileToDirectory(target.handle, archiveName, await ZipWriter.build(files));
+          return;
+        }
+        for (const file of files) await this.writeFileToDirectory(target.handle, file.filename, file.blob);
+        return;
+      }
       if (archiveName) {
         this.triggerDownload(await ZipWriter.build(files), archiveName);
         return;
@@ -845,6 +864,93 @@
         this.triggerDownload(file.blob, file.filename);
         if (this.pacesDownloads) await new Promise(res => setTimeout(res, 500));
       }
+    }
+
+    // ────────────────────────────────────────────────────────────────────
+    // Save Location (File System Access API)
+    // ────────────────────────────────────────────────────────────────────
+    //
+    // Where the browser has showSaveFilePicker (Chromium, Edge, the
+    // WebView2 inside the Windows desktop build) every save asks where to
+    // go. The picker `id` makes the browser reopen the folder last used
+    // with that id, across sessions. Elsewhere (Firefox, Safari) the old
+    // download path stays: the browser decides the folder.
+
+    /** True when this browser can ask where to save. */
+    get canPickSaveLocation() {
+      return typeof window.showSaveFilePicker === 'function';
+    }
+
+    /**
+     * Asks where to save before anything is generated - a picker needs the
+     * click that started the export, and that wears off after a few
+     * seconds of work.
+     * @param {Object} opts
+     * @param {string} [opts.filename] suggested name for one file
+     * @param {boolean} [opts.zip] the one file is a .zip archive
+     * @param {boolean} [opts.multiple] several loose files: pick a folder
+     * @returns {Promise<?{kind:'file'|'dir'|'download', handle?:Object, zip?:boolean}>}
+     *  null when the user cancelled
+     */
+    async pickSaveTarget({ filename = 'export', zip = false, multiple = false } = {}) {
+      if (!this.canPickSaveLocation) return { kind: 'download' };
+      const id = 'easycam5000-export';
+      try {
+        if (multiple && typeof window.showDirectoryPicker === 'function') {
+          const handle = await window.showDirectoryPicker({ id, mode: 'readwrite', startIn: 'documents' });
+          return { kind: 'dir', handle };
+        }
+        if (multiple) return { kind: 'download' };
+        const handle = await window.showSaveFilePicker({
+          id,
+          startIn: 'documents',
+          suggestedName: filename,
+          types: this.saveTypesFor(filename),
+        });
+        return { kind: 'file', handle, zip };
+      } catch (error) {
+        if (error?.name === 'AbortError') return null;
+        // No user activation left, or a policy refusal: fall back to download.
+        console.warn('[Controller] Save picker unavailable, downloading instead:', error);
+        return { kind: 'download' };
+      }
+    }
+
+    /** The picker's file-type filter for a name's extension, so the extension sticks. */
+    saveTypesFor(filename) {
+      const ext = /\.([a-z0-9]{1,15})$/i.exec(filename)?.[1]?.toLowerCase();
+      if (!ext) return undefined;
+      const mimes = { zip: 'application/zip', svg: 'image/svg+xml', png: 'image/png', json: 'application/json' };
+      return [{ description: `${ext.toUpperCase()} file`, accept: { [mimes[ext] || 'text/plain']: [`.${ext}`] } }];
+    }
+
+    async writeBlobToHandle(handle, blob) {
+      const writable = await handle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+    }
+
+    async writeFileToDirectory(dirHandle, filename, blob) {
+      const handle = await dirHandle.getFileHandle(filename, { create: true });
+      await this.writeBlobToHandle(handle, blob);
+    }
+
+    /** A picked file that ended up with nothing to hold: remove the empty file. */
+    async discardSaveTarget(target) {
+      if (target?.kind !== 'file' || typeof target.handle.remove !== 'function') return;
+      try { await target.handle.remove(); } catch (_) { /* best effort */ }
+    }
+
+    /**
+     * Saves one blob: asks where (remembering the folder) when the browser
+     * can, else downloads it.
+     * @returns {Promise<boolean>} false when the user cancelled
+     */
+    async saveBlob(blob, filename) {
+      const target = await this.pickSaveTarget({ filename });
+      if (!target) return false;
+      await this.deliverFiles([{ blob, filename }], null, target);
+      return true;
     }
 
     triggerDownload(blob, filename) {
@@ -1138,7 +1244,7 @@
         this.closeDropdown();
         this.openExportManager();
       });
-      onClick('toolbar-export-canvas', () => {
+      onClick('toolbar-export-canvas', async () => {
         this.closeDropdown();
         try {
           const svg = this.ui.canvasExporter.buildCanvasSVG();
@@ -1146,7 +1252,11 @@
             this.ui.setStatus(i18n.t('messages.view.canvasEmpty'), 'warning');
             return;
           }
-          this.triggerDownload(new Blob([svg], { type: 'image/svg+xml' }), 'EasyCAM5000-CanvasContents.svg');
+          const saved = await this.saveBlob(new Blob([svg], { type: 'image/svg+xml' }), 'EasyCAM5000-CanvasContents.svg');
+          if (!saved) {
+            this.ui.setStatus(i18n.t('messages.export.cancelled'), 'info');
+            return;
+          }
           this.ui.setStatus(i18n.t('messages.view.canvasExported'), 'success');
         } catch (error) {
           console.error('Canvas export error:', error);

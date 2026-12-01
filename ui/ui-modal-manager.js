@@ -1238,11 +1238,25 @@
         this.ui.setStatus(i18n.t('messages.export.noneSelected'), 'warning');
         return;
       }
+      const plan = this.ctrl.core.planExportFiles(intent);
+      const planned = plan.files.length;
       // Loose files are paced one by one in WebKit; an archive is one download.
-      const looseFiles = intent.zip ? 0 : this.ctrl.core.planExportFiles(intent).files.length;
-      const paced = looseFiles > 1 && this.ctrl.pacesDownloads;
+      const looseFiles = intent.zip ? 0 : planned;
       try {
-        const result = await this.ui.runTask(i18n.t(paced ? 'progress.exportingPaced' : 'progress.exporting'), () => this.ctrl.executeExports(intent));
+        // Ask where to save while the click is still fresh - generation
+        // can outlast the browser's user-activation window.
+        const zip = intent.zip && planned > 1;
+        const target = await this.ctrl.pickSaveTarget({
+          filename: zip ? `${plan.baseName || 'export'}.zip` : plan.files[0]?.filename,
+          zip,
+          multiple: !zip && planned > 1,
+        });
+        if (!target) {
+          this.ui.setStatus(i18n.t('messages.export.cancelled'), 'info');
+          return;
+        }
+        const paced = looseFiles > 1 && this.ctrl.pacesDownloads && target.kind === 'download';
+        const result = await this.ui.runTask(i18n.t(paced ? 'progress.exportingPaced' : 'progress.exporting'), () => this.ctrl.executeExports(intent, target));
         if (result.success) {
           this.ui.setStatus(result.message, result.failures.length > 0 ? 'warning' : 'success');
           this.closeModal();

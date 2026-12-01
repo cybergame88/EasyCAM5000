@@ -958,6 +958,7 @@
       "noneSelected": "No operations selected for export.",
       "producedNothing": "Export produced no output.",
       "failed": "Export failed: {error}",
+      "cancelled": "Export cancelled.",
       "notReady": "Not ready: {files}. Finish each operation's stages first.",
       "noCncOperations": "No CNC operations selected for calculation",
       "noGcode": "Calculation returned no G-code",
