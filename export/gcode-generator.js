@@ -96,6 +96,12 @@
             ? { key: 'messages.export.routeIsReplacement' }
             : { key: 'messages.export.noRotaryWord', values: { post: desc.label, word, axis: word === 'B' ? 'Y' : 'X' } },
         },
+        // Rotary 2.5D (wrapRotary) rides the developed-space route, so
+        // any declared route will do: an A/B word or axis replacement.
+        'rotary.wrap': {
+          ok: rotary.routes.length > 0,
+          reason: { key: 'messages.export.noRotaryRoute', values: { post: desc.label } },
+        },
       };
     }
 

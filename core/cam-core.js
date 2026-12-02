@@ -559,6 +559,24 @@
           this.debug(`--- Operation ${operation.type} produced no plans. Skipping. ---`);
           continue;
         }
+        // Rotary 2.5D: flat plans → developed space, before the optimizer
+        // so it orders the strip the machine actually turns.
+        if (context.rotaryWrap && ROOT.RotaryWrap) {
+          ROOT.RotaryWrap.toDeveloped(opPlans, context.rotaryWrap);
+          // A design longer than one circumference cuts over itself.
+          const span = ROOT.RotaryWrap.arcSpan(opPlans);
+          const circumference = 2 * Math.PI * context.rotaryWrap.refRadius;
+          if (span > circumference + 1e-3) {
+            pipelineWarnings.push({
+              key: 'messages.toolpaths.wrapOverlap',
+              values: {
+                op: { key: `ops.${operation.type}.short` },
+                span: span.toFixed(1),
+                circumference: circumference.toFixed(1)
+              }
+            });
+          }
+        }
         // Optimize
         let plansToProcess = opPlans;
         if (optimize) {

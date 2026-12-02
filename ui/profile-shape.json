@@ -662,6 +662,30 @@
       "max": 5,
       "step": 0.1
     },
+    "_comment_rotary_wrap": "═══ ROTARY 2.5D ═══ wrapRotary lays a flat profile/pocket/engrave on the developed strip of a round blank (axial along the rotary axis, arc across it) and exports it through the same developed-space route as rotary relief. The 'wrap' option is gated on a post that declares a 4th-axis route.",
+    "wrapRotary": {
+      "type": "select",
+      "stage": "strategy",
+      "category": "blank",
+      "operationTypes": ["profile", "pocket", "engrave"],
+      "default": "off",
+      "options": [
+        { "value": "off" },
+        { "value": "wrap", "requiresCapability": "rotary.wrap" }
+      ]
+    },
+    "wrapDiameter": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "strategy",
+      "category": "blank",
+      "operationTypes": ["profile", "pocket", "engrave"],
+      "conditional": "wrapRotary:wrap",
+      "default": 40,
+      "min": 1,
+      "max": 300,
+      "step": 0.5
+    },
     "_comment_rotary_geo": "═══ ROTARY / 4TH AXIS (geometry stage) ═══ SPLIT RULE: a key gets its own indexed* entry only when the QUANTITY DIFFERS IN KIND. rotaryRoughStepdown is radius-per-layer; indexedRoughStepdown is Z-per-layer. Everything else stays SHARED on the rotary* key.",
     "rotaryToolShape": {
       "type": "select",

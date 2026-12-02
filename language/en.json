@@ -1020,6 +1020,7 @@
       "noToolChange": "{post} has no tool change, but a file in this job holds more than one tool. Turn off single-file export, split the drill files, or give those operations one tool number.",
       "routeIsReplacement": "Machine rotary route is set to axis replacement, which carries arc length on the Y word.",
       "noRotaryWord": "{post} has no {word} word for a rotary about {axis} - indexed 3+1 cannot be written for it.",
+      "noRotaryRoute": "{post} declares no 4th-axis route - a wrapped design needs an A/B word or axis replacement.",
       "rotaryNeedsMetric": "Rotary (4th-axis) export requires metric units. Switch the G-code units to mm.",
       "postNotFound": "Post-processor '{post}' not found",
       "noToolNumber": "No tool number resolved for this job - the program contains no T word.",
@@ -1295,6 +1296,7 @@
       },
       "failed": "Toolpath calculation failed: {error}",
       "noContext": "Could not build a toolpath context for this operation",
+      "wrapOverlap": "{op} - the wrapped design spans {span}mm around the blank, more than its {circumference}mm circumference, so it will cut over itself. Shrink the design or raise Wrap Diameter.",
       "droppedRotary": {
         "one": "{op} - {count} rotary plan skipped: the selected post cannot emit this operation's rotary route.",
         "other": "{op} - {count} rotary plans skipped: the selected post cannot emit this operation's rotary route."
@@ -2430,6 +2432,18 @@
         "between_centers": "Between Centers (tailstock supported)",
         "chuck_only": "Chuck Only (cantilevered)"
       }
+    },
+    "wrapRotary": {
+      "label": "Wrap Around Rotary",
+      "help": "Wraps this flat design around a round blank on the 4th axis. The design's X runs along the rotary axis and its Y wraps around the circumference (on a rotary about Y the two swap): one full turn is π × Wrap Diameter of design. Depths are measured from the blank surface. Arcs are written as short G1 moves because G2/G3 cannot carry the rotary word. Needs a post with a 4th-axis route (A/B word or axis replacement); zero Z on the blank's top for axis replacement, on the rotation centerline otherwise.",
+      "options": {
+        "off": "Off (flat stock)",
+        "wrap": "Wrap around rotary axis"
+      }
+    },
+    "wrapDiameter": {
+      "label": "Wrap Diameter",
+      "help": "Diameter of the round blank the design is wrapped onto. It sets the circumference (π × diameter) the design's wrapping axis maps to 360°, and the radius cut depths are measured from."
     },
     "rotaryKinematics": {
       "label": "Rotary Kinematics",
