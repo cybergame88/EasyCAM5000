@@ -258,6 +258,111 @@
     }
 
     // ────────────────────────────────────────────────────────────────────
+    // Archive Import (.zip Gerber packages)
+    // ────────────────────────────────────────────────────────────────────
+
+    /** Extensions the file pickers offer on top of the profile's. */
+    archiveExtensions() {
+      return typeof ZipReader !== 'undefined' ? ['.zip'] : [];
+    }
+
+    /**
+     * The operation type an archived fabrication file loads as, from the
+     * naming conventions of KiCad (-F_Cu.gbr, -Edge_Cuts.gm1, -F_Mask…),
+     * EasyEDA (Gerber_TopLayer.GTL, Drill_PTH_Through.DRL…) and Altium /
+     * Protel extensions. Null for layers that are not milled (fab,
+     * courtyard, inner copper, drill maps, job files…).
+     * @param {string} fileName
+     * @param {Uint8Array} [bytes] content, used to recognise Excellon .txt files
+     * @returns {?string}
+     */
+    classifyArchiveEntry(fileName, bytes = null) {
+      const type = EasyTraceController.archiveTypeFor(fileName, bytes, ext => this.core.ingest.getFileExtension(ext));
+      if (!type || !this.registry.has(type)) return null;
+      const validation = this.core.ingest.validateFileType(fileName, type);
+      return validation && !validation.valid ? null : type;
+    }
+
+    /** Pure name/content rule behind classifyArchiveEntry. */
+    static archiveTypeFor(fileName, bytes = null, extOf = n => (/\.[^.]+$/.exec(n)?.[0] || '')) {
+      const name = String(fileName || '').toLowerCase();
+      const ext = extOf(name).toLowerCase();
+      const has = re => re.test(name);
+      // Not for milling: documentation, assembly, mechanical extras.
+      if (['.gbrjob', '.pdf', '.rpt', '.csv', '.pos', '.ipc', '.md', '.html', '.htm', '.json', '.xml', '.zip'].includes(ext)) return null;
+      if (has(/([_.-][fb][_.]fab|fabrication|courtyard|crtyd|user[_.]|dwgs|cmts|eco\d|margin|adhes|assembly|drill.?drawing|drill.?map|drl.?map|-map\.|drill.?guide)/)) return null;
+      // Inner copper and numbered mechanical layers other than the outline.
+      if (has(/in\d+[_.]cu/) || /^\.g\d+$/.test(ext) || /^\.gp\d+$/.test(ext) || /^\.gm([02-9]|\d{2,})$/.test(ext)) return null;
+
+      if (has(/paste/) || ext === '.gtp' || ext === '.gbp') return 'stencil';
+      if (has(/mask/) || ext === '.gts' || ext === '.gbs') return 'soldermask';
+      if (has(/silk/) || ext === '.gto' || ext === '.gbo') return 'silkscreen';
+      if (has(/edge[_.]cuts|outline|profile/) || ['.gko', '.gm1', '.gml'].includes(ext)) return 'cutout';
+      if (['.drl', '.xln', '.exc', '.drill', '.tap'].includes(ext)) return 'drill';
+      if (ext === '.txt') {
+        const head = bytes ? new TextDecoder().decode(bytes.subarray(0, 512)) : '';
+        return /^\s*M48/m.test(head) || has(/(drill|pth)/) ? 'drill' : null;
+      }
+      if (has(/[_.-][fb][_.]cu|toplayer|bottomlayer|top_layer|bottom_layer|copper/) || ext === '.gtl' || ext === '.gbl') return 'isolation';
+      return null;
+    }
+
+    /**
+     * Unpacks .zip archives into their files, each typed by
+     * classifyArchiveEntry. Files that are not archives pass through.
+     * @param {File[]} files
+     * @returns {Promise<{files: File[], types: Map<File, ?string>, ignored: string[], failed: string[]}>}
+     */
+    async expandArchives(files) {
+      const out = [];
+      const types = new Map();
+      const ignored = [];
+      const failed = [];
+      for (const file of files) {
+        if (typeof ZipReader === 'undefined' || !ZipReader.isArchiveName(file.name)) {
+          out.push(file);
+          continue;
+        }
+        try {
+          const { entries, skipped } = await ZipReader.read(file);
+          for (const entry of entries) {
+            const inner = new File([entry.bytes], entry.name);
+            const type = this.classifyArchiveEntry(entry.name, entry.bytes);
+            out.push(inner);
+            types.set(inner, type);
+            if (!type) ignored.push(entry.path);
+          }
+          for (const s of skipped) ignored.push(`${s.path} (${s.reason})`);
+        } catch (error) {
+          console.error(`[EasyTrace] Could not read archive ${file.name}:`, error);
+          failed.push(`${file.name}: ${error.message || error}`);
+        }
+      }
+      return { files: out, types, ignored, failed };
+    }
+
+    /**
+     * Archives are opened before the shared intake: each inner file gets
+     * the type its name implies, whichever picker or zone it came from.
+     */
+    async ingestFiles(files, typeOf = null, options = {}) {
+      const fallback = typeOf || (file => this.routeFile(file));
+      const hasArchive = typeof ZipReader !== 'undefined' && files.some(file => ZipReader.isArchiveName(file.name));
+      if (!hasArchive) return super.ingestFiles(files, fallback, options);
+      const expanded = await this.expandArchives(files);
+      const route = file => expanded.types.has(file) ? expanded.types.get(file) : fallback(file);
+      await super.ingestFiles(expanded.files, route, options);
+      if (expanded.failed.length > 0) {
+        this.ui.setStatus(i18n.t('messages.files.archiveFailed', { errors: expanded.failed.join('; ') }), 'error');
+      } else if (expanded.ignored.length > 0) {
+        this.ui.setStatus(i18n.t('messages.files.archiveIgnored', {
+          count: expanded.ignored.length,
+          files: expanded.ignored.join(', ')
+        }), 'info');
+      }
+    }
+
+    // ────────────────────────────────────────────────────────────────────
     // File Processing
     // ────────────────────────────────────────────────────────────────────
 

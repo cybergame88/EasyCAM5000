@@ -405,6 +405,15 @@
         "configureTip": "Assign a strategy, a cutter and a T number per row. Holes and slots of one size get a row each.",
         "configureDisabledTip": "No hole sizes detected yet - generate once to build the table."
       },
+      "vbitCard": {
+        "title": "V-bit cut width",
+        "width": "At <strong>{depth} mm</strong> deep this bit cuts <strong>{width} mm</strong> wide. Offsets use {planned} mm.",
+        "eroded": "Cuts wider than planned: copper edges lose {erosion} mm each side, traces get {narrow} mm narrower. Reduce the depth or use the cut width for the offsets.",
+        "narrower": "Cuts narrower than planned: isolation gaps will be {gap} mm narrower than the offsets suggest.",
+        "apply": "Use {width} mm for offsets",
+        "applyTip": "Sets Tool Diameter to the width cut at this depth. Generated offsets must be regenerated.",
+        "applied": "Tool Diameter set to {width} mm - regenerate the offsets."
+      },
       "noDrillOps": "No drill operations loaded. Add a drill file first.",
       "summary": {
         "title": "Source Geometry",
@@ -1083,6 +1092,11 @@
         "one": "{count} warning",
         "other": "{count} warnings"
       },
+      "archiveIgnored": {
+        "one": "Zip: left out {count} file that is not milled: {files}",
+        "other": "Zip: left out {count} files that are not milled: {files}"
+      },
+      "archiveFailed": "Could not open zip archive - {errors}",
       "dropNothing": "No loadable files.",
       "dropFailed": {
         "one": "Loaded {count} file - {failed} could not be loaded, see the log.",

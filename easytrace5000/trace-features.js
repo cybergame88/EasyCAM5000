@@ -381,6 +381,24 @@
     },
 
     /**
+     * A tapered bit's real cut width at the operation's cut depth, against
+     * the tool diameter its offsets were planned with. Null when the
+     * operation does not use a tapered (V-bit / tapered ball) tool.
+     * erosion: copper lost on each side of every edge (mm, ≥ 0).
+     */
+    vbitWidthCheck(ctrl, op, params = null) {
+      if (typeof ToolLibrary === 'undefined') return null;
+      const p = params || ctrl.parameterStore.getAllParameters(op.id);
+      const tool = p.tool ? ctrl.core.toolLibrary?.getTool(p.tool) : null;
+      if (!tool || !ToolLibrary.isTapered(tool)) return null;
+      const depth = Math.abs(Number(p.cutDepth) || 0);
+      const width = ToolLibrary.cutWidthAtDepth(tool, depth);
+      const planned = Number(p.toolDiameter) || 0;
+      if (!(width > 0)) return null;
+      return { tool, depth, width, planned, erosion: Math.max(0, (width - planned) / 2) };
+    },
+
+    /**
      * 4. CAM DRC (Trace Isolation & Depth Rule Checker)
      */
     runCamDRC(ctrl) {
@@ -419,10 +437,40 @@
             });
           }
 
+          // A V-bit run deeper than its planned width cuts wider than the
+          // offsets assumed: every copper edge moves in by `erosion`.
+          const vbit = this.vbitWidthCheck(ctrl, op, params);
+          const erosion = vbit?.erosion > 0.005 ? vbit.erosion : 0;
+          const cutWidth = vbit ? Math.max(toolDia, vbit.width) : toolDia;
+          if (erosion > 0) {
+            issues.push({
+              severity: 'error',
+              operation: op.file.name,
+              message: `V-bit cuts ${vbit.width.toFixed(3)} mm wide at ${vbit.depth.toFixed(3)} mm depth, but offsets were planned for ${toolDia.toFixed(3)} mm: copper edges lose ${erosion.toFixed(3)} mm each side (traces ${(2 * erosion).toFixed(3)} mm narrower). Reduce the depth or set Tool Diameter to ${vbit.width.toFixed(3)} mm and regenerate.`
+            });
+          }
+
           // Check minimum trace width vs effective tool diameter & close pad spacing
           const padCenters = [];
+          let erodedHits = 0;
           for (const p of op.primitives) {
             const w = p.properties?.strokeWidth || p.properties?.width || 0;
+            if (erosion > 0 && p.properties?.isTrace && w > 0 && erodedHits < 5 && w - 2 * erosion < Math.max(0.1, w * 0.5)) {
+              erodedHits++;
+              const b = p.bounds || p.getBounds?.();
+              const cx = b ? (b.minX + b.maxX) / 2 : 0;
+              const cy = b ? (b.minY + b.maxY) / 2 : 0;
+              issues.push({
+                severity: 'error',
+                operation: op.file.name,
+                message: `Trace ${w.toFixed(3)} mm wide would be eroded to ${Math.max(0, w - 2 * erosion).toFixed(3)} mm by the V-bit at (${cx.toFixed(1)}, ${cy.toFixed(1)}).`
+              });
+              markers.push(new CirclePrimitive({ x: cx, y: cy }, Math.max(cutWidth * 1.5, 0.8), {
+                role: 'drc_marker',
+                stroke: true,
+                strokeWidth: 0.15
+              }));
+            }
             if (p.properties?.isTrace && w > 0 && w < toolDia * 0.6) {
               const b = p.bounds || p.getBounds?.();
               const cx = b ? (b.minX + b.maxX) / 2 : 0;
@@ -452,16 +500,18 @@
             for (let j = i + 1; j < limit && clearanceHits < 10; j++) {
               const b = padCenters[j];
               const gap = Math.hypot(b.x - a.x, b.y - a.y) - a.r - b.r;
-              if (gap > 0.005 && gap < toolDia) {
+              if (gap > 0.005 && gap < cutWidth) {
                 clearanceHits++;
                 const mx = (a.x + b.x) / 2;
                 const my = (a.y + b.y) / 2;
                 issues.push({
                   severity: 'error',
                   operation: op.file.name,
-                  message: `Pad clearance (${gap.toFixed(3)} mm) is smaller than tool diameter (Ø${toolDia.toFixed(3)} mm) at (${mx.toFixed(1)}, ${my.toFixed(1)}).`
+                  message: cutWidth > toolDia
+                    ? `Pad clearance (${gap.toFixed(3)} mm) is narrower than the V-bit cut width at depth (${cutWidth.toFixed(3)} mm) at (${mx.toFixed(1)}, ${my.toFixed(1)}).`
+                    : `Pad clearance (${gap.toFixed(3)} mm) is smaller than tool diameter (Ø${toolDia.toFixed(3)} mm) at (${mx.toFixed(1)}, ${my.toFixed(1)}).`
                 });
-                markers.push(new CirclePrimitive({ x: mx, y: my }, Math.max(toolDia, 0.7), {
+                markers.push(new CirclePrimitive({ x: mx, y: my }, Math.max(cutWidth, 0.7), {
                   role: 'drc_marker',
                   stroke: true,
                   strokeWidth: 0.18

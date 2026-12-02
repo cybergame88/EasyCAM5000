@@ -219,6 +219,37 @@
     }
 
     /**
+     * The width a tool cuts at the surface when its tip is `depth` below
+     * it. Straight tools: their diameter at any depth. A V-bit widens by
+     * 2·depth·tan(angle/2) from its tip flat; a tapered ball follows its
+     * ball up to the tangent point, then its cone. Never wider than the
+     * tool's own diameter. Unlike getToolSizes().effective (declared per
+     * tool), this one is derived from the geometry.
+     * @param {Object} tool - a library record
+     * @param {number} depth - mm, sign ignored
+     * @returns {?number} null for a tool without geometry
+     */
+    static cutWidthAtDepth(tool, depth) {
+      const g = tool?.geometry;
+      if (!g) return null;
+      const d = Math.abs(Number(depth) || 0);
+      if (!ToolLibrary.isTapered(tool)) return g.diameter;
+      let width;
+      if (tool.type === 'vbit') {
+        width = (g.tipDiameter ?? 0) + 2 * d * Math.tan((g.angle * Math.PI / 180) / 2);
+      } else {
+        // taperedBall: ball of radius r, flanks at halfAngle a from the axis.
+        const r = (g.tipDiameter ?? 0) / 2;
+        const a = g.halfAngle * Math.PI / 180;
+        const tangentHeight = r * (1 - Math.sin(a));
+        width = d <= tangentHeight
+          ? 2 * Math.sqrt(Math.max(0, r * r - (r - d) * (r - d)))
+          : 2 * (r * Math.cos(a) + (d - tangentHeight) * Math.tan(a));
+      }
+      return Math.min(width, g.diameter);
+    }
+
+    /**
      * Three tool sizes, and every consumer names the one it means:
      *  diameter  - the widest the tool cuts, in every form. A V-carve's
      *              reach clamp reads it.
