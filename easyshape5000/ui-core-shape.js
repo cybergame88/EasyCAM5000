@@ -81,6 +81,7 @@
           ctrl.history.record(new TranslateCommand(topLevel, dx, dy));
         },
         syncInspector: () => this.syncTransformFromSelection(),
+        createSnapSession: (ids) => window.ShapeLayout?.createSnapSession(ctrl, ids) || null,
         createPanZoomTool: () => new PanZoomTool({ allowedButtons: [1, 2], cursor: 'grabbing' })
       };
     }
@@ -168,6 +169,8 @@
           ctx.restore();
         }
       }
+
+      if (state?.snapGuides) window.ShapeLayout?.drawGuides(this, ctx, core, state.snapGuides);
 
       if (state?.marqueeRect) {
         const r = state.marqueeRect;

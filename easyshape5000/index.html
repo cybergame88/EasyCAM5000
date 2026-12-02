@@ -227,6 +227,9 @@
             <span><svg class="cam-icon" width="16" height="16"><use href="#icon-folder-open"></use></svg></span> <span data-i18n="app.toolbar.loadProject">Open Project…</span>
           </button>
           <div class="menu-divider"></div>
+          <button class="menu-item" id="toolbar-nest-parts">
+            <span><svg class="cam-icon" width="16" height="16"><use href="#icon-group"></use></svg></span> <span data-i18n="app.toolbar.nestParts">Nest Parts on Stock</span>
+          </button>
           <button class="menu-item" id="toolbar-simulate-stock">
             <span><svg class="cam-icon" width="16" height="16"><use href="#icon-wrench"></use></svg></span> <span data-i18n="app.toolbar.simulateStock">Simulate Stock &amp; Check Collisions</span>
           </button>
@@ -256,6 +259,8 @@
       <button class="btn--tool btn" id="btn-toggle-3d" title="Toggle 2D/3D View (F2)" aria-label="Toggle 2D/3D View" data-i18n-attr="title:app.toolbar.toggle3dTip;aria-label:app.toolbar.toggle3d">
         <svg class="cam-icon" width="18" height="18"><use href="#icon-view-3d"></use></svg>
       </button>
+      <div class="toolbar-separator separator"></div>
+      <button class="btn--tool btn btn-snap" id="btn-snap" aria-pressed="true" title="Snap while dragging (hold Alt to bypass)" data-i18n-attr="title:app.toolbar.snapTip" data-i18n="app.toolbar.snap">Snap</button>
       <div class="toolbar-separator separator"></div>
       <button class="btn--tool btn" id="zoom-fit-btn" title="Fit to View (F)" aria-label="Fit to View" data-i18n-attr="title:app.toolbar.fitTip;aria-label:app.toolbar.fit">
           <svg class="cam-icon" width="18" height="18"><use href="#icon-zoom-fit"></use></svg>
@@ -467,6 +472,96 @@
             </div>
             <div>
               <span class="meta-line" id="shape-meta-size"></span>
+            </div>
+
+            <!-- Arrange: align / distribute, snap, arrays, nesting (shape-layout.js) -->
+            <div class="property-section arrange-section" id="arrange-section">
+              <h3 id="arrange-title" data-i18n="panels.arrange.title">Arrange</h3>
+
+              <h4 class="arrange-subhead" data-i18n="panels.arrange.align">Align</h4>
+              <div class="origin-buttons three" role="group" aria-labelledby="arrange-title">
+                <button class="btn btn--compact btn--secondary" id="arrange-align-left" data-i18n="panels.arrange.left">Left</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-align-hcenter" data-i18n="panels.arrange.hcenter">Centre</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-align-right" data-i18n="panels.arrange.right">Right</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-align-top" data-i18n="panels.arrange.top">Top</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-align-vcenter" data-i18n="panels.arrange.vcenter">Middle</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-align-bottom" data-i18n="panels.arrange.bottom">Bottom</button>
+              </div>
+              <div class="property-field">
+                <label for="arrange-align-ref" data-i18n="panels.arrange.relativeTo">Relative to</label>
+                <select id="arrange-align-ref">
+                  <option value="selection" data-i18n="panels.arrange.refSelection">Selection</option>
+                  <option value="stock" data-i18n="panels.arrange.refStock">Stock</option>
+                </select>
+              </div>
+              <div class="origin-buttons">
+                <button class="btn btn--compact btn--secondary" id="arrange-dist-h" data-i18n="panels.arrange.distributeH">Distribute H</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-dist-v" data-i18n="panels.arrange.distributeV">Distribute V</button>
+              </div>
+
+              <h4 class="arrange-subhead" data-i18n="panels.arrange.snap">Snap While Dragging</h4>
+              <div class="field-row">
+                <label class="checkbox-label"><input type="checkbox" id="arrange-snap-enabled" checked> <span data-i18n="panels.arrange.snapOn">Snap</span></label>
+                <label class="checkbox-label"><input type="checkbox" id="arrange-snap-objects" checked> <span data-i18n="panels.arrange.snapObjects">Objects</span></label>
+              </div>
+              <div class="property-field">
+                <label for="arrange-snap-grid" data-i18n="panels.arrange.grid">Grid (0 = off)</label>
+                <div class="input-unit"><input type="number" id="arrange-snap-grid" min="0" step="0.5" value="1"><span class="unit" data-i18n="units.mm">mm</span></div>
+              </div>
+              <span class="helper-text" data-i18n="panels.arrange.snapHint">Hold Alt while dragging to place freely.</span>
+
+              <h4 class="arrange-subhead" data-i18n="panels.arrange.array">Array</h4>
+              <div class="property-field">
+                <label for="arrange-array-type" data-i18n="panels.arrange.arrayType">Type</label>
+                <select id="arrange-array-type">
+                  <option value="rect" data-i18n="panels.arrange.rect">Rectangular</option>
+                  <option value="circular" data-i18n="panels.arrange.circular">Circular</option>
+                </select>
+              </div>
+              <div id="arrange-array-rect">
+                <div class="field-row">
+                  <div class="property-field"><label for="arrange-array-rows" data-i18n="panels.arrange.rows">Rows</label><input type="number" id="arrange-array-rows" min="1" max="200" step="1" value="2"></div>
+                  <div class="property-field"><label for="arrange-array-cols" data-i18n="panels.arrange.cols">Columns</label><input type="number" id="arrange-array-cols" min="1" max="200" step="1" value="2"></div>
+                </div>
+                <div class="field-row">
+                  <div class="property-field"><label for="arrange-array-dx" data-i18n="panels.arrange.pitchX">Pitch X (0 = auto)</label><div class="input-unit"><input type="number" id="arrange-array-dx" step="1" value="0"><span class="unit" data-i18n="units.mm">mm</span></div></div>
+                  <div class="property-field"><label for="arrange-array-dy" data-i18n="panels.arrange.pitchY">Pitch Y (0 = auto)</label><div class="input-unit"><input type="number" id="arrange-array-dy" step="1" value="0"><span class="unit" data-i18n="units.mm">mm</span></div></div>
+                </div>
+              </div>
+              <div id="arrange-array-circ" class="hidden">
+                <div class="field-row">
+                  <div class="property-field"><label for="arrange-array-count" data-i18n="panels.arrange.count">Count</label><input type="number" id="arrange-array-count" min="2" max="500" step="1" value="6"></div>
+                  <div class="property-field"><label for="arrange-array-angle" data-i18n="panels.arrange.angle">Total angle</label><div class="input-unit"><input type="number" id="arrange-array-angle" step="15" value="360"><span class="unit" data-i18n="units.°">°</span></div></div>
+                </div>
+                <div class="field-row">
+                  <div class="property-field"><label for="arrange-array-cx" data-i18n="panels.arrange.centerX">Centre X</label><div class="input-unit"><input type="number" id="arrange-array-cx" step="1" value="0"><span class="unit" data-i18n="units.mm">mm</span></div></div>
+                  <div class="property-field"><label for="arrange-array-cy" data-i18n="panels.arrange.centerY">Centre Y</label><div class="input-unit"><input type="number" id="arrange-array-cy" step="1" value="0"><span class="unit" data-i18n="units.mm">mm</span></div></div>
+                </div>
+                <label class="checkbox-label"><input type="checkbox" id="arrange-array-rotate" checked> <span data-i18n="panels.arrange.rotateCopies">Rotate copies</span></label>
+              </div>
+              <div class="origin-buttons">
+                <button class="btn btn--compact btn--primary" id="arrange-array-btn" data-i18n="panels.arrange.createArray">Create Array</button>
+              </div>
+
+              <h4 class="arrange-subhead" data-i18n="panels.arrange.nest">Nest on Stock</h4>
+              <div class="field-row">
+                <div class="property-field"><label for="arrange-nest-spacing" data-i18n="panels.arrange.spacing">Spacing</label><div class="input-unit"><input type="number" id="arrange-nest-spacing" min="0" step="0.5" placeholder="auto" data-i18n-attr="placeholder:panels.arrange.auto"><span class="unit" data-i18n="units.mm">mm</span></div></div>
+                <div class="property-field">
+                  <label for="arrange-nest-rotations" data-i18n="panels.arrange.rotations">Rotations</label>
+                  <select id="arrange-nest-rotations">
+                    <option value="none" data-i18n="panels.arrange.rotNone">None</option>
+                    <option value="half" data-i18n="panels.arrange.rotHalf">0° / 180°</option>
+                    <option value="quarter" selected data-i18n="panels.arrange.rotQuarter">90° steps</option>
+                    <option value="free15" data-i18n="panels.arrange.rotFree15">15° steps</option>
+                    <option value="free5" data-i18n="panels.arrange.rotFree5">5° steps</option>
+                  </select>
+                </div>
+              </div>
+              <label class="checkbox-label"><input type="checkbox" id="arrange-nest-holes" checked> <span data-i18n="panels.arrange.useHoles">Place small parts inside holes</span></label>
+              <span class="helper-text" data-i18n="panels.arrange.nestHint">Arranges the selected items (or everything) inside the stock, minus its margin. Auto spacing is the largest tool used plus 1 mm.</span>
+              <div class="origin-buttons">
+                <button class="btn btn--compact btn--primary" id="arrange-nest-btn" data-i18n="panels.arrange.nestRun">Nest Parts</button>
+              </div>
             </div>
           </div>
 
@@ -1219,6 +1314,7 @@
   <script defer src="ui-shape-operation-panel.js"></script>
   <script defer src="ui-core-shape.js"></script>
   <script defer src="shape-project.js"></script>
+  <script defer src="shape-layout.js"></script>
   <script defer src="cam-easyshape5000.js"></script>
 
   <!-- Bootstrap -->

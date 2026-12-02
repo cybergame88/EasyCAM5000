@@ -219,10 +219,19 @@
     const idMap = new Map(); // saved id -> new node
     const fileRoots = new Map();
     const meshNodes = [];
+    // An array or copy reuses an import's shape: the first use takes the
+    // replayed node, every further use gets a copy of it.
+    const usedShapes = new Set();
     const build = (saved) => {
       if (saved.kind === 'shape') {
-        const node = shapesBySource.get(saved.sourceKey)?.[saved.importIndex];
+        let node = shapesBySource.get(saved.sourceKey)?.[saved.importIndex];
         if (!node) return null;
+        if (usedShapes.has(node)) {
+          if (!ROOT.ShapeLayout?.cloneNode) return null;
+          node = ROOT.ShapeLayout.cloneNode(node);
+        } else {
+          usedShapes.add(node);
+        }
         node.label = saved.label ?? node.label;
         node.visible = saved.visible !== false;
         node.locked = !!saved.locked;
