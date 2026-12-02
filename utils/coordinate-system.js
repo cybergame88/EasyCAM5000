@@ -540,6 +540,11 @@
       this.nodeIndex.clear();
       this.selection.clear();
       idCounter = 1;
+      // The root keeps living across a clear: give it an id from the new
+      // sequence, or the next group created reuses its old one and
+      // findNode(root.id) answers with that group.
+      this.root.id = nextId('g');
+      this.nodeIndex.set(this.root.id, this.root);
       // Reset to default 100x100 canvas so the renderer always has
       // something to fit on.
       this.initializeEmptyBoardBounds();
