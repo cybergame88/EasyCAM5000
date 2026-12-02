@@ -256,6 +256,11 @@
               <use href="#icon-check"></use>
             </svg> <span data-i18n="app.toolbar.runDrc">Run CAM DRC Check</span>
           </button>
+          <button class="menu-item" id="toolbar-export-vias">
+            <svg class="cam-icon" width="16" height="16">
+              <use href="#icon-op-drilling"></use>
+            </svg> <span data-i18n="app.toolbar.exportVias">Export Via/Rivet List (CSV)</span>
+          </button>
           <div class="menu-divider"></div>
           <button class="menu-item" id="toolbar-export-manager">
             <svg class="cam-icon" width="16" height="16">
@@ -1956,6 +1961,7 @@
   <script defer src="../operations/trace-stencil-handler.js"></script>
   <script defer src="../operations/trace-silkscreen-handler.js"></script>
   <script defer src="../operations/trace-soldermask-handler.js"></script>
+  <script defer src="trace-vias.js"></script>
   <script defer src="trace-features.js"></script>
   <script defer src="../export/processors/makera-processor.js"></script>
   <script defer src="../export/processors/roland-processor.js"></script>

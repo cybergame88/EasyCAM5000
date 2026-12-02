@@ -399,9 +399,180 @@
     },
 
     /**
+     * Copper layers loaded in the workspace, for via classification and the
+     * annular ring check.
+     */
+    copperLayers(ctrl) {
+      return ctrl.core.operations
+        .filter(op => (op.type === 'isolation' || op.type === 'clearing') && op.primitives?.length)
+        .map(op => ({ op, side: op.side || 'top', primitives: op.primitives }));
+    },
+
+    /**
+     * Via / rivet list: every drill hole classified as a via, in machine
+     * coordinates of its operation's side, with the rivet that fits it.
+     */
+    collectVias(ctrl) {
+      const TV = ROOT.TraceVias;
+      const core = ctrl.core;
+      const handler = core.getHandler?.('drill');
+      const rows = [];
+      if (!TV || !handler) return rows;
+      for (const op of core.operations.filter(o => o.type === 'drill')) {
+        const params = ctrl.parameterStore.getAllParameters(op.id);
+        handler.ensureDrillTable(op, params);
+        const machine = core.pipelineContext?.getTransforms?.(op)?.machineMatrix;
+        for (const hole of TV.holesOf(op.primitives)) {
+          if (!hole.prim.properties.isVia) continue;
+          const p = machine && ROOT.TransformMath ? TransformMath.applyToPoint(machine, { x: hole.x, y: hole.y }) : { x: hole.x, y: hole.y };
+          rows.push({
+            x: p.x, y: p.y, diameter: hole.diameter, side: op.side || 'top',
+            rivet: TV.suggestRivet(hole.diameter), reason: hole.prim.properties.viaReason
+          });
+        }
+      }
+      return rows;
+    },
+
+    async exportViaList(ctrl) {
+      const rows = this.collectVias(ctrl);
+      if (rows.length === 0) {
+        ctrl.ui?.setStatus(i18n.t('messages.vias.none'), 'warning');
+        return null;
+      }
+      const csv = ROOT.TraceVias.viaCSV(rows);
+      const firstDrill = ctrl.core.operations.find(o => o.type === 'drill');
+      const base = (firstDrill?.file?.name || 'board').replace(/\.[^.]+$/, '');
+      try {
+        const saved = await ctrl.saveBlob(new Blob([csv], { type: 'text/csv' }), `${base}-vias.csv`);
+        if (!saved) {
+          ctrl.ui?.setStatus(i18n.t('messages.export.cancelled'), 'info');
+          return null;
+        }
+      } catch (error) {
+        console.error('[TraceFeatures] Via list export failed:', error);
+        ctrl.ui?.setStatus(i18n.t('messages.vias.failed', { error: error.message || error }), 'error');
+        return null;
+      }
+      ctrl.ui?.setStatus(i18n.t('messages.vias.exported', { count: rows.length }), 'success');
+      return rows;
+    },
+
+    /**
+     * DRC checks that need drill tooling or boolean geometry:
+     *  - annular ring left after drilling (pad clearance - drilled radius)
+     *  - holes smaller than the smallest cutter the library has for drilling
+     *  - copper split or removed by a V-bit cutting wider than planned
+     * Pushes into issues/markers and returns the counts for the summary.
+     */
+    async extendedDRC(ctrl, issues, markers) {
+      const TV = ROOT.TraceVias;
+      const counts = { vias: 0, annular: 0, undrillable: 0, split: 0, vanished: 0 };
+      if (!TV) return counts;
+      const core = ctrl.core;
+      const handler = core.getHandler?.('drill');
+      const layers = this.copperLayers(ctrl);
+      const mark = (x, y, r) => markers.push(new CirclePrimitive({ x, y }, r, { role: 'drc_marker', stroke: true, strokeWidth: 0.15 }));
+      const MAX_LISTED = 12;
+
+      for (const op of core.operations.filter(o => o.type === 'drill' && o.primitives?.length)) {
+        const params = ctrl.parameterStore.getAllParameters(op.id);
+        const minRing = Number.isFinite(Number(params.minAnnularRing)) ? Number(params.minAnnularRing) : 0.15;
+        if (handler) handler.ensureDrillTable(op, params);
+        const holes = TV.holesOf(op.primitives);
+        counts.vias += holes.filter(h => h.prim.properties.isVia).length;
+
+        // (a) Annular ring after drilling
+        let listed = 0;
+        for (const hole of holes) {
+          const key = DrillHandler.rowKey(hole.diameter, false, !!hole.prim.properties.viaRow);
+          const entry = handler ? handler.resolveDrillRow(op.drillTable?.rows?.[key], params, key) : null;
+          const drilled = TV.drilledDiameter(hole.diameter, entry);
+          let ring = Infinity;
+          for (const layer of layers) {
+            const hit = TV.copperAt(layer.primitives, hole.x, hole.y);
+            if (hit.pad) ring = Math.min(ring, TV.annularRing(hit.padClearance, drilled));
+          }
+          if (!Number.isFinite(ring) || ring >= minRing - 1e-6) continue;
+          counts.annular++;
+          mark(hole.x, hole.y, Math.max(drilled, 0.8));
+          if (listed++ < MAX_LISTED) {
+            issues.push({
+              severity: ring <= 0 ? 'error' : 'warning',
+              operation: op.file.name,
+              message: i18n.t(ring <= 0 ? 'messages.drc.ringBroken' : 'messages.drc.ringThin', {
+                ring: ring.toFixed(3), min: minRing.toFixed(3), drilled: drilled.toFixed(3), x: hole.x.toFixed(2), y: hole.y.toFixed(2)
+              })
+            });
+          }
+        }
+
+        // (c) Holes smaller than any cutter the library offers for drilling
+        const smallest = TV.smallestTool(core.toolLibrary?.getToolsForOperation?.('drill'));
+        if (smallest) {
+          const bySize = new Map();
+          for (const hole of holes) {
+            if (hole.diameter >= smallest - 1e-6) continue;
+            counts.undrillable++;
+            mark(hole.x, hole.y, Math.max(smallest, 0.8));
+            bySize.set(hole.diameter.toFixed(3), (bySize.get(hole.diameter.toFixed(3)) || 0) + 1);
+          }
+          for (const [size, count] of bySize) {
+            issues.push({
+              severity: 'error',
+              operation: op.file.name,
+              message: i18n.t('messages.drc.holeTooSmall', { count, size, smallest: smallest.toFixed(3) })
+            });
+          }
+        }
+      }
+
+      // (b) Copper cut through: erode the copper by what a V-bit cuts beyond
+      // the planned width and look for pieces that split or disappear.
+      const gp = core.geometryProcessor;
+      for (const op of core.operations.filter(o => o.type === 'isolation' && o.primitives?.length && o.offsets?.length)) {
+        const params = ctrl.parameterStore.getAllParameters(op.id);
+        const vbit = this.vbitWidthCheck(ctrl, op, params);
+        const erosion = vbit?.erosion > 0.005 ? vbit.erosion : 0;
+        if (!erosion || !gp) continue;
+        try {
+          const fused = await gp.fuseGeometry(op.primitives);
+          const eroded = await gp.offsetGeometry(fused, -erosion, { joinType: 'round' });
+          const { splits, vanished } = TV.splitPieces(TV.outerPieces(fused), TV.outerPieces(eroded));
+          counts.split += splits.length;
+          counts.vanished += vanished.length;
+          let listed = 0;
+          for (const s of splits) {
+            if (s.at) mark(s.at.x, s.at.y, Math.max(vbit.width * 2, 0.8));
+            if (listed++ < MAX_LISTED && s.at) {
+              issues.push({
+                severity: 'error',
+                operation: op.file.name,
+                message: i18n.t('messages.drc.traceSplit', { pieces: s.fragments, width: vbit.width.toFixed(3), x: s.at.x.toFixed(2), y: s.at.y.toFixed(2) })
+              });
+            }
+          }
+          for (const v of vanished) {
+            mark(v.at.x, v.at.y, Math.max(vbit.width * 2, 0.8));
+            if (listed++ < MAX_LISTED) {
+              issues.push({
+                severity: 'error',
+                operation: op.file.name,
+                message: i18n.t('messages.drc.copperRemoved', { width: vbit.width.toFixed(3), x: v.at.x.toFixed(2), y: v.at.y.toFixed(2) })
+              });
+            }
+          }
+        } catch (error) {
+          console.warn('[TraceFeatures] Trace split check failed:', error);
+        }
+      }
+      return counts;
+    },
+
+    /**
      * 4. CAM DRC (Trace Isolation & Depth Rule Checker)
      */
-    runCamDRC(ctrl) {
+    async runCamDRC(ctrl) {
       const core = ctrl.core;
       const issues = [];
       const markers = [];
@@ -522,6 +693,8 @@
         }
       }
 
+      const counts = await this.extendedDRC(ctrl, issues, markers);
+
       // Render DRC markers on a dedicated 2D overlay layer
       if (ctrl.ui?.renderer) {
         ctrl.ui.renderer.layers.delete('drc_warnings');
@@ -547,7 +720,7 @@
             `<li style="margin-bottom:6px;"><strong style="color:${i.severity === 'error' ? 'var(--color-error,#ff4444)' : 'var(--color-warning,#eab308)'}">[${i.severity.toUpperCase()}]</strong> <em>${i.operation}</em>: ${i.message}</li>`
           ).join('');
           ctrl.modalManager.showWarning('CAM DRC Report', null, {
-            bodyHTML: `<p>Found <strong>${errorCount}</strong> error(s) and <strong>${warnCount}</strong> warning(s). Flagged locations are marked in red on the 2D canvas.</p><ul style="max-height:260px;overflow:auto;padding-left:18px;">${listHTML}</ul>`,
+            bodyHTML: `<p>Found <strong>${errorCount}</strong> error(s) and <strong>${warnCount}</strong> warning(s). Flagged locations are marked in red on the 2D canvas.</p><p>${i18n.html('messages.drc.summary', counts)}</p><ul style="max-height:260px;overflow:auto;padding-left:18px;">${listHTML}</ul>`,
             confirmText: 'Clear Markers',
             cancelText: 'Keep Markers',
             onConfirm: () => {
@@ -557,7 +730,7 @@
           });
         }
       }
-      return { ok: errorCount === 0, errorCount, warnCount, issues, markerCount: markers.length };
+      return { ok: errorCount === 0, errorCount, warnCount, issues, counts, markerCount: markers.length };
     }
   };
 

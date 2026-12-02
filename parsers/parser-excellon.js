@@ -50,6 +50,8 @@
             if (line.length === 0) return false;
             // Keep FILE_FORMAT comments
             if (line.match(/^;FILE_FORMAT=/i)) return true;
+            // Keep X2 tool attributes (KiCad: "; #@! TA.AperFunction,Plated,PTH,ViaDrill")
+            if (line.match(/^;\s*#@!\s*TA\.AperFunction/i)) return true;
             // Skip other comments
             if (line.match(/^;/)) return false;
             return true;
@@ -121,6 +123,10 @@
       // Header/Metadata Commands (Always processed)
       if (line.startsWith(';FILE_FORMAT=')) {
         this.parseFileFormat(line);
+        return;
+      } else if (/^;\s*#@!\s*TA\.AperFunction/i.test(line)) {
+        // Applies to the next tool definition: Plated,PTH,ViaDrill etc.
+        this.pendingToolFunction = line.replace(/^;\s*#@!\s*TA\.AperFunction,?/i, '').trim() || null;
         return;
       } else if (line === 'M48') {
         this.inHeader = true;
@@ -265,8 +271,10 @@
         key: toolKey,
         diameter: diameter,
         originalDiameter: diameter,
-        originalUnits: this.options.units
+        originalUnits: this.options.units,
+        aperFunction: this.pendingToolFunction || null
       };
+      this.pendingToolFunction = null;
 
       this.tools.set(toolKey, tool);
       this.drillData.tools.push(tool);
@@ -383,6 +391,7 @@
             end: endCoords,
             tool: this.currentTool,
             diameter: tool.diameter,
+            aperFunction: tool.aperFunction || null,
             plated: true
           });
 
@@ -417,6 +426,7 @@
         position: position,
         tool: this.currentTool,
         diameter: tool.diameter,
+        aperFunction: tool.aperFunction || null,
         plated: true
       });
 
@@ -444,6 +454,7 @@
         end: end,
         tool: this.currentTool,
         diameter: tool.diameter,
+        aperFunction: tool.aperFunction || null,
         plated: true
       });
 

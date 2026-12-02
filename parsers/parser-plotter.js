@@ -110,6 +110,7 @@
         const properties = {
           tool: item.tool,
           plated: item.plated,
+          aperFunction: item.aperFunction || null,
           polarity: "dark",
           diameter: item.diameter
         };
@@ -604,6 +605,7 @@
         polarity: flash.polarity,
         netName: flash.netName || null,
         aperture: flash.aperture,
+        aperFunction: flash.aperFunction || null,
         shape: flash.shape
       };
 

@@ -76,6 +76,7 @@
       "loadProject": "Open Project…",
       "clearUnusedCopper": "Clear Unused Copper",
       "runDrc": "Run CAM DRC Check",
+      "exportVias": "Export Via/Rivet List (CSV)",
       "exportManager": "Export Files…",
       "exportCanvas": "Export Canvas SVG",
       "simulateStock": "Simulate Stock & Check Collisions",
@@ -829,6 +830,7 @@
       "excellonCode": "Excellon code: {codes}",
       "holeSize": "{size:mm} holes",
       "slotSize": "{size:mm} slots",
+      "viaSize": "{size:mm} vias",
       "strategyAria": "Strategy for {holes}",
       "toolDiameterAria": "Tool diameter in mm for {holes}",
       "toolNumberAria": "Tool number for {holes}",
@@ -922,6 +924,25 @@
     }
   },
   "messages": {
+    "vias": {
+      "none": "No vias found. Load the copper layers, or raise Via Max Diameter on the drill operation.",
+      "exported": {
+        "one": "Exported {count} via to the rivet list.",
+        "other": "Exported {count} vias to the rivet list."
+      },
+      "failed": "Via list export failed: {error}"
+    },
+    "drc": {
+      "summary": "Vias: {vias} · thin annular rings: {annular} · holes too small to drill: {undrillable} · copper split: {split} · copper removed: {vanished}",
+      "ringThin": "Annular ring {ring:mm} is below {min:mm} after drilling Ø{drilled:mm} at ({x}, {y}).",
+      "ringBroken": "Drilling Ø{drilled:mm} at ({x}, {y}) breaks out of its pad (ring {ring:mm}).",
+      "holeTooSmall": {
+        "one": "{count} hole of Ø{size:mm} is smaller than the smallest drilling cutter in the library (Ø{smallest:mm}).",
+        "other": "{count} holes of Ø{size:mm} are smaller than the smallest drilling cutter in the library (Ø{smallest:mm})."
+      },
+      "traceSplit": "Copper is cut into {pieces} pieces by the {width:mm} wide V-bit cut near ({x}, {y}).",
+      "copperRemoved": "A copper feature near ({x}, {y}) is cut away entirely by the {width:mm} wide V-bit cut."
+    },
     "theme": {
       "loadFailed": "The theme could not be loaded: {error}"
     },
@@ -942,6 +963,8 @@
       "multiToolOff": "Single-tool drilling - the operation tool cuts every hole.",
       "modeMilling": "Switched to milling mode",
       "modePecking": "Switched to pecking mode",
+      "viasSeparated": "Vias have their own rows in Drill Tooling - assign them a rivet-sized bit.",
+      "viasMerged": "Vias are drilled with their diameter's row again.",
       "completeTooling": "Complete multi-tool drill tooling setup before generating.",
       "allSkipped": "Every row is set to Skip - nothing would be cut.",
       "missingDiameter": "Tool diameter missing or 0 for {sizes}.",
@@ -2057,6 +2080,18 @@
         "group": "Group",
         "color": "Color"
       }
+    },
+    "separateVias": {
+      "label": "Separate Vias",
+      "help": "Gives vias their own rows in the drill tooling table, so they can take a rivet-sized bit. Assign them a different tool and enable Split Drill Files at export to get a separate via file."
+    },
+    "viaMaxDiameter": {
+      "label": "Via Max Diameter",
+      "help": "Holes up to this size that sit on copper on every loaded copper layer count as vias. X2 attributes in the files (ViaDrill, ViaPad, ComponentPad) take precedence."
+    },
+    "minAnnularRing": {
+      "label": "Min Annular Ring",
+      "help": "CAM DRC flags holes whose copper ring left after drilling (pad edge to drilled hole edge) is narrower than this."
     },
     "millHoles": {
       "label": "Mill Holes",

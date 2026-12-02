@@ -21,6 +21,9 @@
   const GEOMETRY_FIELDS = new Set(['strategy', 'toolId', 'toolDiameter', 'mill']);
   // A slot row's key: its width's diameterKey plus this.
   const SLOT_SUFFIX = ':slot';
+  // Vias split out of their diameter's row (separateVias) get their own
+  // row, so they can take a rivet-sized bit and their own file.
+  const VIA_SUFFIX = ':via';
 
   class DrillHandler extends BaseOperationHandler {
     /**
@@ -72,14 +75,14 @@
      * map, the depth ladders and every drill primitive's drillKey match on
      * this string.
      */
-    static rowKey(diameter, isSlot) {
+    static rowKey(diameter, isSlot, isVia = false) {
       const key = DrillHandler.diameterKey(diameter);
-      return isSlot ? key + SLOT_SUFFIX : key;
+      return isSlot ? key + SLOT_SUFFIX : isVia ? key + VIA_SUFFIX : key;
     }
 
     /** A row in words, from its key: "1 mm holes" or "1 mm slots". */
     static rowLabel(key) {
-      const kind = key.endsWith(SLOT_SUFFIX) ? 'slotSize' : 'holeSize';
+      const kind = key.endsWith(SLOT_SUFFIX) ? 'slotSize' : key.endsWith(VIA_SUFFIX) ? 'viaSize' : 'holeSize';
       return { key: `modals.drillTooling.${kind}`, values: { size: parseFloat(key) } };
     }
 
@@ -99,10 +102,11 @@
         const diameter = props?.diameter;
         if (!diameter || role !== 'drill_hole' && role !== 'drill_slot') continue;
         const isSlot = DrillHandler.isSlot(prim);
-        const key = DrillHandler.rowKey(diameter, isSlot);
+        const isVia = !isSlot && !!props.viaRow;
+        const key = DrillHandler.rowKey(diameter, isSlot, isVia);
         let size = sizes.get(key);
         if (!size) {
-          size = { key, diameter: parseFloat(key), holes: 0, slots: 0, nativeTools: [] };
+          size = { key, diameter: parseFloat(key), holes: 0, slots: 0, nativeTools: [], via: isVia };
           sizes.set(key, size);
         }
         if (props.tool && !size.nativeTools.includes(props.tool)) size.nativeTools.push(props.tool);
@@ -170,6 +174,7 @@
           holes: size.holes,
           slots: size.slots,
           nativeTools: size.nativeTools || [],
+          via: !!size.via,
           strategy: size.slots > 0 ? 'mill' : 'peck',
           toolId: null,
           toolDiameter: size.diameter,
@@ -323,12 +328,40 @@
      * primitives carry no roles: EasyShape's syncPrimitives copies them raw,
      * and summarizePrimitives would otherwise report zero sizes.
      */
-    ensureDrillTable(operation) {
+    ensureDrillTable(operation, settings = null) {
       if (!operation) return null;
+      if (settings) {
+        operation.viaSettings = {
+          split: Boolean(settings.separateVias),
+          maxDiameter: Number.isFinite(Number(settings.viaMaxDiameter)) ? Number(settings.viaMaxDiameter) : 0.8
+        };
+      }
       const hasRoles = operation.primitives?.some(p => p.properties?.role);
       if (operation.primitives?.length > 0 && !hasRoles) this.classifySVGDrillPrimitives(operation);
-      else this.refreshDrillSummary(operation);
+      // Via rows change the table keys, so they are marked before summarising.
+      if (this.markVias(operation) || hasRoles) this.refreshDrillSummary(operation);
       return this.reconcileDrillTable(operation);
+    }
+
+    /**
+     * Tags each round hole isVia (EasyTrace's TraceVias: X2 attributes, then
+     * copper on every loaded side + viaMaxDiameter) and viaRow when the
+     * operation splits vias into their own rows. A no-op where TraceVias is
+     * not loaded (EasyShape).
+     * @returns {boolean} true when it ran
+     */
+    markVias(operation) {
+      const TV = ROOT.TraceVias;
+      if (!TV || !operation?.primitives?.length) return false;
+      const settings = operation.viaSettings || {};
+      const layers = (this.core?.operations || [])
+        .filter(op => (op.type === 'isolation' || op.type === 'clearing') && op.primitives?.length)
+        .map(op => ({ side: op.side || 'top', primitives: op.primitives }));
+      operation.viaSummary = TV.classifyVias(operation.primitives, layers, { maxDiameter: settings.maxDiameter });
+      for (const prim of operation.primitives) {
+        if (prim.properties) prim.properties.viaRow = Boolean(settings.split && prim.properties.isVia);
+      }
+      return true;
     }
 
     /** Rebuilds every row from a preset, discarding manual assignments. */
@@ -853,7 +886,7 @@
       settings = { ...settings };
       this.debug('=== DRILL STRATEGY GENERATION ===');
 
-      const table = this.ensureDrillTable(operation);
+      const table = this.ensureDrillTable(operation, settings);
       this.debug(`Drill table (${table.preset}): ${Object.keys(table.rows).length} diameter group(s)`);
 
       const { plan, warnings } = this.determineDrillStrategy(operation, settings);
@@ -940,7 +973,7 @@
           primitive.center = primitive.properties.originalSlot.start;
           if (!primitive.radius) primitive.radius = featureSize / 2;
         }
-        const key = DrillHandler.rowKey(featureSize, isSlot);
+        const key = DrillHandler.rowKey(featureSize, isSlot, !isSlot && !!primitive.properties.viaRow);
         const entry = this.resolveDrillRow(rows[key], settings, key);
         if (entry.strategy === 'skip' || !(entry.toolDiameter > 0)) {
           bump(skipped, key);

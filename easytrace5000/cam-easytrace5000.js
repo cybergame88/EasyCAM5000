@@ -233,6 +233,10 @@
         this.closeDropdown();
         EasyTraceFeatures?.runCamDRC(this);
       });
+      document.getElementById('toolbar-export-vias')?.addEventListener('click', () => {
+        this.closeDropdown();
+        EasyTraceFeatures?.exportViaList(this);
+      });
       document.getElementById('btn-undo')?.addEventListener('click', () => this.history?.undo());
       document.getElementById('btn-redo')?.addEventListener('click', () => this.history?.redo());
       document.addEventListener('keydown', (e) => {

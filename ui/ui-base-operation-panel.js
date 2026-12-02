@@ -127,7 +127,7 @@
       const operation = this.core.store.getOperation(this.currentOperationId) || null;
       if (operation) {
         try {
-          this.core.getHandler('drill').ensureDrillTable(operation);
+          this.core.getHandler('drill').ensureDrillTable(operation, this.parameterStore?.getAllParameters?.(operation.id) || null);
         } catch (e) {
           this.debug(`Drill table refresh skipped: ${e.message}`);
         }
@@ -135,7 +135,9 @@
       this.refreshOperationPanel(operation);
       const key = 'drillMultiTool' === name
         ? (value ? 'messages.drill.multiToolOn' : 'messages.drill.multiToolOff')
-        : (value ? 'messages.drill.modeMilling' : 'messages.drill.modePecking');
+        : 'separateVias' === name
+          ? (value ? 'messages.drill.viasSeparated' : 'messages.drill.viasMerged')
+          : (value ? 'messages.drill.modeMilling' : 'messages.drill.modePecking');
       this.ui.setStatus(i18n.t(key), 'info');
     }
 
@@ -398,7 +400,7 @@
       // identity, so the panel is rebuilt rather than patched.
       // checkInvalidation is called here because the early return skips
       // the shared call below it.
-      if ('millHoles' === name || 'drillMultiTool' === name) {
+      if ('millHoles' === name || 'drillMultiTool' === name || 'separateVias' === name) {
         clearTimeout(this.changeTimeout);
         this.saveCurrentState();
         this.checkInvalidation(name);
