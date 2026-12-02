@@ -121,8 +121,21 @@
       const passes = [axis];
       if (o.crossFinish) passes.push(axis === 'x' ? 'y' : 'x');
 
+      // Rest finishing from a larger tool of the same shape.
+      const restFromD = Number(o.restFromDiameter) || 0;
+      const restFrom = (restFromD > toolDiameter + 1e-6 && o.finishing !== false)
+        ? {
+          profile: FPL.makeProfile({
+            toolShape: o.toolShape || 'ball',
+            toolDiameter: restFromD,
+            cornerRadius: o.cornerRadius || 0
+          }).profile,
+          tolerance: o.restTolerance > 0 ? o.restTolerance : 0.05
+        }
+        : null;
+
       const res = FPL.generate({
-        space, profile, cutR, policy,
+        space, profile, cutR, policy, restFrom,
         lattice: o.compLattice | 0,
         simplifyTolerance: simplifyTol,
         minSegmentLength: o.minSegmentLength ?? 0.2,

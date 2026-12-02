@@ -93,6 +93,8 @@
         roughStock: p.reliefRoughStock ?? 0.3,
         finishStepover: toolDiameter * ((p.reliefFinishStepoverPct ?? 10) / 100),
         crossFinish: p.reliefCrossFinish === true,
+        restFromDiameter: p.reliefRestFromDiameter || 0,
+        restTolerance: p.reliefRestTolerance ?? 0.05,
         rasterAxis: p.reliefRasterAxis,
         simplifyTolerance: p.reliefSimplifyTolerance ?? 0.01,
         minSegmentLength: p.reliefMinSegmentLength ?? 0.2,
