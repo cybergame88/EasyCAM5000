@@ -288,7 +288,32 @@
       "panelize": {
         "title": "Panelization (Board Array)",
         "apply": "Apply Panel",
-        "reset": "Reset 1x1"
+        "reset": "Reset 1x1",
+        "separation": "Board Separation",
+        "sepGap": "Routed gap (each board cut out)",
+        "sepMouseBites": "Mouse bites (breakaway tabs)",
+        "sepVScore": "V-score lines",
+        "tabWidth": "Tab width in mm",
+        "tabsPerEdge": "Tabs per edge",
+        "holeDia": "Perforation hole diameter in mm",
+        "holePitch": "Perforation hole pitch in mm",
+        "holeOffset": "Hole row offset into the board edge in mm",
+        "bitesHint": "Gaps are routed by the cutout except at the tabs; the perforation holes go to a \"Mouse Bites\" drill operation. Set the gap to at least the cutout tool diameter.",
+        "vScoreDepth": "V-score depth in mm",
+        "vScoreHint": "Score lines run edge to edge between rows and columns as a \"V-Score\" engraving operation (pick a V-bit); only the panel's outer edge is cut out. Use a gap of 0. Blank depth = one third of the stock thickness."
+      },
+      "fiducial": {
+        "title": "Fiducial Correction (Side 2)",
+        "hint": "After flipping, find 2-3 drill holes with the machine and enter where they really are. Side 2 output is rotated and shifted to match.",
+        "feature": "Reference feature",
+        "pick": "Pick",
+        "apply": "Compute & Apply",
+        "clear": "Clear",
+        "none": "- feature -",
+        "nominal": "Expected X {x} Y {y}",
+        "inactive": "No correction applied.",
+        "summary": "Rotation {angle}°, offset ({dx}, {dy}) mm, RMS {rms} mm",
+        "residual": "Point {n}: residual {d} mm"
       }
     },
     "stock": {
@@ -1523,6 +1548,15 @@
       "depthFlattened": "{percent:%} of the grid is deeper than the {depth:mm} depth window and was flattened to a plane at {z:mm}. Raise the depth or set it to 0 (auto).",
       "noCoverage": "No model coverage on the sliced grid - nothing to machine. Check the rotation axis, the model orientation, and that the mesh is closed.",
       "noLength": "The chuck/tail end offsets leave no machinable length (window [{from}..{to}] of {total} stations). A negative offset trims inward from that end - reduce it, or set it to 0. Nothing was generated."
+    },
+    "fiducial": {
+      "pickHint": "Click near a drill hole on the canvas for point {n}…",
+      "noFeatures": "No drill holes to align on. Load a drill file or create alignment pins.",
+      "picked": "Point {n} set to ({x}, {y}).",
+      "needDoubleSided": "Enable Double-Sided PCB first.",
+      "needPoints": "Pick at least two distinct features and enter their measured machine X/Y.",
+      "applied": "Side 2 correction applied: rotation {angle}°, offset ({dx}, {dy}) mm, RMS {rms} mm.",
+      "cleared": "Side 2 fiducial correction cleared."
     },
     "simulation": {
       "title": "Stock simulation",

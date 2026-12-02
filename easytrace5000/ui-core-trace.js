@@ -339,11 +339,29 @@
         const rows = parseInt(document.getElementById('panel-rows')?.value, 10) || 1;
         const gapX = parseFloat(document.getElementById('panel-gap-x')?.value) || 0;
         const gapY = parseFloat(document.getElementById('panel-gap-y')?.value) || 0;
-        await EasyTraceFeatures?.panelizeBoard(this.ctrl, { cols, rows, gapX, gapY });
+        const num = (id) => parseFloat(document.getElementById(id)?.value);
+        await EasyTraceFeatures?.panelizeBoard(this.ctrl, {
+          cols, rows, gapX, gapY,
+          separation: document.getElementById('panel-separation')?.value || 'gap',
+          tabWidth: num('panel-tab-width'),
+          tabsPerEdge: num('panel-tabs-per-edge'),
+          holeDia: num('panel-hole-dia'),
+          holePitch: num('panel-hole-pitch'),
+          holeOffset: num('panel-hole-offset'),
+          vScoreDepth: num('panel-vscore-depth') || null
+        });
       });
       document.getElementById('reset-panelize-btn')?.addEventListener('click', async () => {
         await EasyTraceFeatures?.unpanelizeBoard(this.ctrl);
       });
+      const sepSelect = document.getElementById('panel-separation');
+      const syncSeparation = () => {
+        document.getElementById('panel-bites-fields')?.classList.toggle('hidden', sepSelect?.value !== 'mouseBites');
+        document.getElementById('panel-vscore-fields')?.classList.toggle('hidden', sepSelect?.value !== 'vScore');
+      };
+      sepSelect?.addEventListener('change', syncSeparation);
+      syncSeparation();
+      window.FiducialUI?.install(this.ctrl);
     }
 
     setupSimulatorControls() {

@@ -34,6 +34,8 @@
     calculateTabPositions(geometrySource, context) {
       const tabWidth = context.strategy.cutout.tabWidth;
       const tabCount = context.strategy.cutout.tabs;
+      const anchors = context.strategy.cutout.tabAnchors;
+      if (anchors?.length) return this.calculateAnchoredTabs(geometrySource, context, anchors);
       if (tabCount <= 0 || !geometrySource.points) return [];
       const toolDiameter = context.tool.diameter;
       // Add the tool diameter to the requested width to create the physical gap
@@ -259,6 +261,44 @@
         newTabs.push(tab);
       }
       return newTabs.filter(t => (t.end - t.start) > PRECISION);
+    }
+
+    /**
+     * Tabs at explicit file-space anchors (panel mouse bites). An anchor
+     * counts for this contour when its nearest point on the path lies
+     * within the anchor's gap plus the tool diameter - both neighbouring
+     * boards' routes pass that close, nothing else does. A contour no
+     * anchor reaches returns [] and is cut through.
+     */
+    calculateAnchoredTabs(geometrySource, context, anchors) {
+      const points = geometrySource.points;
+      if (!points || points.length < 2) return [];
+      const toolDiameter = context.tool.diameter || 0;
+      const segments = this.mapSegmentsToDistance(geometrySource);
+      const totalLength = segments.length === 0 ? 0 : segments[segments.length - 1].endDistance;
+      if (totalLength <= PRECISION) return [];
+      const ranges = [];
+      for (const anchor of anchors) {
+        const reach = (anchor.gap || 0) / 2 + toolDiameter + 0.5;
+        let best = null;
+        for (const seg of segments) {
+          // Chord projection: exact on the straight board edges tabs sit on.
+          const a = points[seg.index];
+          const b = points[(seg.index + 1) % points.length];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const len2 = dx * dx + dy * dy;
+          let f = len2 > 0 ? ((anchor.x - a.x) * dx + (anchor.y - a.y) * dy) / len2 : 0;
+          f = f < 0 ? 0 : f > 1 ? 1 : f;
+          const d = Math.hypot(a.x + dx * f - anchor.x, a.y + dy * f - anchor.y);
+          if (!best || d < best.d) best = { d, dist: seg.startDistance + f * seg.length };
+        }
+        if (!best || best.d > reach) continue;
+        const half = (anchor.width + toolDiameter) / 2;
+        ranges.push(...this.handleBoundary({ start: best.dist - half, end: best.dist + half }, totalLength));
+      }
+      if (ranges.length === 0) return [];
+      ranges.sort((p, q) => p.start - q.start);
+      return this.splitGeometryByRanges(geometrySource, ranges, context.cutting.feedRate, context.transforms);
     }
 
     mapSegmentsToDistance(geometry) {
