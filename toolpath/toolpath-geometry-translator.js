@@ -88,6 +88,13 @@
           plans.push(...this.t3d.translate(primitive, ctx));
           continue;
         }
+        // Helical bore / thread mill: the handler already holds the
+        // machine-frame helix; emit it as one fixed-direction 3D chain.
+        if (role === 'thread_mill') {
+          const plan = this.translateThreadMill(primitive, ctx);
+          if (plan) plans.push(plan);
+          continue;
+        }
         // Point-based macros (peck marks)
         if (role === 'peck_mark') {
           plans.push(this.translatePeckMark(primitive, ctx));
@@ -534,6 +541,7 @@
         // is fully engaged whichever way it runs, so forcing CW only
         // scrambles the source artwork's own ordering.
         if (isClosed && !primitive.properties?.preserveDirection)this.enforceClimbMilling(plan, isHole);
+        if (isClosed) this.stampLead(plan, ctx, isHole);
         return [plan];
       }
       return [];
@@ -551,6 +559,7 @@
         plan.metadata.pass = parentPass ?? plan.metadata.pass;
         plan.computeBounds();
         if (isClosed && !primitive.properties?.preserveDirection) this.enforceClimbMilling(plan, isHole);
+        if (isClosed) this.stampLead(plan, ctx, isHole);
         return [plan];
       }
       return [];
@@ -587,7 +596,85 @@
       plan.metadata.depthLevels = ctx.computed.depthLevels;
       plan.computeBounds();
       this.enforceClimbMilling(plan, isHole);
+      this.stampLead(plan, ctx, isHole);
       return [plan];
+    }
+
+    /**
+     * Lead-in / lead-out request for a closed profile contour. The free
+     * side is the one away from the kept part: outside the loop for an
+     * outside cut, inside it for an inside cut, and the reverse on a hole
+     * contour. A mirrored workspace keeps it - the side is decided from
+     * the loop's own orientation at machining time.
+     */
+    stampLead(plan, ctx, isHole) {
+      const lead = ctx.strategy?.lead;
+      if (!lead || ctx.operationType !== 'profile') return;
+      const cutSide = ctx.strategy?.cutout?.cutSide || 'outside';
+      if (cutSide === 'on') return;
+      plan.metadata.lead = { ...lead, freeExterior: (cutSide === 'outside') !== !!isHole };
+    }
+
+    /**
+     * One thread-mill / helical-bore chain. The primitive carries the hole
+     * center in workspace coordinates and the parameters; the helix is
+     * built here, in the machine frame, so a mirrored workspace cannot
+     * flip the thread's hand.
+     */
+    translateThreadMill(primitive, ctx) {
+      const props = primitive.properties || {};
+      const spec = props.thread;
+      if (!spec || !ROOT.ThreadMillPath) return null;
+      const center = this.applyTransforms(primitive.center, ctx.transforms);
+      const surfaceZ = ctx.machine?.surfaceZ || 0;
+      const finalDepth = ctx.computed.depthLevels[ctx.computed.depthLevels.length - 1];
+      const built = ROOT.ThreadMillPath.build({
+        ...spec,
+        center,
+        toolRadius: ctx.tool.diameter / 2,
+        topZ: surfaceZ,
+        bottomZ: finalDepth,
+        feed: ctx.cutting.feedRate,
+        plungeFeed: ctx.cutting.plungeRate
+      });
+      if (built.error) {
+        this.warnOperation(ctx, { key: 'messages.operations.threadMillSkipped', values: { reason: built.error } });
+        return null;
+      }
+      const plan = new ToolpathPlan(ctx.operationId);
+      const md = plan.metadata;
+      md.transforms = ctx.transforms;
+      md.operationId = ctx.operationId;
+      md.operationType = ctx.operationType;
+      md.is3DContour = true;
+      // Climb/hand decide the direction; the optimizer must not reverse it.
+      md.fixedDirection = true;
+      md.isClosed = false;
+      md.isClosedLoop = false;
+      md.primitiveType = 'helix';
+      md.feedRate = ctx.cutting.feedRate;
+      md.plungeRate = ctx.cutting.plungeRate;
+      md.spindleSpeed = ctx.cutting.spindleSpeed;
+      md.spindleDwell = ctx.cutting.spindleDwell;
+      md.toolDiameter = ctx.tool.diameter;
+      md.stepOver = 0;
+      md.entryType = 'plunge';
+      md.pass = 1;
+      md.toolpathPolicy = ctx.computed?.toolpathPolicy ?? null;
+      md.groupKey = this.stampToolMetadata(plan, ctx) + `_T:${ctx.tool.diameter.toFixed(3)}_OP:${ctx.operationId}_TYPE:${ctx.operationType}`;
+      md.entryPoint = { ...built.entry };
+      for (const c of built.commands) {
+        if (c.type === 'LINEAR') plan.addLinear(c.x, c.y, c.z, c.f);
+        else plan.addArc(c.x, c.y, c.z, c.i, c.j, c.type === 'ARC_CW', c.f);
+      }
+      md.exitPoint = { ...built.exit };
+      md.cutDepth = 0;
+      md.finalDepth = finalDepth;
+      md.minZ = finalDepth;
+      md.hasArcs = true;
+      md.optimization = { linkType: 'rapid', optimizedEntryPoint: { ...md.entryPoint }, entryCommandIndex: 0 };
+      plan.computeBounds();
+      return plan;
     }
 
     /**

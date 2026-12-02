@@ -351,6 +351,16 @@
           passes = 1;
           cutSide = 'on';
           break;
+        case 'chamfer':
+          // One pass; the handler offsets by the V-bit's tip radius.
+          passes = 1;
+          cutSide = params.chamferSide === 'center' ? 'on' : (params.chamferSide || 'outside');
+          break;
+        case 'threadmill':
+          // Helices are built from the circles at generation, no offsets.
+          passes = 1;
+          cutSide = 'on';
+          break;
         case 'vcarve':
         case 'relief':
         case 'rotary':
@@ -493,7 +503,12 @@
       if (!operation) throw new Error(`Operation ${operationId} not found.`);
 
       // Get all parameters from manager
-      const params = parameterStore.getAllParameters(operationId);
+      let params = parameterStore.getAllParameters(operationId);
+      // A handler may derive pipeline values from its own parameters
+      // (chamfer: depth from width and the V-bit's angle).
+      const ownHandler = core.handlers.has(operation.type) ? core.getHandler(operation.type) : null;
+      const derived = ownHandler?.deriveToolpathParams?.(operation, params, core);
+      if (derived) params = { ...params, ...derived };
       const resolveDrillAlias = (a, b) => this.resolveDrillAlias(operation, params, a, b);
 
       // Drill milling aliases - JSON can't have duplicate keys with different
@@ -624,7 +639,17 @@
             tabWidth: params.tabWidth,
             tabHeight: params.tabHeight,
             cutSide: params.cutSide
-          }
+          },
+          // Profile lead-in / lead-out. MachineProcessor applies it per
+          // contour; 'none' or a non-profile type leaves it null.
+          lead: (operation.type === 'profile' && (params.leadType === 'arc' || params.leadType === 'line') && params.cutSide !== 'on')
+            ? {
+              type: params.leadType,
+              radius: params.leadRadius > 0 ? params.leadRadius : (params.toolDiameter || 0) / 2,
+              angle: params.leadAngle ?? 90,
+              overcut: params.leadOvercut || 0
+            }
+            : null
         },
 
         // Computed Values
