@@ -8,8 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 - **Time Estimate with Acceleration:** Export Manager times are planned like a Grbl-class controller does it: trapezoidal velocity profile per move, junction-deviation corner speeds, true arc length with a centripetal limit, expanded canned drilling cycles, dwell, and a per-tool-change allowance. New machine settings *Acceleration* (mm/s², 0 = constant speed) and *Tool Change Time* (s). The preview shows h:mm:ss, the time per operation in cut order, the tool-change share and the whole job's total when more than one program is written.
+- **V-Carve Inlays:** The V-Carve operation gets an *Inlay* mode. Female carves the pocket with a flat floor at the pocket depth; Male carves the matching plug (mirrored in X, background cut to the plug depth) so the two meet wall to wall with the chosen glue gap under the plug face. Flat floors are raster-cleared with the same V-bit at a chosen cusp height, so no second tool is needed.
+- **Waterline Finishing:** 3D Relief can finish with constant-Z waterline passes, or with waterline on steep walls and raster on the shallow rest.
 
 ### Fixed
+- **Mold Mode:** Relief inversion now cuts a usable cavity: depth is measured from the model's real base (flat reliefs keep their plate walls), the area outside the model stays at the surface as a flange, the grid is padded so the tool cannot gouge the cavity edge, and the cavity is mirrored in X by default so a cast reads the right way round.
 - **Reordering CNC Jobs:** The drag order in the Export Manager is kept for the session instead of resetting to the default order on every open, and the drag now starts in Firefox (it ignored rows whose drag carried no data).
 
 ## [1.7.0] - 2026-11-10
@@ -34,7 +37,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Known Problems
 - **2D Previews on Edge:** Some 2D preview geometry may render with artifacts in Edge. 3D and Chrome don't seem to be affected. (Firefox remains my recommendation.)
-- **Mold Mode:** The inversion on 3D flat reliefs is sort of working but not in a usable way yet.
 
 
 ## [1.6.2] - 2026-10-10

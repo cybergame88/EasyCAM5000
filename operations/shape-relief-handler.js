@@ -67,10 +67,14 @@
      */
     buildSliceOptions(p) {
       const boundaryMode = p.reliefBoundaryMode || 'stop';
+      // A mold needs a flange around the cavity: without one, the tool
+      // centred on the cavity's edge has no surface cell outside the grid
+      // to hold it up, and its body gouges the border.
+      const moldPad = p.reliefInvert === true ? p.toolDiameter / 2 + Math.max(0.5, p.toolDiameter * 0.25) : 0;
       return {
         cellSize: p.reliefCellSize > 0 ? p.reliefCellSize : null,
         gridMaxDim: p.reliefGridMaxDim,
-        padding: boundaryMode === 'stop' ? 0 : (p.toolDiameter) / 2 + Math.max(0, p.reliefBoundaryMm || 0)
+        padding: Math.max(moldPad, boundaryMode === 'stop' ? 0 : (p.toolDiameter) / 2 + Math.max(0, p.reliefBoundaryMm || 0))
       };
     }
 
@@ -85,7 +89,11 @@
         totalDepth: p.reliefDepth > 0 ? p.reliefDepth : 0, // 0 = auto (generator)
         startDepth: p.reliefStartDepth,
         invert: p.reliefInvert === true,
+        moldMirror: p.reliefMoldMirror !== false,
         depthMapping: p.reliefDepthMapping,
+        finishStrategy: p.reliefFinishStrategy || 'raster',
+        waterlineStepdown: p.reliefWaterlineStepdown,
+        steepAngle: p.reliefSteepAngle ?? 45,
         roughing: mode !== 'finishing',
         finishing: mode !== 'roughing',
         roughStepdown: p.reliefRoughStepdown ?? 1.5,

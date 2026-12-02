@@ -315,6 +315,13 @@
       }
 
       hm.meta.uncovered = uncovered;
+      // The mesh's true bottom (sliced frame, absolute). The top-surface
+      // grid cannot see it; mold mode measures the cavity from it.
+      let meshMinZ = Infinity;
+      for (let i = 2; i < triangles.length; i += 3) {
+        if (triangles[i] < meshMinZ) meshMinZ = triangles[i];
+      }
+      if (Number.isFinite(meshMinZ)) hm.meta.meshMinZ = meshMinZ;
       hm.normalize();
 
       // Validate raster against analytic section envelope under debug

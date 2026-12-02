@@ -1406,6 +1406,9 @@
       }
     },
     "vcarve": {
+      "inlayPlugShallow": "Inlay: the plug cut depth should be at least {need} mm (pocket depth − glue gap + cusps + 0.1 mm), or the boards touch before the walls do.",
+      "inlayTooThin": "Inlay: the design is too thin to inset by {inset} mm for the plug walls. Use a wider design, a shallower pocket or a wider V-bit angle.",
+      "inlayBitReach": "Inlay: this bit only reaches {reach} mm, not the {depth} mm floor - the parts would not fit. Pick a bit with a longer flute or lower the depth.",
       "openPaths": {
         "one": "V-Carve requires closed paths - {count} open path in selection",
         "other": "V-Carve requires closed paths - {count} open paths in selection"
@@ -2232,6 +2235,23 @@
       "label": "Cross Finishing Pass",
       "help": "Adds a second finishing pass at 90 degrees to the first. Roughly doubles finishing time and noticeably improves curved surfaces."
     },
+    "reliefFinishStrategy": {
+      "label": "Finishing Strategy",
+      "help": "Raster sweeps parallel lines. Waterline follows the surface at constant Z levels, which finishes steep walls far better. Both runs waterline on the steep parts and raster on the shallow rest.",
+      "options": {
+        "raster": "Raster",
+        "waterline": "Waterline (Z-level)",
+        "both": "Waterline + Raster"
+      }
+    },
+    "reliefWaterlineStepdown": {
+      "label": "Waterline Stepdown",
+      "help": "Height between waterline levels. Smaller leaves finer steps on shallow slopes and takes longer."
+    },
+    "reliefSteepAngle": {
+      "label": "Steep Wall Angle",
+      "help": "Slopes steeper than this get waterline passes; shallower ones get raster."
+    },
     "reliefDepth": {
       "label": "Carve Depth",
       "help": "Total carve depth below the surface. Leave empty to use the model's own height.",
@@ -2255,7 +2275,11 @@
     },
     "reliefInvert": {
       "label": "Invert (Mold Mode)",
-      "help": "Cuts the negative of the model, so the result is a mold of it."
+      "help": "Cuts the negative of the model as a cavity, measured from the model's base. Everything outside the model stays at the surface as a flange."
+    },
+    "reliefMoldMirror": {
+      "label": "Mirror Mold",
+      "help": "Mirrors the cavity in X so a part cast in it reads the right way round. Turn off for symmetric models or when the mold is used face to face."
     },
     "reliefMaskUncovered": {
       "label": "Limit to Model Footprint",
@@ -2651,6 +2675,35 @@
     "vcarveMaxDepth": {
       "help": "Maximum depth for V-carve cuts. Set to 0 for unconstrained natural depth (no flat floor). Set > 0 to clamp depth and generate flat floor loops for wide areas.",
       "label": "Max Carve Depth"
+    },
+    "vcarveInlayMode": {
+      "label": "Inlay",
+      "help": "Female carves the pocket with a flat floor at the pocket depth. Male carves the plug: the design mirrored in X, cut around so it drops into the female upside down. Start and max depth are replaced by the inlay depths.",
+      "options": {
+        "none": "Off",
+        "female": "Female (pocket)",
+        "male": "Male (plug)"
+      }
+    },
+    "vcarveInlayPocketDepth": {
+      "label": "Pocket Depth",
+      "help": "Flat floor depth of the female pocket. Use the same value for both halves."
+    },
+    "vcarveInlayGlueGap": {
+      "label": "Glue Gap",
+      "help": "Space left between the plug's face and the pocket floor when the walls meet. Use the same value for both halves."
+    },
+    "vcarveInlayPlugDepth": {
+      "label": "Plug Cut Depth",
+      "help": "How deep the background around the plug is cut. Must exceed pocket depth minus glue gap; the extra is the gap between the boards before glue-up. The male board must be cut to the cleared area, or the uncut rim stops it seating."
+    },
+    "vcarveInlayClearFloors": {
+      "label": "Clear Flat Floors",
+      "help": "Raster-clears the flat floors with the same V-bit, so no second tool is needed."
+    },
+    "vcarveInlayScallop": {
+      "label": "Floor Cusp Height",
+      "help": "Height of the V-shaped cusps the floor clearing leaves. Keep it under the glue gap; smaller means a tighter stepover and a longer job."
     },
     "vcarveMinChainLength": {
       "label": "Min Path Length",
