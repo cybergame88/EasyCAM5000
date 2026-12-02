@@ -87,6 +87,8 @@
 
     tokenize(content) {
       const commands = [];
+      // X2 aperture attribute in force when an aperture is defined.
+      let aperFunction = null;
       let currentBlock = '';
       let inExtended = false;
       let lineNumber = 1;
@@ -98,7 +100,16 @@
         }
         if (char === '%') {
           if (inExtended && currentBlock.trim()) {
-            commands.push(this.parseExtendedCommand(currentBlock.trim(), lineNumber));
+            const block = currentBlock.trim();
+            const command = this.parseExtendedCommand(block, lineNumber);
+            if (block.startsWith('TA.AperFunction,')) {
+              aperFunction = block.slice('TA.AperFunction,'.length).replace(/\*$/, '') || null;
+            } else if (block === 'TD' || block === 'TD*' || block.startsWith('TD.AperFunction')) {
+              aperFunction = null;
+            } else if (command?.type === 'DEFINE_APERTURE' && aperFunction) {
+              command.params.aperFunction = aperFunction;
+            }
+            commands.push(command);
             currentBlock = '';
           }
           inExtended = !inExtended;
@@ -1245,6 +1256,7 @@
         aperture: this.state.aperture,
         polarity: this.state.polarity,
         netName: this.state.currentNetName || null,
+        aperFunction: aperture.aperFunction || null,
         shape: aperture.shape
       };
 
