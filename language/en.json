@@ -1106,7 +1106,9 @@
         "one": "Zip: left out {count} file that is not milled: {files}",
         "other": "Zip: left out {count} files that are not milled: {files}"
       },
-      "archiveFailed": "Could not open zip archive - {errors}",
+      "archiveFailed": "Could not open zip archive or board file - {errors}",
+      "boardConverted": "Board {files} converted into {count} layer file(s).",
+      "boardConvertedNotes": "Board {files} converted into {count} layer file(s). Not converted: {notes}",
       "dropNothing": "No loadable files.",
       "dropFailed": {
         "one": "Loaded {count} file - {failed} could not be loaded, see the log.",
