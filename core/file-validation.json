@@ -117,6 +117,13 @@
       "required": ["meta", "tools"],
       "additionalProperties": true,
       "properties": { "meta": { "$ref": "#/definitions/meta" }, "tools": { "type": "array", "minItems": 1 } }
+    },
+    "materialLibrary": {
+      "_doc": "A material library shaped like tools/materials.json. It replaces the built-in library, and its ids become the Material picker under Machine Settings > Stock. Each material follows the materials.json _schema rules, checked by MaterialLibrary: a material that breaks them is left out and reported, and fields the schema does not name are kept and ignored.",
+      "type": "object",
+      "required": ["meta", "materials"],
+      "additionalProperties": true,
+      "properties": { "meta": { "$ref": "#/definitions/meta" }, "materials": { "type": "array", "minItems": 1 } }
     }
   },
   "definitions": {

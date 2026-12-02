@@ -374,6 +374,22 @@
         "none": "No toolpaths calculated.",
         "note": "Files, ordering and tool changes are set in the Export Manager."
       },
+      "feedCalc": {
+        "title": "Feed & Speed Calculator",
+        "basis": "{material} · tool Ø {diameter} mm, {flutes} flutes",
+        "calculate": "Calculate feeds & speeds",
+        "tip": "Fills feed rate, plunge rate and spindle speed from the stock material's chip load (chip load x flutes x RPM), inside the machine's spindle range and maximum feed.",
+        "noMaterial": "The stock material has no feed data. Pick a material under Machine Settings > Stock.",
+        "noTool": "Pick a tool with a diameter first.",
+        "result": "Chip load {chipLoad} mm/tooth · {rpm} RPM · feed {feed} mm/min · plunge {plunge} mm/min. Suggested: depth per pass {depth} mm, stepover {stepOver}%.",
+        "limited": "Limited by {limits}.",
+        "limits": {
+          "spindleMax": "the maximum spindle speed",
+          "spindleMin": "the minimum spindle speed",
+          "maxFeed": "the machine's maximum feed"
+        },
+        "applied": "Feeds and speeds calculated for the stock material."
+      },
       "drillCard": {
         "peck": "{count} pecked",
         "mill": "{count} milled",
@@ -2017,15 +2033,17 @@
     },
     "material": {
       "label": "Material",
-      "help": "Stock material. Used for feed and speed suggestions; it does not change any generated coordinate.",
+      "help": "Stock material. The feed calculator in each operation's Feeds & Speeds stage reads its chip load; it does not change any generated coordinate. A custom material library (meta.kind materialLibrary) replaces the list.",
       "options": {
-        "fr": "FR",
+        "fr": "FR4 / PCB",
         "plywood": "Plywood",
         "mdf": "MDF",
         "hardwood": "Hardwood",
         "softwood": "Softwood",
         "acrylic": "Acrylic",
-        "aluminum": "Aluminum (soft)",
+        "aluminum": "Aluminum (6061)",
+        "brass": "Brass",
+        "hdpe": "HDPE",
         "foam": "Foam / Modeling Board",
         "custom": "Custom"
       }
@@ -2078,6 +2096,18 @@
     "previews": {
       "label": "Previews",
       "help": "Show/hide the toolpath previews, which represent the actual path of the tool."
+    },
+    "maxFeed": {
+      "label": "Max Feed Rate",
+      "help": "The fastest cutting feed (mm/min) your machine handles. Export warns about feeds above it, and the feed calculator never suggests more."
+    },
+    "spindleMin": {
+      "label": "Spindle Min Speed",
+      "help": "The slowest spindle speed (RPM) your spindle runs reliably. The feed calculator never suggests less."
+    },
+    "spindleMax": {
+      "label": "Spindle Max Speed",
+      "help": "The fastest spindle speed (RPM). The feed calculator never suggests more; a post-processor with a lower ceiling caps it further."
     },
     "rapidFeed": {
       "label": "Rapid Feed",
@@ -2685,6 +2715,19 @@
     "escape": "Esc",
     "home": "Home"
   },
+  "materials": {
+    "validation": {
+      "notLibrary": "Not a material library: there is no \"materials\" list",
+      "notObject": "a material must be an object",
+      "id": "id must be 2 to 32 lowercase letters, digits or dashes, starting with a letter",
+      "label": "label must be a non-empty string of at most 60 characters when present",
+      "chipLoadShape": "chipLoad needs diameters and values lists of the same length, at least two points",
+      "chipLoadValues": "chipLoad diameters and values must be positive numbers",
+      "chipLoadOrder": "chipLoad diameters must be in ascending order",
+      "range": "{field} is missing or out of range (see the _schema notes in tools/materials.json)",
+      "duplicateId": "id is already used by another material"
+    }
+  },
   "tools": {
     "names": {
       "flat": "{diameter:mm} Flat End Mill",
@@ -2843,7 +2886,8 @@
       "language": "Language",
       "setup": "Post-processor setup",
       "laserProfile": "Laser profile",
-      "toolLibrary": "Tool library"
+      "toolLibrary": "Tool library",
+      "materialLibrary": "Material library"
     },
     "types": {
       "string": "text",
@@ -2867,7 +2911,8 @@
         "language": "In use now, and listed in the language picker on the welcome screen. It is kept while chosen: once another language is chosen, it is removed the next time the page loads.",
         "setup": "Listed under Machine Settings > Post-Processor.",
         "laserProfile": "Listed under Machine Settings > Laser Software.",
-        "toolLibrary": "In use now, in place of the built-in tools. Named under Machine Settings > Post-Processor."
+        "toolLibrary": "In use now, in place of the built-in tools. Named under Machine Settings > Post-Processor.",
+        "materialLibrary": "In use now, in place of the built-in materials. Its materials are listed under Machine Settings > Stock > Material."
       }
     },
     "remove": {
@@ -2899,6 +2944,8 @@
       "checkFailed": "The file could not be checked: {error}",
       "noTools": "No tool in the library passed the checks.",
       "tools": "Not a tool library this app reads: {reason}",
+      "noMaterials": "No material in the library passed the checks.",
+      "materials": "Not a material library this app reads: {reason}",
       "const": "{path} must be {expected}.",
       "enum": "{path} must be one of {expected}.",
       "type": "{path} must be {expected}.",
@@ -2960,6 +3007,7 @@
     },
     "notes": {
       "toolLeftOut": "Tool {id} left out: {reason}",
+      "materialLeftOut": "Material {id} left out: {reason}",
       "notStored": "The browser would not store the file ({error}): it is in use until this page closes.",
       "missingKeys": {
         "one": "{count} key of en.json is missing and shows in English: {keys}",

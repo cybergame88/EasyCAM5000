@@ -103,6 +103,10 @@
         toolLibrary.registry = this.registry;
         await toolLibrary.init();
         this.core.toolLibrary = toolLibrary;
+        // Feed and speed data per stock material; Machine Settings > Material picks one.
+        const materialLibrary = new MaterialLibrary();
+        await materialLibrary.init();
+        this.core.materialLibrary = materialLibrary;
         // Pipeline & Storage
         await this.initPostProcessors();
         await this.initGraphicsExporter();
