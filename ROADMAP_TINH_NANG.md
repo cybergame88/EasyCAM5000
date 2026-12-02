@@ -30,31 +30,31 @@
 ## 🟩 C. EasyTrace5000 (PCB)
 
 - [x] ⭐⭐⭐ **V-bit tự tính độ rộng cắt** theo góc và độ sâu thực tế, cảnh báo khi trace bị ăn mòn
-- [ ] ⭐⭐⭐ **Rest machining cho copper clearing**: dao lớn phá thô, dao nhỏ dọn các khe hẹp
+- [x] ⭐⭐⭐ **Rest machining cho copper clearing**: dao lớn phá thô, dao nhỏ dọn các khe hẹp
 - [x] ⭐⭐⭐ **Import gói Gerber `.zip`** và tự nhận layer theo tên KiCad/EasyEDA/Altium
-- [ ] ⭐⭐ **Isolation chỉ cho net được chọn** hoặc pad-only, bỏ qua vùng đã có copper pour
-- [ ] ⭐⭐ **Via/rivet**: xuất danh sách lỗ via riêng để bấm rivet hoặc mạ xuyên lỗ thủ công
-- [ ] ⭐⭐ **Mở rộng DRC**: kiểm tra annular ring sau khi khoan, trace bị cắt đứt sau isolation, lỗ nhỏ hơn mũi khoan nhỏ nhất
-- [ ] ⭐⭐ **Fiducial / camera alignment**: chọn 2–3 điểm chuẩn để bù xoay/lệch khi lật mặt
-- [ ] ⭐⭐ **Mouse bites / V-score** cho panelization
-- [ ] ⭐ **Import IPC-2581 / ODB++** hoặc file `.kicad_pcb` trực tiếp
+- [x] ⭐⭐ **Isolation chỉ cho net được chọn** hoặc pad-only, bỏ qua vùng đã có copper pour
+- [x] ⭐⭐ **Via/rivet**: xuất danh sách lỗ via riêng để bấm rivet hoặc mạ xuyên lỗ thủ công
+- [x] ⭐⭐ **Mở rộng DRC**: kiểm tra annular ring sau khi khoan, trace bị cắt đứt sau isolation, lỗ nhỏ hơn mũi khoan nhỏ nhất
+- [x] ⭐⭐ **Fiducial / camera alignment**: chọn 2–3 điểm chuẩn để bù xoay/lệch khi lật mặt
+- [x] ⭐⭐ **Mouse bites / V-score** cho panelization
+- [x] ⭐ **Import IPC-2581 / ODB++** hoặc file `.kicad_pcb` trực tiếp — *đã có .kicad_pcb + IPC-2581; ODB++ chưa làm*
 
 ---
 
 ## 🟦 D. EasyShape5000 (CNC router)
 
 - [x] ⭐⭐⭐ **Lưu/mở project** (`.easyshape.json`): scene graph, bucket, tham số
-- [ ] ⭐⭐⭐ **Import DXF** (và PDF/EPS dạng vector)
-- [ ] ⭐⭐⭐ **Công cụ Text** với font TTF/OTF (opentype.js), single-line font cho engrave
-- [ ] ⭐⭐⭐ **Adaptive / trochoidal clearing** (tải dao không đổi)
+- [x] ⭐⭐⭐ **Import DXF** (và PDF/EPS dạng vector) — *đã có DXF; PDF/EPS chưa làm*
+- [x] ⭐⭐⭐ **Công cụ Text** với font TTF/OTF (opentype.js), single-line font cho engrave
+- [x] ⭐⭐⭐ **Adaptive / trochoidal clearing** (tải dao không đổi)
 - [x] ⭐⭐⭐ **Dogbone / T-bone fillet** tự động cho góc trong (đồ gỗ lắp ghép)
-- [ ] ⭐⭐ **Rest machining** cho pocket và 3D relief
-- [ ] ⭐⭐ **Lead-in/lead-out** dạng cung cho profile, cùng tùy chọn overcut
-- [ ] ⭐⭐ **Chamfer/vát mép** bằng V-bit dọc theo profile
-- [ ] ⭐⭐ **Nesting tự động** (xếp nhiều chi tiết lên tấm để tiết kiệm phôi)
-- [ ] ⭐⭐ **Inlay V-carve** (male/female, tính bù chiều sâu)
-- [ ] ⭐⭐ **Sửa Mold Mode** (đảo relief), đang ghi ở "Known Problems"
-- [ ] ⭐⭐ **Snap, căn chỉnh, phân bố và array** (lưới, tròn) trong scene
-- [ ] ⭐ **Thread milling và helical bore** (đã có helix, chỉ cần thêm operation)
-- [ ] ⭐ **Waterline / Z-level finishing** cho 3D relief
-- [ ] ⭐ **Rotary 2.5D**: profile, pocket, engrave quấn quanh trục A (`TODO(rotary-2.5d)`)
+- [x] ⭐⭐ **Rest machining** cho pocket và 3D relief
+- [x] ⭐⭐ **Lead-in/lead-out** dạng cung cho profile, cùng tùy chọn overcut
+- [x] ⭐⭐ **Chamfer/vát mép** bằng V-bit dọc theo profile
+- [x] ⭐⭐ **Nesting tự động** (xếp nhiều chi tiết lên tấm để tiết kiệm phôi)
+- [x] ⭐⭐ **Inlay V-carve** (male/female, tính bù chiều sâu)
+- [x] ⭐⭐ **Sửa Mold Mode** (đảo relief), đang ghi ở "Known Problems"
+- [x] ⭐⭐ **Snap, căn chỉnh, phân bố và array** (lưới, tròn) trong scene
+- [x] ⭐ **Thread milling và helical bore** (đã có helix, chỉ cần thêm operation)
+- [x] ⭐ **Waterline / Z-level finishing** cho 3D relief
+- [x] ⭐ **Rotary 2.5D**: profile, pocket, engrave quấn quanh trục A (`TODO(rotary-2.5d)`)
