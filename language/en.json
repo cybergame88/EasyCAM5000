@@ -72,6 +72,7 @@
       "actions": "Actions",
       "openFiles": "Import Files…",
       "saveProject": "Save Project (.easytrace.json)",
+      "saveShapeProject": "Save Project (.easyshape.json)",
       "loadProject": "Open Project…",
       "clearUnusedCopper": "Clear Unused Copper",
       "runDrc": "Run CAM DRC Check",
@@ -1102,6 +1103,18 @@
       "placed": "Item placed",
       "grabbed": "Item grabbed. Use Up/Down to move, Space to place.",
       "cancelled": "Reorder canceled"
+    },
+    "project": {
+      "invalid": "Not an EasyShape5000 project file.",
+      "newerVersion": "This project was saved by a newer version (format {version}). Update the app to open it.",
+      "nothingToSave": "Nothing to save - import a file first.",
+      "saved": "Saved project to {file}",
+      "saveCancelled": "Project save cancelled.",
+      "saveFailed": "Project save failed: {error}",
+      "opened": "Opened {file}: {shapes} items, {operations} operations. Generate each operation again to rebuild its toolpaths.",
+      "openedWithWarnings": "Opened {file} with problems - could not rebuild: {files}",
+      "openFailed": "Could not open project: {error}",
+      "onlyOne": "Only one project opens at a time; the first one was used."
     },
     "history": {
       "undone": "Undo: {action}",

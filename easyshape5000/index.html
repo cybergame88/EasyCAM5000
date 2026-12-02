@@ -220,6 +220,13 @@
             <span><svg class="cam-icon" width="16" height="16"><use href="#icon-folder-open"></use></svg></span> <span data-i18n="app.toolbar.openFiles">Import Files</span>
           </button>
           <div class="menu-divider"></div>
+          <button class="menu-item" id="toolbar-save-project">
+            <span><svg class="cam-icon" width="16" height="16"><use href="#icon-file"></use></svg></span> <span data-i18n="app.toolbar.saveShapeProject">Save Project (.easyshape.json)</span>
+          </button>
+          <button class="menu-item" id="toolbar-load-project">
+            <span><svg class="cam-icon" width="16" height="16"><use href="#icon-folder-open"></use></svg></span> <span data-i18n="app.toolbar.loadProject">Open Project…</span>
+          </button>
+          <div class="menu-divider"></div>
           <button class="menu-item" id="toolbar-export-canvas">
             <span><svg class="cam-icon" width="16" height="16"><use href="#icon-image"></use></svg></span> <span data-i18n="app.toolbar.exportCanvas">Export Canvas SVG</span>
           </button>
@@ -1200,6 +1207,7 @@
   <script defer src="ui-shape-buckets-panel.js"></script>
   <script defer src="ui-shape-operation-panel.js"></script>
   <script defer src="ui-core-shape.js"></script>
+  <script defer src="shape-project.js"></script>
   <script defer src="cam-easyshape5000.js"></script>
 
   <!-- Bootstrap -->
