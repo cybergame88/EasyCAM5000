@@ -25,147 +25,147 @@
       "type": "flat",
       "geometry": { "diameter": 0.1, "flutes": 2, "cuttingLength": 2.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 100, "plungeRate": 30, "spindleSpeed": 15000, "maxDepthPerPass": 0.03, "stepOver": 50 },
-      "operations": ["isolation", "clearing", "profile", "pocket", "soldermask", "silkscreen"]
+      "operations": ["isolation", "clearing", "profile", "pocket", "soldermask", "silkscreen", "threadmill"]
     },
     {
       "id": "em_0.15mm_flat",
       "type": "flat",
       "geometry": { "diameter": 0.15, "flutes": 2, "cuttingLength": 2.5, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 120, "plungeRate": 40, "spindleSpeed": 14000, "maxDepthPerPass": 0.04, "stepOver": 50 },
-      "operations": ["isolation", "clearing", "profile", "pocket", "soldermask", "silkscreen"]
+      "operations": ["isolation", "clearing", "profile", "pocket", "soldermask", "silkscreen", "threadmill"]
     },
     {
       "id": "em_0.2mm_flat",
       "type": "flat",
       "geometry": { "diameter": 0.2, "flutes": 2, "cuttingLength": 3.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 150, "plungeRate": 50, "spindleSpeed": 12000, "maxDepthPerPass": 0.05, "stepOver": 50 },
-      "operations": ["isolation", "clearing", "profile", "pocket", "soldermask", "silkscreen"]
+      "operations": ["isolation", "clearing", "profile", "pocket", "soldermask", "silkscreen", "threadmill"]
     },
     {
       "id": "em_0.3mm_flat",
       "type": "flat",
       "geometry": { "diameter": 0.3, "flutes": 2, "cuttingLength": 5.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 200, "plungeRate": 60, "spindleSpeed": 12000, "maxDepthPerPass": 0.08, "stepOver": 50 },
-      "operations": ["isolation", "clearing", "profile", "pocket", "soldermask", "silkscreen"]
+      "operations": ["isolation", "clearing", "profile", "pocket", "soldermask", "silkscreen", "threadmill"]
     },
     {
       "id": "em_0.4mm_flat",
       "type": "flat",
       "geometry": { "diameter": 0.4, "flutes": 2, "cuttingLength": 6.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 220, "plungeRate": 70, "spindleSpeed": 11000, "maxDepthPerPass": 0.1, "stepOver": 50 },
-      "operations": ["isolation", "clearing", "drill", "profile", "pocket", "soldermask", "silkscreen"]
+      "operations": ["isolation", "clearing", "drill", "profile", "pocket", "soldermask", "silkscreen", "threadmill"]
     },
     {
       "id": "em_0.5mm_flat",
       "type": "flat",
       "geometry": { "diameter": 0.5, "flutes": 2, "cuttingLength": 8.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 250, "plungeRate": 80, "spindleSpeed": 10000, "maxDepthPerPass": 0.1, "stepOver": 50 },
-      "operations": ["isolation", "clearing", "cutout", "drill", "stencil", "profile", "pocket", "soldermask", "silkscreen"]
+      "operations": ["isolation", "clearing", "cutout", "drill", "stencil", "profile", "pocket", "soldermask", "silkscreen", "threadmill"]
     },
     {
       "id": "em_0.6mm_flat",
       "type": "flat",
       "geometry": { "diameter": 0.6, "flutes": 2, "cuttingLength": 8.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 280, "plungeRate": 90, "spindleSpeed": 10000, "maxDepthPerPass": 0.12, "stepOver": 55 },
-      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "soldermask"]
+      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "soldermask", "threadmill"]
     },
     {
       "id": "em_0.8mm_flat",
       "type": "flat",
       "geometry": { "diameter": 0.8, "flutes": 2, "cuttingLength": 10.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 300, "plungeRate": 100, "spindleSpeed": 10000, "maxDepthPerPass": 0.15, "stepOver": 60 },
-      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "soldermask"]
+      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "soldermask", "threadmill"]
     },
     {
       "id": "em_1.0mm_flat",
       "type": "flat",
       "geometry": { "diameter": 1.0, "flutes": 2, "cuttingLength": 12.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 350, "plungeRate": 120, "spindleSpeed": 8000, "maxDepthPerPass": 0.2, "stepOver": 60 },
-      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "relief", "rotary", "soldermask"]
+      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "relief", "rotary", "soldermask", "threadmill"]
     },
     {
       "id": "em_1.2mm_flat",
       "type": "flat",
       "geometry": { "diameter": 1.2, "flutes": 2, "cuttingLength": 12.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 380, "plungeRate": 130, "spindleSpeed": 8000, "maxDepthPerPass": 0.25, "stepOver": 60 },
-      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "relief", "rotary", "soldermask"]
+      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "relief", "rotary", "soldermask", "threadmill"]
     },
     {
       "id": "em_1.5mm_flat",
       "type": "flat",
       "geometry": { "diameter": 1.5, "flutes": 2, "cuttingLength": 15.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 400, "plungeRate": 140, "spindleSpeed": 7000, "maxDepthPerPass": 0.3, "stepOver": 60 },
-      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "relief", "rotary", "soldermask"]
+      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "relief", "rotary", "soldermask", "threadmill"]
     },
     {
       "id": "em_2.0mm_flat",
       "type": "flat",
       "geometry": { "diameter": 2.0, "flutes": 2, "cuttingLength": 15.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 450, "plungeRate": 150, "spindleSpeed": 6000, "maxDepthPerPass": 0.4, "stepOver": 60 },
-      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "relief", "rotary", "soldermask"]
+      "operations": ["clearing", "cutout", "drill", "profile", "pocket", "relief", "rotary", "soldermask", "threadmill"]
     },
     {
       "id": "em_2.5mm_flat",
       "type": "flat",
       "geometry": { "diameter": 2.5, "flutes": 2, "cuttingLength": 15.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 480, "plungeRate": 160, "spindleSpeed": 5500, "maxDepthPerPass": 0.5, "stepOver": 60 },
-      "operations": ["clearing", "cutout", "profile", "pocket", "relief", "rotary", "soldermask"]
+      "operations": ["clearing", "cutout", "profile", "pocket", "relief", "rotary", "soldermask", "threadmill"]
     },
     {
       "id": "em_3.0mm_flat",
       "type": "flat",
       "geometry": { "diameter": 3.0, "flutes": 2, "cuttingLength": 18.0, "shankDiameter": 3.175, "totalLength": 45 },
       "cutting": { "feedRate": 500, "plungeRate": 180, "spindleSpeed": 5000, "maxDepthPerPass": 0.6, "stepOver": 60 },
-      "operations": ["clearing", "cutout", "profile", "pocket", "relief", "rotary", "soldermask"]
+      "operations": ["clearing", "cutout", "profile", "pocket", "relief", "rotary", "soldermask", "threadmill"]
     },
     {
       "id": "em_3.175mm_flat",
       "type": "flat",
       "geometry": { "diameter": 3.175, "flutes": 2, "cuttingLength": 20.0, "shankDiameter": 3.175, "totalLength": 45 },
       "cutting": { "feedRate": 520, "plungeRate": 180, "spindleSpeed": 5000, "maxDepthPerPass": 0.6, "stepOver": 60 },
-      "operations": ["clearing", "cutout", "profile", "pocket", "relief", "rotary"]
+      "operations": ["clearing", "cutout", "profile", "pocket", "relief", "rotary", "threadmill"]
     },
     {
       "id": "vbit_10deg_0.1mm",
       "type": "vbit",
       "geometry": { "diameter": 3.175, "tipDiameter": 0.1, "angle": 10, "effectiveDiameter": 0.12, "cuttingLength": 3.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 80, "plungeRate": 20, "spindleSpeed": 18000, "maxDepthPerPass": 0.02, "stepOver": 30 },
-      "operations": ["isolation", "engrave", "vcarve", "soldermask", "silkscreen"]
+      "operations": ["isolation", "engrave", "vcarve", "soldermask", "silkscreen", "chamfer"]
     },
     {
       "id": "vbit_20deg_0.1mm",
       "type": "vbit",
       "geometry": { "diameter": 3.175, "tipDiameter": 0.1, "angle": 20, "effectiveDiameter": 0.14, "cuttingLength": 4.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 90, "plungeRate": 25, "spindleSpeed": 16000, "maxDepthPerPass": 0.03, "stepOver": 35 },
-      "operations": ["isolation", "engrave", "vcarve", "soldermask", "silkscreen"]
+      "operations": ["isolation", "engrave", "vcarve", "soldermask", "silkscreen", "chamfer"]
     },
     {
       "id": "vbit_30deg_0.1mm",
       "type": "vbit",
       "geometry": { "diameter": 3.175, "tipDiameter": 0.1, "angle": 30, "effectiveDiameter": 0.15, "cuttingLength": 5.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 100, "plungeRate": 30, "spindleSpeed": 15000, "maxDepthPerPass": 0.05, "stepOver": 40 },
-      "operations": ["isolation", "engrave", "vcarve", "soldermask", "silkscreen"]
+      "operations": ["isolation", "engrave", "vcarve", "soldermask", "silkscreen", "chamfer"]
     },
     {
       "id": "vbit_45deg_0.2mm",
       "type": "vbit",
       "geometry": { "diameter": 3.175, "tipDiameter": 0.2, "angle": 45, "effectiveDiameter": 0.28, "cuttingLength": 6.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 120, "plungeRate": 40, "spindleSpeed": 14000, "maxDepthPerPass": 0.08, "stepOver": 40 },
-      "operations": ["isolation", "engrave", "vcarve", "soldermask", "silkscreen"]
+      "operations": ["isolation", "engrave", "vcarve", "soldermask", "silkscreen", "chamfer"]
     },
     {
       "id": "vbit_60deg_0.2mm",
       "type": "vbit",
       "geometry": { "diameter": 3.175, "tipDiameter": 0.2, "angle": 60, "effectiveDiameter": 0.32, "cuttingLength": 8.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 150, "plungeRate": 50, "spindleSpeed": 12000, "maxDepthPerPass": 0.1, "stepOver": 40 },
-      "operations": ["isolation", "engrave", "vcarve", "soldermask", "silkscreen"]
+      "operations": ["isolation", "engrave", "vcarve", "soldermask", "silkscreen", "chamfer"]
     },
     {
       "id": "vbit_90deg_0.3mm",
       "type": "vbit",
       "geometry": { "diameter": 3.175, "tipDiameter": 0.3, "angle": 90, "effectiveDiameter": 0.5, "cuttingLength": 10.0, "shankDiameter": 3.175, "totalLength": 38 },
       "cutting": { "feedRate": 180, "plungeRate": 60, "spindleSpeed": 10000, "maxDepthPerPass": 0.15, "stepOver": 45 },
-      "operations": ["isolation", "clearing", "engrave", "vcarve", "soldermask", "silkscreen"]
+      "operations": ["isolation", "clearing", "engrave", "vcarve", "soldermask", "silkscreen", "chamfer"]
     },
     {
       "id": "drill_0.3mm",

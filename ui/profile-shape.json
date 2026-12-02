@@ -60,6 +60,24 @@
       "viz": true,
       "machineClasses": { "router": "2.5d" }
     },
+    "chamfer": {
+      "handler": "ShapeChamferHandler",
+      "icon": "icon-op-vcarve",
+      "extensions": [".svg"],
+      "defaultTool": "vbit_90deg_0.3mm",
+      "defaults": { "multiDepth": false },
+      "viz": true,
+      "machineClasses": { "router": "2.5d" }
+    },
+    "threadmill": {
+      "handler": "ShapeThreadMillHandler",
+      "icon": "icon-op-drilling",
+      "extensions": [".svg"],
+      "defaultTool": "em_3.175mm_flat",
+      "defaults": { "cutDepth": 10 },
+      "viz": true,
+      "machineClasses": { "router": "2.5d" }
+    },
     "vcarve": {
       "handler": "ShapeVCarveHandler",
       "icon": "icon-op-vcarve",
@@ -130,6 +148,8 @@
       "roughing",
       "finishing",
       "tabs",
+      "lead",
+      "thread",
       "drill",
       "pattern",
       "quality",
@@ -167,14 +187,14 @@
       "type": "select",
       "stage": "geometry",
       "category": "tool",
-      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary"],
+      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary", "chamfer", "threadmill"],
       "conditional": "!drillMultiTool"
     },
     "toolNumber": {
       "type": "number",
       "stage": "geometry",
       "category": "tool",
-      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary"],
+      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary", "chamfer", "threadmill"],
       "conditional": "!drillMultiTool",
       "default": 1,
       "min": 1,
@@ -188,7 +208,7 @@
       "stage": "geometry",
       "category": "tool",
       "conditional": "!drillMultiTool",
-      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary"],
+      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary", "chamfer", "threadmill"],
       "min": 0.01,
       "max": 25.4,
       "step": 0.001
@@ -198,7 +218,7 @@
       "type": "checkbox",
       "stage": "geometry",
       "category": "offset",
-      "operationTypes": ["profile", "pocket"],
+      "operationTypes": ["profile", "pocket", "chamfer"],
       "default": false
     },
     "cutSide": {
@@ -1189,7 +1209,7 @@
       "unit": "mm",
       "stage": "strategy",
       "category": "depth",
-      "operationTypes": ["profile", "pocket", "drill", "engrave"],
+      "operationTypes": ["profile", "pocket", "drill", "engrave", "threadmill"],
       "default": 18,
       "min": 0.1,
       "max": 100,
@@ -1199,7 +1219,7 @@
       "type": "checkbox",
       "stage": "strategy",
       "category": "depth",
-      "operationTypes": ["profile", "pocket", "engrave"],
+      "operationTypes": ["profile", "pocket", "engrave", "chamfer"],
       "default": true
     },
     "depthPerPass": {
@@ -1207,7 +1227,7 @@
       "unit": "mm",
       "stage": "strategy",
       "category": "depth",
-      "operationTypes": ["profile", "pocket", "engrave"],
+      "operationTypes": ["profile", "pocket", "engrave", "chamfer"],
       "default": 3,
       "min": 0.1,
       "max": 50,
@@ -1343,13 +1363,188 @@
       "max": 10,
       "step": 0.5
     },
+    "_comment_lead": "═══ LEAD-IN / LEAD-OUT (strategy stage, profile only) ═══",
+    "leadType": {
+      "type": "select",
+      "stage": "strategy",
+      "category": "lead",
+      "operationTypes": "profile",
+      "default": "none",
+      "options": [
+        { "value": "none" },
+        { "value": "arc" },
+        { "value": "line" }
+      ]
+    },
+    "leadRadius": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "strategy",
+      "category": "lead",
+      "operationTypes": "profile",
+      "conditional": "leadType:arc,line",
+      "default": 0,
+      "min": 0,
+      "max": 50,
+      "step": 0.5
+    },
+    "leadAngle": {
+      "type": "number",
+      "unit": "°",
+      "stage": "strategy",
+      "category": "lead",
+      "operationTypes": "profile",
+      "conditional": "leadType:arc,line",
+      "default": 90,
+      "min": 10,
+      "max": 180,
+      "step": 5
+    },
+    "leadOvercut": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "strategy",
+      "category": "lead",
+      "operationTypes": "profile",
+      "conditional": "leadType:arc,line",
+      "default": 0,
+      "min": 0,
+      "max": 50,
+      "step": 0.5
+    },
+    "_comment_chamfer_geo": "═══ CHAMFER GEOMETRY ═══",
+    "chamferWidth": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "offset",
+      "operationTypes": "chamfer",
+      "default": 1,
+      "min": 0.05,
+      "max": 25,
+      "step": 0.1
+    },
+    "chamferSide": {
+      "type": "select",
+      "stage": "geometry",
+      "category": "offset",
+      "operationTypes": "chamfer",
+      "default": "outside",
+      "options": [
+        { "value": "outside" },
+        { "value": "inside" },
+        { "value": "center" }
+      ]
+    },
+    "_comment_thread_geo": "═══ THREAD MILL / HELICAL BORE GEOMETRY ═══",
+    "threadMode": {
+      "type": "select",
+      "stage": "geometry",
+      "category": "thread",
+      "operationTypes": "threadmill",
+      "default": "bore",
+      "options": [
+        { "value": "bore" },
+        { "value": "thread" }
+      ]
+    },
+    "helixPitch": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "thread",
+      "operationTypes": "threadmill",
+      "conditional": "threadMode:bore",
+      "default": 1,
+      "min": 0.05,
+      "max": 20,
+      "step": 0.1
+    },
+    "threadInternal": {
+      "type": "select",
+      "stage": "geometry",
+      "category": "thread",
+      "operationTypes": "threadmill",
+      "conditional": "threadMode:thread",
+      "default": "internal",
+      "options": [
+        { "value": "internal" },
+        { "value": "external" }
+      ]
+    },
+    "threadPitch": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "thread",
+      "operationTypes": "threadmill",
+      "conditional": "threadMode:thread",
+      "default": 1,
+      "min": 0.1,
+      "max": 10,
+      "step": 0.05
+    },
+    "threadMajorDiameter": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "thread",
+      "operationTypes": "threadmill",
+      "conditional": "threadMode:thread",
+      "default": 0,
+      "min": 0,
+      "max": 200,
+      "step": 0.1
+    },
+    "threadDepth": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "thread",
+      "operationTypes": "threadmill",
+      "conditional": "threadMode:thread",
+      "default": 0.6,
+      "min": 0.01,
+      "max": 10,
+      "step": 0.05
+    },
+    "threadPasses": {
+      "type": "number",
+      "stage": "geometry",
+      "category": "thread",
+      "operationTypes": "threadmill",
+      "conditional": "threadMode:thread",
+      "default": 1,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "threadHand": {
+      "type": "select",
+      "stage": "geometry",
+      "category": "thread",
+      "operationTypes": "threadmill",
+      "conditional": "threadMode:thread",
+      "default": "right",
+      "options": [
+        { "value": "right" },
+        { "value": "left" }
+      ]
+    },
+    "threadClimb": {
+      "type": "checkbox",
+      "stage": "geometry",
+      "category": "thread",
+      "operationTypes": "threadmill",
+      "default": true
+    },
     "_comment_machine": "═══ FEEDS & SPEEDS (machine stage) ═══",
     "feedRate": {
       "type": "number",
       "unit": "mm/min",
       "stage": "machine",
       "category": "feeds",
-      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary"],
+      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary", "chamfer", "threadmill"],
       "min": 10,
       "max": 10000,
       "step": 100
@@ -1359,7 +1554,7 @@
       "unit": "mm/min",
       "stage": "machine",
       "category": "feeds",
-      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary"],
+      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary", "chamfer", "threadmill"],
       "min": 10,
       "max": 5000,
       "step": 50
@@ -1369,7 +1564,7 @@
       "unit": "RPM",
       "stage": "machine",
       "category": "feeds",
-      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary"],
+      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary", "chamfer", "threadmill"],
       "min": 1000,
       "max": 60000,
       "default": 10000,
@@ -1380,7 +1575,7 @@
       "unit": "s",
       "stage": "machine",
       "category": "feeds",
-      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary"],
+      "operationTypes": ["profile", "pocket", "drill", "engrave", "vcarve", "relief", "rotary", "chamfer", "threadmill"],
       "default": 1,
       "min": 0,
       "max": 30,

@@ -1365,6 +1365,21 @@
         "other": "Generated {count} offsets"
       },
       "noEngrave": "No engrave paths found or generated",
+      "chamferNeedsVbit": "Chamfer needs a V-bit: pick a V-bit tool for this operation.",
+      "chamferNoWidth": "Chamfer width must be larger than zero (and wider than the bit's flat tip for a centered groove).",
+      "noChamfer": "No chamfer path generated - check the selected shapes",
+      "chamferGenerated": {
+        "one": "Chamfer path generated ({count} path, depth {depth} mm)",
+        "other": "Chamfer path generated ({count} paths, depth {depth} mm)"
+      },
+      "chamferTooWide": "Chamfer generated at depth {depth} mm, but the cone is wider than the bit's cutting diameter there - pick a larger bit or a smaller width.",
+      "threadMillNoCircles": "Thread milling works on circles - none of the selected shapes is a circle.",
+      "threadMillToolTooLarge": "No helix generated - the tool is too large for the circles, or the pitch / thread depth is zero.",
+      "threadMillGenerated": {
+        "one": "Helix generated for {count} circle ({skipped} skipped)",
+        "other": "Helix generated for {count} circles ({skipped} skipped)"
+      },
+      "threadMillSkipped": "A thread-mill helix was skipped ({reason}).",
       "engraveGenerated": {
         "one": "Engrave path generated ({count} path)",
         "other": "Engrave path generated ({count} paths)"
@@ -1780,6 +1795,16 @@
       "short": "Engrave",
       "generate": "Generate Engrave Path"
     },
+    "chamfer": {
+      "label": "Chamfer",
+      "short": "Chamfer",
+      "generate": "Generate Chamfer Path"
+    },
+    "threadmill": {
+      "label": "Thread Mill / Helical Bore",
+      "short": "Thread",
+      "generate": "Generate Helix Paths"
+    },
     "pattern": {
       "label": "Pattern",
       "short": "Pattern"
@@ -1830,6 +1855,8 @@
     "roughing": "Roughing",
     "finishing": "Finishing",
     "tabs": "Holding Tabs",
+    "lead": "Lead-In / Lead-Out",
+    "thread": "Thread & Helix",
     "drill": "Drill Strategy",
     "pattern": "Pattern Layout",
     "quality": "Resolution & Finish",
@@ -1914,6 +1941,71 @@
         "inside": "Inside",
         "on": "On Path (Centerline)"
       }
+    },
+    "leadType": {
+      "label": "Lead-In / Out",
+      "help": "How the cutter enters and leaves each closed profile at depth. Arc rolls on tangentially, Line comes in at the lead angle; both stay on the side away from the part, so the entry leaves no dwell mark on the finished edge. The entry moves to the middle of the longest straight edge (never onto a tab).",
+      "options": { "none": "None (plunge on the path)", "arc": "Arc", "line": "Line" }
+    },
+    "leadRadius": {
+      "label": "Lead Radius / Length",
+      "help": "Radius of the lead arc, or length of the lead line. 0 uses the tool radius."
+    },
+    "leadAngle": {
+      "label": "Lead Angle",
+      "help": "Arc: how much of a circle the lead sweeps (90° = quarter arc). Line: angle between the lead and the path (90° = straight in from the side)."
+    },
+    "leadOvercut": {
+      "label": "Overcut",
+      "help": "How far the cutter keeps going past the start point before the lead-out, so the start and end of the loop overlap and leave no step."
+    },
+    "chamferWidth": {
+      "label": "Chamfer Width",
+      "help": "Width of the bevel on the top face. Depth follows from the V-bit angle: width ÷ tan(angle / 2)."
+    },
+    "chamferSide": {
+      "label": "Chamfer Side",
+      "help": "Outside bevels the outer edge of the shape, Inside the edge of a hole or pocket. Center runs the bit on the line and cuts a V-groove of this width.",
+      "options": { "outside": "Outside edge", "inside": "Inside edge", "center": "Center (V-groove)" }
+    },
+    "threadMode": {
+      "label": "Mode",
+      "help": "Helical Bore spirals down the circle to open it to its drawn diameter with a smaller end mill. Thread mills a single-point thread in a pre-bored hole or on a boss.",
+      "options": { "bore": "Helical Bore", "thread": "Thread" }
+    },
+    "helixPitch": {
+      "label": "Helix Pitch",
+      "help": "Depth gained per revolution while boring. Keep it below about half the tool diameter in hard material."
+    },
+    "threadInternal": {
+      "label": "Thread Type",
+      "help": "Internal: a tapped hole, milled from the inside. External: a bolt-like boss, milled from the outside.",
+      "options": { "internal": "Internal (hole)", "external": "External (boss)" }
+    },
+    "threadPitch": {
+      "label": "Thread Pitch",
+      "help": "Distance between thread crests, e.g. 1.0 for M6, 1.25 for M8."
+    },
+    "threadMajorDiameter": {
+      "label": "Major Diameter",
+      "help": "Nominal thread diameter (6 for M6). 0 uses the drawn circle's diameter."
+    },
+    "threadDepth": {
+      "label": "Thread Depth",
+      "help": "Radial depth of the thread, about 0.61 × pitch for metric internal threads."
+    },
+    "threadPasses": {
+      "label": "Radial Passes",
+      "help": "Spreads the thread depth over several helices so the thread mill is not fully loaded at once."
+    },
+    "threadHand": {
+      "label": "Hand",
+      "help": "Right-hand threads tighten clockwise (the usual kind).",
+      "options": { "right": "Right-hand", "left": "Left-hand" }
+    },
+    "threadClimb": {
+      "label": "Climb Milling",
+      "help": "On: climb cut (CCW inside a hole, CW around a boss with an M3 spindle). With the hand this decides whether the helix runs bottom-up or top-down."
     },
     "cornerRelief": {
       "label": "Corner Relief",
