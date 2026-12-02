@@ -663,6 +663,43 @@
                 <small class="field-hint" data-i18n="panels.placement.doubleSided.jigHint">Side 1 seats the board corner
                   at Side 1; after flipping, the same corner seats at Side 2.</small>
               </div>
+              <div id="ds-fiducial-panel" class="property-field">
+                <label data-i18n="panels.placement.fiducial.title">Fiducial Correction (Side 2)</label>
+                <small class="field-hint" data-i18n="panels.placement.fiducial.hint">After flipping, find 2-3 drill holes
+                  with the machine and enter where they really are. Side 2 output is rotated and shifted to match.</small>
+                <div class="fiducial-row">
+                  <select id="fid-feature-0" data-i18n-attr="aria-label:panels.placement.fiducial.feature" aria-label="Reference feature"></select>
+                  <button class="btn btn--compact btn--secondary" id="fid-pick-0" type="button" data-i18n="panels.placement.fiducial.pick">Pick</button>
+                  <div class="input-stack">
+                    <div class="input-unit"><input type="number" id="fid-mx-0" step="0.001" aria-label="Measured X"><span class="unit">X</span></div>
+                    <div class="input-unit"><input type="number" id="fid-my-0" step="0.001" aria-label="Measured Y"><span class="unit">Y</span></div>
+                  </div>
+                  <small class="field-hint" id="fid-nominal-0"></small>
+                </div>
+                <div class="fiducial-row">
+                  <select id="fid-feature-1" data-i18n-attr="aria-label:panels.placement.fiducial.feature" aria-label="Reference feature"></select>
+                  <button class="btn btn--compact btn--secondary" id="fid-pick-1" type="button" data-i18n="panels.placement.fiducial.pick">Pick</button>
+                  <div class="input-stack">
+                    <div class="input-unit"><input type="number" id="fid-mx-1" step="0.001" aria-label="Measured X"><span class="unit">X</span></div>
+                    <div class="input-unit"><input type="number" id="fid-my-1" step="0.001" aria-label="Measured Y"><span class="unit">Y</span></div>
+                  </div>
+                  <small class="field-hint" id="fid-nominal-1"></small>
+                </div>
+                <div class="fiducial-row">
+                  <select id="fid-feature-2" data-i18n-attr="aria-label:panels.placement.fiducial.feature" aria-label="Reference feature"></select>
+                  <button class="btn btn--compact btn--secondary" id="fid-pick-2" type="button" data-i18n="panels.placement.fiducial.pick">Pick</button>
+                  <div class="input-stack">
+                    <div class="input-unit"><input type="number" id="fid-mx-2" step="0.001" aria-label="Measured X"><span class="unit">X</span></div>
+                    <div class="input-unit"><input type="number" id="fid-my-2" step="0.001" aria-label="Measured Y"><span class="unit">Y</span></div>
+                  </div>
+                  <small class="field-hint" id="fid-nominal-2"></small>
+                </div>
+                <div class="origin-buttons">
+                  <button class="btn btn--compact btn--primary" id="fid-apply-btn" type="button" data-i18n="panels.placement.fiducial.apply">Compute &amp; Apply</button>
+                  <button class="btn btn--compact btn--secondary" id="fid-clear-btn" type="button" data-i18n="panels.placement.fiducial.clear">Clear</button>
+                </div>
+                <pre class="field-hint" id="fid-result" role="status" style="white-space: pre-wrap; margin: 0;"></pre>
+              </div>
             </div>
           </div>
 
@@ -689,6 +726,58 @@
                   <span class="unit">Gap Y</span>
                 </div>
               </div>
+            </div>
+            <div class="property-field">
+              <label for="panel-separation" data-i18n="panels.placement.panelize.separation">Board Separation</label>
+              <select id="panel-separation">
+                <option value="gap" data-i18n="panels.placement.panelize.sepGap">Routed gap (each board cut out)</option>
+                <option value="mouseBites" data-i18n="panels.placement.panelize.sepMouseBites">Mouse bites (breakaway tabs)</option>
+                <option value="vScore" data-i18n="panels.placement.panelize.sepVScore">V-score lines</option>
+              </select>
+            </div>
+            <div id="panel-bites-fields" class="property-field hidden">
+              <div class="input-stack">
+                <div class="input-unit">
+                  <input type="number" id="panel-tab-width" value="4" min="0.5" max="20" step="0.5"
+                    data-i18n-attr="aria-label:panels.placement.panelize.tabWidth" aria-label="Tab width in mm">
+                  <span class="unit">Tab mm</span>
+                </div>
+                <div class="input-unit">
+                  <input type="number" id="panel-tabs-per-edge" value="2" min="1" max="10" step="1"
+                    data-i18n-attr="aria-label:panels.placement.panelize.tabsPerEdge" aria-label="Tabs per edge">
+                  <span class="unit">Tabs/edge</span>
+                </div>
+                <div class="input-unit">
+                  <input type="number" id="panel-hole-dia" value="0.5" min="0.1" max="3" step="0.05"
+                    data-i18n-attr="aria-label:panels.placement.panelize.holeDia" aria-label="Perforation hole diameter in mm">
+                  <span class="unit">Hole Ø</span>
+                </div>
+                <div class="input-unit">
+                  <input type="number" id="panel-hole-pitch" value="0.8" min="0.1" max="5" step="0.05"
+                    data-i18n-attr="aria-label:panels.placement.panelize.holePitch" aria-label="Perforation hole pitch in mm">
+                  <span class="unit">Pitch</span>
+                </div>
+                <div class="input-unit">
+                  <input type="number" id="panel-hole-offset" value="0" min="-2" max="2" step="0.05"
+                    data-i18n-attr="aria-label:panels.placement.panelize.holeOffset" aria-label="Hole row offset into the board edge in mm">
+                  <span class="unit">Inset</span>
+                </div>
+              </div>
+              <small class="field-hint" data-i18n="panels.placement.panelize.bitesHint">Gaps are routed by the cutout
+                except at the tabs; the perforation holes go to a "Mouse Bites" drill operation. Set the gap to at least
+                the cutout tool diameter.</small>
+            </div>
+            <div id="panel-vscore-fields" class="property-field hidden">
+              <div class="input-stack">
+                <div class="input-unit">
+                  <input type="number" id="panel-vscore-depth" value="" min="0.05" max="10" step="0.05" placeholder="⅓ t"
+                    data-i18n-attr="aria-label:panels.placement.panelize.vScoreDepth" aria-label="V-score depth in mm">
+                  <span class="unit">Depth mm</span>
+                </div>
+              </div>
+              <small class="field-hint" data-i18n="panels.placement.panelize.vScoreHint">Score lines run edge to edge
+                between rows and columns as a "V-Score" engraving operation (pick a V-bit); only the panel's outer edge is
+                cut out. Use a gap of 0. Blank depth = one third of the stock thickness.</small>
             </div>
             <div class="origin-buttons">
               <button class="btn btn--compact btn--primary" id="apply-panelize-btn" type="button"
@@ -1956,6 +2045,7 @@
   <script defer src="../operations/trace-stencil-handler.js"></script>
   <script defer src="../operations/trace-silkscreen-handler.js"></script>
   <script defer src="../operations/trace-soldermask-handler.js"></script>
+  <script defer src="trace-panel-align.js"></script>
   <script defer src="trace-features.js"></script>
   <script defer src="../export/processors/makera-processor.js"></script>
   <script defer src="../export/processors/roland-processor.js"></script>

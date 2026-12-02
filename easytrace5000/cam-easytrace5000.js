@@ -468,8 +468,7 @@
       this.core.getHandler('drill').postParsePrimitives(op);
 
       // Configure depth and tool diameter in parameterStore.
-      this.parameterStore.setParameter(op.id, 'cutDepth', -Math.abs(depth));
-      this.parameterStore.setParameter(op.id, 'toolDiameter', diameter);
+      EasyTraceFeatures.applyOperationParams(this, op, { cutDepth: -Math.abs(depth), toolDiameter: diameter });
 
       const fileId = this.ui.navTreePanel?.addFileNode(op);
       if (this.ui.traceOperationPanel) {

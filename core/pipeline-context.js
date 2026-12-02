@@ -445,7 +445,7 @@
      * When double-sided mode is enabled, resolves the transform for the
      * operation's assigned machining side ('top' | 'bottom').
      */
-    getTransforms(operation = null) {
+    getTransforms(operation = null, { uncorrected = false } = {}) {
       const t = this.core.scene.getEffectiveTransform(operation?.side || 'top');
 
       // Workspace matrix (rotation + mirror, NO origin) - still published
@@ -456,10 +456,16 @@
 
       // The machine matrix: T(-origin) x workspace. The only transform
       // the toolpath pipeline applies, once, in GeometryTranslator.
-      const machineMatrix = TransformMath.multiply(
+      let machineMatrix = TransformMath.multiply(
         TransformMath.translation(-t.origin.x, -t.origin.y),
         wsMatrix
       );
+      // Side 2 fiducial correction: the measured rigid misplacement of
+      // the flipped board, applied last in machine space. Rigid, so arcs
+      // and winding survive unchanged.
+      const fiducial = this.core.scene.doubleSided?.enabled && operation?.side === 'bottom'
+        ? this.core.scene.doubleSided.fiducial : null;
+      if (fiducial?.matrix && !uncorrected) machineMatrix = TransformMath.multiply(fiducial.matrix, machineMatrix);
 
       return {
         origin: { ...t.origin },
@@ -623,7 +629,11 @@
             tabs: params.tabs,
             tabWidth: params.tabWidth,
             tabHeight: params.tabHeight,
-            cutSide: params.cutSide
+            cutSide: params.cutSide,
+            // Panel breakaway tabs (mouse bites): explicit file-space tab
+            // centres that replace automatic placement. Each bridges the
+            // full stock, so the tool lifts clear of the surface over it.
+            tabAnchors: operation.type === 'cutout' && operation.panelTabs?.length ? operation.panelTabs : null
           }
         },
 

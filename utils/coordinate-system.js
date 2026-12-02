@@ -433,7 +433,10 @@
         jig: {
           side1: { x: 0, y: 0 },   // fixed reference corner in machine coords for Side 1 (Top)
           side2: { x: 200, y: 0 }  // fixed reference corner in machine coords for Side 2 (Bottom)
-        }
+        },
+        // Measured best-fit correction for Side 2 (FiducialFit): a rigid
+        // machine-space matrix applied after the flip, or null.
+        fiducial: null
       };
       // Aggregate AABB of all geometry in file space. Set by the
       // controller after parse (EasyTrace) or after addShapesFromPlot
@@ -799,7 +802,8 @@
         jig: {
           side1: { ...this.doubleSided.jig.side1 },
           side2: { ...this.doubleSided.jig.side2 }
-        }
+        },
+        fiducial: this.doubleSided.fiducial ? JSON.parse(JSON.stringify(this.doubleSided.fiducial)) : null
       };
     }
 
@@ -830,6 +834,12 @@
         if (patch.jig.side2 && Number.isFinite(patch.jig.side2.x) && Number.isFinite(patch.jig.side2.y)) {
           this.doubleSided.jig.side2 = { x: patch.jig.side2.x, y: patch.jig.side2.y };
         }
+      }
+      if (patch.fiducial !== undefined) {
+        const m = patch.fiducial?.matrix;
+        this.doubleSided.fiducial = m && ['a', 'b', 'c', 'd', 'e', 'f'].every(k => Number.isFinite(m[k]))
+          ? JSON.parse(JSON.stringify(patch.fiducial))
+          : null;
       }
       this.notifyTransformChange('setDoubleSided');
       return true;

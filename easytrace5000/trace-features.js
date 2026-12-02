@@ -99,9 +99,7 @@
           op.side = savedOp.side;
           op.sideExplicit = savedOp.sideExplicit;
           op.layerVisibility = { ...(savedOp.layerVisibility || {}) };
-          for (const [k, v] of Object.entries(savedOp.params || {})) {
-            this.ctrl.parameterStore.setParameter(op.id, k, v);
-          }
+          EasyTraceFeatures.applyOperationParams(this.ctrl, op, savedOp.params);
         }
         if (this.ctrl.panelConfig && !snapshot.panelConfig) {
           await EasyTraceFeatures.unpanelizeBoard(this.ctrl, { recordHistory: false });
@@ -206,13 +204,16 @@
     /**
      * 2. Board Panelization (M x N array)
      */
-    async panelizeBoard(ctrl, { cols = 2, rows = 1, gapX = 5, gapY = 5, recordHistory = true } = {}) {
+    async panelizeBoard(ctrl, {
+      cols = 2, rows = 1, gapX = 5, gapY = 5, recordHistory = true,
+      separation = 'gap', tabWidth = 4, tabsPerEdge = 2, holeDia = 0.5, holePitch = 0.8, holeOffset = 0, vScoreDepth = null
+    } = {}) {
       const c = Math.max(1, Math.min(10, Math.floor(Number(cols) || 1)));
       const r = Math.max(1, Math.min(10, Math.floor(Number(rows) || 1)));
       const gx = Math.max(0, Number(gapX) || 0);
       const gy = Math.max(0, Number(gapY) || 0);
 
-      const targetOps = ctrl.core.operations.filter(op => !op.isAlignmentPin && op.primitives?.length > 0);
+      const targetOps = ctrl.core.operations.filter(op => !op.isAlignmentPin && !op.isPanelBites && !op.isVScore && op.primitives?.length > 0);
       if (targetOps.length === 0) {
         ctrl.ui?.setStatus('Load PCB files before panelizing.', 'warning');
         return false;
@@ -261,17 +262,120 @@
         if (fn) ctrl.ui.navTreePanel.updateFileGeometries(fn.id, op);
       }
 
-      ctrl.panelConfig = (c === 1 && r === 1) ? null : { cols: c, rows: r, gapX: gx, gapY: gy };
+      // Board separation: breakaway tabs + perforations, or score lines.
+      const single = c === 1 && r === 1;
+      const sep = !single && (separation === 'mouseBites' || separation === 'vScore') ? separation : 'gap';
+      const sepOpts = {
+        tabWidth: Math.max(0.5, Number(tabWidth) || 4),
+        tabsPerEdge: Math.max(1, Math.min(10, Math.floor(Number(tabsPerEdge) || 2))),
+        holeDia: Math.max(0.1, Number(holeDia) || 0.5),
+        holePitch: Math.max(0.1, Number(holePitch) || 0.8),
+        holeOffset: Number(holeOffset) || 0
+      };
+      const thickness = Number(ctrl.core.settings?.machine?.stock?.thickness) || 1.6;
+      const vDepth = Math.abs(Number(vScoreDepth)) || +(thickness / 3).toFixed(3);
+      this.removePanelSeparationOps(ctrl);
+      const cutoutOps = targetOps.filter(op => op.type === 'cutout');
+      for (const op of cutoutOps) delete op.panelTabs;
+      let sepNote = '';
+      if (sep !== 'gap') {
+        // Board edges come from the outline itself; the array step stays
+        // the tiling step, so the real gap is the step minus the outline.
+        const outline = GeometryUtils.mergeBounds(cutoutOps.map(op => op._prePanelBounds || op.bounds).filter(Boolean)) || baseBounds;
+        const w = outline.maxX - outline.minX, h = outline.maxY - outline.minY;
+        const tiles = PanelLayout.tiles(outline, c, r, stepX - w, stepY - h);
+        if (sep === 'mouseBites') {
+          const layout = PanelLayout.mouseBites(tiles, { cols: c, rows: r, ...sepOpts });
+          for (const op of cutoutOps) op.panelTabs = layout.tabs;
+          await this.createPanelOp(ctrl, 'drill', 'Mouse Bites', { isPanelBites: true },
+            layout.holes.map((p, idx) => new CirclePrimitive({ x: p.x, y: p.y }, sepOpts.holeDia / 2, {
+              role: 'drill_hole', diameter: sepOpts.holeDia, isPanelBites: true, operationType: 'drill', shapeKey: `bite_${idx}`
+            })),
+            { toolDiameter: sepOpts.holeDia, cutDepth: -(thickness + 0.2) });
+          sepNote = `, ${layout.tabs.length} tab(s), ${layout.holes.length} perforation hole(s)`;
+          if (cutoutOps.length === 0) sepNote += ' - no cutout operation to leave the tabs in';
+          if (Math.min(c > 1 ? stepX - w : Infinity, r > 1 ? stepY - h : Infinity) < 0.3) {
+            sepNote += ' - the gap is too narrow for a routed channel';
+          }
+        } else {
+          const lines = PanelLayout.vScoreLines(tiles, c, r);
+          const p = PanelLayout.panelBounds(tiles);
+          // Scored boards stay joined: only the panel's outer edge is routed.
+          for (const op of cutoutOps) {
+            op.primitives = [new PathPrimitive([{
+              points: [{ x: p.minX, y: p.minY }, { x: p.maxX, y: p.minY }, { x: p.maxX, y: p.maxY }, { x: p.minX, y: p.maxY }, { x: p.minX, y: p.minY }],
+              isHole: false, nestingLevel: 0, parentId: null, arcSegments: [], curveIds: []
+            }], { polarity: 'dark', closed: true, isPanelOutline: true, operationType: 'cutout' })];
+            op.bounds = ctrl.core.ingest.recalculateBounds(op.primitives);
+            ctrl.core.store.resetOperationState(op.id);
+          }
+          await this.createPanelOp(ctrl, 'silkscreen', 'V-Score', { isVScore: true },
+            lines.map((l, idx) => new PathPrimitive([{ points: [{ x: l.x1, y: l.y1 }, { x: l.x2, y: l.y2 }], isHole: false, closed: false, arcSegments: [], curveIds: [] }],
+              { closed: false, stroke: true, fill: false, strokeWidth: 0.1, isVScore: true, operationType: 'silkscreen', shapeKey: `vscore_${idx}` })),
+            { cutDepth: -vDepth });
+          sepNote = `, ${lines.length} V-score line(s) at ${vDepth} mm`;
+        }
+      }
+
+      ctrl.panelConfig = single ? null : {
+        cols: c, rows: r, gapX: gx, gapY: gy, separation: sep, ...sepOpts, vScoreDepth: sep === 'vScore' ? vDepth : null
+      };
       ctrl.core.updateBoardBounds();
+      ctrl.ui?.navTreePanel?.refreshSideBadges?.();
       await ctrl.ui?.rebuildLayers();
       ctrl.ui?.updateOriginDisplay();
       ctrl.ui?.updateStatistics();
       ctrl.refresh3D();
       ctrl.ui?.setStatus(
-        c === 1 && r === 1 ? 'Panelization reset to 1x1.' : `Panelized board to ${c}x${r} (gap ${gx}x${gy} mm).`,
+        single ? 'Panelization reset to 1x1.' : `Panelized board to ${c}x${r} (gap ${gx}x${gy} mm${sepNote}).`,
         'success'
       );
       return true;
+    },
+
+    /** Drops the operations a panel separation generated (perforations, score lines). */
+    removePanelSeparationOps(ctrl) {
+      for (const op of ctrl.core.operations.filter(o => o.isPanelBites || o.isVScore)) {
+        ctrl.core.detachOperation(op.id);
+        ctrl.ui?.navTreePanel?.removeFileNode(op.id);
+      }
+    },
+
+    /** A synthetic top-side operation holding generated panel geometry. */
+    async createPanelOp(ctrl, type, label, flags, primitives, params) {
+      if (primitives.length === 0) return null;
+      const op = ctrl.core.store.createOperation(type, { label });
+      Object.assign(op, flags);
+      op.side = 'top';
+      op.sideExplicit = true;
+      op.warnings = [];
+      for (const p of primitives) p.properties.operationId = op.id;
+      op.primitives = primitives;
+      op.bounds = ctrl.core.ingest.recalculateBounds(op.primitives);
+      if (type === 'drill') ctrl.core.getHandler('drill').postParsePrimitives(op);
+      this.applyOperationParams(ctrl, op, params);
+      const fileId = ctrl.ui?.navTreePanel?.addFileNode(op);
+      if (fileId) ctrl.ui.navTreePanel.updateFileGeometries(fileId, op);
+      return op;
+    },
+
+    /**
+     * Seeds an operation's parameters: the profile/tool defaults, with
+     * `params` laid on top as user overrides. ParameterStore.setParameter
+     * takes (id, stage, name, value) - a three-argument call files the
+     * value under a bogus stage and stops the defaults from ever loading,
+     * which leaves the operation with no tool, feed or tool number.
+     */
+    applyOperationParams(ctrl, op, params = {}) {
+      const overrides = new Set(Array.isArray(op.userOverrides) ? op.userOverrides : op.userOverrides || []);
+      op.settings = { ...(op.settings || {}) };
+      for (const [k, v] of Object.entries(params || {})) {
+        if (v === undefined) continue;
+        op.settings[k] = v;
+        overrides.add(k);
+      }
+      op.userOverrides = overrides;
+      ctrl.parameterStore.loadFromOperation(op);
     },
 
     async unpanelizeBoard(ctrl, { recordHistory = true } = {}) {
@@ -350,9 +454,7 @@
         op.layerVisibility = { ...(item.layerVisibility || {}) };
         ctrl.ui?.navTreePanel?.addFileNode(op);
         await ctrl.core.ingest.parseOperation(op);
-        for (const [k, v] of Object.entries(item.params || {})) {
-          ctrl.parameterStore.setParameter(op.id, k, v);
-        }
+        this.applyOperationParams(ctrl, op, item.params);
         const fn = ctrl.ui?.navTreePanel?.getNodeByOperationId(op.id);
         if (fn) ctrl.ui.navTreePanel.updateFileGeometries(fn.id, op);
       }

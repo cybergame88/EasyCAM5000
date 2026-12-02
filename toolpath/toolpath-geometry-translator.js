@@ -131,7 +131,8 @@
       const parentShapeKey = primitive.properties?.shapeKey ?? null;
       const parentPass = primitive.properties?.pass ?? null;
       const tabCount = ctx.strategy?.cutout?.tabs || 0;
-      const isTabbedCutout = (ctx.operationType === 'cutout' || ctx.operationType === 'profile') && tabCount > 0;
+      const hasTabAnchors = !!ctx.strategy?.cutout?.tabAnchors?.length;
+      const isTabbedCutout = (ctx.operationType === 'cutout' || ctx.operationType === 'profile') && (tabCount > 0 || hasTabAnchors);
 
       const plans = [];
       for (const contour of processable.contours) {
@@ -564,7 +565,9 @@
       if (!tabbed) {
         // The planner returns nothing for a contour shorter than its
         // tabs (each needs tabWidth + tool diameter): cut it untabbed.
-        this.warnOperation(ctx, { key: 'messages.toolpaths.tabsSkipped' });
+        // Panel tabs: a contour no tab anchor reaches (the panel's outer
+        // edges) is meant to be cut through - not a warning.
+        if (!tabConfig.tabAnchors?.length) this.warnOperation(ctx, { key: 'messages.toolpaths.tabsSkipped' });
         const tempPlan = new ToolpathPlan(ctx.operationId);
         tempPlan.metadata.transforms = ctx.transforms;
         tempPlan.metadata.isClosed = true;
@@ -583,7 +586,10 @@
       plan.metadata.isTabbedPass = tabbed;
       // Calculate tab top from the absolute bottom machine depth
       const finalDepth = ctx.computed.depthLevels[ctx.computed.depthLevels.length - 1];
-      plan.metadata.tabTopZ = finalDepth + tabConfig.tabHeight;
+      // Panel tabs bridge the whole board: lift clear of the surface over them.
+      plan.metadata.tabTopZ = tabConfig.tabAnchors?.length
+        ? ctx.machine.surfaceZ + 0.2
+        : finalDepth + tabConfig.tabHeight;
       plan.metadata.depthLevels = ctx.computed.depthLevels;
       plan.computeBounds();
       this.enforceClimbMilling(plan, isHole);
