@@ -209,6 +209,7 @@ export class Simulator3D {
     this.pause();
     this.setTime(0);
     this.group.visible = false;
+    this.core.stockSim?.onSimulatorStop();
     if (this.core.toolpaths) this.core.toolpaths.group.visible = true;
     this.core.requestRender();
     this.onUpdate?.({ time: this.time, duration: this.duration, playing: this.playing });
@@ -269,6 +270,8 @@ export class Simulator3D {
       const count = (seg.kind === 'cut') ? seg.cutVertexEnd : prevEnd;
       this.trail.geometry.setDrawRange(0, count);
     }
+    // Stock removal follows the playback clock (same timing rule).
+    this.core.stockSim?.syncTo(this.time, this.group.visible);
     this.onUpdate?.({ time: this.time, duration: this.duration, playing: this.playing });
   }
 

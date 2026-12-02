@@ -53,6 +53,7 @@
       { value: "custom" }
     ] },
     "machine.stock.zeroReference": { default: "material", type: "select", category: "stock", options: [{value: "material"}, {value: "bed"}] },
+    "machine.stock.simResolution": { default: 0, type: "number", category: "stock", min: 0, max: 5, step: 0.05, unit: "mm" }, // Stock simulation cell size; 0 = from the finest tool.
 
     "machine.heights.safeZ": { default: 5, type: "number", category: "heights", step: 0.5, unit: "mm", classes: ["router"] },
     "machine.heights.travelZ": { default: 2, type: "number", category: "heights", step: 0.5, unit: "mm", classes: ["router"] },

@@ -77,6 +77,7 @@
       "runDrc": "Run CAM DRC Check",
       "exportManager": "Export Files…",
       "exportCanvas": "Export Canvas SVG",
+      "simulateStock": "Simulate Stock & Check Collisions",
       "undo": "Undo",
       "undoTip": "Undo (Ctrl+Z)",
       "redo": "Redo",
@@ -1425,6 +1426,22 @@
       "depthFlattened": "{percent:%} of the grid is deeper than the {depth:mm} depth window and was flattened to a plane at {z:mm}. Raise the depth or set it to 0 (auto).",
       "noCoverage": "No model coverage on the sliced grid - nothing to machine. Check the rotation axis, the model orientation, and that the mesh is closed.",
       "noLength": "The chuck/tail end offsets leave no machinable length (window [{from}..{to}] of {total} stations). A negative offset trims inward from that end - reduce it, or set it to 0. Nothing was generated."
+    },
+    "simulation": {
+      "title": "Stock simulation",
+      "running": "Simulating stock removal",
+      "checking": "Checking toolpaths for collisions...",
+      "nothing": "Nothing to simulate: calculate toolpaths and set up the stock first.",
+      "unsupported": "Rotary and indexed toolpaths are not part of the stock simulation.",
+      "clean": "Stock simulation: no collisions found.",
+      "found": "Stock simulation: {count} possible collision(s) - {rapid} rapid move(s) through stock, {flute} cut(s) deeper than the flute length, {below} cut(s) below the stock bottom.",
+      "more": "...and {count} more.",
+      "failed": "Stock simulation failed: {error}",
+      "kind": {
+        "rapid": "Rapid move through stock at {at}",
+        "flute": "Cut deeper than the tool's cutting length at {at}",
+        "belowStock": "Cut below the stock bottom at {at}"
+      }
     }
   },
   "history": {
@@ -1998,6 +2015,10 @@
     "thickness": {
       "label": "Stock Thickness",
       "help": "The total thickness of your stock material. Used for cutout depth calculations."
+    },
+    "simResolution": {
+      "label": "Simulation Resolution",
+      "help": "Cell size of the stock removal simulation and collision check. 0 picks it from the finest tool (0.1-0.5 mm). Smaller is more exact and slower."
     },
     "thicknessCopper": {
       "label": "Copper Thickness",

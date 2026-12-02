@@ -498,7 +498,135 @@
         });
         this.ui?.syncSimulatorHUD?.(view.simulator);
       }
+      this.updateStockSim(view, radial ? [] : plans, box);
       view.setFrameAxis(frameAxis);
+    }
+
+    // ────────────────────────────────────────────────────────────────────
+    // Stock Removal Simulation
+    // ────────────────────────────────────────────────────────────────────
+
+    /**
+     * A StockSimulation over the stock box for these plans, or null when
+     * there is no slab to cut (rotary scene, no stock, no plans).
+     */
+    buildStockSimulation(plans, box) {
+      if (!window.StockSimulator || !plans?.length) return null;
+      const stock = StockSimulator.stockFromBox(box);
+      if (!stock) return null;
+      return new StockSimulator.StockSimulation({
+        plans,
+        ...stock,
+        resolution: Number(this.core.settings?.machine?.stock?.simResolution) || 0,
+        rapidFeed: this.core.settings?.machine?.speeds?.rapidFeed || 1500,
+        toolLookup: (id) => this.core.toolLibrary?.getTool(id) || null,
+        opInfo: (id) => {
+          const op = id ? this.core.store.getOperation(id) : null;
+          return op ? { cutsThrough: !!this.registry?.cutsThrough(op.type) } : null;
+        }
+      });
+    }
+
+    /** The stock box in the machine frame, outside render3D. */
+    currentStockBox() {
+      const machineMatrix = this.core.pipelineContext.getTransforms().machineMatrix;
+      return this.get3DStockBox(p => TransformMath.applyToPoint(machineMatrix, p));
+    }
+
+    /**
+     * Keeps the 3D stock simulation on the plans being drawn. Rebuilt only
+     * when the plans or the stock change, so a refresh keeps a final view.
+     */
+    updateStockSim(view, plans, box) {
+      if (!view.stockSim) return;
+      const key = box ? JSON.stringify([box.width, box.depth, box.thickness, box.topZ, box.surfaceZ, box.centerX, box.centerY, box.matrix,
+        this.core.settings?.machine?.stock?.simResolution, this.core.settings?.machine?.speeds?.rapidFeed]) : null;
+      const cache = this._stockSimCache;
+      const same = cache && cache.key === key && cache.plans.length === plans.length && cache.plans.every((p, i) => p === plans[i]);
+      if (same) return;
+      const sim = key ? this.buildStockSimulation(plans, box) : null;
+      this._stockSimCache = { key, plans: plans.slice(), sim };
+      view.stockSim.attach(sim, 'sync');
+    }
+
+    /** Toolbar action: simulate the whole job in 3D and report collisions. */
+    async simulateStock() {
+      if (this.renderMode !== '3d') await this.enter3DMode();
+      this.refresh3D(true);
+      const view = this.renderer3D;
+      const sim = this._stockSimCache?.sim;
+      if (!view?.stockSim || !sim) {
+        this.ui.setStatus(i18n.t('messages.simulation.nothing'), 'warning');
+        return;
+      }
+      view.simulator?.stop();
+      sim.reset();
+      const label = i18n.t('messages.simulation.running');
+      const summary = await this.ui.runTask(label, (task) =>
+        sim.runToEnd({ onProgress: (frac) => task.tick({ frac, label }) })
+      );
+      view.stockSim.showFinal();
+      this.reportCollisions(summary, true);
+    }
+
+    /**
+     * Collision summary for the operations about to be exported, written
+     * into the Export Manager. A warning only - export stays possible.
+     */
+    async reportExportCollisions(operations) {
+      const host = document.getElementById('exporter-summary');
+      if (!host || !window.StockSimulator) return;
+      let line = document.getElementById('exporter-collisions');
+      if (!line) {
+        line = document.createElement('p');
+        line.id = 'exporter-collisions';
+        line.className = 'exporter-summary';
+        line.setAttribute('role', 'status');
+        host.after(line);
+      }
+      line.textContent = '';
+      line.style.color = '';
+      line.title = '';
+      const plans = [];
+      for (const op of operations) {
+        const entry = this.core.toolpaths.get(op.id);
+        if (entry?.plans?.length) plans.push(...entry.plans);
+      }
+      const sim = this.buildStockSimulation(plans, this.currentStockBox());
+      if (!sim) return;
+      line.textContent = i18n.t('messages.simulation.checking');
+      const token = (this._collisionCheckToken = {});
+      const summary = await sim.runToEnd();
+      if (token !== this._collisionCheckToken || !line.isConnected) return;
+      line.textContent = this.describeCollisions(summary);
+      line.style.color = summary.count > 0 ? 'var(--color-warning, #f59e0b)' : '';
+      line.title = summary.collisions.slice(0, 20).map((c) => this.describeCollision(c)).join('\n');
+    }
+
+    describeCollision(c) {
+      const at = `X${c.x.toFixed(2)} Y${c.y.toFixed(2)} Z${c.z.toFixed(2)}`;
+      return i18n.t(`messages.simulation.kind.${c.kind}`, { at });
+    }
+
+    describeCollisions(summary) {
+      if (summary.count === 0) return i18n.t('messages.simulation.clean');
+      const { rapid, flute, belowStock } = summary.byKind;
+      return i18n.t('messages.simulation.found', { count: summary.count, rapid, flute, below: belowStock });
+    }
+
+    /** Status line, plus a warning listing the first few when asked. */
+    reportCollisions(summary, withModal) {
+      if (summary.unsupported) this.ui.setStatus(i18n.t('messages.simulation.unsupported'), 'warning');
+      if (summary.count === 0) {
+        this.ui.setStatus(i18n.t('messages.simulation.clean'), 'success');
+        return;
+      }
+      const text = this.describeCollisions(summary);
+      this.ui.setStatus(text, 'warning');
+      if (!withModal) return;
+      const lines = summary.collisions.slice(0, 8).map((c) => `• ${this.describeCollision(c)}`);
+      if (summary.count > lines.length) lines.push(i18n.t('messages.simulation.more', { count: summary.count - lines.length }));
+      this.modalManager.showWarning({ key: 'messages.simulation.title' }, `${text}\n\n${lines.join('\n')}`);
     }
 
     /**
@@ -789,6 +917,7 @@
       }
       this.prepareExport(operations);
       this.modalManager.showModal('exportManager', { operations });
+      this.reportExportCollisions(operations).catch((error) => console.warn('[Controller] Collision check failed:', error));
     }
 
     /** Hook: runs before the Export Manager reads the operations' parameters. */
@@ -1243,6 +1372,15 @@
       onClick('toolbar-export-manager', () => {
         this.closeDropdown();
         this.openExportManager();
+      });
+      onClick('toolbar-simulate-stock', async () => {
+        this.closeDropdown();
+        try {
+          await this.simulateStock();
+        } catch (error) {
+          console.error('Stock simulation error:', error);
+          this.ui.setStatus(i18n.t('messages.simulation.failed', { error }), 'error');
+        }
       });
       onClick('toolbar-export-canvas', async () => {
         this.closeDropdown();
