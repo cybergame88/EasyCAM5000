@@ -442,6 +442,74 @@
       "max": 20,
       "step": 0.1
     },
+    "vcarveInlayMode": {
+      "type": "select",
+      "stage": "geometry",
+      "category": "depth",
+      "operationTypes": "vcarve",
+      "default": "none",
+      "options": [
+        { "value": "none" },
+        { "value": "female" },
+        { "value": "male" }
+      ]
+    },
+    "vcarveInlayPocketDepth": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "depth",
+      "operationTypes": "vcarve",
+      "conditional": "vcarveInlayMode:female,male",
+      "default": 3,
+      "min": 0.1,
+      "max": 20,
+      "step": 0.1
+    },
+    "vcarveInlayGlueGap": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "depth",
+      "operationTypes": "vcarve",
+      "conditional": "vcarveInlayMode:female,male",
+      "default": 0.1,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    "vcarveInlayPlugDepth": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "depth",
+      "operationTypes": "vcarve",
+      "conditional": "vcarveInlayMode:male",
+      "default": 4,
+      "min": 0.1,
+      "max": 25,
+      "step": 0.1
+    },
+    "vcarveInlayClearFloors": {
+      "type": "checkbox",
+      "stage": "geometry",
+      "category": "depth",
+      "operationTypes": "vcarve",
+      "conditional": "vcarveInlayMode:female,male",
+      "default": true
+    },
+    "vcarveInlayScallop": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "depth",
+      "operationTypes": "vcarve",
+      "conditional": "vcarveInlayMode:female,male && vcarveInlayClearFloors",
+      "default": 0.05,
+      "min": 0.01,
+      "max": 1,
+      "step": 0.01
+    },
     "vcarveMinChainLength": {
       "type": "number",
       "unit": "mm",
@@ -551,6 +619,14 @@
       "category": "depth",
       "operationTypes": "relief",
       "default": false
+    },
+    "reliefMoldMirror": {
+      "type": "checkbox",
+      "stage": "geometry",
+      "category": "depth",
+      "operationTypes": "relief",
+      "conditional": "reliefInvert",
+      "default": true
     },
     "reliefBoundaryMode": {
       "type": "select",
@@ -662,6 +738,43 @@
       "operationTypes": "relief",
       "conditional": "reliefMode:finishing,both",
       "default": false
+    },
+    "reliefFinishStrategy": {
+      "type": "select",
+      "stage": "geometry",
+      "category": "finishing",
+      "operationTypes": "relief",
+      "conditional": "reliefMode:finishing,both",
+      "default": "raster",
+      "options": [
+        { "value": "raster" },
+        { "value": "waterline" },
+        { "value": "both" }
+      ]
+    },
+    "reliefWaterlineStepdown": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "finishing",
+      "operationTypes": "relief",
+      "conditional": "reliefMode:finishing,both && reliefFinishStrategy:waterline,both",
+      "default": 0.2,
+      "min": 0.02,
+      "max": 5,
+      "step": 0.01
+    },
+    "reliefSteepAngle": {
+      "type": "number",
+      "unit": "°",
+      "stage": "geometry",
+      "category": "finishing",
+      "operationTypes": "relief",
+      "conditional": "reliefMode:finishing,both && reliefFinishStrategy:both",
+      "default": 45,
+      "min": 5,
+      "max": 85,
+      "step": 1
     },
     "reliefRestFromDiameter": {
       "type": "number",

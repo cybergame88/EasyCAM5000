@@ -83,7 +83,11 @@
       const toolDiameter = o.toolDiameter || 3;
       // 0/absent = auto: carve the full model height. Resolved here,
       // not in the handler, because it depends on the sliced field.
-      const reliefDepth = (o.totalDepth > 0) ? Math.abs(o.totalDepth) : hm.maxH;
+      // Mold mode (plain relief only): the cavity is the WHOLE model,
+      // measured from its true base - the bottom of the mesh, not the
+      // lowest top-surface cell - so a flat relief keeps its plate walls.
+      const mold = (o.invert && !o.axial) ? ReliefGenerator.resolveMold(hm, o) : null;
+      const reliefDepth = (o.totalDepth > 0) ? Math.abs(o.totalDepth) : (mold ? mold.height : hm.maxH);
       // The model's top sits startDepth below the surface, less the shape's Z offset in the
       // flat scene: negative for a raised model, whose part above the surface mapDepths holds
       // at the surface. Every depth below follows from this one value.
@@ -108,10 +112,14 @@
         surfaceRefZ: o.surfaceRefZ,
         reliefDepth, startDepth,
         invert: !!o.invert,
+        mold,
         depthMapping: o.depthMapping || 'scaled'
       });
 
-      const policy = ax ? this.buildAxialPolicy(o, hm, cutR) : this.buildIsotropicPolicy(o);
+      // A mold keeps everything outside the silhouette at the surface
+      // (the flange), so it is never masked or banded like a relief.
+      const policy = ax ? this.buildAxialPolicy(o, hm, cutR)
+        : this.buildIsotropicPolicy(mold ? { ...o, boundary: { mode: 'stop', mm: 0 }, maskUncovered: false } : o);
 
       // A rollover lip is allowed to land slightly below the relief
       // floor - that separation groove is the point of the mode.
@@ -133,6 +141,52 @@
           tolerance: o.restTolerance > 0 ? o.restTolerance : 0.05
         }
         : null;
+      // 'raster' (default) | 'waterline' | 'both' (waterline on steep
+      // walls, raster on the shallow rest). Waterline is planar-only.
+      const finishStrategy = ax ? 'raster' : (o.finishStrategy || 'raster');
+      const steepAngle = Number.isFinite(o.steepAngle) ? o.steepAngle : 45;
+      const waterlineStepdown = o.waterlineStepdown > 0 ? o.waterlineStepdown : Math.max(0.05, finishStepover);
+      let steepCache = null;
+      const steepOf = (view) => (steepCache || (steepCache = FP.steepMask(view, steepAngle)));
+      const rasterStrategies = passes.map(fax => ({
+        label: `raster ${fax}`,
+        run: (view, ctx) => {
+          if (finishStrategy === 'both') {
+            // Shallow cells only, per-line chains: coverage is partial.
+            const steep = steepOf(view);
+            const shallow = { ...view, covered: (ic, ir) => view.covered(ic, ir) && !steep[ir * view.cols + ic] };
+            return FP.rasterFinish(shallow, {
+              axis: fax, stepover: finishStepover, simplifyTolerance: simplifyTol,
+              skipFloor, floorVal: floorZ, onProgress: ctx.onProgress, splitLines: true
+            });
+          }
+          return FP.rasterFinish(view, {
+            axis: fax,
+            stepover: finishStepover,
+            simplifyTolerance: simplifyTol,
+            skipFloor,
+            floorVal: floorZ,
+            onProgress: ctx.onProgress,
+            // Partial coverage breaks the continuous
+            // single-chain assumption - fall back to
+            // per-line chains, which the 3D macro hop-links.
+            splitLines: !!(ctx.finishMask || ctx.roughMask) && !skipFloor
+          });
+        }
+      }));
+      const waterlineStrategy = {
+        label: 'waterline',
+        run: (view, ctx) => FP.waterlineFinish(view, {
+          stepdown: waterlineStepdown,
+          steepMask: finishStrategy === 'both' ? steepOf(view) : null,
+          simplifyTolerance: simplifyTol,
+          minLength: o.minSegmentLength ?? 0.2,
+          onProgress: ctx.onProgress
+        })
+      };
+      const finishStrategies = finishStrategy === 'waterline' ? [waterlineStrategy]
+        : finishStrategy === 'both' ? [waterlineStrategy, ...rasterStrategies]
+        : rasterStrategies;
 
       const res = FPL.generate({
         space, profile, cutR, policy, restFrom,
@@ -154,21 +208,7 @@
 
         finish: {
           enabled: o.finishing !== false,
-          strategies: passes.map(fax => ({
-            label: `raster ${fax}`,
-            run: (view, ctx) => FP.rasterFinish(view, {
-              axis: fax,
-              stepover: finishStepover,
-              simplifyTolerance: simplifyTol,
-              skipFloor,
-              floorVal: floorZ,
-              onProgress: ctx.onProgress,
-              // Partial coverage breaks the continuous
-              // single-chain assumption - fall back to
-              // per-line chains, which the 3D macro hop-links.
-              splitLines: !!(ctx.finishMask || ctx.roughMask) && !skipFloor
-            })
-          }))
+          strategies: finishStrategies
         },
 
         emitProps: (phase, layerIndex) => ({
@@ -217,6 +257,20 @@
           ` .. ${Number.isFinite(zMax) ? (zMax + refZ).toFixed(3) : 'n/a'}`);
       }
       return res.primitives;
+    },
+
+    /**
+     * Mold frame for a plain relief: the model's true base (mesh bottom,
+     * recorded by HeightmapBuilder.fromMesh as meta.meshMinZ) and its full
+     * height above it. Heightmaps without the record use the lowest cell.
+     * @returns {{baseZ:number, height:number, mirror:boolean}}
+     */
+    resolveMold(hm, o) {
+      const zMin = Number.isFinite(hm.zMin) ? hm.zMin : 0;
+      const meshMin = hm.meta?.meshMinZ;
+      const baseZ = Number.isFinite(meshMin) ? Math.min(meshMin, zMin) : zMin;
+      const top = zMin + (hm.maxH || 0);
+      return { baseZ, height: Math.max(1e-3, top - baseZ), mirror: o.moldMirror !== false };
     },
 
     /**

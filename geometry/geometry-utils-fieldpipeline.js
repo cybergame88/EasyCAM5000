@@ -171,9 +171,11 @@
           const s = r * r - yy * yy;
           return -apo + (s > 0 ? Math.sqrt(s) : 0);
         },
-        seedTarget: () => FieldSpace.mapDepths(
-          hm, o.reliefDepth, o.startDepth, !!o.invert,
-          o.depthMapping || 'scaled', apo),
+        seedTarget: () => (o.mold
+          ? FieldSpace.mapMoldDepths(hm, o.reliefDepth, o.startDepth, o.depthMapping || 'scaled', o.mold)
+          : FieldSpace.mapDepths(
+            hm, o.reliefDepth, o.startDepth, !!o.invert,
+            o.depthMapping || 'scaled', apo)),
         compensate: (values, c) => ROOT.FieldCompensator.planar(values, {
           cols, rows,
           cellSize: hm.cellSize,
@@ -289,6 +291,46 @@
         let hNorm = src[i] / maxH;
         if (invert) hNorm = 1 - hNorm;
         cut[i] = Math.min(0, -(startDepth + reliefDepth * (1 - hNorm)));
+      }
+      return cut;
+    },
+
+    // ────────────────────────────────────────────────────────────────────
+    // Mold (negative cavity) depths for a plain relief.
+    //
+    // The old invert flipped heights inside the TOP-SURFACE range only,
+    // measured from the lowest covered cell: a flat relief lost its plate
+    // walls, the flange (outside the silhouette) inherited that same
+    // level, and the cavity came out unmirrored, so a cast read
+    // backwards. Here:
+    //  - height is measured from the model's true base (mesh bottom);
+    //  - uncovered cells sit at the surface: the flange is never cut;
+    //  - covered cells go down by their height above the base
+    //    ('literal' = real mm clipped to reliefDepth, 'scaled' =
+    //    the full height mapped onto reliefDepth);
+    //  - columns are mirrored about the grid centre (mold.mirror) so
+    //    the casting matches the model.
+    // ────────────────────────────────────────────────────────────────────
+    mapMoldDepths(hm, reliefDepth, startDepth, mode, mold) {
+      const cols = hm.cols, rows = hm.rows;
+      const n = cols * rows;
+      const cut = new Float32Array(n);
+      const src = hm.data, mask = hm.mask;
+      const zMin = Number.isFinite(hm.zMin) ? hm.zMin : 0;
+      const baseZ = Number.isFinite(mold.baseZ) ? mold.baseZ : zMin;
+      const height = mold.height > 1e-9 ? mold.height : 1;
+      const scale = mode === 'literal' ? 1 : reliefDepth / height;
+      for (let ir = 0; ir < rows; ir++) {
+        for (let ic = 0; ic < cols; ic++) {
+          const i = ir * cols + ic;
+          let below = 0;
+          if (!mask || mask[i]) below = Math.max(0, src[i] + zMin - baseZ) * scale;
+          if (below > reliefDepth) below = reliefDepth;
+          const o = ir * cols + (mold.mirror ? cols - 1 - ic : ic);
+          // The flange stays at the surface; startDepth only lowers
+          // the cavity, never the uncut border.
+          cut[o] = below > 0 ? Math.min(0, -(startDepth + below)) : 0;
+        }
       }
       return cut;
     },

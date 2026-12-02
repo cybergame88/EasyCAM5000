@@ -310,6 +310,9 @@
         ...failures.map(failure => ({ key: 'messages.vcarve.failedShape', values: failure })),
         { key: 'messages.vcarve.failedHint' }
       ];
+      // Inlay checks (plug too shallow, bit cannot reach the floor).
+      const inlayNotes = operation._inlayNotes || [];
+      notes.push(...inlayNotes);
       if (total === 0) {
         return {
           success: false,
@@ -329,12 +332,15 @@
           }
         }
       }
+      // An inlay clears its floors with a raster, so wide flats leave no ridges.
+      if (operation._inlayClears) ridgeRisk = false;
       let message = { key: 'messages.vcarve.generated', values: { count: total } };
-      let status = 'success';
+      let status = inlayNotes.length > 0 ? 'warning' : 'success';
       if (floorCount > 0) {
         // One sentence per limit: a spliced-in phrase cannot agree with
         // its sentence in every language.
-        const limit = params.vcarveMaxDepth > 0 ? 'depthLimit' : 'bitReach';
+        const inlayOn = params.vcarveInlayMode === 'female' || params.vcarveInlayMode === 'male';
+        const limit = (params.vcarveMaxDepth > 0 || inlayOn) ? 'depthLimit' : 'bitReach';
         message = { key: `messages.vcarve.${ridgeRisk ? 'floorsRidges' : 'floors'}.${limit}`, values: { message, count: floorCount } };
         if (ridgeRisk) status = 'warning';
       }
@@ -370,6 +376,8 @@
 
       // Filled by the region loop below; orchestrateGeneration reports them.
       operation._vcarveFailures = [];
+      operation._inlayNotes = [];
+      operation._inlayClears = false;
 
       if (!operation.primitives || operation.primitives.length === 0) {
         operation.offsets = [];
@@ -379,9 +387,9 @@
       // All V-Carve parameters flow from profile-shape.json via the
       // parameter manager -> compileOperationParams -> settings.
       const vbitAngle = Number(settings.vbitAngle);
-      const startDepth = Math.max(0, Number(settings.vcarveStartDepth));
+      let startDepth = Math.max(0, Number(settings.vcarveStartDepth));
       // 0 = unconstrained natural V-carve depth (no flat floor clamping)
-      const maxDepth = (settings.vcarveMaxDepth !== undefined && settings.vcarveMaxDepth !== null && Number(settings.vcarveMaxDepth) > 0)
+      let maxDepth = (settings.vcarveMaxDepth !== undefined && settings.vcarveMaxDepth !== null && Number(settings.vcarveMaxDepth) > 0)
         ? Math.abs(Number(settings.vcarveMaxDepth)) : null;
 
       // V-bit TIP radius (0 = sharp point)
@@ -391,8 +399,22 @@
       // proper hole flags. The generator requires one connected
       // region (outer + its holes) per call.
       const tTopo = performance.now();
-      const merged = this.resolveContourTopology(operation.primitives, { mergeNesting: true });
+      let merged = this.resolveContourTopology(operation.primitives, { mergeNesting: true });
       this.debug(`Topology: ${operation.primitives.length} prim(s) → ${merged.length} compound(s) in ${(performance.now() - tTopo).toFixed(0)}ms`);
+
+      // Inlay: the female is this V-carve with a flat floor at the pocket
+      // depth; the male swaps the regions for the plug's complement. Both
+      // take over startDepth/maxDepth, and both clear their floors below.
+      const inlay = await this.prepareInlay(operation, merged, settings, { vbitAngle, tipRadius });
+      if (inlay) {
+        merged = inlay.merged;
+        startDepth = 0;
+        maxDepth = inlay.maxDepth;
+        if (merged.length === 0) {
+          operation.offsets = [];
+          return [];
+        }
+      }
 
       
       // One job = one connected region. resolveContourTopology merges by
@@ -611,6 +633,12 @@
       // flow untouched. metadata.is3DToolpath flags the group;
       // each primitive also carries properties.is3DContour for the
       // per-primitive dispatch in GeometryTranslator.
+      if (inlay && settings.vcarveInlayClearFloors !== false) {
+        const cleared = this.clearInlayFloors(operation, jobs, inlay, { vbitAngle, tipRadius, maxCutRadius });
+        vcarvePrimitives.push(...cleared);
+        operation._inlayClears = cleared.length > 0;
+      }
+
       operation.offsets = [{
         id: `vcarve_${operation.id}`,
         distance: 0,
@@ -633,6 +661,95 @@
       this.debug(`Generated ${vcarvePrimitives.length} 3D path primitive(s)`);
       this.debug('=== V-CARVE PIPELINE COMPLETE ===');
       return operation.offsets;
+    }
+
+    // Inlay (see geometry/geometry-utils-inlay.js for the math)
+
+    /**
+     * Resolves the inlay mode into the regions to carve and their floor.
+     * Female keeps the design; male mirrors it in X, insets it by the
+     * wall offset and carves the complement inside a margin rectangle.
+     * @returns {?{merged:Array, maxDepth:number, params:Object}} null when off
+     */
+    async prepareInlay(operation, merged, settings, { vbitAngle, tipRadius }) {
+      const mode = settings.vcarveInlayMode;
+      if ((mode !== 'female' && mode !== 'male') || !ROOT.InlayMath) return null;
+      const params = InlayMath.resolve({
+        vbitAngle, tipRadius,
+        pocketDepth: Number(settings.vcarveInlayPocketDepth),
+        glueGap: Number(settings.vcarveInlayGlueGap),
+        plugDepth: Number(settings.vcarveInlayPlugDepth),
+        scallop: Number(settings.vcarveInlayScallop)
+      });
+      if (mode === 'female') return { merged, maxDepth: params.pocketDepth, params };
+
+      const plug = InlayMath.checkPlug(params);
+      if (plug) operation._inlayNotes.push({ key: 'messages.vcarve.inlayPlugShallow', values: { need: plug.need.toFixed(2) } });
+
+      const loops = merged.flatMap(pr => this.denseLoops(pr))
+        .filter(l => l.pts && l.pts.length >= 3)
+        .map(l => ({ points: l.pts, isHole: l.isHole }));
+      if (loops.length === 0) return { merged: [], maxDepth: params.plugDepth, params };
+      const bb = InlayMath.bounds(loops);
+      const mirrored = InlayMath.mirrorLoops(loops, (bb.minX + bb.maxX) / 2);
+      // Winding from isHole, the same normalisation buildFloorLoops uses.
+      const contours = mirrored.map(l => {
+        const cw = GeometryUtils.isClockwise(l.points);
+        return { points: (l.isHole === cw) ? l.points : [...l.points].reverse(), isHole: l.isHole };
+      });
+      const gp = this.core.geometryProcessor;
+      const design = [{ type: 'path', contours }];
+      const inset = params.maleInset > 1e-6
+        ? await gp.offsetGeometry(design, -params.maleInset, { joinType: 'round' })
+        : design;
+      if (!inset || inset.length === 0) {
+        operation._inlayNotes.push({ key: 'messages.vcarve.inlayTooThin', values: { inset: params.maleInset.toFixed(2) } });
+        return { merged: [], maxDepth: params.plugDepth, params };
+      }
+      const m = params.maleMargin;
+      const rect = new PathPrimitive([{
+        points: [
+          { x: bb.minX - m, y: bb.minY - m }, { x: bb.maxX + m, y: bb.minY - m },
+          { x: bb.maxX + m, y: bb.maxY + m }, { x: bb.minX - m, y: bb.maxY + m }
+        ],
+        isHole: false
+      }], {});
+      const region = await gp.difference([rect], inset);
+      for (const r of region || []) r.properties = r.properties || {};
+      const complement = this.resolveContourTopology(region || [], { mergeNesting: true });
+      this.debug(`Inlay male: inset ${params.maleInset.toFixed(3)}mm, margin ${m.toFixed(2)}mm → ${complement.length} region(s)`);
+      return { merged: complement, maxDepth: params.plugDepth, params };
+    }
+
+    /**
+     * Raster-clears each region's flat floor with the V-bit at the floor
+     * depth. The stepover keeps the V cusps at the chosen scallop height;
+     * spans are trimmed by the tip radius so the flank never touches a wall.
+     */
+    clearInlayFloors(operation, jobs, inlay, { vbitAngle, tipRadius, maxCutRadius }) {
+      const p = inlay.params;
+      const { maxDepth: effDepth } = this.resolveDepthLimit({ vbitAngle, startDepth: 0, maxDepth: inlay.maxDepth, tipRadius, maxCutRadius });
+      if (!(effDepth > 0)) return [];
+      if (effDepth < inlay.maxDepth - 1e-3) {
+        // The bit's reach set a shallower floor than the inlay asked for:
+        // the parts would not fit, so say so instead of clearing a wrong floor.
+        operation._inlayNotes.push({ key: 'messages.vcarve.inlayBitReach', values: { reach: effDepth.toFixed(2), depth: inlay.maxDepth.toFixed(2) } });
+        return [];
+      }
+      const out = [];
+      for (const job of jobs) {
+        const loops = job?.opts?.floorLoops;
+        if (!loops || loops.length === 0) continue;
+        const chains = InlayMath.rasterLoops(loops, -effDepth, p.stepover, tipRadius);
+        for (const c of chains) {
+          out.push(Polyline3DPrimitive.fromPoints(c, {
+            role: 'vcarve_path',
+            vcarvePass: 'floor-clear',
+            isHole: false, stroke: true, fill: false, strokeWidth: 0
+          }));
+        }
+      }
+      return out;
     }
   }
 
