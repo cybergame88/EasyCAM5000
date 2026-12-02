@@ -1062,13 +1062,22 @@
         : genOptions;
       const gcode = this.gcodeGenerator.generate(plans, options);
       const lineCount = typeof gcode === 'string' && gcode.length > 0 ? gcode.trim().split('\n').length : 0;
+      const toolChanges = this.gcodeGenerator.lastToolChangeCount || 0;
+      const toolChangeTime = toolChanges * (Number(this.settings.machine?.speeds?.toolChangeTime) || 0);
       return {
         gcode,
         lineCount,
         planCount: plans.length,
-        estimatedTime: metrics.estimatedTime,
+        // Motion (acceleration-aware) plus the swaps the program calls for.
+        estimatedTime: metrics.estimatedTime + toolChangeTime,
+        motionTime: metrics.estimatedTime,
+        toolChangeTime,
+        // Seconds per operation id, in cut order.
+        timeByOperation: [...new Set(plans.map((plan) => plan.operationId))]
+          .filter((id) => metrics.perOperation?.[id] != null && this.store.getOperation(id))
+          .map((id) => ({ id, seconds: metrics.perOperation[id] })),
         totalDistance: metrics.totalDistance,
-        toolChanges: this.gcodeGenerator.lastToolChangeCount || 0,
+        toolChanges,
         warnings: [...warnings, ...(this.gcodeGenerator.lastWarnings || [])]
       };
     }

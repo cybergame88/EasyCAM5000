@@ -735,7 +735,16 @@
         "lines": "Lines: <value/>",
         "operations": "Operations: <value/>",
         "time": "Est. Time: <value/>",
-        "distance": "Distance: <value/>"
+        "distance": "Distance: <value/>",
+        "opTime": "{op} — {time}",
+        "toolChangeTime": {
+          "one": "{count} tool change: {time}",
+          "other": "{count} tool changes: {time}"
+        },
+        "jobTime": {
+          "one": "Whole job ({count} program): {time}",
+          "other": "Whole job ({count} programs): {time}"
+        }
       },
       "previewPlaceholder": "Click \"Calculate Toolpaths\" to generate G-code",
       "previewAria": "G-code output preview",
@@ -1659,6 +1668,10 @@
     "laser_export": "Export Settings"
   },
   "params": {
+    "acceleration": {
+      "label": "Acceleration",
+      "help": "Machine acceleration (mm/s²) used only for the time estimate: moves ramp up and down instead of jumping to the feed. 0 assumes constant speed."
+    },
     "applyOrigin": {
       "label": "Apply Origin",
       "help": "Saves the current previewed offset as the new permanent origin (0,0) for the project."
@@ -2561,6 +2574,10 @@
       "label": "Tool",
       "help": "Select a tool from your library. The tool's diameter will be used for calculations."
     },
+    "toolChangeTime": {
+      "label": "Tool Change Time",
+      "help": "Seconds each tool change adds to the time estimate (swap, probe, spindle spin-up)."
+    },
     "toolDiameter": {
       "label": "Tool Diameter",
       "help": "The tool's cutting diameter - the widest circle it cuts. On copper isolation and engraving this is seeded with the V-bit's effective width at required depth, because that is what the offset has to use."
@@ -2740,6 +2757,7 @@
     "lines/inch": "lines/inch",
     "mm": "mm",
     "mm/min": "mm/min",
+    "mm/s²": "mm/s²",
     "mm/s": "mm/s",
     "RPM": "RPM",
     "s": "s",

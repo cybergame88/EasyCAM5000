@@ -4,6 +4,14 @@ All notable changes to the **EasyCAM5000** project will be documented in this fi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Time Estimate with Acceleration:** Export Manager times are planned like a Grbl-class controller does it: trapezoidal velocity profile per move, junction-deviation corner speeds, true arc length with a centripetal limit, expanded canned drilling cycles, dwell, and a per-tool-change allowance. New machine settings *Acceleration* (mm/s², 0 = constant speed) and *Tool Change Time* (s). The preview shows h:mm:ss, the time per operation in cut order, the tool-change share and the whole job's total when more than one program is written.
+
+### Fixed
+- **Reordering CNC Jobs:** The drag order in the Export Manager is kept for the session instead of resetting to the default order on every open, and the drag now starts in Firefox (it ignored rows whose drag carried no data).
+
 ## [1.7.0] - 2026-11-10
 
 ### Added
@@ -27,7 +35,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Known Problems
 - **2D Previews on Edge:** Some 2D preview geometry may render with artifacts in Edge. 3D and Chrome don't seem to be affected. (Firefox remains my recommendation.)
 - **Mold Mode:** The inversion on 3D flat reliefs is sort of working but not in a usable way yet.
-- **Reordering CNC Jobs:** Export Modal rework broke it so they are always set in the default order unless grouping by tool is selected (minimize tool changes).
 
 
 ## [1.6.2] - 2026-10-10

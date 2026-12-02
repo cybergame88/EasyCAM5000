@@ -567,6 +567,7 @@
           travelZ: machine.heights.travelZ + surfaceZ,
           feedHeight: machine.heights.feedHeight + surfaceZ,
           rapidFeedRate: machine.speeds.rapidFeed,
+          acceleration: machine.speeds.acceleration,
           maxFeedRate: machine.speeds.maxFeed
         },
 
