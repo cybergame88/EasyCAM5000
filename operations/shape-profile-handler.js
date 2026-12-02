@@ -59,6 +59,16 @@
         };
       }
 
+      // Dogbone / T-bone: let the cutter reach the sharp corners it would round off.
+      if (opParams.cutSide !== 'on' && ROOT.CornerRelief) {
+        const relieved = ROOT.CornerRelief.reliefOffsets(operation.offsets, {
+          mode: params.cornerRelief,
+          minAngleDeg: params.cornerReliefMinAngle,
+          internal: opParams.cutSide === 'inside'
+        });
+        if (relieved > 0) this.debug(`Corner relief (${params.cornerRelief}): ${relieved} corner(s)`);
+      }
+
       const total = operation.offsets?.reduce(
         (s, o) => s + (o.primitives?.length || 0), 0
       ) || 0;

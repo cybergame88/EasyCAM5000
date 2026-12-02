@@ -213,6 +213,30 @@
         { "value": "on" }
       ]
     },
+    "cornerRelief": {
+      "type": "select",
+      "stage": "geometry",
+      "category": "offset",
+      "operationTypes": ["profile", "pocket"],
+      "default": "none",
+      "options": [
+        { "value": "none" },
+        { "value": "dogbone" },
+        { "value": "tbone" }
+      ]
+    },
+    "cornerReliefMinAngle": {
+      "type": "number",
+      "unit": "°",
+      "stage": "geometry",
+      "category": "offset",
+      "operationTypes": ["profile", "pocket"],
+      "conditional": "cornerRelief:dogbone,tbone",
+      "default": 170,
+      "min": 10,
+      "max": 179,
+      "step": 5
+    },
     "_comment_pocket_geo": "═══ POCKET GEOMETRY ═══",
     "pocketStrategy": {
       "type": "select",
