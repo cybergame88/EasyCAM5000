@@ -265,8 +265,44 @@
       "operationTypes": "pocket",
       "default": "offset",
       "options": [
-        { "value": "offset" }
+        { "value": "offset" },
+        { "value": "adaptive" }
       ]
+    },
+    "adaptiveMaxEngagement": {
+      "type": "number",
+      "unit": "°",
+      "stage": "geometry",
+      "category": "offset",
+      "operationTypes": "pocket",
+      "conditional": "pocketStrategy:adaptive",
+      "default": 90,
+      "min": 10,
+      "max": 150,
+      "step": 5
+    },
+    "adaptiveTrochoidStep": {
+      "type": "number",
+      "unit": "%",
+      "stage": "geometry",
+      "category": "offset",
+      "operationTypes": "pocket",
+      "conditional": "pocketStrategy:adaptive",
+      "default": 10,
+      "min": 2,
+      "max": 50,
+      "step": 1
+    },
+    "restFromDiameter": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "offset",
+      "operationTypes": "pocket",
+      "default": 0,
+      "min": 0,
+      "max": 50,
+      "step": 0.1
     },
     "stepOver": {
       "type": "number",
@@ -626,6 +662,30 @@
       "operationTypes": "relief",
       "conditional": "reliefMode:finishing,both",
       "default": false
+    },
+    "reliefRestFromDiameter": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "finishing",
+      "operationTypes": "relief",
+      "conditional": "reliefMode:finishing,both",
+      "default": 0,
+      "min": 0,
+      "max": 50,
+      "step": 0.1
+    },
+    "reliefRestTolerance": {
+      "type": "number",
+      "unit": "mm",
+      "stage": "geometry",
+      "category": "finishing",
+      "operationTypes": "relief",
+      "conditional": "reliefMode:finishing,both",
+      "default": 0.05,
+      "min": 0.005,
+      "max": 2,
+      "step": 0.005
     },
     "reliefSkipFloor": {
       "type": "checkbox",

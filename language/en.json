@@ -1434,6 +1434,7 @@
         "other": "{count} open paths detected. Pocket cutting requires closed shapes. Close paths in your SVG editor (the automated tool may not be implemented yet)."
       },
       "noPocket": "No pocket paths generated - tool may be too large for the shape",
+      "pocketNoRest": "Nothing left for rest machining - a Ø{diameter} mm tool already clears this pocket.",
       "pocketGenerated": {
         "one": "Pocket cleared: {paths} across {count} pass",
         "other": "Pocket cleared: {paths} across {count} passes"
@@ -2064,6 +2065,26 @@
       "label": "Climb Milling",
       "help": "On: climb cut (CCW inside a hole, CW around a boss with an M3 spindle). With the hand this decides whether the helix runs bottom-up or top-down."
     },
+    "adaptiveMaxEngagement": {
+      "label": "Max Engagement",
+      "help": "Largest arc of the cutter that may be in the material, in degrees. Sets the adaptive ring step: 90° steps over one tool radius, smaller angles step less. Never wider than the Stepover."
+    },
+    "adaptiveTrochoidStep": {
+      "label": "Trochoid Step",
+      "help": "How far each trochoidal loop advances while cutting the first slot in the middle of the pocket, as a percentage of the tool diameter. Smaller is gentler and slower."
+    },
+    "restFromDiameter": {
+      "label": "Rest From Tool Ø",
+      "help": "Rest machining: the diameter of a larger tool that already cleared this pocket. Only the material it could not reach (corners, narrow gaps) is cut with this tool. 0 = off."
+    },
+    "reliefRestFromDiameter": {
+      "label": "Rest From Tool Ø",
+      "help": "Rest finishing: the diameter of a larger tool (same shape) that already finished this relief. Finishing runs only where that tool left material deeper than the Rest Tolerance. 0 = off."
+    },
+    "reliefRestTolerance": {
+      "label": "Rest Tolerance",
+      "help": "Material the previous tool left that is thinner than this is ignored by rest finishing."
+    },
     "cornerRelief": {
       "label": "Corner Relief",
       "help": "A round cutter cannot reach sharp inside corners - it leaves a fillet the size of its radius, so square parts will not seat. Dogbone overcuts each corner along its bisector; T-Bone overcuts along the longer edge, which hides the notch along one side. Applied to the pass that runs along the walls. Not used for On Path cuts.",
@@ -2479,10 +2500,11 @@
       "help": "Speed at which the tool descends into material (mm/min or in/min). Usually slower than feed rate."
     },
     "pocketStrategy": {
-      "help": "How the pocket interior is cleared. Concentric Offsets shrinks inward in passes. Raster sweeps back and forth in straight lines.",
+      "help": "How the pocket interior is cleared. Concentric Offsets shrinks inward in passes. Adaptive starts in the middle with a trochoidal slot and grows outward in rings that advance by the same step everywhere, corners included, so the cutter never takes a full-width bite. Raster sweeps back and forth in straight lines.",
       "label": "Pocket Strategy",
       "options": {
         "offset": "Concentric Offsets",
+        "adaptive": "Adaptive (bounded engagement)",
         "raster": "Raster"
       }
     },
