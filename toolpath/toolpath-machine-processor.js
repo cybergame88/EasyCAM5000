@@ -1038,6 +1038,17 @@
     }
 
     calculatePathMetrics(plans, context) {
+      // Trapezoidal-profile estimate (acceleration, corner junctions, arc
+      // length, canned cycles). The constant-speed sum below stays as the
+      // fallback where the estimator is not loaded.
+      if (ROOT.ToolpathTimeEstimator) {
+        const m = context?.machine || {};
+        return ROOT.ToolpathTimeEstimator.estimatePlans(plans, {
+          acceleration: m.acceleration ?? 500,
+          rapidFeed: m.rapidFeedRate || 1000,
+          startPos: { x: 0, y: 0, z: m.safeZ ?? 5, a: 0 },
+        });
+      }
       let totalTime = 0;
       let totalDistance = 0;
       const machineContext = context?.machine || { safeZ: 5.0, rapidFeedRate: 1000 };

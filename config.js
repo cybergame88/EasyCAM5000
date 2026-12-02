@@ -57,6 +57,8 @@
     "machine.heights.safeZ": { default: 5, type: "number", category: "heights", step: 0.5, unit: "mm", classes: ["router"] },
     "machine.heights.travelZ": { default: 2, type: "number", category: "heights", step: 0.5, unit: "mm", classes: ["router"] },
     "machine.speeds.rapidFeed": { default: 1000, type: "number", category: "heights", step: 100, unit: "mm/min", classes: ["router"] },
+    "machine.speeds.acceleration": { default: 500, type: "number", category: "heights", min: 0, step: 50, unit: "mm/s²", classes: ["router"] }, // Time estimate only: the trapezoidal profile's acceleration. 0 = constant speed.
+    "machine.speeds.toolChangeTime": { default: 30, type: "number", category: "heights", min: 0, step: 5, unit: "s", classes: ["router"] }, // Time estimate only: seconds per tool change.
     "machine.coolant": { default: "none", type: "select", category: "heights", capability: "supportsCoolant", classes: ["router"], options: [{ value: "none" }, { value: "mist" }, { value: "flood" }] },
     "machine.vacuum": { default: false, type: "checkbox", category: "heights", capability: "supportsCoolant", classes: ["router"] },
 
