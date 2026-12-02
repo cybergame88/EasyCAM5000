@@ -25,6 +25,74 @@
     onParameterChange(name, value, inputEl, opType) {
       super.onParameterChange(name, value, inputEl, opType);
       if (name === 'cutDepth' || name === 'toolDiameter' || name === 'tool') this.updateVbitWidthCard();
+      if (name === 'isolationScope') {
+        if (value !== 'selected') window.EasyTraceFeatures?.netPicker?.stop(this.ui.ctrl);
+        this.updateNetSelectionCard();
+      }
+    }
+
+    updateNetSelectionCard() {
+      const container = this.getFormContainer();
+      const operation = this.resolveCurrentOperation();
+      if (!container || !operation) return;
+      const values = this.parameterStore.getAllParameters(operation.id);
+      const next = this.createNetSelectionCard(operation, values, this.currentStage);
+      const current = container.querySelector('.net-selection-card');
+      if (current && next) current.replaceWith(next);
+      else if (current) current.remove();
+      else if (next) {
+        const actions = container.querySelector(':scope > .property-actions');
+        if (actions) container.insertBefore(next, actions);
+        else container.appendChild(next);
+      }
+    }
+
+    /**
+     * Isolation scope "selected": how many nets are picked, a toggle for
+     * picking them on the canvas and a clear button. Null otherwise.
+     */
+    createNetSelectionCard(operation, values, stage) {
+      if (operation.type !== 'isolation' || stage !== 'geometry' || values.isolationScope !== 'selected') return null;
+      const picker = typeof EasyTraceFeatures !== 'undefined' ? EasyTraceFeatures.netPicker : null;
+      if (!picker) return null;
+      const ctrl = this.ui.ctrl;
+      const section = document.createElement('div');
+      section.className = 'property-section drill-tooling-card net-selection-card';
+      const h3 = document.createElement('h3');
+      h3.textContent = i18n.t('panels.operation.netCard.title');
+      section.appendChild(h3);
+      const line = document.createElement('div');
+      line.className = 'summary-line';
+      line.textContent = i18n.t('panels.operation.netCard.count', { count: (operation.isolationSelection || []).length });
+      section.appendChild(line);
+      const active = picker.isActive(ctrl, operation.id);
+      const hint = document.createElement('div');
+      hint.className = 'summary-line';
+      hint.textContent = i18n.t(active ? 'panels.operation.netCard.hintActive' : 'panels.operation.netCard.hint');
+      section.appendChild(hint);
+      const pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'btn btn--block ' + (active ? 'btn--primary' : 'btn--secondary');
+      pick.textContent = i18n.t(active ? 'panels.operation.netCard.done' : 'panels.operation.netCard.pick');
+      pick.setAttribute('aria-pressed', String(active));
+      pick.addEventListener('click', () => {
+        if (picker.isActive(ctrl, operation.id)) picker.stop(ctrl);
+        else picker.start(ctrl, operation, () => this.updateNetSelectionCard());
+        this.updateNetSelectionCard();
+      });
+      section.appendChild(pick);
+      if ((operation.isolationSelection || []).length > 0) {
+        const clear = document.createElement('button');
+        clear.type = 'button';
+        clear.className = 'btn btn--block btn--secondary';
+        clear.textContent = i18n.t('panels.operation.netCard.clear');
+        clear.addEventListener('click', () => {
+          picker.setSelection(ctrl, operation, []);
+          this.updateNetSelectionCard();
+        });
+        section.appendChild(clear);
+      }
+      return section;
     }
 
     updateVbitWidthCard() {
@@ -195,6 +263,10 @@
       // Tapered bits: the width actually cut at the chosen depth.
       const vbitCard = this.createVbitWidthCard(operation, values, stage);
       if (vbitCard) container.appendChild(vbitCard);
+
+      // Isolation scope "selected": the picked nets.
+      const netCard = this.createNetSelectionCard(operation, values, stage);
+      if (netCard) container.appendChild(netCard);
 
       // Add action button
       const actionInfo = this.getActionButtonInfo(stage, operation.type);

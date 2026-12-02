@@ -406,6 +406,18 @@
         "configureTip": "Assign a strategy, a cutter and a T number per row. Holes and slots of one size get a row each.",
         "configureDisabledTip": "No hole sizes detected yet - generate once to build the table."
       },
+      "netCard": {
+        "title": "Selected nets",
+        "count": {
+          "one": "{count} net selected.",
+          "other": "{count} nets selected."
+        },
+        "hint": "Only the picked copper nets are isolated. Pick them on the 2D canvas.",
+        "hintActive": "Click copper to pick its net; Shift/Ctrl+click adds or removes. Drag pans. Esc ends.",
+        "pick": "Pick Nets on Canvas",
+        "done": "Done Picking",
+        "clear": "Clear Selection"
+      },
       "vbitCard": {
         "title": "V-bit cut width",
         "width": "At <strong>{depth} mm</strong> deep this bit cuts <strong>{width} mm</strong> wide. Offsets use {planned} mm.",
@@ -1180,6 +1192,12 @@
       "locked": "Item is locked"
     },
     "operations": {
+      "restToolTooLarge": "Rest machining skipped: the rest tool must be smaller than the main tool.",
+      "noNetsSelected": "No nets selected. Pick copper nets on the canvas, or change Isolation Scope.",
+      "noPadsToIsolate": "No pads to isolate: this layer has no pads outside copper pours.",
+      "netPickActive": "Net picking: click copper on the canvas. Esc to finish.",
+      "netPickMiss": "No copper under the cursor.",
+      "netSelectionChanged": "Net selection changed. Regenerate offsets.",
       "sourceChanged": "Source geometry changed. Regenerate offsets.",
       "toolChanged": "Tool '{tool}' changed in the tool library - regenerate before exporting.",
       "toolsChanged": {
@@ -2574,6 +2592,31 @@
     "stencilRegMargin": {
       "help": "How far outside the calculated board boundary to place the registration holes.",
       "label": "Registration Margin"
+    },
+    "isolationScope": {
+      "label": "Isolation Scope",
+      "help": "Which copper to isolate. All: every feature. Pads Only: pads and flashes outside copper pours - note this cuts through traces attached to them. Selected Nets: only the copper nets you pick on the canvas (overlapping copper counts as one net).",
+      "options": {
+        "all": "All Copper",
+        "padsOnly": "Pads Only",
+        "selected": "Selected Nets"
+      }
+    },
+    "restMachining": {
+      "label": "Rest Machining",
+      "help": "After the main tool, clear the corners and narrow gaps it could not reach with a second, smaller tool. Adds a tool change."
+    },
+    "restTool": {
+      "label": "Rest Tool",
+      "help": "The smaller cutter for the leftover areas. Its feeds follow the operation's."
+    },
+    "restToolDiameter": {
+      "label": "Rest Tool Diameter",
+      "help": "Diameter of the rest cutter. Must be smaller than the main tool."
+    },
+    "restToolNumber": {
+      "label": "Rest Tool Number",
+      "help": "T number the rest pass calls, so the controller swaps cutters between the two passes."
     },
     "stepOver": {
       "label": "Step Over",
