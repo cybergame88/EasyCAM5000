@@ -263,7 +263,15 @@
 
     /** Extensions the file pickers offer on top of the profile's. */
     archiveExtensions() {
-      return typeof ZipReader !== 'undefined' ? ['.zip'] : [];
+      const zip = typeof ZipReader !== 'undefined' ? ['.zip'] : [];
+      const cad = typeof PcbCadImport !== 'undefined' ? PcbCadImport.extensions : [];
+      return [...zip, ...cad];
+    }
+
+    /** Whether a file expands into several fabrication files (zip or CAD board). */
+    isExpandable(file) {
+      return (typeof ZipReader !== 'undefined' && ZipReader.isArchiveName(file.name))
+        || (typeof PcbCadImport !== 'undefined' && PcbCadImport.isCadName(file.name));
     }
 
     /**
@@ -318,7 +326,32 @@
       const types = new Map();
       const ignored = [];
       const failed = [];
+      const converted = [];
       for (const file of files) {
+        // KiCad .kicad_pcb / IPC-2581: converted into per-layer Gerber X2 +
+        // Excellon text, which loads through the regular parsers.
+        if (typeof PcbCadImport !== 'undefined' && PcbCadImport.isCadName(file.name)) {
+          try {
+            const text = await file.text();
+            if (!PcbCadImport.detect(file.name, text)) {
+              out.push(file); // some other .xml: left to the normal intake
+              continue;
+            }
+            const result = PcbCadImport.convert(file.name, text);
+            for (const layerFile of result.files) {
+              const inner = new File([layerFile.text], layerFile.name);
+              const type = this.classifyArchiveEntry(layerFile.name);
+              out.push(inner);
+              types.set(inner, type);
+              if (!type) ignored.push(layerFile.name);
+            }
+            converted.push({ file: file.name, count: result.files.length, notes: result.warnings });
+          } catch (error) {
+            console.error(`[EasyTrace] Could not convert board ${file.name}:`, error);
+            failed.push(`${file.name}: ${error.message || error}`);
+          }
+          continue;
+        }
         if (typeof ZipReader === 'undefined' || !ZipReader.isArchiveName(file.name)) {
           out.push(file);
           continue;
@@ -338,22 +371,30 @@
           failed.push(`${file.name}: ${error.message || error}`);
         }
       }
-      return { files: out, types, ignored, failed };
+      return { files: out, types, ignored, failed, converted };
     }
 
     /**
-     * Archives are opened before the shared intake: each inner file gets
-     * the type its name implies, whichever picker or zone it came from.
+     * Archives and CAD boards are opened before the shared intake: each
+     * inner file gets the type its name implies, whichever picker or zone
+     * it came from.
      */
     async ingestFiles(files, typeOf = null, options = {}) {
       const fallback = typeOf || (file => this.routeFile(file));
-      const hasArchive = typeof ZipReader !== 'undefined' && files.some(file => ZipReader.isArchiveName(file.name));
+      const hasArchive = files.some(file => this.isExpandable(file));
       if (!hasArchive) return super.ingestFiles(files, fallback, options);
       const expanded = await this.expandArchives(files);
       const route = file => expanded.types.has(file) ? expanded.types.get(file) : fallback(file);
       await super.ingestFiles(expanded.files, route, options);
+      const notes = expanded.converted.flatMap(c => c.notes);
       if (expanded.failed.length > 0) {
         this.ui.setStatus(i18n.t('messages.files.archiveFailed', { errors: expanded.failed.join('; ') }), 'error');
+      } else if (expanded.converted.length > 0) {
+        this.ui.setStatus(i18n.t(notes.length ? 'messages.files.boardConvertedNotes' : 'messages.files.boardConverted', {
+          files: expanded.converted.map(c => c.file).join(', '),
+          count: expanded.converted.reduce((sum, c) => sum + c.count, 0),
+          notes: notes.join('; ')
+        }), notes.length ? 'info' : 'success');
       } else if (expanded.ignored.length > 0) {
         this.ui.setStatus(i18n.t('messages.files.archiveIgnored', {
           count: expanded.ignored.length,
