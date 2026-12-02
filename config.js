@@ -42,28 +42,20 @@
     "machine.stock.width": { default: 200, type: "number", category: "stock", min: 1, step: 1, unit: "mm" },
     "machine.stock.length": { default: 150, type: "number", category: "stock", min: 1, step: 1, unit: "mm" },
     "machine.stock.margin": { default: 0, type: "number", category: "stock", min: 0, step: 1, unit: "mm" }, // Clearance kept around the geometry when fitting stock to it.
-    "machine.stock.material": { default: "fr", type: "select", category: "stock", options: [
-      { value: "fr" },
-      { value: "plywood" },
-      { value: "mdf" },
-      { value: "hardwood" },
-      { value: "softwood" },
-      { value: "acrylic" },
-      { value: "aluminum" },
-      { value: "foam" },
-      { value: "custom" }
-    ] },
+    "machine.stock.material": { default: "fr", type: "select", category: "stock", source: "materials" }, // Ids from the material library (tools/materials.json, or a custom materialLibrary file).
     "machine.stock.zeroReference": { default: "material", type: "select", category: "stock", options: [{value: "material"}, {value: "bed"}] },
 
     "machine.heights.safeZ": { default: 5, type: "number", category: "heights", step: 0.5, unit: "mm", classes: ["router"] },
     "machine.heights.travelZ": { default: 2, type: "number", category: "heights", step: 0.5, unit: "mm", classes: ["router"] },
     "machine.speeds.rapidFeed": { default: 1000, type: "number", category: "heights", step: 100, unit: "mm/min", classes: ["router"] },
+    "machine.speeds.spindleMin": { default: 5000, type: "number", category: "heights", min: 0, max: 100000, step: 500, unit: "RPM", classes: ["router"] }, // Spindle range the feed calculator keeps its RPM inside.
+    "machine.speeds.spindleMax": { default: 24000, type: "number", category: "heights", min: 100, max: 100000, step: 500, unit: "RPM", classes: ["router"] },
     "machine.coolant": { default: "none", type: "select", category: "heights", capability: "supportsCoolant", classes: ["router"], options: [{ value: "none" }, { value: "mist" }, { value: "flood" }] },
     "machine.vacuum": { default: false, type: "checkbox", category: "heights", capability: "supportsCoolant", classes: ["router"] },
 
     "machine.heights.feedHeight": { default: 1 }, // Clearance above Z0 where the G0→G1 handoff occurs.
     "machine.heights.maxSafeDepth": { default: -10.1 }, // Negative Z limit. Deeper values raise a warning at generation.
-    "machine.speeds.maxFeed": { default: 2000 },
+    "machine.speeds.maxFeed": { default: 2000, type: "number", category: "heights", min: 10, max: 100000, step: 100, unit: "mm/min", classes: ["router"] }, // Feeds above it are flagged at export; the feed calculator stays under it.
 
     "gcode.rotaryAxis": { default: "x", type: "select", category: "rotary", classes: ["router"], invalidates: ["rotary"], options: [{ value: "x" }, { value: "y" }], }, // invalidates: the operation types whose generated geometry reads the setting - a change strikes them through.
     "gcode.rotaryChuckSide": { default: "low", type: "select", category: "rotary", classes: ["router"], invalidates: ["rotary"], options: [{ value: "low" }, { value: "high" }], }, // The end of the rotary axis the chuck holds: chuck-end parameters apply there, tail-end ones at the other.

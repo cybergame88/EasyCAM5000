@@ -32,7 +32,7 @@
   // The kinds restored here. Themes and language packs are read by their
   // owners as they load, before the app starts (theme-loader.js,
   // language-manager.js).
-  const RESTORED = ['setup', 'laserProfile', 'toolLibrary'];
+  const RESTORED = ['setup', 'laserProfile', 'toolLibrary', 'materialLibrary'];
   // The setting that picks the device of each kind.
   const CHOICE = { setup: 'gcode.postProcessor', laserProfile: 'laser.activeProfile' };
   // A fault in the checker, not in the file: a stored file it stops is kept.
@@ -433,6 +433,8 @@
           return custom(this.core.graphicsExporter.getAllProfileDescriptors().map(d => d.id), this.builtIn.laserProfile);
         case 'toolLibrary':
           return this.registered.has('toolLibrary:library') ? ['library'] : [];
+        case 'materialLibrary':
+          return this.registered.has('materialLibrary:library') ? ['library'] : [];
       }
       return [];
     }
@@ -536,6 +538,18 @@
           if (outcome.imported.length === 0) ctx.problems.push({ key: 'customFiles.problems.noTools' });
         } catch (error) {
           ctx.problems.push({ key: 'customFiles.problems.tools', values: { reason: error.i18n ?? error.message } });
+        }
+      }
+      if (kind === 'materialLibrary' && ctx.problems.length === 0) {
+        // A trial import on a scratch library, as for tools.
+        try {
+          const outcome = new ROOT.MaterialLibrary().replace(data);
+          for (const failure of outcome.failed) {
+            ctx.notes.push({ key: 'customFiles.notes.materialLeftOut', values: { id: failure.id, reason: failure.reason } });
+          }
+          if (outcome.imported.length === 0) ctx.problems.push({ key: 'customFiles.problems.noMaterials' });
+        } catch (error) {
+          ctx.problems.push({ key: 'customFiles.problems.materials', values: { reason: error.i18n ?? error.message } });
         }
       }
       return { entry: this.entryOf(kind, data), problems: ctx.problems, notes: ctx.notes };
@@ -740,6 +754,13 @@
           core.bumpSettingsRevision({ category: 'tools' });
           return this.onToolLibraryChange?.(previous) ?? 0;
         }
+        case 'materialLibrary':
+          core.materialLibrary.replace(file);
+          // The material picker offers the new ids; a choice it no longer
+          // offers resolves to the default. Before loadSettings there is
+          // nothing to resolve yet.
+          if (core.settings) core.commitSettings('machine.stock.material');
+          return 0;
       }
       return 0;
     }
@@ -750,8 +771,8 @@
      * choice that named it resolves past it to a built-in one - storage
      * keeps the choice, so importing the file again brings it back, as at
      * startup. The tool library goes back to the built-in one.
-     * @param {'setup'|'laserProfile'|'toolLibrary'} kind
-     * @param {string} id - 'library' for the tool library
+     * @param {'setup'|'laserProfile'|'toolLibrary'|'materialLibrary'} kind
+     * @param {string} id - 'library' for the tool and material libraries
      * @returns {Promise<number>} operations the library swap marked for regeneration
      */
     async remove(kind, id) {
@@ -774,6 +795,10 @@
           core.bumpSettingsRevision({ category: 'tools' });
           return this.onToolLibraryChange?.(previous) ?? 0;
         }
+        case 'materialLibrary':
+          await core.materialLibrary.restoreBuiltIn();
+          if (core.settings) core.commitSettings('machine.stock.material');
+          return 0;
       }
       return 0;
     }

@@ -42,6 +42,7 @@
 
       // Tool library reference
       this.toolLibrary = null;
+      this.materialLibrary = null;
 
       // Initialization control
       this.isInitializing = false;
@@ -331,6 +332,8 @@
           return setup.capabilities.toolLengthComp;
         case 'rotaryRoutes':
           return setup.capabilities.rotary.routes;
+        case 'materials':
+          return this.materialLibrary?.ids() ?? [];
       }
       throw new Error(`[Core] Unknown settings source '${source}'`);
     }

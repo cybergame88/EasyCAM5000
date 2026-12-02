@@ -827,7 +827,8 @@
       const inUse = {
         setup: [settings.gcode.postProcessor, id => this.ui.postLabel(id)],
         laserProfile: [settings.laser?.activeProfile, id => this.ui.laserLabel(id)],
-        toolLibrary: ['library', null]
+        toolLibrary: ['library', null],
+        materialLibrary: ['library', null]
       };
       for (const button of modal.querySelectorAll('.welcome-device')) {
         const kind = button.dataset.kind;

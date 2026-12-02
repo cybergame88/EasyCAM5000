@@ -1,6 +1,6 @@
 # Custom files
 
-Users can use their own personal theme, post-processor setup, laser profile, tool library or language pack by dropping a JSON file onto either app. Each file is checked against [`file-validation.json`](./file-validation.json), put in use, and kept in the browser's local storage. Nothing is uploaded anywhere.
+Users can use their own personal theme, post-processor setup, laser profile, tool library, material library or language pack by dropping a JSON file onto either app. Each file is checked against [`file-validation.json`](./file-validation.json), put in use, and kept in the browser's local storage. Nothing is uploaded anywhere.
 
 ## Adding a file
 
@@ -15,11 +15,12 @@ Users can use their own personal theme, post-processor setup, laser profile, too
 | `setup` | a post-processor setup | any setup in [`export/processors/`](../export/processors/) | listed under Machine Settings > Post-Processor |
 | `laserProfile` | a laser profile | any profile in [`export/profiles/`](../export/profiles/) | listed under Machine Settings > Laser Software (EasyTrace5000) |
 | `toolLibrary` | a whole tool library | [`tools/tools.json`](../tools/tools.json) | replaces the built-in library in every tool picker |
+| `materialLibrary` | a whole material library (feed and speed data) | [`tools/materials.json`](../tools/materials.json) | replaces the Material list under Machine Settings > Stock, which the feed calculator reads |
 | `language` | a language pack | [`language/en.json`](../language/en.json) | the interface switches to it, and it is saved as the chosen language |
 
 * A setup or laser profile that replaces the one chosen in Machine Settings becomes the choice.
 * A custom theme or language pack stays while it is the one chosen. The welcome screen pickers list it, marked Custom; once another is chosen, it is removed the next time the page loads.
-* A custom setup, laser profile or tool library in use shows as Custom on the welcome screen, and clicking it there removes it. A saved choice of it falls back to a built-in one.
+* A custom setup, laser profile, tool library or material library in use shows as Custom on the welcome screen, and clicking it there removes it. A saved choice of it falls back to a built-in one.
 
 Geometry is never mistaken for a custom file: only `.json` files are taken, and no geometry format uses that extension. When a drop also holds other files (a project folder, say), a JSON file counts as a custom file only if it declares `meta.kind`. Any other JSON goes on to the geometry import, which skips it.
 
@@ -80,6 +81,14 @@ Copy `tools/tools.json` and edit its `tools`. Each tool is checked by the same r
 
 The library **replaces** the built-in one. List a tool for every operation you use, since an operation with no tool in the library has nothing to pick, and keep the ids of tools your saved work refers to.
 
+### Material libraries
+
+Copy `tools/materials.json` and edit its `materials`. The `_schema` block at the top of that file explains each field: an `id`, an optional `label`, a `chipLoad` table (mm per tooth at listed tool diameters), `surfaceSpeed` (m/min), `plungeFactor`, `depthFactor` and `stepOver`. A material that breaks the rules is left out and named in the report, and a file with no valid material is refused.
+
+The library **replaces** the built-in one, and its ids become the Material picker under Machine Settings > Stock. A saved material the new library does not have falls back to the default. A shipped id keeps its translated name; any other id shows its `label`.
+
+The feed calculator (the *Calculate feeds & speeds* button in an operation's Feeds & Speeds stage) uses the chosen material: RPM from the surface speed, held inside Machine Settings > Spindle Min/Max Speed and the post's own ceiling; feed = chip load x flutes x RPM, held under the machine's maximum feed (the RPM drops with it so the chip load stays); plunge = feed x `plungeFactor`. EasyTrace5000 has no material picker and always uses `fr`.
+
 ## For developers
 
 | Where | What |
@@ -89,17 +98,17 @@ The library **replaces** the built-in one. List a tool for every operation you u
 | `core/file-validation.json` | Every rule, as data |
 | `core/cam-controller.js` | `ingestFiles` hands each drop to `CustomFiles.take` |
 | `ui/ui-base-app.js` · `ui/ui-modal-manager.js` | The report (`reportCustomFiles`); the welcome screen pickers and remove buttons |
-| The owners | `ThemeLoader.register` / `unregister` / `reference`, `i18n.register` / `unregister`, `GCodeGenerator.register` / `unregister`, `GraphicsExporter.registerProfile` / `unregisterProfile`, `ToolLibrary.replace` / `restoreBuiltIn` |
+| The owners | `ThemeLoader.register` / `unregister` / `reference`, `i18n.register` / `unregister`, `GCodeGenerator.register` / `unregister`, `GraphicsExporter.registerProfile` / `unregisterProfile`, `ToolLibrary.replace` / `restoreBuiltIn`, `MaterialLibrary.replace` / `restoreBuiltIn` |
 
 ### Storage
 
-One local-storage key per kind, shared by both apps: `cam-custom:<kind>:<id>`, and `cam-custom:toolLibrary:library` for the tool library. The value is `{ source, importedAt, data }`, where `data` is the whole file, so a stored record can be checked on its own. A file is put in use before it is stored: one the browser will not store still works until the page closes, and the report says so.
+One local-storage key per kind, shared by both apps: `cam-custom:<kind>:<id>`, and `cam-custom:toolLibrary:library` / `cam-custom:materialLibrary:library` for the tool and material libraries. The value is `{ source, importedAt, data }`, where `data` is the whole file, so a stored record can be checked on its own. A file is put in use before it is stored: one the browser will not store still works until the page closes, and the report says so.
 
 ### Startup
 
 1. `core/file-rules.js` and `core/custom-files.js` load right after `config.js`, so `ThemeLoader` and `i18n` read their stored entry synchronously while they construct. These two kinds were checked when added and are not checked again. Each owner deletes its entry when it is not the saved choice. A page without `CustomFiles` (the landing page, the docs) offers the shipped themes only and deletes nothing.
 2. `CamController.initialize` creates `CustomFiles` once the built-in posts, laser profiles and tools exist. With debug on, `checkShipped()` lints the rules file and checks every shipped setup, laser profile and language pack as a custom copy would be checked.
-3. `restore()` checks the stored setup, laser profile and tool library **again** before registering them: they reach the machine, and the rules can change between versions. A stored file the rules now refuse, or whose id a shipped item now uses, is deleted with a note; one the app itself failed on is kept for the next start.
+3. `restore()` checks the stored setup, laser profile, tool library and material library **again** before registering them: they reach the machine, and the rules can change between versions. A stored file the rules now refuse, or whose id a shipped item now uses, is deleted with a note; one the app itself failed on is kept for the next start.
 4. `loadSettings` runs next and seeds the settings of every registered device.
 5. `reconcile()`: a saved setup or laser profile that is not registered falls back to a built-in one for this session. Nothing is saved, so the choice returns when its file does.
 6. Notes from steps 3 and 5 are attached to the Ready status line and written to the log.

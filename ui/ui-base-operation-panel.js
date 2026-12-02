@@ -211,7 +211,136 @@
         container.appendChild(section);
       }
       this.inputRenderer.refreshFields(container, values, store.optionGates);
+      const hasFeeds = Object.values(groups).some(list => list.some(p => p.name === 'feedRate'));
+      if (stage === 'machine' && hasFeeds) {
+        const card = this.createFeedCalculatorCard(opType, values);
+        if (card) container.appendChild(card);
+      }
       UIControls.setupPropertyGridNavigation(container);
+    }
+
+    // ────────────────────────────────────────────────────────────────────
+    // Feed & Speed Calculator
+    // ────────────────────────────────────────────────────────────────────
+
+    /**
+     * What the calculator works from: the stock material, the operation's
+     * tool and the machine's limits. Null when the library is missing.
+     */
+    feedCalculatorInputs(values) {
+      const lib = this.core?.materialLibrary;
+      if (!lib || !window.FeedCalculator) return null;
+      const machine = this.core.settings?.machine || {};
+      // EasyTrace has no material picker: its stock is copper-clad FR4.
+      const materialId = machine.stock?.material || 'fr';
+      const material = lib.get(materialId);
+      const tool = values.tool ? this.toolLibrary?.getTool(values.tool) : null;
+      const diameter = Number(values.toolDiameter) || tool?.geometry?.diameter || 0;
+      const speeds = machine.speeds || {};
+      // The post's own spindle ceiling, when it declares one.
+      const postMax = this.core.gcodeGenerator?.processors?.get(this.core.settings?.gcode?.postProcessor)?.config?.maxSpindleSpeed;
+      const spindleMax = Math.min(speeds.spindleMax > 0 ? speeds.spindleMax : Infinity, postMax > 0 ? postMax : Infinity);
+      return {
+        materialId,
+        material,
+        tool,
+        diameter,
+        flutes: tool?.geometry?.flutes || 2,
+        toolType: tool?.type || 'flat',
+        spindleMin: speeds.spindleMin || 0,
+        spindleMax,
+        maxFeed: speeds.maxFeed > 0 ? speeds.maxFeed : Infinity
+      };
+    }
+
+    materialName(id) {
+      const key = ['params', 'material', 'options', id];
+      if (i18n.has(key)) return i18n.t(key);
+      return this.core.materialLibrary?.get(id)?.label || id;
+    }
+
+    /**
+     * The Calculate card under the feeds form: fills feed, plunge and
+     * spindle speed from chip load x flutes x RPM for the stock material,
+     * and suggests a depth per pass and stepover, which live on earlier
+     * stages and are left for the operator to set.
+     */
+    createFeedCalculatorCard(opType, values) {
+      if (values.drillMultiTool) return null;
+      const inputs = this.feedCalculatorInputs(values);
+      if (!inputs) return null;
+      const section = document.createElement('div');
+      section.className = 'property-section feed-calculator-card';
+      const h3 = document.createElement('h3');
+      h3.textContent = i18n.t('panels.operation.feedCalc.title');
+      section.appendChild(h3);
+      const basis = document.createElement('div');
+      basis.className = 'summary-line summary-secondary';
+      basis.textContent = i18n.t('panels.operation.feedCalc.basis', {
+        material: this.materialName(inputs.materialId),
+        diameter: inputs.diameter ? +inputs.diameter.toFixed(3) : '-',
+        flutes: inputs.flutes
+      });
+      section.appendChild(basis);
+      const result = document.createElement('div');
+      result.className = 'summary-line';
+      result.setAttribute('aria-live', 'polite');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn--block btn--secondary';
+      button.textContent = i18n.t('panels.operation.feedCalc.calculate');
+      button.title = i18n.t('panels.operation.feedCalc.tip');
+      const missing = !inputs.material ? 'noMaterial' : !(inputs.diameter > 0) ? 'noTool' : null;
+      if (missing) {
+        button.disabled = true;
+        result.className = 'summary-line summary-warning';
+        result.textContent = i18n.t(`panels.operation.feedCalc.${missing}`);
+      }
+      button.addEventListener('click', () => this.applyFeedCalculation(result));
+      section.appendChild(button);
+      section.appendChild(result);
+      return section;
+    }
+
+    applyFeedCalculation(resultEl) {
+      if (!this.currentOperationId) return;
+      const ps = this.parameterStore;
+      const inputs = this.feedCalculatorInputs(ps.getAllParameters(this.currentOperationId));
+      if (!inputs?.material || !(inputs.diameter > 0)) return;
+      const calc = window.FeedCalculator.calculate(inputs);
+      const op = this.resolveCurrentOperation();
+      if (op) {
+        if (!op.userOverrides) op.userOverrides = new Set();
+        if (Array.isArray(op.userOverrides)) op.userOverrides = new Set(op.userOverrides);
+      }
+      // The parameter store clamps to each field's bounds; its change
+      // listener writes the stored values back into the inputs.
+      const written = {};
+      for (const [name, value] of [['feedRate', calc.feedRate], ['plungeRate', calc.plungeRate], ['spindleSpeed', calc.rpm]]) {
+        const def = ps.parameterDefinitions[name];
+        if (!def) continue;
+        const res = ps.setParameter(this.currentOperationId, def.stage || this.currentStage, name, value);
+        written[name] = res.correctedValue !== undefined ? res.correctedValue : value;
+        op?.userOverrides?.add(name);
+      }
+      // All three live on the feeds stage: one revision bump stales its toolpaths.
+      const first = Object.keys(written)[0];
+      if (first) this.checkInvalidation(first);
+      const limits = calc.limitedBy.map(l => i18n.t(`panels.operation.feedCalc.limits.${l}`));
+      let text = i18n.t('panels.operation.feedCalc.result', {
+        chipLoad: +calc.chipLoad.toFixed(4),
+        rpm: written.spindleSpeed ?? calc.rpm,
+        feed: written.feedRate ?? calc.feedRate,
+        plunge: written.plungeRate ?? calc.plungeRate,
+        depth: calc.depthPerPass,
+        stepOver: calc.stepOver
+      });
+      if (limits.length) text += ' ' + i18n.t('panels.operation.feedCalc.limited', { limits: i18n.list(limits) });
+      resultEl.className = 'summary-line';
+      resultEl.textContent = text;
+      clearTimeout(this.changeTimeout);
+      this.saveCurrentState();
+      this.ui.setStatus(i18n.t('panels.operation.feedCalc.applied'), op?.isInvalidated ? 'warning' : 'success');
     }
 
     // ────────────────────────────────────────────────────────────────────
