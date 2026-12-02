@@ -360,7 +360,11 @@
       const ps = this.parameterStore;
       const getStage = paramName => ps.parameterDefinitions[paramName]?.stage || this.currentStage;
       // Tool selection change - sync all tool attributes
-      if (inputEl?.tagName === 'SELECT' && (name === 'tool' || name.endsWith('Tool')) && this.toolLibrary) {
+      if (inputEl?.tagName === 'SELECT' && name === 'restTool' && this.toolLibrary) {
+        // The rest cutter only sets its own diameter; the main tool's feeds stay.
+        const tool = this.toolLibrary.getTool(value);
+        if (tool) ps.setParameter(this.currentOperationId, getStage('restToolDiameter'), 'restToolDiameter', this.toolLibrary.getToolSizes(tool.id).diameter);
+      } else if (inputEl?.tagName === 'SELECT' && (name === 'tool' || name.endsWith('Tool')) && this.toolLibrary) {
         const tool = this.toolLibrary.getTool(value);
         if (tool) this.syncToolParameters(tool, opType);
       }

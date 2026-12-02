@@ -121,7 +121,11 @@
       let processable = primitive;
       if (primitive.type !== 'path') {
         const converted = GeometryUtils.primitiveToPath(primitive);
-        if (converted?.contours?.length > 0) processable = converted;
+        if (converted?.contours?.length > 0) {
+          processable = converted;
+          // The rest-pass flag must survive the conversion.
+          if (primitive.properties?.isRestPass) (processable.properties ||= {}).isRestPass = true;
+        }
       }
 
       // Raw circles and rectangles that could not be converted keep the
@@ -525,6 +529,7 @@
       const shapeKey = parentShapeKey ?? primitive.properties?.shapeKey ?? null;
       const isClosed = primitive.closed ?? true;
       const plan = this.createPurePlan(contour, ctx, isClosed, isHole, true);
+      if (plan && primitive.properties?.isRestPass) this.applyRestTool(plan, ctx, primitive);
       if (plan) {
         plan.metadata.shapeKey = shapeKey;
         plan.metadata.featureId = featureId ?? null;
@@ -537,6 +542,16 @@
         return [plan];
       }
       return [];
+    }
+
+    /**
+     * A contour plan carries no primitive properties, so a rest-machining
+     * ring is re-stamped here with the rest cutter and its own tool group.
+     */
+    applyRestTool(plan, ctx, primitive) {
+      if (!ctx.tool?.rest || plan.metadata.restPass) return;
+      const fragment = this.stampToolMetadata(plan, ctx, primitive);
+      plan.metadata.groupKey = fragment + String(plan.metadata.groupKey || '').replace(/^_TN:[^_]*/, '');
     }
 
     processStandardPrimitive(primitive, ctx) {
@@ -608,6 +623,13 @@
     stampToolMetadata(plan, ctx, primitive = null) {
       const tool = ctx.tool;
       const props = primitive?.properties;
+      // Copper-clearing rest pass: its own cutter, its own tool group.
+      if (props?.isRestPass && tool.rest) {
+        plan.metadata.tool = { ...tool, ...tool.rest, drillNumbers: null, rest: null };
+        plan.metadata.toolDiameter = tool.rest.diameter;
+        plan.metadata.restPass = true;
+        return `_TN:${tool.rest.number}_REST`;
+      }
       const key = props?.drillKey;
       if (key == null) {
         plan.metadata.tool = tool;
@@ -699,7 +721,8 @@
       // Only drill primitives carry a row; passing a plain contour or a
       // copper primitive here would look up a key that cannot exist.
       const drill = isDrillMilling ? this.resolveDrillRow(primitive, ctx) : null;
-      plan.metadata.groupKey = this.stampToolMetadata(plan, ctx, isDrillMilling ? primitive : null) + `_T:${tool.diameter.toFixed(3)}_OP:${ctx.operationId}_TYPE:${typeKey}`;
+      const stampWith = isDrillMilling || primitive?.properties?.isRestPass ? primitive : null;
+      plan.metadata.groupKey = this.stampToolMetadata(plan, ctx, stampWith) + `_T:${tool.diameter.toFixed(3)}_OP:${ctx.operationId}_TYPE:${typeKey}`;
       if (drill) {
         if (primitive.properties?.toolDiameter > 0) plan.metadata.toolDiameter = primitive.properties.toolDiameter;
         this.applyDrillRowMetadata(plan, drill);

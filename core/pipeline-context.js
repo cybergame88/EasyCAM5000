@@ -601,7 +601,21 @@
             // False when the operation mills nothing of its own, so
             // tool batching can sort it by the bits it actually calls
             // rather than by a number no move in it ever uses.
-            cutsWithOwnTool: t.cutsWithOwnTool !== false
+            cutsWithOwnTool: t.cutsWithOwnTool !== false,
+            // Copper clearing's rest cutter: the smaller tool that cleans
+            // what the main tool could not reach. null when off.
+            rest: (() => {
+              if (operation.type !== 'clearing' || !params.restMachining || !(params.restToolDiameter > 0)) return null;
+              const record = core.toolLibrary?.getTool(params.restTool) || null;
+              const n = Number(params.restToolNumber);
+              return {
+                number: Number.isInteger(n) && n > 0 ? n : null,
+                id: params.restTool || null,
+                name: record ? ToolLibrary.label(record) : null,
+                type: record?.type || null,
+                diameter: params.restToolDiameter
+              };
+            })()
           };
         })(),
 

@@ -456,7 +456,15 @@
             currentDiameter = toolDia;
           }
           this.primitiveRenderer.drawPrimitivePath(prim);
-          this.ctx.stroke();
+          // Rest-machining passes (second, smaller cutter) in a lighter shade.
+          if (prim.properties.isRestPass) {
+            const alpha = this.ctx.globalAlpha;
+            this.ctx.globalAlpha = alpha * 0.5;
+            this.ctx.stroke();
+            this.ctx.globalAlpha = alpha;
+          } else {
+            this.ctx.stroke();
+          }
         }
         this.core.renderStats.drawCalls++;
       }

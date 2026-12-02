@@ -80,7 +80,10 @@
         // multiplier clears indexOrder*4 + phaseRank for any plausible
         // face count; assert rather than silently interleave.
         if (base >= 1e3) console.warn('[Optimizer] group rank overflow - tool ordering may interleave.');
-        groupRank.set(k, 1e3 * toolRank + base);
+        // A rest-machining group cleans up after the main cutter, whatever
+        // its T number: always last within its operation.
+        const restLast = g.some(p => p.metadata.restPass) ? 1e10 : 0;
+        groupRank.set(k, restLast + 1e3 * toolRank + base);
       }
       const groupEntries = [...plansByGroupKey.entries()].sort((a, b) => groupRank.get(a[0]) - groupRank.get(b[0]));
       plansByGroupKey.clear();

@@ -42,6 +42,7 @@
           fileName: op.file?.name || op.type,
           content: op.file?.content || null,
           params: this.ctrl.parameterStore.getAllParameters(op.id),
+          isolationSelection: (op.isolationSelection || []).slice(),
           layerVisibility: { ...(op.layerVisibility || {}) }
         }))
       };
@@ -99,6 +100,7 @@
           op.side = savedOp.side;
           op.sideExplicit = savedOp.sideExplicit;
           op.layerVisibility = { ...(savedOp.layerVisibility || {}) };
+          if (savedOp.isolationSelection) op.isolationSelection = savedOp.isolationSelection.slice();
           for (const [k, v] of Object.entries(savedOp.params || {})) {
             this.ctrl.parameterStore.setParameter(op.id, k, v);
           }
@@ -301,6 +303,7 @@
           isAlignmentPin: !!op.isAlignmentPin,
           isUnusedCopper: !!op.isUnusedCopper,
           params: ctrl.parameterStore.getAllParameters(op.id),
+          isolationSelection: (op.isolationSelection || []).map(p => ({ x: p.x, y: p.y })),
           layerVisibility: { ...(op.layerVisibility || {}) }
         }))
       };
@@ -348,6 +351,11 @@
         op.side = item.side || 'top';
         op.sideExplicit = !!item.sideExplicit;
         op.layerVisibility = { ...(item.layerVisibility || {}) };
+        if (Array.isArray(item.isolationSelection)) {
+          op.isolationSelection = item.isolationSelection
+            .filter(p => Number.isFinite(p?.x) && Number.isFinite(p?.y))
+            .map(p => ({ x: p.x, y: p.y }));
+        }
         ctrl.ui?.navTreePanel?.addFileNode(op);
         await ctrl.core.ingest.parseOperation(op);
         for (const [k, v] of Object.entries(item.params || {})) {
@@ -560,6 +568,127 @@
       return { ok: errorCount === 0, errorCount, warnCount, issues, markerCount: markers.length };
     }
   };
+
+  /**
+   * Isolation scope "selected": picks copper nets on the 2D canvas. While
+   * active it replaces the canvas tool - left-click picks a net (Shift/Ctrl
+   * adds or removes), a drag still pans, Escape ends. Picks are stored as
+   * points in file coordinates on operation.isolationSelection, so they
+   * survive regeneration, undo and project save.
+   */
+  const NetPicker = {
+    state: null,
+
+    isActive(ctrl, operationId = null) {
+      return !!this.state && (operationId == null || this.state.operationId === operationId);
+    },
+
+    start(ctrl, operation, onChange = null) {
+      this.stop(ctrl);
+      const tc = ctrl.ui?.toolController;
+      if (!tc || typeof BaseTool === 'undefined') return false;
+      const pan = new PanZoomTool({ allowedButtons: [0, 1, 2] });
+      const tool = new BaseTool();
+      tool.name = 'NetPickTool';
+      let down = null;
+      tool.onActivate = (ctx) => { if (ctx.canvas) ctx.canvas.style.cursor = 'crosshair'; };
+      tool.onDeactivate = (ctx) => { if (ctx.canvas) ctx.canvas.style.cursor = ''; pan.onDeactivate(ctx); };
+      tool.onPointerDown = (d, ctx) => {
+        down = { x: d.clientX, y: d.clientY, button: d.button, add: d.shiftKey || d.ctrlKey || d.metaKey };
+        return pan.onPointerDown(d, ctx);
+      };
+      tool.onPointerMove = (d, ctx) => pan.onPointerMove(d, ctx);
+      tool.onPointerUp = (d, ctx) => {
+        pan.onPointerUp(d, ctx);
+        if (down && down.button === 0 && Math.hypot(d.clientX - down.x, d.clientY - down.y) < 5) {
+          this.pickAt(ctrl, d.canvasX, d.canvasY, down.add).catch(e => console.warn('[NetPicker] pick failed:', e));
+        }
+        down = null;
+        return true;
+      };
+      tool.onWheel = (d, ctx) => pan.onWheel(d, ctx);
+      const onKey = (e) => {
+        if (e.key === 'Escape') {
+          this.stop(ctrl);
+          onChange?.();
+        }
+      };
+      document.addEventListener('keydown', onKey);
+      this.state = { operationId: operation.id, previousTool: tc.defaultTool, onKey, onChange };
+      tc.setDefaultTool(tool);
+      this.highlight(ctrl, operation).catch(() => {});
+      ctrl.ui?.setStatus(i18n.t('messages.operations.netPickActive'), 'info');
+      return true;
+    },
+
+    stop(ctrl) {
+      if (!this.state) return;
+      const { previousTool, onKey } = this.state;
+      this.state = null;
+      document.removeEventListener('keydown', onKey);
+      ctrl.ui?.toolController?.setDefaultTool(previousTool);
+    },
+
+    /** Canvas pixels → file coordinates (inverse of the workspace transform). */
+    toSource(ctrl, canvasX, canvasY) {
+      const world = ctrl.ui.renderer.canvasToWorld(canvasX, canvasY);
+      return TransformMath.applyToPoint(ctrl.core.scene.getWorkspaceInverse(), world);
+    },
+
+    async pickAt(ctrl, canvasX, canvasY, add) {
+      const state = this.state;
+      const operation = state ? ctrl.core.store.getOperation(state.operationId) : null;
+      if (!operation) return;
+      const pt = this.toSource(ctrl, canvasX, canvasY);
+      const handler = ctrl.core.getHandler('isolation');
+      const nets = await handler.getNets(operation, operation.primitives);
+      const scope = ROOT.TraceIsolationScope;
+      const net = nets.find(n => scope.pointInPrimitive(pt, n));
+      if (!net) {
+        ctrl.ui?.setStatus(i18n.t('messages.operations.netPickMiss'), 'warning');
+        return;
+      }
+      const current = operation.isolationSelection || [];
+      let next;
+      if (add) {
+        const inNet = current.filter(p => scope.pointInPrimitive(p, net));
+        next = inNet.length > 0 ? current.filter(p => !inNet.includes(p)) : [...current, pt];
+      } else {
+        next = [pt];
+      }
+      await this.setSelection(ctrl, operation, next);
+      state.onChange?.();
+    },
+
+    async setSelection(ctrl, operation, points) {
+      operation.isolationSelection = points.map(p => ({ x: p.x, y: p.y }));
+      const store = ctrl.core.store;
+      if (operation.offsets?.length) {
+        store.bumpOperationRevision(operation.id, 'geometry');
+        store.refreshStaleFlags(operation.id, { key: 'messages.operations.netSelectionChanged' });
+        ctrl.ui?.traceOperationPanel?.onInvalidated?.(operation);
+      }
+      ctrl.ui?.setStatus(i18n.t('panels.operation.netCard.count', { count: points.length }), 'info');
+      await this.highlight(ctrl, operation);
+    },
+
+    /** Draws the picked nets on their own overlay layer. */
+    async highlight(ctrl, operation) {
+      const renderer = ctrl.ui?.renderer;
+      if (!renderer) return;
+      renderer.layers.delete('isolation_nets');
+      const points = operation.isolationSelection || [];
+      if (points.length > 0) {
+        const nets = await ctrl.core.getHandler('isolation').getNets(operation, operation.primitives);
+        const picked = ROOT.TraceIsolationScope.selectNets(nets, points);
+        if (picked.length > 0) {
+          renderer.addLayer('isolation_nets', picked, { type: 'netselect', visible: true, color: '#f59e0b', zIndex: 880 });
+        }
+      }
+      renderer.render();
+    }
+  };
+  EasyTraceFeatures.netPicker = NetPicker;
 
   ROOT.EasyTraceFeatures = EasyTraceFeatures;
 })();
