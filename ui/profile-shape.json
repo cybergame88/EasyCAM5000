@@ -113,7 +113,7 @@
     "unassigned": {
       "virtual": true,
       "tab": false,
-      "extensions": [".svg", ".stl"],
+      "extensions": [".svg", ".dxf", ".stl"],
       "viz": true
     }
   },

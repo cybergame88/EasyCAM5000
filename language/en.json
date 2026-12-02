@@ -73,6 +73,8 @@
       "openFiles": "Import Files…",
       "saveProject": "Save Project (.easytrace.json)",
       "saveShapeProject": "Save Project (.easyshape.json)",
+      "addText": "Add Text…",
+      "editText": "Edit Selected Text…",
       "loadProject": "Open Project…",
       "clearUnusedCopper": "Clear Unused Copper",
       "runDrc": "Run CAM DRC Check",
@@ -286,6 +288,7 @@
       "emptyTitle": "No paths yet",
       "emptyText": "Import an SVG or STL to populate the scene tree.",
       "meshName": "{name} (mesh)",
+      "textName": "Text {text}",
       "lockedByParent": "Locked by parent",
       "containsLocked": "Contains locked items",
       "treeAria": "Scene tree",
@@ -940,6 +943,24 @@
       },
       "inherit": "op"
     },
+    "textTool": {
+      "title": "Add Text",
+      "editTitle": "Edit Text",
+      "text": "Text",
+      "font": "Font",
+      "singleLine": "Single-line (engrave)",
+      "outline": "Outline (loaded fonts)",
+      "loadFont": "Load font file…",
+      "size": "Cap Height (mm)",
+      "spacing": "Letter Spacing (mm)",
+      "lineSpacing": "Line Spacing (× cap height)",
+      "align": "Alignment",
+      "alignLeft": "Left",
+      "alignCenter": "Center",
+      "alignRight": "Right",
+      "hint": "Single-line fonts make open strokes for Engraving or V-Carve on the line. Outline fonts (.ttf, .otf, .woff - drop one on the workspace or pick \"Load font file…\") make closed letters for Profile, Pocket and V-Carve.",
+      "apply": "Apply"
+    },
     "warning": {
       "title": "Warning"
     }
@@ -1214,6 +1235,11 @@
         "one": "Imported {file}: {count} shape",
         "other": "Imported {file}: {count} shapes"
       },
+      "dxfImported": {
+        "one": "Imported {file}: {count} shape from {layers} layer(s)",
+        "other": "Imported {file}: {count} shapes from {layers} layer(s)"
+      },
+      "dxfError": "Could not import {file}: {error}",
       "readFailedShort": "Failed to read file",
       "readFailedNamed": "Failed to read {file}",
       "loadedPrimitives": {
@@ -1273,6 +1299,25 @@
       "placed": "Item placed",
       "grabbed": "Item grabbed. Use Up/Down to move, Space to place.",
       "cancelled": "Reorder canceled"
+    },
+    "text": {
+      "added": {
+        "one": "Added text: {count} shape",
+        "other": "Added text: {count} shapes"
+      },
+      "updated": {
+        "one": "Updated text: {count} shape. Operations using it need generating again.",
+        "other": "Updated text: {count} shapes. Operations using it need generating again."
+      },
+      "empty": "Type some text first.",
+      "badSize": "Cap height must be greater than 0.",
+      "noFont": "That font is not available.",
+      "fontMissing": "Font {font} is not loaded. Load the font file again.",
+      "fontLoaded": "Loaded font {file} for the text tool.",
+      "fontFailed": "Could not load font {file}: {error}",
+      "missingGlyphs": "No glyph in this font for: {chars}",
+      "noneSelected": "Select a text item (or a shape inside one) to edit it.",
+      "failed": "Could not create the text."
     },
     "project": {
       "invalid": "Not an EasyShape5000 project file.",
@@ -1510,6 +1555,18 @@
           "other": "STL has {count} trailing bytes (ignored)"
         },
         "partialFacet": "ASCII STL vertex count not divisible by 3 - truncating partial facet"
+      },
+      "dxf": {
+        "empty": "The DXF file is empty.",
+        "binary": "Binary DXF is not supported. Save the drawing as ASCII DXF.",
+        "invalid": "Not a valid DXF file: {error}",
+        "noEntities": "The DXF file has no ENTITIES section.",
+        "noGeometry": "The DXF file has no supported geometry (lines, arcs, circles, polylines, ellipses, splines).",
+        "unitless": "The DXF has no drawing units ($INSUNITS). Assuming millimetres.",
+        "skipped": "Skipped unsupported DXF items: {list}",
+        "splineFitPoints": "A spline has only fit points; it was drawn through them as straight segments.",
+        "insertDepth": "Blocks nested too deeply were skipped.",
+        "arrayTooLarge": "A block array with more than 10000 copies was skipped."
       },
       "svg": {
         "invalid": "Invalid SVG file",

@@ -204,6 +204,12 @@
       } else if (src.kind === 'stl') {
         const bytes = src.encoding === 'base64' ? base64ToBytes(src.data) : new TextEncoder().encode(src.data);
         result = ctrl.addSTLBuffer(src.name, bytes.buffer, src.key);
+      } else if (src.kind === 'dxf') {
+        result = ctrl.addDXFContent(src.name, src.data, src.key);
+      } else if (src.kind === 'text' && window.ShapeText) {
+        // The spec carries its font bytes; the group is re-marked once the tree is rebuilt.
+        try { result = ShapeText.addTextContent(ctrl, JSON.parse(src.data), src.name, src.key); }
+        catch (e) { console.warn('[ShapeProject] Text not rebuilt:', e); result = null; }
       } else {
         warnings.push(src.name);
         continue;
@@ -268,6 +274,13 @@
     scene.root.children.forEach(index);
     scene.fileRoots.clear();
     for (const [name, group] of fileRoots) scene.fileRoots.set(name, group);
+    // Text groups keep their settings so they stay editable.
+    for (const src of data.sources) {
+      if (src.kind !== 'text' || !window.ShapeText) continue;
+      const group = fileRoots.get(src.name);
+      try { if (group) ShapeText.markTextGroup(group, JSON.parse(src.data), src.name); }
+      catch (e) { /* already warned above */ }
+    }
     // A tilted mesh's footprint follows its tilt.
     for (const node of meshNodes) {
       if (node.transform.rotationX || node.transform.rotationY) ctrl.refreshMeshFootprint(node);
