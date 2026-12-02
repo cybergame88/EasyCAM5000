@@ -227,6 +227,13 @@
             <span><svg class="cam-icon" width="16" height="16"><use href="#icon-folder-open"></use></svg></span> <span data-i18n="app.toolbar.loadProject">Open Project…</span>
           </button>
           <div class="menu-divider"></div>
+          <button class="menu-item" id="toolbar-add-text">
+            <span><svg class="cam-icon" width="16" height="16"><use href="#icon-add"></use></svg></span> <span data-i18n="app.toolbar.addText">Add Text…</span>
+          </button>
+          <button class="menu-item" id="toolbar-edit-text">
+            <span><svg class="cam-icon" width="16" height="16"><use href="#icon-op-engrave"></use></svg></span> <span data-i18n="app.toolbar.editText">Edit Selected Text…</span>
+          </button>
+          <div class="menu-divider"></div>
           <button class="menu-item" id="toolbar-simulate-stock">
             <span><svg class="cam-icon" width="16" height="16"><use href="#icon-wrench"></use></svg></span> <span data-i18n="app.toolbar.simulateStock">Simulate Stock &amp; Check Collisions</span>
           </button>
@@ -773,10 +780,10 @@
               <div class="quickstart-drop-zone" data-op-type="unassigned" id="qs-unassigned-zone" role="button" tabindex="0" aria-label="Upload Vector or Mesh File. Click or drag file here." data-i18n-attr="aria-label:modals.quickstart.zones.unassigned">
                 <svg class="cam-icon" width="32" height="32" style="margin-bottom: 8px; color: var(--color-text-secondary);"><use href="#icon-image"></use></svg>
                 <span class="zone-label" aria-hidden="true" style="font-size: 1.1rem; font-weight: 500;" data-i18n="modals.quickstart.designFile">Design File</span>
-                <span class="zone-types" aria-hidden="true">.svg, .stl</span>
+                <span class="zone-types" aria-hidden="true">.svg, .dxf, .stl</span>
                 <span class="zone-hint" aria-hidden="true" style="margin-top: 4px;" data-i18n="modals.quickstart.zoneHint">Click or drop</span>
                 <span class="zone-file"></span>
-                <input type="file" accept=".svg,.stl" hidden>
+                <input type="file" accept=".svg,.dxf,.stl" hidden>
               </div>
             </div>
             <button class="btn btn--primary btn--block" id="process-quickstart-files-btn" disabled aria-label="Process uploaded files and open workspace" data-i18n="modals.quickstart.process" data-i18n-attr="aria-label:modals.quickstart.processAria">Process Files</button>
@@ -1093,6 +1100,55 @@
     </tr>
   </template>
 
+  <!-- Text Tool Modal (shape-text.js) -->
+  <div id="text-tool-modal" class="modal" role="dialog" aria-labelledby="text-tool-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="text-tool-title" data-i18n="modals.textTool.title">Add Text</h2>
+        <button class="modal-close" type="button" aria-label="Close" data-i18n-attr="aria-label:common.close">
+          <svg class="cam-icon" width="20" height="20"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="property-field">
+          <label for="text-tool-text" data-i18n="modals.textTool.text">Text</label>
+          <textarea id="text-tool-text" rows="3" spellcheck="false" style="width: 100%; resize: vertical;"></textarea>
+        </div>
+        <div class="property-field">
+          <label for="text-tool-font" data-i18n="modals.textTool.font">Font</label>
+          <select id="text-tool-font"></select>
+          <input type="file" id="text-tool-font-file" accept=".ttf,.otf,.woff" hidden>
+        </div>
+        <div class="property-field">
+          <label for="text-tool-size" data-i18n="modals.textTool.size">Cap Height (mm)</label>
+          <input type="number" id="text-tool-size" min="0.5" max="1000" step="0.5" value="10">
+        </div>
+        <div class="property-field">
+          <label for="text-tool-spacing" data-i18n="modals.textTool.spacing">Letter Spacing (mm)</label>
+          <input type="number" id="text-tool-spacing" min="-50" max="100" step="0.1" value="0">
+        </div>
+        <div class="property-field">
+          <label for="text-tool-line" data-i18n="modals.textTool.lineSpacing">Line Spacing (× cap height)</label>
+          <input type="number" id="text-tool-line" min="0.5" max="10" step="0.1" value="1.6">
+        </div>
+        <div class="property-field">
+          <label for="text-tool-align" data-i18n="modals.textTool.align">Alignment</label>
+          <select id="text-tool-align">
+            <option value="left" data-i18n="modals.textTool.alignLeft">Left</option>
+            <option value="center" data-i18n="modals.textTool.alignCenter">Center</option>
+            <option value="right" data-i18n="modals.textTool.alignRight">Right</option>
+          </select>
+        </div>
+        <p class="modal-notice" data-i18n="modals.textTool.hint">Single-line fonts make open strokes for Engraving or V-Carve on the line. Outline fonts (.ttf, .otf, .woff - drop one on the workspace or pick "Load font file…") make closed letters for Profile, Pocket and V-Carve.</p>
+        <p class="modal-notice" id="text-tool-note" role="status" aria-live="polite"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn--secondary" type="button" data-text-cancel data-i18n="common.cancel">Cancel</button>
+        <button class="btn btn--primary" type="button" id="text-tool-apply" data-i18n="modals.textTool.apply">Apply</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Warning / Confirmation Modal -->
   <div id="warning-modal" class="modal" role="alertdialog" aria-labelledby="warning-title" aria-describedby="warning-body">
     <div class="modal-content modal-warning">
@@ -1145,6 +1201,8 @@
   <script defer src="../parsers/primitives.js"></script>
   <script defer src="../parsers/parser-core.js"></script>
   <script defer src="../parsers/parser-svg.js"></script>
+  <script defer src="../parsers/parser-dxf.js"></script>
+  <script defer src="../parsers/opentype.1.3.4.min.js"></script>
   <script defer src="../parsers/parser-stl.js"></script>
   <script defer src="../parsers/parser-plotter.js"></script>
   <script defer src="../renderer/renderer-core.js"></script>
@@ -1219,6 +1277,8 @@
   <script defer src="ui-shape-operation-panel.js"></script>
   <script defer src="ui-core-shape.js"></script>
   <script defer src="shape-project.js"></script>
+  <script defer src="text-fonts-hershey.js"></script>
+  <script defer src="shape-text.js"></script>
   <script defer src="cam-easyshape5000.js"></script>
 
   <!-- Bootstrap -->

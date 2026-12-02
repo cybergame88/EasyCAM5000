@@ -37,6 +37,7 @@
     help: { hashable: false, hashOpen: true, onDismiss: null },
     exportManager: { hashable: false, hashOpen: false, onDismiss: null },
     drillTooling: { hashable: false, hashOpen: false, onDismiss: null },
+    textTool: { hashable: false, hashOpen: false, onDismiss: null }, // EasyShape only
     warning: { hashable: false, hashOpen: false, onDismiss: null, cancelOnDismiss: true }
   };
 
@@ -59,7 +60,8 @@
         support: document.getElementById('support-modal'),
         help: document.getElementById('help-modal'),
         warning: document.getElementById('warning-modal'),
-        drillTooling: document.getElementById('drill-tooling-modal')
+        drillTooling: document.getElementById('drill-tooling-modal'),
+        textTool: document.getElementById('text-tool-modal')
       };
       // Track selected pipeline
       this.selectedPipeline = 'cnc'; // default

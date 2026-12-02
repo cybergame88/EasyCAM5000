@@ -113,6 +113,14 @@
         this.closeDropdown();
         EasyShapeProject.pickAndOpen(this);
       });
+      document.getElementById('toolbar-add-text')?.addEventListener('click', () => {
+        this.closeDropdown();
+        ShapeText.openDialog(this);
+      });
+      document.getElementById('toolbar-edit-text')?.addEventListener('click', () => {
+        this.closeDropdown();
+        ShapeText.openDialog(this, { edit: true });
+      });
       document.getElementById('btn-undo')?.addEventListener('click', () => {
         const lbl = this.history.getTopUndoLabel();
         if (this.history.undo()) this.ui.setStatus(i18n.t('messages.history.undone', { action: lbl }));
@@ -536,6 +544,8 @@
       const ext = file.name.toLowerCase().split('.').pop();
       if (ext === 'svg') {
         await this.importSVG(file);
+      } else if (ext === 'dxf') {
+        await this.importDXF(file);
       } else if (ext === 'stl') {
         await this.importSTL(file);
       } else {
@@ -664,14 +674,47 @@
      * history - importSVG and the project open own those.
      * @returns {{success: boolean, parseResult?: Object, plotResult?: Object, shapes?: ShapeNode[]}}
      */
-    addSVGContent(name, content, sourceKey = null) {
+    addSVGContent(name, content, sourceKey = null, source = null) {
       const parseResult = new SVGParser().parse(content);
       if (!parseResult.success) return { success: false, stage: 'parse', parseResult };
       const plotResult = new ParserPlotter({ markStrokes: true }).plot(parseResult);
       if (!plotResult.success) return { success: false, stage: 'plot', parseResult, plotResult };
       this.scene.addShapesFromPlot(plotResult.primitives, name);
-      const shapes = this.registerProjectSource(name, 'svg', { text: content }, sourceKey);
+      // A DXF is kept as the DXF itself, so a project re-converts it.
+      const shapes = this.registerProjectSource(name, source?.kind || 'svg', { text: source?.text ?? content }, sourceKey);
       return { success: true, parseResult, plotResult, shapes };
+    }
+
+    /**
+     * Converts DXF text to SVG (DXFConverter) and adds it like an SVG. No
+     * status, no history - importDXF and the project open own those.
+     */
+    addDXFContent(name, content, sourceKey = null) {
+      const conv = DXFConverter.toSVG(content);
+      if (!conv.success) return { success: false, stage: 'dxf', conv };
+      const result = this.addSVGContent(name, conv.svg, sourceKey, { kind: 'dxf', text: content });
+      if (result.parseResult) result.parseResult.warnings = [...conv.warnings, ...(result.parseResult.warnings || [])];
+      return { ...result, conv };
+    }
+
+    async importDXF(file) {
+      let content;
+      try { content = await file.text(); }
+      catch (err) { this.ui.setStatus(i18n.t('messages.files.readFailed', { file: file.name, error: err }), 'error'); return; }
+      const beforeCount = this.scene.shapeCount();
+      const result = this.addDXFContent(file.name, content);
+      if (!result.success) {
+        const errors = result.stage === 'dxf' ? result.conv.errors : result.stage === 'parse' ? result.parseResult.errors : [result.plotResult?.error];
+        const text = (errors || []).map(e => (e && e.key ? i18n.t(e.key, e.values) : String(e))).join('; ');
+        this.ui.setStatus(i18n.t('messages.files.dxfError', { file: file.name, error: text }), 'error');
+        return;
+      }
+      const added = this.scene.shapeCount() - beforeCount;
+      this.history.clear();
+      this.scene.recomputeBoardBoundsFromShapes();
+      this.ui.renderAll();
+      const { stats } = result.conv;
+      this.ui.reportFileLoaded(file.name, i18n.t('messages.files.dxfImported', { file: file.name, count: added, layers: stats.layers }), result.parseResult.warnings);
     }
 
     async importSVG(file) {
@@ -903,6 +946,11 @@
      * claims every .json when nothing else is dropped with it.
      */
     async ingestFiles(files, ...rest) {
+      // Fonts feed the text tool rather than the scene.
+      const fonts = files.filter(f => ShapeText.isFontFile(f));
+      files = files.filter(f => !ShapeText.isFontFile(f));
+      for (const font of fonts) await ShapeText.loadDroppedFont(this, font);
+      if (files.length === 0) return;
       const isProject = await Promise.all(files.map(f => EasyShapeProject.isProjectFile(f)));
       const projects = files.filter((f, i) => isProject[i]);
       const others = files.filter((f, i) => !isProject[i]);
