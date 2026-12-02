@@ -1019,6 +1019,13 @@
     }
 
     handleQuickstartFile(file, opType, zone) {
+      // A zip package fills every zone at once: load it straight away.
+      if (this.ctrl.archiveExtensions?.().some(ext => file.name.toLowerCase().endsWith(ext))) {
+        this.quickstartFiles = {};
+        this.closeModal();
+        this.ctrl.ingestFiles([file]);
+        return;
+      }
       const validation = this.ctrl.core.ingest.validateFileType(file.name, opType);
       if (validation && !validation.valid) {
         this.ui.setStatus(validation.message, "error");

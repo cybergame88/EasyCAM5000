@@ -987,7 +987,11 @@
      */
     openFilePicker(type = null) {
       const input = document.getElementById('file-input-hidden');
-      input.accept = type ? this.registry.acceptFor(type) : [...this.registry.extensions(), '.json'].join(',');
+      // Archives (an app that unpacks them) are offered by every picker.
+      const archives = this.archiveExtensions?.() || [];
+      input.accept = type
+        ? [this.registry.acceptFor(type), ...archives].join(',')
+        : [...this.registry.extensions(), '.json', ...archives].join(',');
       input.onchange = () => {
         const files = [...input.files];
         input.value = '';
