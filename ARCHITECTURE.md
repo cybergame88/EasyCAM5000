@@ -92,6 +92,7 @@ Configuration lives in `config.js` (engine constants, defaults and the Machine S
 │   ├── geometry-utils-hatching.js          # Scanline hatch fill generator for laser operations
 │   ├── geometry-utils-vcarve.js            # Medial axis (Voronoi dual) for V-Carve centerline paths
 │   ├── geometry-utils-toolprofile.js       # Tool-of-revolution tip profiles - single source for h(d)
+│   ├── geometry-utils-cornerrelief.js      # Dogbone / T-bone corner relief on profile and pocket wall passes
 │   ├── geometry-utils-field.js             # Scalar-field infrastructure shared by relief and rotary
 │   ├── geometry-utils-heightmap.js         # Heightmap grid + on-demand mesh rasterization
 │   ├── geometry-utils-cylmap.js            # Cylindrical radius map + mesh slicer - the rotary analogue

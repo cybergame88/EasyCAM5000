@@ -74,6 +74,16 @@
         };
       }
 
+      // Dogbone / T-bone on the wall pass (pass 1: outer ring and island rings).
+      if (ROOT.CornerRelief) {
+        const relieved = ROOT.CornerRelief.reliefOffsets(operation.offsets, {
+          mode: params.cornerRelief,
+          minAngleDeg: params.cornerReliefMinAngle,
+          internal: true
+        });
+        if (relieved > 0) this.debug(`Corner relief (${params.cornerRelief}): ${relieved} corner(s)`);
+      }
+
       const total = operation.offsets?.reduce(
         (s, o) => s + (o.primitives?.length || 0), 0
       ) || 0;
