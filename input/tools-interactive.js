@@ -98,17 +98,34 @@
 
       switch (this.state) {
         case 'maybe-drag':
-          if (this.exceedsDeadZone(data)) this.state = 'drag-move';
+          if (this.exceedsDeadZone(data)) {
+            this.state = 'drag-move';
+            // Snap targets are gathered once per drag; Alt bypasses them.
+            this.applied = { x: 0, y: 0 };
+            this.snapSession = ctx.createSnapSession ? ctx.createSnapSession(this.dragShapeIds) : null;
+          }
           break;
         case 'drag-move': {
-          const dx = world.x - this.lastWorld.x;
-          const dy = world.y - this.lastWorld.y;
+          // Driven by the total pointer delta so a snap never accumulates
+          // error: the selection sits at start + (snapped) delta.
+          let tx = world.x - this.startWorld.x;
+          let ty = world.y - this.startWorld.y;
+          this.snapGuides = null;
+          if (this.snapSession) {
+            const snapped = this.snapSession.snap(tx, ty, !!data.altKey);
+            tx = snapped.dx;
+            ty = snapped.dy;
+            this.snapGuides = snapped.guides;
+          }
+          const dx = tx - this.applied.x;
+          const dy = ty - this.applied.y;
+          this.lastWorld = world;
           if (dx !== 0 || dy !== 0) {
             this.translateSelection(ctx, dx, dy);
-            this.lastWorld = world;
-            ctx.requestRender();
+            this.applied = { x: tx, y: ty };
             if (ctx.syncInspector) ctx.syncInspector();
           }
+          ctx.requestRender();
           break;
         }
         case 'maybe-marquee':
@@ -129,10 +146,13 @@
         case 'maybe-drag':
           break;
         case 'drag-move': {
-          // Total delta from gesture start. The shapes have already
-          // moved live during onPointerMove - just record.
-          const totalDx = this.lastWorld.x - this.startWorld.x;
-          const totalDy = this.lastWorld.y - this.startWorld.y;
+          // Total (snapped) delta from gesture start. The shapes have
+          // already moved live during onPointerMove - just record.
+          const totalDx = this.applied ? this.applied.x : this.lastWorld.x - this.startWorld.x;
+          const totalDy = this.applied ? this.applied.y : this.lastWorld.y - this.startWorld.y;
+          this.snapGuides = null;
+          this.snapSession = null;
+          this.applied = null;
           if ((totalDx !== 0 || totalDy !== 0) && this.dragShapeIds && this.dragShapeIds.length > 0) {
             if (typeof ctx.commitTranslate === 'function') {
               ctx.commitTranslate(this.dragShapeIds, totalDx, totalDy);
@@ -186,8 +206,8 @@
      */
     onSuspend(ctx) {
       if (this.state === 'drag-move' && this.startWorld && this.lastWorld) {
-        const totalDx = this.lastWorld.x - this.startWorld.x;
-        const totalDy = this.lastWorld.y - this.startWorld.y;
+        const totalDx = this.applied ? this.applied.x : this.lastWorld.x - this.startWorld.x;
+        const totalDy = this.applied ? this.applied.y : this.lastWorld.y - this.startWorld.y;
         if ((totalDx !== 0 || totalDy !== 0) && this.dragShapeIds?.length) ctx.commitTranslate?.(this.dragShapeIds, totalDx, totalDy);
         ctx.onCommit?.();
       }
@@ -197,6 +217,9 @@
       this.lastWorld = null;
       this.marqueeRect = null;
       this.dragShapeIds = null;
+      this.applied = null;
+      this.snapSession = null;
+      this.snapGuides = null;
       ctx.requestRender?.();
     }
 
@@ -215,7 +238,8 @@
      * import scene logic.
      */
     getOverlayState(ctx) {
-      return this.marqueeRect ? { marqueeRect: this.marqueeRect } : null;
+      if (!this.marqueeRect && !this.snapGuides?.length) return null;
+      return { marqueeRect: this.marqueeRect, snapGuides: this.snapGuides || null };
     }
 
     translateSelection(ctx, dx, dy) {

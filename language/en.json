@@ -80,6 +80,9 @@
       "exportManager": "Export Files…",
       "exportCanvas": "Export Canvas SVG",
       "simulateStock": "Simulate Stock & Check Collisions",
+      "nestParts": "Nest Parts on Stock",
+      "snap": "Snap",
+      "snapTip": "Snap while dragging (hold Alt to bypass)",
       "undo": "Undo",
       "undoTip": "Undo (Ctrl+Z)",
       "redo": "Redo",
@@ -190,6 +193,52 @@
     "vcarveChains": "V-Carve: emitting chains"
   },
   "panels": {
+    "arrange": {
+      "title": "Arrange",
+      "align": "Align",
+      "left": "Left",
+      "hcenter": "Centre",
+      "right": "Right",
+      "top": "Top",
+      "vcenter": "Middle",
+      "bottom": "Bottom",
+      "relativeTo": "Relative to",
+      "refSelection": "Selection",
+      "refStock": "Stock",
+      "distributeH": "Distribute H",
+      "distributeV": "Distribute V",
+      "snap": "Snap While Dragging",
+      "snapOn": "Snap",
+      "snapObjects": "Objects",
+      "grid": "Grid (0 = off)",
+      "snapHint": "Hold Alt while dragging to place freely.",
+      "array": "Array",
+      "arrayType": "Type",
+      "rect": "Rectangular",
+      "circular": "Circular",
+      "rows": "Rows",
+      "cols": "Columns",
+      "pitchX": "Pitch X (0 = auto)",
+      "pitchY": "Pitch Y (0 = auto)",
+      "count": "Count",
+      "angle": "Total angle",
+      "centerX": "Centre X",
+      "centerY": "Centre Y",
+      "rotateCopies": "Rotate copies",
+      "createArray": "Create Array",
+      "nest": "Nest on Stock",
+      "spacing": "Spacing",
+      "auto": "auto",
+      "rotations": "Rotations",
+      "rotNone": "None",
+      "rotHalf": "0° / 180°",
+      "rotQuarter": "90° steps",
+      "rotFree15": "15° steps",
+      "rotFree5": "5° steps",
+      "useHoles": "Place small parts inside holes",
+      "nestHint": "Arranges the selected items (or everything) inside the stock, minus its margin. Auto spacing is the largest tool used plus 1 mm.",
+      "nestRun": "Nest Parts"
+    },
     "operations": {
       "title": "Operations",
       "add": {
@@ -980,6 +1029,24 @@
       "traceSplit": "Copper is cut into {pieces} pieces by the {width:mm} wide V-bit cut near ({x}, {y}).",
       "copperRemoved": "A copper feature near ({x}, {y}) is cut away entirely by the {width:mm} wide V-bit cut."
     },
+    "layout": {
+      "selectSomething": "Select one or more items first",
+      "alignNeedsTwo": "Select 2 or more items to align them to each other, or align to the stock",
+      "distributeNeedsThree": "Select 3 or more items to distribute",
+      "noStock": "Set a stock size first (Stock Setup or Fit to Object)",
+      "arrayNothing": "The array settings make no copies",
+      "arrayTooMany": "That array would make more than 2000 copies",
+      "arrayDone": {
+        "one": "Created {count} copy",
+        "other": "Created {count} copies"
+      },
+      "nesting": "Nesting parts",
+      "nestDone": "Nested {placed} part(s) - {percent}% of the sheet used",
+      "nestPartial": "Nested {placed} part(s), {unplaced} did not fit and wait right of the stock - {percent}% of the sheet used",
+      "nestFailed": "Nesting failed: {error}",
+      "snapOn": "Snap on",
+      "snapOff": "Snap off"
+    },
     "theme": {
       "loadFailed": "The theme could not be loaded: {error}"
     },
@@ -1583,6 +1650,22 @@
     },
     "action": "Action",
     "composite": "Composite",
+    "align": {
+      "one": "Align {count} item",
+      "other": "Align {count} items"
+    },
+    "distribute": {
+      "one": "Distribute {count} item",
+      "other": "Distribute {count} items"
+    },
+    "array": {
+      "one": "Array ({count} copy)",
+      "other": "Array ({count} copies)"
+    },
+    "nest": {
+      "one": "Nest {count} part",
+      "other": "Nest {count} parts"
+    },
     "move": {
       "one": "Move {count} item",
       "other": "Move {count} items"

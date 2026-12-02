@@ -132,6 +132,8 @@
       card3D.addEventListener('pointerenter', () => this.load3D(), { once: true });
       card3D.addEventListener('focus', () => this.load3D(), { once: true });
       this.setupStockAndMachine();
+      // Nest, align / distribute, arrays and drag snapping (shape-layout.js).
+      window.ShapeLayout?.bind(this);
     }
 
     onFinalize() {
