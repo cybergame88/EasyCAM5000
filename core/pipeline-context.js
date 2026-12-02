@@ -531,7 +531,14 @@
 
       // Transform Values
       const transforms = this.getTransforms(operation);
-      const surfaceZ = this.resolveSurfaceZ(operation);
+      // Rotary 2.5D: a flat design wrapped onto a round blank. Its depths
+      // are radial, measured from the blank surface (developed z = 0),
+      // so the bed-zero stock offset never applies.
+      const wrapDiameter = Number(params.wrapDiameter);
+      const rotaryWrap = params.wrapRotary === 'wrap' && wrapDiameter > 0
+        ? { refRadius: wrapDiameter / 2, axisKind: gcode.rotaryAxis === 'y' ? 'y' : 'x' }
+        : null;
+      const surfaceZ = rotaryWrap ? 0 : this.resolveSurfaceZ(operation);
 
       // Laser context (null for CNC pipeline)
       let laserContext = null;
@@ -654,6 +661,10 @@
 
         // Laser-specific (only populated in laser/hybrid pipeline)
         laser: laserContext,
+
+        // Rotary 2.5D wrap ({refRadius, axisKind}) or null. CamCore.runStages
+        // hands the translated plans to RotaryWrap.toDeveloped when set.
+        rotaryWrap: rotaryWrap,
 
         // Rotary 4th-axis export routing.
         export: {

@@ -280,6 +280,25 @@
             view.stock.setRotaryBlank({ refRadius: meta.refRadius, length, axis: frameAxis, center });
           }
           if (span) span.radius = f ? f.clearRadius : meta.refRadius;
+        } else if (focus.paramsId && this.isWrappedOp(focus.paramsId)) {
+          // Rotary 2.5D: the round blank the flat design wraps onto, as long as
+          // the developed toolpath's axial run (x is axial in both frames).
+          const R = Number(this.parameterStore.getAllParameters(focus.paramsId).wrapDiameter) / 2;
+          let low = Infinity, high = -Infinity;
+          for (const plan of this.core.toolpaths.get(focus.paramsId)?.plans || []) {
+            if (!plan.metadata?.developedSpace) continue;
+            for (const c of plan.commands) {
+              if (c.x == null || c.type === 'RAPID' || c.type === 'RETRACT') continue;
+              if (c.x < low) low = c.x;
+              if (c.x > high) high = c.x;
+            }
+          }
+          if (R > 0 && high >= low) {
+            const along = (low + high) / 2;
+            const center = frameAxis === 'y' ? { x: 0, y: along, z: 0 } : { x: along, y: 0, z: 0 };
+            view.stock.setRotaryBlank({ refRadius: R, length: high - low, axis: frameAxis, center });
+            span = { low, high, radius: R };
+          }
         }
         // Machine Settings' 4th-axis view. The grid sits at the program's Z0: the rotation
         // centerline, under Absolute Z0 the bed (the axis height below it), and on the
@@ -349,6 +368,18 @@
     }
 
     /**
+     * Rotary 2.5D: a profile/pocket/engrave set to wrap onto the rotary blank, or
+     * whose current toolpaths were built wrapped (developed plans from RotaryWrap).
+     */
+    isWrappedOp(id) {
+      if (!id) return false;
+      try {
+        if (this.parameterStore.getAllParameters(id)?.wrapRotary === 'wrap') return true;
+      } catch (_) { /* no parameter state for this id */ }
+      return !!this.core.toolpaths?.get?.(id)?.plans?.some((p) => p.metadata?.rotaryWrapped);
+    }
+
+    /**
      * What the 3D view is about - the one decision render3D, refresh3DModel, the transform
      * grid and the rotation cue all read: a bucket's stage shows that bucket, a selection
      * offered under the Rotary tab its mesh in the radial frame, any other selection the
@@ -367,7 +398,7 @@
         return {
           op: current(this.core.store.getOperation(bucket.id)),
           nodeId: meshIn(bucket.shapeRefs),
-          axis: axisIf(bucket.type === 'rotary'),
+          axis: axisIf(bucket.type === 'rotary' || this.isWrappedOp(bucket.id)),
           paramsId: bucket.id,
         };
       }

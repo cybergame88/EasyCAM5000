@@ -489,6 +489,14 @@
       // plan in the batch - the synthetic init/link/retract plans carry
       // developed coordinates too. Safe because executePipeline calls
       // processPlans once per operation, so a batch is never mixed.
+      //
+      // Wrapped 2.5D plans (RotaryWrap) can pick up arcs here - helix
+      // entries are G2/G3 in the developed XY - and an arc cannot carry
+      // the rotary word, nor does the preview wrap one. Linearise them
+      // for preview and export alike. Relief plans hold no arcs.
+      if (developed.length > 0 && ROOT.RotaryWrap) {
+        ROOT.RotaryWrap.linearizeArcs(machineReadyPlans, { ...initialPos });
+      }
       if (developed.length > 0 && rotaryRoute !== 'off' &&
         runOpts.convertRotary !== false) {
         const refR = developed[0].metadata.refRadius || 0;
@@ -1278,10 +1286,10 @@
       return indexed.length;
     }
 
-    // TODO(rotary-2.5d): profile, pocket, engrave and V-carve in rotary space - flat SVG
-    // geometry laid out in developed coordinates (x = axial, y = arc at the blank radius)
-    // and wrapped by this conversion. Trigger: the scene can place 2D geometry in the
-    // rotary frame
+    // Rotary 2.5D: profile, pocket and engrave with wrapRotary on reach this
+    // conversion as developed plans built by RotaryWrap.toDeveloped
+    // (toolpath-rotary-wrap.js). TODO(rotary-2.5d): V-carve - its 3D
+    // contours would need the same frame swap and a radial depth clamp.
 
     /**
      * Developed → 4th-axis conversion, in place.
