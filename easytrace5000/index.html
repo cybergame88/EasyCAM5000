@@ -262,6 +262,11 @@
               <use href="#icon-wrench"></use>
             </svg> <span data-i18n="app.toolbar.exportManager">Manage Toolpaths</span>
           </button>
+          <button class="menu-item" id="toolbar-simulate-stock">
+            <svg class="cam-icon" width="16" height="16">
+              <use href="#icon-wrench"></use>
+            </svg> <span data-i18n="app.toolbar.simulateStock">Simulate Stock &amp; Check Collisions</span>
+          </button>
           <button class="menu-item" id="toolbar-export-canvas">
             <svg class="cam-icon" width="16" height="16">
               <use href="#icon-file"></use>
@@ -1939,6 +1944,8 @@
   <script defer src="../toolpath/toolpath-machine-processor.js"></script>
   <script defer src="../toolpath/toolpath-tab-planner.js"></script>
   <script defer src="../toolpath/toolpath-geometry-translator.js"></script>
+  <script defer src="../geometry/geometry-utils-toolprofile.js"></script>
+  <script defer src="../toolpath/toolpath-stock-simulator.js"></script>
   <script defer src="../export/processors/base-processor.js"></script>
   <script defer src="../operations/base-operation-handler.js"></script>
   <script defer src="../operations/offset-operation-handler.js"></script>
