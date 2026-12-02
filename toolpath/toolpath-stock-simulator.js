@@ -459,6 +459,11 @@
 
     /** A rapid hits when any cell under the tool stands above the tool's surface. */
     _checkRapid(k, profile, x1, y1, z1, x2, y2, z2) {
+      // A straight retract up the tool's own axis (drill/peck retract, lift
+      // out of a pocket) only passes through space the tool already
+      // occupies, so it can never hit stock. Grid discretisation around a
+      // hole wall would otherwise flag every one.
+      if (z2 > z1 && Math.hypot(x2 - x1, y2 - y1) < 1e-6) return;
       const R = profile.kernelRadius;
       const res = this.resolution;
       const len = Math.hypot(x2 - x1, y2 - y1, z2 - z1);
