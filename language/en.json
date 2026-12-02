@@ -1950,6 +1950,10 @@
       "label": "Line Numbers (N)",
       "help": "Prefix G-code blocks with line numbers (N10, N20…). Shown only when the post-processor's control accepts them."
     },
+    "arcFitTolerance": {
+      "label": "Arc Fitting Tolerance",
+      "help": "Merges runs of short straight moves that lie on a circle into G2/G3 arcs, keeping every original point within this distance. Shrinks 3D, v-carve and curved-path programs. 0 turns it off. Rotary (4th-axis) moves are never merged."
+    },
     "lineNumberStep": {
       "label": "Line Number Step",
       "help": "Increment gap between consecutive line numbers (N words). A step of 10 outputs N10, N20, N30… leaving space to insert manual blocks at the machine controller."

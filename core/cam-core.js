@@ -813,6 +813,7 @@
         verboseComments: intent.verboseComments,
         lineNumbers: gcode.lineNumbers,
         lineNumberStep: gcode.lineNumberStep,
+        arcFitTolerance: gcode.arcFitTolerance,
         singleFile: intent.singleFile,
         toolChanges: intent.toolChanges,
         groupByTool: intent.groupByTool,

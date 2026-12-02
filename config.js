@@ -35,6 +35,7 @@
     "gcode.units": { default: "mm", type: "select", category: "post", capability: "supportsUnits", classes: ["router"], options: [{ value: "mm"}, { value: "inch"}] },
     "gcode.lineNumbers": { default: false, type: "checkbox", category: "post", capability: "supportsLineNumbers", classes: ["router"] },
     "gcode.lineNumberStep": { default: 10, type: "number", category: "post", capability: "supportsLineNumbers", classes: ["router"], conditional: "lineNumbers", min: 1, max: 1000, step: 1 },
+    "gcode.arcFitTolerance": { default: 0.005, type: "number", category: "post", capability: "supportsArcCommands", classes: ["router"], min: 0, max: 0.1, step: 0.001, unit: "mm" }, // Merge G1 runs into G2/G3 within this distance; 0 = off.
     "gcode.toolLengthCompMode": { default: "none", type: "select", category: "post", source: "tlcModes", classes: ["router"] },
     "gcode.absoluteZ": { default: false, type: "checkbox", category: "post", capability: "supportsAbsoluteZ", classes: ["router"] }, // Machine Z0 is fixed (the bed), not touched off on the stock.
     "machine.stock.thickness": { default: 1.8, type: "number", category: "stock", min: 0.1, step: 0.1, unit: "mm" },
