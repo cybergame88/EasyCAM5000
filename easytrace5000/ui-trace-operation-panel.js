@@ -26,7 +26,14 @@
       super.onParameterChange(name, value, inputEl, opType);
       if (name === 'cutDepth' || name === 'toolDiameter' || name === 'tool') this.updateVbitWidthCard();
       if (name === 'isolationScope') {
-        if (value !== 'selected') window.EasyTraceFeatures?.netPicker?.stop(this.ui.ctrl);
+        const picker = window.EasyTraceFeatures?.netPicker;
+        const operation = this.resolveCurrentOperation();
+        if (value !== 'selected') picker?.stop(this.ui.ctrl);
+        // Choosing "selected nets" means picking next: start right away
+        // instead of leaving clicks on the canvas to pan.
+        else if (picker && operation && !picker.isActive(this.ui.ctrl, operation.id)) {
+          picker.start(this.ui.ctrl, operation, () => this.updateNetSelectionCard());
+        }
         this.updateNetSelectionCard();
       }
     }

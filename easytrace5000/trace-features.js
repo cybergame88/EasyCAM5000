@@ -862,6 +862,8 @@
       this.stop(ctrl);
       const tc = ctrl.ui?.toolController;
       if (!tc || typeof BaseTool === 'undefined') return false;
+      // Picking happens on the 2D canvas; clicks in the 3D view never reach it.
+      if (ctrl.renderMode === '3d' && typeof ctrl.exit3DMode === 'function') ctrl.exit3DMode();
       const pan = new PanZoomTool({ allowedButtons: [0, 1, 2] });
       const tool = new BaseTool();
       tool.name = 'NetPickTool';
