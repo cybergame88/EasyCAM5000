@@ -148,7 +148,12 @@ export class StockSimLayer3D {
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     geo.setIndex(index);
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.85 });
+    // Pushed back in depth: a toolpath line lies exactly on the floor of the
+    // groove it cut, and without the offset the two z-fight into dashes.
+    const mat = new THREE.MeshStandardMaterial({
+      vertexColors: true, side: THREE.DoubleSide, roughness: 0.85,
+      polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4
+    });
     this.mesh = new THREE.Mesh(geo, mat);
     this.mesh.name = 'stock_sim_surface';
     this.mesh.renderOrder = 12;

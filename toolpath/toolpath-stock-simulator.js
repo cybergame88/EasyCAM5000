@@ -237,7 +237,24 @@
         const profile = profileFor(tool, record, thickness + 1);
         const cuttingLength = record?.geometry?.cuttingLength > 0 ? record.geometry.cuttingLength : null;
         const info = this.opInfo(plan?.operationId) || {};
-        return { profile, cuttingLength, cutsThrough: !!info.cutsThrough, label: info.label || null };
+        return { profile, cuttingLength, cutsThrough: !!info.cutsThrough, label: info.label || null, cutWidth: Infinity };
+      });
+      // Width each plan actually cuts: a V-bit's kernel spans its whole
+      // flank, but a 0.05 mm isolation pass only opens a hairline groove.
+      const deepest = new Float64Array(this.plans.length).fill(Infinity);
+      const mv = this.moves;
+      for (let k = 0; k < mv.length; k++) {
+        if (mv.rapid[k]) continue;
+        const p = mv.plan[k];
+        const z = Math.min(mv.z1[k], mv.z2[k]);
+        if (z < deepest[p]) deepest[p] = z;
+      }
+      this.planTools.forEach((t, p) => {
+        if (!Number.isFinite(deepest[p])) return;
+        const depth = Math.max(0, this.topZ - deepest[p]);
+        const r = typeof t.profile?.radiusAtDepth === 'function'
+          ? t.profile.radiusAtDepth(depth) : t.profile?.kernelRadius;
+        if (r > 0) t.cutWidth = 2 * r;
       });
 
       // Grid: base resolution from the finest tool, then capped by cell count.
@@ -264,12 +281,18 @@
       this.reset();
     }
 
-    /** ~1/3 of the finest tool, between 0.1 mm (PCB) and 0.5 mm (router). */
+    /**
+     * ~1/3 of the narrowest groove any plan cuts, between 0.03 mm (PCB
+     * isolation) and 0.5 mm (router). The cell cap may still coarsen it.
+     */
     static autoResolution(planTools) {
       let minD = Infinity;
-      for (const t of planTools) minD = Math.min(minD, 2 * (t.profile?.kernelRadius || Infinity));
+      for (const t of planTools) {
+        const w = Number.isFinite(t.cutWidth) ? t.cutWidth : 2 * (t.profile?.kernelRadius || Infinity);
+        minD = Math.min(minD, w);
+      }
       if (!Number.isFinite(minD)) return 0.5;
-      return Math.min(0.5, Math.max(0.1, minD / 3));
+      return Math.min(0.5, Math.max(0.03, minD / 3));
     }
 
     reset() {
@@ -426,8 +449,17 @@
     }
 
     _stampPiece(profile, ax, ay, az, bx, by, bz) {
-      const R = profile.kernelRadius;
       const res = this.resolution, nx = this.nx, H = this.heights;
+      // A groove narrower than a cell would only lower the cells whose
+      // centres it happens to cross, drawing a dashed line. Reach at least
+      // half a cell diagonal so every cell the tool axis crosses is cut.
+      // (A V-bit's kernel is its whole flank; what matters is the groove
+      // width at this depth.)
+      const depth = Math.max(0, this.topZ - Math.min(az, bz));
+      const reach = typeof profile.radiusAtDepth === 'function' ? profile.radiusAtDepth(depth) : profile.kernelRadius;
+      const slack = Math.max(0, res * Math.SQRT1_2 - reach);
+      // Cells beyond the reach at this depth would stay above the stock top.
+      const R = Math.min(profile.kernelRadius, reach) + slack;
       const i0 = Math.max(0, Math.floor((Math.min(ax, bx) - R - this.minX) / res));
       const i1 = Math.min(nx - 1, Math.floor((Math.max(ax, bx) + R - this.minX) / res));
       const j0 = Math.max(0, Math.floor((Math.min(ay, by) - R - this.minY) / res));
@@ -451,7 +483,7 @@
           const px = ax + dx * t - cx, py = ay + dy * t - cy;
           const d2 = px * px + py * py;
           if (d2 > R2) continue;
-          const surface = az + (bz - az) * t + profile.h(Math.sqrt(d2));
+          const surface = az + (bz - az) * t + profile.h(Math.max(0, Math.sqrt(d2) - slack));
           if (surface < cur) H[idx] = surface;
         }
       }
