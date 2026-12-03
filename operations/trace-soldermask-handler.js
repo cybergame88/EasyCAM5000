@@ -10,6 +10,9 @@
   const ROOT = globalThis;
 
   class TraceSolderMaskHandler extends OffsetOperationHandler {
+    /** Clears the whole mask area concentrically, like copper clearing. */
+    usesNativeOffset() { return true; }
+
     /** Clear inside each solder mask aperture to expose the copper pad. */
     resolveCutSide() { return 'inside'; }
 

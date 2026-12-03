@@ -1,0 +1,74 @@
+{
+  "_projectInfo": {
+    "file": "tools/materials.json",
+    "description": "EasyCAM5000 shared material library: feed and speed data per stock material",
+    "author": "Eltryus - Ricardo Marques",
+    "see": "https://github.com/RicardoJCMarques/EasyCAM5000",
+    "license": "AGPL-3.0-or-later",
+    "copyright": "Copyright (C) 2025-2026 Eltryus - Ricardo Marques"
+  },
+  "_schema": {
+    "meta": "kind is materialLibrary: read only when the file is added as a custom library, which replaces this one (core/CUSTOM.md).",
+    "id": "Unique, 2 to 32 lowercase letters, digits or dashes, starting with a letter. Saved as Machine Settings > Stock > Material, so never change a shipped id.",
+    "label": "Optional. The name shown when the language pack has no params.material.options.<id> entry (always the case for a custom material).",
+    "chipLoad": "Chip load in mm per tooth at the listed tool diameters (mm), both ascending, at least two points. Interpolated linearly between points; below the smallest diameter it scales with the diameter, above the largest it stays at the last value.",
+    "surfaceSpeed": "Cutting speed in m/min. RPM = surfaceSpeed x 1000 / (pi x diameter), then held inside the machine's spindle range.",
+    "plungeFactor": "Plunge rate as a fraction of the feed rate, 0.05 to 1.",
+    "depthFactor": "Suggested depth per pass as a multiple of the tool diameter.",
+    "stepOver": "Suggested stepover in percent of the tool diameter, 5 to 100.",
+    "_disclaimer": "Starting points for hobby machines with sharp carbide tools. Lower them for flexible machines, long tools or dull bits."
+  },
+  "meta": { "kind": "materialLibrary" },
+  "materials": [
+    {
+      "id": "softwood",
+      "chipLoad": { "diameters": [1, 3.175, 6.35, 12.7], "values": [0.025, 0.1, 0.25, 0.48] },
+      "surfaceSpeed": 350, "plungeFactor": 0.5, "depthFactor": 1.0, "stepOver": 45
+    },
+    {
+      "id": "hardwood",
+      "chipLoad": { "diameters": [1, 3.175, 6.35, 12.7], "values": [0.02, 0.08, 0.2, 0.4] },
+      "surfaceSpeed": 300, "plungeFactor": 0.4, "depthFactor": 0.75, "stepOver": 40
+    },
+    {
+      "id": "plywood",
+      "chipLoad": { "diameters": [1, 3.175, 6.35, 12.7], "values": [0.022, 0.09, 0.22, 0.42] },
+      "surfaceSpeed": 320, "plungeFactor": 0.45, "depthFactor": 0.8, "stepOver": 40
+    },
+    {
+      "id": "mdf",
+      "chipLoad": { "diameters": [1, 3.175, 6.35, 12.7], "values": [0.025, 0.1, 0.25, 0.48] },
+      "surfaceSpeed": 350, "plungeFactor": 0.5, "depthFactor": 1.0, "stepOver": 45
+    },
+    {
+      "id": "acrylic",
+      "chipLoad": { "diameters": [1, 3.175, 6.35, 12.7], "values": [0.02, 0.07, 0.15, 0.3] },
+      "surfaceSpeed": 250, "plungeFactor": 0.35, "depthFactor": 0.5, "stepOver": 40
+    },
+    {
+      "id": "hdpe",
+      "chipLoad": { "diameters": [1, 3.175, 6.35, 12.7], "values": [0.025, 0.1, 0.22, 0.4] },
+      "surfaceSpeed": 300, "plungeFactor": 0.5, "depthFactor": 0.75, "stepOver": 45
+    },
+    {
+      "id": "aluminum",
+      "chipLoad": { "diameters": [1, 3.175, 6.35, 12.7], "values": [0.008, 0.025, 0.05, 0.1] },
+      "surfaceSpeed": 200, "plungeFactor": 0.3, "depthFactor": 0.25, "stepOver": 30
+    },
+    {
+      "id": "brass",
+      "chipLoad": { "diameters": [1, 3.175, 6.35, 12.7], "values": [0.008, 0.03, 0.06, 0.12] },
+      "surfaceSpeed": 150, "plungeFactor": 0.3, "depthFactor": 0.3, "stepOver": 30
+    },
+    {
+      "id": "fr",
+      "chipLoad": { "diameters": [1, 3.175, 6.35], "values": [0.005, 0.02, 0.04] },
+      "surfaceSpeed": 120, "plungeFactor": 0.3, "depthFactor": 0.3, "stepOver": 40
+    },
+    {
+      "id": "foam",
+      "chipLoad": { "diameters": [1, 3.175, 6.35, 12.7], "values": [0.05, 0.2, 0.4, 0.7] },
+      "surfaceSpeed": 500, "plungeFactor": 0.8, "depthFactor": 2.0, "stepOver": 60
+    }
+  ]
+}

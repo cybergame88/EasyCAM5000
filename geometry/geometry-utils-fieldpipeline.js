@@ -171,9 +171,11 @@
           const s = r * r - yy * yy;
           return -apo + (s > 0 ? Math.sqrt(s) : 0);
         },
-        seedTarget: () => FieldSpace.mapDepths(
-          hm, o.reliefDepth, o.startDepth, !!o.invert,
-          o.depthMapping || 'scaled', apo),
+        seedTarget: () => (o.mold
+          ? FieldSpace.mapMoldDepths(hm, o.reliefDepth, o.startDepth, o.depthMapping || 'scaled', o.mold)
+          : FieldSpace.mapDepths(
+            hm, o.reliefDepth, o.startDepth, !!o.invert,
+            o.depthMapping || 'scaled', apo)),
         compensate: (values, c) => ROOT.FieldCompensator.planar(values, {
           cols, rows,
           cellSize: hm.cellSize,
@@ -294,6 +296,46 @@
     },
 
     // ────────────────────────────────────────────────────────────────────
+    // Mold (negative cavity) depths for a plain relief.
+    //
+    // The old invert flipped heights inside the TOP-SURFACE range only,
+    // measured from the lowest covered cell: a flat relief lost its plate
+    // walls, the flange (outside the silhouette) inherited that same
+    // level, and the cavity came out unmirrored, so a cast read
+    // backwards. Here:
+    //  - height is measured from the model's true base (mesh bottom);
+    //  - uncovered cells sit at the surface: the flange is never cut;
+    //  - covered cells go down by their height above the base
+    //    ('literal' = real mm clipped to reliefDepth, 'scaled' =
+    //    the full height mapped onto reliefDepth);
+    //  - columns are mirrored about the grid centre (mold.mirror) so
+    //    the casting matches the model.
+    // ────────────────────────────────────────────────────────────────────
+    mapMoldDepths(hm, reliefDepth, startDepth, mode, mold) {
+      const cols = hm.cols, rows = hm.rows;
+      const n = cols * rows;
+      const cut = new Float32Array(n);
+      const src = hm.data, mask = hm.mask;
+      const zMin = Number.isFinite(hm.zMin) ? hm.zMin : 0;
+      const baseZ = Number.isFinite(mold.baseZ) ? mold.baseZ : zMin;
+      const height = mold.height > 1e-9 ? mold.height : 1;
+      const scale = mode === 'literal' ? 1 : reliefDepth / height;
+      for (let ir = 0; ir < rows; ir++) {
+        for (let ic = 0; ic < cols; ic++) {
+          const i = ir * cols + ic;
+          let below = 0;
+          if (!mask || mask[i]) below = Math.max(0, src[i] + zMin - baseZ) * scale;
+          if (below > reliefDepth) below = reliefDepth;
+          const o = ir * cols + (mold.mirror ? cols - 1 - ic : ic);
+          // The flange stays at the surface; startDepth only lowers
+          // the cavity, never the uncut border.
+          cut[o] = below > 0 ? Math.min(0, -(startDepth + below)) : 0;
+        }
+      }
+      return cut;
+    },
+
+    // ────────────────────────────────────────────────────────────────────
     // Worker boundary.
     //
     // Serialization is by FIXED PROPERTY LIST - anything hung on a
@@ -364,6 +406,91 @@
      * form "how far past an edge can this tool still cut?" (the edge
      * band, the end overrun, the stub-vs-tool check). Those read cutR.
      */
+    /**
+     * Rest-finishing mask. comp/compPrev are tip surfaces (min = deeper)
+     * for this tool and a previous, larger one. The material a tool leaves
+     * at cell y is its envelope M(y) = min over x in reach of
+     * tip(x) + h(|y - x|) - the morphological opening of the surface by
+     * the tool. Cells where M_prev - M_cur > tolerance are rest material;
+     * the mask is those cells dilated by this tool's reach (the tip must be
+     * within that radius to touch them), intersected with baseMask.
+     *
+     * Candidates are screened first with the cheap tip difference
+     * (compPrev - comp > tolerance: the big tool could not get its tip as
+     * deep). The screen is a heuristic - rest material can sit on a cell
+     * the screen drops, next to one it keeps - and the dilation by this
+     * tool's reach is what picks such cells back up.
+     * @returns {{mask: Uint8Array, restCells: number, maskCells: number}}
+     */
+    restMask(space, comp, compPrev, profile, prevProfile, o = {}) {
+      const cols = space.cols, rows = space.rows;
+      const n = cols * rows;
+      const tol = o.tolerance > 0 ? o.tolerance : 0.05;
+      const base = o.baseMask || null;
+      const cc = space.cellCol, cr = space.cellRow;
+      // Envelope at (ic, ir) of a tip field under a profile.
+      const envelope = (field, prof, ic, ir) => {
+        const R = prof.kernelRadius;
+        const kc = Math.ceil(R / cc), kr = Math.ceil(R / cr);
+        let best = Infinity;
+        for (let dr = -kr; dr <= kr; dr++) {
+          const jr = ir + dr;
+          if (jr < 0 || jr >= rows) continue;
+          const dy = dr * cr;
+          for (let dc = -kc; dc <= kc; dc++) {
+            const jc = ic + dc;
+            if (jc < 0 || jc >= cols) continue;
+            const d = Math.hypot(dc * cc, dy);
+            if (d > R) continue;
+            const v = field[jr * cols + jc] + prof.h(d);
+            if (v < best) best = v;
+          }
+        }
+        return best;
+      };
+      const rest = new Uint8Array(n);
+      let restCells = 0;
+      const MAX_EXACT = 250000; // past this, trust the screen alone
+      const candidates = [];
+      for (let i = 0; i < n; i++) {
+        if (base && !base[i]) continue;
+        if (compPrev[i] - comp[i] > tol) candidates.push(i);
+      }
+      const exact = candidates.length <= MAX_EXACT;
+      for (const i of candidates) {
+        let isRest = true;
+        if (exact) {
+          const ic = i % cols, ir = (i - ic) / cols;
+          isRest = envelope(compPrev, prevProfile, ic, ir) - envelope(comp, profile, ic, ir) > tol;
+        }
+        if (isRest) { rest[i] = 1; restCells++; }
+      }
+      // Dilate by this tool's reach.
+      const mask = new Uint8Array(n);
+      const R = profile.kernelRadius;
+      const kc = Math.ceil(R / cc), kr = Math.ceil(R / cr);
+      for (let i = 0; i < n; i++) {
+        if (!rest[i]) continue;
+        const ic = i % cols, ir = (i - ic) / cols;
+        for (let dr = -kr; dr <= kr; dr++) {
+          const jr = ir + dr;
+          if (jr < 0 || jr >= rows) continue;
+          for (let dc = -kc; dc <= kc; dc++) {
+            const jc = ic + dc;
+            if (jc < 0 || jc >= cols) continue;
+            if (Math.hypot(dc * cc, dr * cr) > R) continue;
+            mask[jr * cols + jc] = 1;
+          }
+        }
+      }
+      let maskCells = 0;
+      for (let i = 0; i < n; i++) {
+        if (base && !base[i]) mask[i] = 0;
+        if (mask[i]) maskCells++;
+      }
+      return { mask, restCells, maskCells };
+    },
+
     makeProfile(o) {
       let profile = ROOT.ToolProfile.make(o.toolShape || 'ball', {
         toolDiameter: o.toolDiameter,
@@ -495,6 +622,23 @@
       // was composed into the target above, so there is deliberately
       // NO value clamp here.
       const view = buildView(space, comp, roughMask);
+      // Rest finishing: narrow the finish mask to where a previous,
+      // larger tool left material (see restMask).
+      if (o.restFrom && o.finish?.enabled && !space.wrapRows) {
+        const compPrev = space.compensate(target, {
+          profile: o.restFrom.profile,
+          mask: pol.compensateMasked ? roughMask : null,
+          floorRadius: deepestVal,
+          lattice,
+          onProgress: null
+        });
+        const rest = this.restMask(space, comp, compPrev, o.profile, o.restFrom.profile, {
+          tolerance: o.restFrom.tolerance,
+          baseMask: finishMask || roughMask
+        });
+        finishMask = rest.mask;
+        debug?.(`Rest finishing: ${rest.restCells} rest cell(s), ${rest.maskCells} in mask`);
+      }
       const finishView = finishMask ? buildView(space, comp, finishMask) : view;
 
       // Deepest commanded value. Scanning the TARGET is only valid

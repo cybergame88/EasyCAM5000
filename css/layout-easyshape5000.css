@@ -525,3 +525,27 @@
   color: var(--color-text-hint);
   line-height: var(--line-height-base);
 }
+/* Arrange section (shape-layout.js) */
+.arrange-section .arrange-subhead {
+  margin: var(--spacing-md) 0 var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.origin-buttons.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.arrange-section > * + * {
+  margin-top: var(--spacing-sm);
+}
+
+.btn-snap {
+  min-width: 3.5em;
+  font-size: var(--font-size-sm);
+}
+
+.btn-snap[aria-pressed="true"] {
+  color: var(--color-accent-primary, #3b82f6);
+  border-color: currentColor;
+}

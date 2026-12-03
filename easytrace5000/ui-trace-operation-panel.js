@@ -21,6 +21,156 @@
 
     getFormContainer() { return document.getElementById('property-form'); }
 
+    /** Keeps the V-bit width card in step with depth, tool and diameter edits. */
+    onParameterChange(name, value, inputEl, opType) {
+      super.onParameterChange(name, value, inputEl, opType);
+      if (name === 'cutDepth' || name === 'toolDiameter' || name === 'tool') this.updateVbitWidthCard();
+      if (name === 'isolationScope') {
+        const picker = window.EasyTraceFeatures?.netPicker;
+        const operation = this.resolveCurrentOperation();
+        if (value !== 'selected') picker?.stop(this.ui.ctrl);
+        // Choosing "selected nets" means picking next: start right away
+        // instead of leaving clicks on the canvas to pan.
+        else if (picker && operation && !picker.isActive(this.ui.ctrl, operation.id)) {
+          picker.start(this.ui.ctrl, operation, () => this.updateNetSelectionCard());
+        }
+        this.updateNetSelectionCard();
+      }
+    }
+
+    updateNetSelectionCard() {
+      const container = this.getFormContainer();
+      const operation = this.resolveCurrentOperation();
+      if (!container || !operation) return;
+      const values = this.parameterStore.getAllParameters(operation.id);
+      const next = this.createNetSelectionCard(operation, values, this.currentStage);
+      const current = container.querySelector('.net-selection-card');
+      if (current && next) current.replaceWith(next);
+      else if (current) current.remove();
+      else if (next) {
+        const actions = container.querySelector(':scope > .property-actions');
+        if (actions) container.insertBefore(next, actions);
+        else container.appendChild(next);
+      }
+    }
+
+    /**
+     * Isolation scope "selected": how many nets are picked, a toggle for
+     * picking them on the canvas and a clear button. Null otherwise.
+     */
+    createNetSelectionCard(operation, values, stage) {
+      if (operation.type !== 'isolation' || stage !== 'geometry' || values.isolationScope !== 'selected') return null;
+      const picker = typeof EasyTraceFeatures !== 'undefined' ? EasyTraceFeatures.netPicker : null;
+      if (!picker) return null;
+      const ctrl = this.ui.ctrl;
+      const section = document.createElement('div');
+      section.className = 'property-section drill-tooling-card net-selection-card';
+      const h3 = document.createElement('h3');
+      h3.textContent = i18n.t('panels.operation.netCard.title');
+      section.appendChild(h3);
+      const line = document.createElement('div');
+      line.className = 'summary-line';
+      line.textContent = i18n.t('panels.operation.netCard.count', { count: (operation.isolationSelection || []).length });
+      section.appendChild(line);
+      const active = picker.isActive(ctrl, operation.id);
+      const hint = document.createElement('div');
+      hint.className = 'summary-line';
+      hint.textContent = i18n.t(active ? 'panels.operation.netCard.hintActive' : 'panels.operation.netCard.hint');
+      section.appendChild(hint);
+      const pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'btn btn--block ' + (active ? 'btn--primary' : 'btn--secondary');
+      pick.textContent = i18n.t(active ? 'panels.operation.netCard.done' : 'panels.operation.netCard.pick');
+      pick.setAttribute('aria-pressed', String(active));
+      pick.addEventListener('click', () => {
+        if (picker.isActive(ctrl, operation.id)) picker.stop(ctrl);
+        else picker.start(ctrl, operation, () => this.updateNetSelectionCard());
+        this.updateNetSelectionCard();
+      });
+      section.appendChild(pick);
+      if ((operation.isolationSelection || []).length > 0) {
+        const clear = document.createElement('button');
+        clear.type = 'button';
+        clear.className = 'btn btn--block btn--secondary';
+        clear.textContent = i18n.t('panels.operation.netCard.clear');
+        clear.addEventListener('click', () => {
+          picker.setSelection(ctrl, operation, []);
+          this.updateNetSelectionCard();
+        });
+        section.appendChild(clear);
+      }
+      return section;
+    }
+
+    updateVbitWidthCard() {
+      const container = this.getFormContainer();
+      const operation = this.resolveCurrentOperation();
+      if (!container || !operation) return;
+      const values = this.parameterStore.getAllParameters(operation.id);
+      const next = this.createVbitWidthCard(operation, values, this.currentStage);
+      const current = container.querySelector('.vbit-width-card');
+      if (current && next) current.replaceWith(next);
+      else if (current) current.remove();
+      else if (next) {
+        const actions = container.querySelector(':scope > .property-actions');
+        if (actions) container.insertBefore(next, actions);
+        else container.appendChild(next);
+      }
+    }
+
+    /**
+     * For an operation cut with a V-bit or tapered ball: the width the bit
+     * cuts at the operation's depth against the Tool Diameter its offsets
+     * use, with a one-click fix when they disagree. Null otherwise.
+     */
+    createVbitWidthCard(operation, values, stage) {
+      if (!['geometry', 'strategy'].includes(stage)) return null;
+      if (this.core.registry?.toolSizingFor?.(operation.type) !== 'effective') return null;
+      const check = typeof EasyTraceFeatures !== 'undefined'
+        ? EasyTraceFeatures.vbitWidthCheck(this.ui.ctrl, operation, values)
+        : null;
+      if (!check) return null;
+      const mm = v => v.toFixed(3);
+      const section = document.createElement('div');
+      section.className = 'property-section drill-tooling-card vbit-width-card';
+      const h3 = document.createElement('h3');
+      h3.textContent = i18n.t('panels.operation.vbitCard.title');
+      section.appendChild(h3);
+      const line = document.createElement('div');
+      line.className = 'summary-line';
+      line.innerHTML = i18n.html('panels.operation.vbitCard.width', { depth: mm(check.depth), width: mm(check.width), planned: mm(check.planned) });
+      section.appendChild(line);
+      const diff = check.width - check.planned;
+      if (Math.abs(diff) <= 0.005) return section;
+      const warn = document.createElement('div');
+      warn.className = 'summary-line summary-warning';
+      warn.textContent = diff > 0
+        ? i18n.t('panels.operation.vbitCard.eroded', { erosion: mm(diff / 2), narrow: mm(diff) })
+        : i18n.t('panels.operation.vbitCard.narrower', { gap: mm(-diff) });
+      section.appendChild(warn);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn--block btn--secondary';
+      button.textContent = i18n.t('panels.operation.vbitCard.apply', { width: mm(check.width) });
+      button.title = i18n.t('panels.operation.vbitCard.applyTip');
+      button.addEventListener('click', () => {
+        const width = Number(check.width.toFixed(3));
+        const ps = this.parameterStore;
+        const op = this.resolveCurrentOperation();
+        if (!op) return;
+        if (!op.userOverrides) op.userOverrides = new Set();
+        if (Array.isArray(op.userOverrides)) op.userOverrides = new Set(op.userOverrides);
+        op.userOverrides.add('toolDiameter');
+        ps.setParameter(op.id, ps.parameterDefinitions.toolDiameter?.stage || 'geometry', 'toolDiameter', width);
+        this.checkInvalidation('toolDiameter');
+        this.saveCurrentState();
+        this.ui.setStatus(i18n.t('panels.operation.vbitCard.applied', { width: mm(width) }), 'info');
+        this.refreshOperationPanel(op);
+      });
+      section.appendChild(button);
+      return section;
+    }
+
     /**
      * Nav tree draws the geometry nodes; refresh them when stale.
      */
@@ -116,6 +266,14 @@
       // (conditional "!drillMultiTool"), not this method's.
       const card = this.createDrillToolingCard(operation, values, stage);
       if (card) container.appendChild(card);
+
+      // Tapered bits: the width actually cut at the chosen depth.
+      const vbitCard = this.createVbitWidthCard(operation, values, stage);
+      if (vbitCard) container.appendChild(vbitCard);
+
+      // Isolation scope "selected": the picked nets.
+      const netCard = this.createNetSelectionCard(operation, values, stage);
+      if (netCard) container.appendChild(netCard);
 
       // Add action button
       const actionInfo = this.getActionButtonInfo(stage, operation.type);

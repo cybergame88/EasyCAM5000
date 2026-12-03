@@ -37,6 +37,7 @@
     help: { hashable: false, hashOpen: true, onDismiss: null },
     exportManager: { hashable: false, hashOpen: false, onDismiss: null },
     drillTooling: { hashable: false, hashOpen: false, onDismiss: null },
+    textTool: { hashable: false, hashOpen: false, onDismiss: null }, // EasyShape only
     warning: { hashable: false, hashOpen: false, onDismiss: null, cancelOnDismiss: true }
   };
 
@@ -59,7 +60,8 @@
         support: document.getElementById('support-modal'),
         help: document.getElementById('help-modal'),
         warning: document.getElementById('warning-modal'),
-        drillTooling: document.getElementById('drill-tooling-modal')
+        drillTooling: document.getElementById('drill-tooling-modal'),
+        textTool: document.getElementById('text-tool-modal')
       };
       // Track selected pipeline
       this.selectedPipeline = 'cnc'; // default
@@ -227,11 +229,8 @@
       const planCount = document.getElementById('exporter-op-count');
       if (planCount) planCount.textContent = result.planCount;
       const estTime = document.getElementById('exporter-est-time');
-      if (estTime) {
-        const minutes = Math.floor(result.estimatedTime / 60);
-        const seconds = Math.floor(result.estimatedTime % 60);
-        estTime.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
-      }
+      if (estTime) estTime.textContent = this.formatDuration(result.estimatedTime);
+      this.renderTimeBreakdown(result);
       const distance = document.getElementById('exporter-distance');
       if (distance) distance.textContent = i18n.t('common.millimeters', { value: result.totalDistance.toFixed(1) });
       // Pipeline warnings - dropped rotary/indexed plans above all.
@@ -251,6 +250,60 @@
         }
       }
       this.updateCopyButtonScrollbar();
+    }
+
+    /** h:mm:ss, or m:ss under an hour. */
+    formatDuration(seconds) {
+      if (window.ToolpathTimeEstimator) return window.ToolpathTimeEstimator.format(seconds);
+      if (!Number.isFinite(seconds)) return '--:--';
+      return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+    }
+
+    /**
+     * Under the stats line: the previewed program's time per operation (cut
+     * order), its tool-change allowance, and the whole job's total when the
+     * export writes more than one program. Created on first use so neither
+     * app's markup has to carry it.
+     */
+    renderTimeBreakdown(result) {
+      const stats = document.getElementById('exporter-preview-stats');
+      if (!stats) return;
+      let box = document.getElementById('exporter-time-breakdown');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'exporter-time-breakdown';
+        box.className = 'preview-stats exporter-time-breakdown';
+        stats.insertAdjacentElement('afterend', box);
+      }
+      box.replaceChildren();
+      if (!result) {
+        box.hidden = true;
+        return;
+      }
+      const add = (text) => {
+        const span = document.createElement('span');
+        span.textContent = text;
+        box.appendChild(span);
+      };
+      const entries = result.timeByOperation || [];
+      if (entries.length > 1) {
+        for (const { id, seconds } of entries) {
+          const op = this.ctrl.core.store.getOperation(id);
+          if (!op) continue;
+          add(i18n.t('modals.exporter.stats.opTime', {
+            op: i18n.t('messages.export.operationLabel', { type: { key: `ops.${op.type}.short` }, name: op.file?.name || op.id }),
+            time: this.formatDuration(seconds),
+          }));
+        }
+      }
+      if (result.toolChanges > 0) {
+        add(i18n.t('modals.exporter.stats.toolChangeTime', { count: result.toolChanges, time: this.formatDuration(result.toolChangeTime || 0) }));
+      }
+      const all = Object.values(this.ctrl.core.exportPrograms.results || {}).filter((r) => Number.isFinite(r?.estimatedTime));
+      if (all.length > 1) {
+        add(i18n.t('modals.exporter.stats.jobTime', { count: all.length, time: this.formatDuration(all.reduce((sum, r) => sum + r.estimatedTime, 0)) }));
+      }
+      box.hidden = box.childElementCount === 0;
     }
 
     /**
@@ -617,6 +670,11 @@
       setText('exporter-op-count', '0');
       setText('exporter-est-time', '--:--');
       setText('exporter-distance', i18n.t('common.millimeters', {value: 0}));
+      const breakdown = byId('exporter-time-breakdown');
+      if (breakdown) {
+        breakdown.replaceChildren();
+        breakdown.hidden = true;
+      }
       const warn = byId('exporter-warnings');
       if (warn) {
         warn.style.display = 'none';
@@ -827,7 +885,8 @@
       const inUse = {
         setup: [settings.gcode.postProcessor, id => this.ui.postLabel(id)],
         laserProfile: [settings.laser?.activeProfile, id => this.ui.laserLabel(id)],
-        toolLibrary: ['library', null]
+        toolLibrary: ['library', null],
+        materialLibrary: ['library', null]
       };
       for (const button of modal.querySelectorAll('.welcome-device')) {
         const kind = button.dataset.kind;
@@ -1019,6 +1078,13 @@
     }
 
     handleQuickstartFile(file, opType, zone) {
+      // A zip package fills every zone at once: load it straight away.
+      if (this.ctrl.archiveExtensions?.().some(ext => file.name.toLowerCase().endsWith(ext))) {
+        this.quickstartFiles = {};
+        this.closeModal();
+        this.ctrl.ingestFiles([file]);
+        return;
+      }
       const validation = this.ctrl.core.ingest.validateFileType(file.name, opType);
       if (validation && !validation.valid) {
         this.ui.setStatus(validation.message, "error");
@@ -1044,7 +1110,7 @@
       const operations = options.operations || [];
       this.debug(`Opening Export Manager with ${operations.length} operation(s)`);
       const core = this.ctrl.core;
-      this.selectedOperations = this.ctrl.registry.sortForExport(operations);
+      this.selectedOperations = this.applyRememberedExportOrder(this.ctrl.registry.sortForExport(operations));
       const all = this.selectedOperations;
       const classes = new Set(all.map(op => core.machineClassOf(op)));
       const hasCNC = classes.has('router');
@@ -1136,10 +1202,37 @@
         '.file-node-content',
         (msg, level) => this.ui.setStatus(msg, level),
         () => {
+          this.rememberExportOrder();
           this.refreshExportState();
           this.invalidateCalculated();
         },
       );
+    }
+
+    /**
+     * The cut order the user dragged, kept for the session: every open
+     * rebuilt the list from the profile's default order, so a reorder
+     * lasted only until the modal closed.
+     */
+    rememberExportOrder() {
+      const list = document.getElementById('exporter-operation-order');
+      if (!list) return;
+      this.exportOrderMemory = [...list.querySelectorAll('.file-node-content')].map((row) => row.dataset.operationId);
+    }
+
+    /**
+     * Re-applies the remembered order. Remembered operations swap among the
+     * slots they occupy in the default order, so an operation added since
+     * keeps its default place and a locked row (stencil) never moves.
+     * @param {Object[]} ops in default order
+     */
+    applyRememberedExportOrder(ops) {
+      const memory = this.exportOrderMemory || [];
+      if (memory.length === 0) return ops;
+      const rank = new Map(memory.map((id, i) => [id, i]));
+      const remembered = ops.filter((op) => rank.has(op.id) && op.type !== 'stencil').sort((a, b) => rank.get(a.id) - rank.get(b.id));
+      let next = 0;
+      return ops.map((op) => (rank.has(op.id) && op.type !== 'stencil' ? remembered[next++] : op));
     }
 
     /**

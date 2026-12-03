@@ -34,6 +34,10 @@
       // Center / Bottom-Left last used; Fit to Object puts the origin there.
       this.originAnchor = 'bottom-left';
       this._3dFocus = null; // the focus the 3D view last drew - see refresh3DFocus
+      // Imported source files by project key, kept so a project save can
+      // store them and an open can replay the same imports (shape-project.js).
+      this.projectSources = new Map();
+      this._projectSourceSeq = 0;
     }
 
     // ────────────────────────────────────────────────────────────────────
@@ -90,6 +94,9 @@
           this.ui.renderer.render();
         }
       });
+      // Not in the shared table: EasyTrace saves through its own menu.
+      this.shortcutManager.register('ctrl+s', () => EasyShapeProject.save(this), { mod: true });
+      this.shortcutManager.register('ctrl+o', () => EasyShapeProject.pickAndOpen(this), { mod: true });
     }
 
     onBindEvents() {
@@ -97,6 +104,22 @@
       document.getElementById('toolbar-import-svg')?.addEventListener('click', () => {
         this.openFilePicker();
         this.closeDropdown();
+      });
+      document.getElementById('toolbar-save-project')?.addEventListener('click', () => {
+        this.closeDropdown();
+        EasyShapeProject.save(this);
+      });
+      document.getElementById('toolbar-load-project')?.addEventListener('click', () => {
+        this.closeDropdown();
+        EasyShapeProject.pickAndOpen(this);
+      });
+      document.getElementById('toolbar-add-text')?.addEventListener('click', () => {
+        this.closeDropdown();
+        ShapeText.openDialog(this);
+      });
+      document.getElementById('toolbar-edit-text')?.addEventListener('click', () => {
+        this.closeDropdown();
+        ShapeText.openDialog(this, { edit: true });
       });
       document.getElementById('btn-undo')?.addEventListener('click', () => {
         const lbl = this.history.getTopUndoLabel();
@@ -117,6 +140,8 @@
       card3D.addEventListener('pointerenter', () => this.load3D(), { once: true });
       card3D.addEventListener('focus', () => this.load3D(), { once: true });
       this.setupStockAndMachine();
+      // Nest, align / distribute, arrays and drag snapping (shape-layout.js).
+      window.ShapeLayout?.bind(this);
     }
 
     onFinalize() {
@@ -265,6 +290,25 @@
             view.stock.setRotaryBlank({ refRadius: meta.refRadius, length, axis: frameAxis, center });
           }
           if (span) span.radius = f ? f.clearRadius : meta.refRadius;
+        } else if (focus.paramsId && this.isWrappedOp(focus.paramsId)) {
+          // Rotary 2.5D: the round blank the flat design wraps onto, as long as
+          // the developed toolpath's axial run (x is axial in both frames).
+          const R = Number(this.parameterStore.getAllParameters(focus.paramsId).wrapDiameter) / 2;
+          let low = Infinity, high = -Infinity;
+          for (const plan of this.core.toolpaths.get(focus.paramsId)?.plans || []) {
+            if (!plan.metadata?.developedSpace) continue;
+            for (const c of plan.commands) {
+              if (c.x == null || c.type === 'RAPID' || c.type === 'RETRACT') continue;
+              if (c.x < low) low = c.x;
+              if (c.x > high) high = c.x;
+            }
+          }
+          if (R > 0 && high >= low) {
+            const along = (low + high) / 2;
+            const center = frameAxis === 'y' ? { x: 0, y: along, z: 0 } : { x: along, y: 0, z: 0 };
+            view.stock.setRotaryBlank({ refRadius: R, length: high - low, axis: frameAxis, center });
+            span = { low, high, radius: R };
+          }
         }
         // Machine Settings' 4th-axis view. The grid sits at the program's Z0: the rotation
         // centerline, under Absolute Z0 the bed (the axis height below it), and on the
@@ -334,6 +378,18 @@
     }
 
     /**
+     * Rotary 2.5D: a profile/pocket/engrave set to wrap onto the rotary blank, or
+     * whose current toolpaths were built wrapped (developed plans from RotaryWrap).
+     */
+    isWrappedOp(id) {
+      if (!id) return false;
+      try {
+        if (this.parameterStore.getAllParameters(id)?.wrapRotary === 'wrap') return true;
+      } catch (_) { /* no parameter state for this id */ }
+      return !!this.core.toolpaths?.get?.(id)?.plans?.some((p) => p.metadata?.rotaryWrapped);
+    }
+
+    /**
      * What the 3D view is about - the one decision render3D, refresh3DModel, the transform
      * grid and the rotation cue all read: a bucket's stage shows that bucket, a selection
      * offered under the Rotary tab its mesh in the radial frame, any other selection the
@@ -352,7 +408,7 @@
         return {
           op: current(this.core.store.getOperation(bucket.id)),
           nodeId: meshIn(bucket.shapeRefs),
-          axis: axisIf(bucket.type === 'rotary'),
+          axis: axisIf(bucket.type === 'rotary' || this.isWrappedOp(bucket.id)),
           paramsId: bucket.id,
         };
       }
@@ -521,6 +577,8 @@
       const ext = file.name.toLowerCase().split('.').pop();
       if (ext === 'svg') {
         await this.importSVG(file);
+      } else if (ext === 'dxf') {
+        await this.importDXF(file);
       } else if (ext === 'stl') {
         await this.importSTL(file);
       } else {
@@ -560,11 +618,58 @@
       let buffer;
       try { buffer = await file.arrayBuffer(); }
       catch (err) { this.ui.setStatus(i18n.t('messages.files.readFailed', { file: file.name, error: err }), 'error'); return; }
-      const parseResult = new STLParser().parse(buffer);
-      if (!parseResult.success) {
-        this.ui.setStatus(i18n.t('messages.files.stlParseError', { errors: parseResult.errors }), 'error');
+      const result = this.addSTLBuffer(file.name, buffer);
+      if (!result.success) {
+        this.ui.setStatus(i18n.t('messages.files.stlParseError', { errors: result.parseResult.errors }), 'error');
         return;
       }
+      const { parseResult } = result;
+      const { solids } = parseResult;
+      this.history.clear();
+      this.scene.recomputeBoardBoundsFromShapes();
+      this.ui.renderAll();
+      const minZ = Math.min(...solids.map((s) => s.bounds3D.minZ));
+      const maxZ = Math.max(...solids.map((s) => s.bounds3D.maxZ));
+      const loaded = { file: file.name, triangles: parseResult.triangleCount, count: solids.length, height: (maxZ - minZ).toFixed(2) };
+      this.ui.reportFileLoaded(file.name, i18n.t(solids.length > 1 ? 'messages.files.stlLoadedMeshes' : 'messages.files.stlLoaded', loaded), parseResult.warnings);
+      this.load3D(); // a mesh is viewed in 3D next
+    }
+
+    /**
+     * Records an imported file for project saves and tags the shapes the
+     * import just added with their import order, so a project open can
+     * find the same shapes again by (source, index). Shape ids are
+     * sequential, so id order within the file group is creation order,
+     * which is the primitive order whatever groups the SVG nests them in.
+     * @returns {ShapeNode[]} the file's shapes in import order
+     */
+    registerProjectSource(name, kind, payload, key = null) {
+      const sourceKey = key || `src_${++this._projectSourceSeq}`;
+      this.projectSources.set(sourceKey, { name, kind, ...payload });
+      const group = this.scene.fileRoots.get(name);
+      // Untagged only: an import that added nothing leaves fileRoots on an
+      // earlier file of the same name, whose shapes already belong to it.
+      const shapes = group
+        ? this.scene.collectShapeIds(group).map(id => this.scene.findShape(id)).filter(n => n && n.projectSourceKey === undefined)
+        : [];
+      const seq = (node) => Number(String(node.id).split('_').pop()) || 0;
+      shapes.sort((a, b) => seq(a) - seq(b));
+      shapes.forEach((node, i) => {
+        node.projectSourceKey = sourceKey;
+        node.projectImportIndex = i;
+      });
+      return shapes;
+    }
+
+    /**
+     * Parses STL bytes and adds their solids to the scene. No status, no
+     * history - importSTL and the project open own those.
+     * @returns {{success: boolean, parseResult: Object, shapes?: ShapeNode[]}}
+     */
+    addSTLBuffer(name, buffer, sourceKey = null) {
+      const parseResult = new STLParser().parse(buffer);
+      if (!parseResult.success) return { success: false, parseResult };
+      const file = { name };
       const { solids } = parseResult;
       const boxes = solids.map(
         ({ bounds3D: b3 }) =>
@@ -592,28 +697,71 @@
           bounds3D: solid.bounds3D,
         };
       });
+      // A copy: the parser may keep views over the caller's buffer.
+      const shapes = this.registerProjectSource(name, 'stl', { bytes: new Uint8Array(buffer.slice(0)) }, sourceKey);
+      return { success: true, parseResult, shapes };
+    }
+
+    /**
+     * Parses SVG text and adds its shapes to the scene. No status, no
+     * history - importSVG and the project open own those.
+     * @returns {{success: boolean, parseResult?: Object, plotResult?: Object, shapes?: ShapeNode[]}}
+     */
+    addSVGContent(name, content, sourceKey = null, source = null) {
+      const parseResult = new SVGParser().parse(content);
+      if (!parseResult.success) return { success: false, stage: 'parse', parseResult };
+      const plotResult = new ParserPlotter({ markStrokes: true }).plot(parseResult);
+      if (!plotResult.success) return { success: false, stage: 'plot', parseResult, plotResult };
+      this.scene.addShapesFromPlot(plotResult.primitives, name);
+      // A DXF is kept as the DXF itself, so a project re-converts it.
+      const shapes = this.registerProjectSource(name, source?.kind || 'svg', { text: source?.text ?? content }, sourceKey);
+      return { success: true, parseResult, plotResult, shapes };
+    }
+
+    /**
+     * Converts DXF text to SVG (DXFConverter) and adds it like an SVG. No
+     * status, no history - importDXF and the project open own those.
+     */
+    addDXFContent(name, content, sourceKey = null) {
+      const conv = DXFConverter.toSVG(content);
+      if (!conv.success) return { success: false, stage: 'dxf', conv };
+      const result = this.addSVGContent(name, conv.svg, sourceKey, { kind: 'dxf', text: content });
+      if (result.parseResult) result.parseResult.warnings = [...conv.warnings, ...(result.parseResult.warnings || [])];
+      return { ...result, conv };
+    }
+
+    async importDXF(file) {
+      let content;
+      try { content = await file.text(); }
+      catch (err) { this.ui.setStatus(i18n.t('messages.files.readFailed', { file: file.name, error: err }), 'error'); return; }
+      const beforeCount = this.scene.shapeCount();
+      const result = this.addDXFContent(file.name, content);
+      if (!result.success) {
+        const errors = result.stage === 'dxf' ? result.conv.errors : result.stage === 'parse' ? result.parseResult.errors : [result.plotResult?.error];
+        const text = (errors || []).map(e => (e && e.key ? i18n.t(e.key, e.values) : String(e))).join('; ');
+        this.ui.setStatus(i18n.t('messages.files.dxfError', { file: file.name, error: text }), 'error');
+        return;
+      }
+      const added = this.scene.shapeCount() - beforeCount;
       this.history.clear();
       this.scene.recomputeBoardBoundsFromShapes();
       this.ui.renderAll();
-      const minZ = Math.min(...solids.map((s) => s.bounds3D.minZ));
-      const maxZ = Math.max(...solids.map((s) => s.bounds3D.maxZ));
-      const loaded = { file: file.name, triangles: parseResult.triangleCount, count: solids.length, height: (maxZ - minZ).toFixed(2) };
-      this.ui.reportFileLoaded(file.name, i18n.t(solids.length > 1 ? 'messages.files.stlLoadedMeshes' : 'messages.files.stlLoaded', loaded), parseResult.warnings);
-      this.load3D(); // a mesh is viewed in 3D next
+      const { stats } = result.conv;
+      this.ui.reportFileLoaded(file.name, i18n.t('messages.files.dxfImported', { file: file.name, count: added, layers: stats.layers }), result.parseResult.warnings);
     }
 
     async importSVG(file) {
       let content;
       try { content = await file.text(); }
       catch (err) { this.ui.setStatus(i18n.t('messages.files.readFailed', { file: file.name, error: err }), 'error'); return; }
-      const parser = new SVGParser();
-      const parseResult = parser.parse(content);
-      if (!parseResult.success) { this.ui.setStatus(i18n.t('messages.files.parseError', { errors: parseResult.errors }), 'error'); return; }
-      const plotter = new ParserPlotter({ markStrokes: true });
-      const plotResult = plotter.plot(parseResult);
-      if (!plotResult.success) { this.ui.setStatus(i18n.t('messages.files.plotterError', { error: plotResult.error }), 'error'); return; }
       const beforeCount = this.scene.shapeCount();
-      this.scene.addShapesFromPlot(plotResult.primitives, file.name);
+      const result = this.addSVGContent(file.name, content);
+      if (!result.success) {
+        if (result.stage === 'parse') this.ui.setStatus(i18n.t('messages.files.parseError', { errors: result.parseResult.errors }), 'error');
+        else this.ui.setStatus(i18n.t('messages.files.plotterError', { error: result.plotResult.error }), 'error');
+        return;
+      }
+      const { parseResult } = result;
       const added = this.scene.shapeCount() - beforeCount;
       this.history.clear();
       this.scene.recomputeBoardBoundsFromShapes();
@@ -820,8 +968,30 @@
       }
       this.scene.clear();
       this.history.clear();
+      this.projectSources.clear();
       // The stock was placed around geometry that no longer exists.
       this.stockPlacement = { minX: 0, minY: 0, marginZ: 0 };
+    }
+
+    /**
+     * Project files open as a project; everything else takes the shared
+     * path. They are split out first because the custom-file importer
+     * claims every .json when nothing else is dropped with it.
+     */
+    async ingestFiles(files, ...rest) {
+      // Fonts feed the text tool rather than the scene.
+      const fonts = files.filter(f => ShapeText.isFontFile(f));
+      files = files.filter(f => !ShapeText.isFontFile(f));
+      for (const font of fonts) await ShapeText.loadDroppedFont(this, font);
+      if (files.length === 0) return;
+      const isProject = await Promise.all(files.map(f => EasyShapeProject.isProjectFile(f)));
+      const projects = files.filter((f, i) => isProject[i]);
+      const others = files.filter((f, i) => !isProject[i]);
+      if (projects.length > 0) {
+        if (projects.length > 1) this.ui.setStatus(i18n.t('messages.project.onlyOne'), 'warning');
+        await EasyShapeProject.open(this, projects[0]);
+      }
+      if (others.length > 0) return super.ingestFiles(others, ...rest);
     }
 
     // ────────────────────────────────────────────────────────────────────

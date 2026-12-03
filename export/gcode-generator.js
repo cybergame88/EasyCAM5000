@@ -96,6 +96,12 @@
             ? { key: 'messages.export.routeIsReplacement' }
             : { key: 'messages.export.noRotaryWord', values: { post: desc.label, word, axis: word === 'B' ? 'Y' : 'X' } },
         },
+        // Rotary 2.5D (wrapRotary) rides the developed-space route, so
+        // any declared route will do: an A/B word or axis replacement.
+        'rotary.wrap': {
+          ok: rotary.routes.length > 0,
+          reason: { key: 'messages.export.noRotaryRoute', values: { post: desc.label } },
+        },
       };
     }
 
@@ -354,6 +360,11 @@
       }
       // Machine limits every command is validated against.
       const validationOptions = { maxFeed: options.maxFeed, maxSafeDepth: options.maxSafeDepth };
+      // Arc fitting: runs of G1 on a circle become one G2/G3. Only where
+      // the post writes arcs - otherwise they would be linearized again.
+      const arcFitTolerance = Number(options.arcFitTolerance);
+      const fitArcs = arcFitTolerance > 0 && this.currentProcessor.config.supportsArcCommands && !!ROOT.ArcFitter;
+      this.lastArcFit = { arcs: 0, replaced: 0 };
       let inCannedCycle = false;
       // Process remaining plans
       for (let i = 0; i < toolpathPlans.length; i++) {
@@ -397,8 +408,17 @@
           const spindleGcode = this.currentProcessor.setSpindle(spindle, dwell, options);
           if (spindleGcode) output.push(spindleGcode);
         }
+        // Rotary plans are never fitted: an A word or an inverse-time F
+        // per block has no arc equivalent.
+        let commands = plan.commands;
+        if (fitArcs && !metadata.rotaryAxisWord && !metadata.rotaryInverseTime) {
+          const fitted = ROOT.ArcFitter.fitCommands(commands, this.untransformedPosition, { tolerance: arcFitTolerance });
+          commands = fitted.commands;
+          this.lastArcFit.arcs += fitted.arcs;
+          this.lastArcFit.replaced += fitted.replaced;
+        }
         // Process commands
-        for (const cmd of plan.commands) {
+        for (const cmd of commands) {
           const startPosForTransform = { ...this.untransformedPosition };
           // Check modal transitions for Canned Cycles
           const isCannedCmd = (cmd.type === 'CANNED_SIMPLE' || cmd.type === 'CANNED_PECK');

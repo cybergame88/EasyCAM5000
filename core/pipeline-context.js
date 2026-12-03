@@ -351,6 +351,16 @@
           passes = 1;
           cutSide = 'on';
           break;
+        case 'chamfer':
+          // One pass; the handler offsets by the V-bit's tip radius.
+          passes = 1;
+          cutSide = params.chamferSide === 'center' ? 'on' : (params.chamferSide || 'outside');
+          break;
+        case 'threadmill':
+          // Helices are built from the circles at generation, no offsets.
+          passes = 1;
+          cutSide = 'on';
+          break;
         case 'vcarve':
         case 'relief':
         case 'rotary':
@@ -445,7 +455,7 @@
      * When double-sided mode is enabled, resolves the transform for the
      * operation's assigned machining side ('top' | 'bottom').
      */
-    getTransforms(operation = null) {
+    getTransforms(operation = null, { uncorrected = false } = {}) {
       const t = this.core.scene.getEffectiveTransform(operation?.side || 'top');
 
       // Workspace matrix (rotation + mirror, NO origin) - still published
@@ -456,10 +466,16 @@
 
       // The machine matrix: T(-origin) x workspace. The only transform
       // the toolpath pipeline applies, once, in GeometryTranslator.
-      const machineMatrix = TransformMath.multiply(
+      let machineMatrix = TransformMath.multiply(
         TransformMath.translation(-t.origin.x, -t.origin.y),
         wsMatrix
       );
+      // Side 2 fiducial correction: the measured rigid misplacement of
+      // the flipped board, applied last in machine space. Rigid, so arcs
+      // and winding survive unchanged.
+      const fiducial = this.core.scene.doubleSided?.enabled && operation?.side === 'bottom'
+        ? this.core.scene.doubleSided.fiducial : null;
+      if (fiducial?.matrix && !uncorrected) machineMatrix = TransformMath.multiply(fiducial.matrix, machineMatrix);
 
       return {
         origin: { ...t.origin },
@@ -493,7 +509,12 @@
       if (!operation) throw new Error(`Operation ${operationId} not found.`);
 
       // Get all parameters from manager
-      const params = parameterStore.getAllParameters(operationId);
+      let params = parameterStore.getAllParameters(operationId);
+      // A handler may derive pipeline values from its own parameters
+      // (chamfer: depth from width and the V-bit's angle).
+      const ownHandler = core.handlers.has(operation.type) ? core.getHandler(operation.type) : null;
+      const derived = ownHandler?.deriveToolpathParams?.(operation, params, core);
+      if (derived) params = { ...params, ...derived };
       const resolveDrillAlias = (a, b) => this.resolveDrillAlias(operation, params, a, b);
 
       // Drill milling aliases - JSON can't have duplicate keys with different
@@ -531,7 +552,14 @@
 
       // Transform Values
       const transforms = this.getTransforms(operation);
-      const surfaceZ = this.resolveSurfaceZ(operation);
+      // Rotary 2.5D: a flat design wrapped onto a round blank. Its depths
+      // are radial, measured from the blank surface (developed z = 0),
+      // so the bed-zero stock offset never applies.
+      const wrapDiameter = Number(params.wrapDiameter);
+      const rotaryWrap = params.wrapRotary === 'wrap' && wrapDiameter > 0
+        ? { refRadius: wrapDiameter / 2, axisKind: gcode.rotaryAxis === 'y' ? 'y' : 'x' }
+        : null;
+      const surfaceZ = rotaryWrap ? 0 : this.resolveSurfaceZ(operation);
 
       // Laser context (null for CNC pipeline)
       let laserContext = null;
@@ -567,6 +595,7 @@
           travelZ: machine.heights.travelZ + surfaceZ,
           feedHeight: machine.heights.feedHeight + surfaceZ,
           rapidFeedRate: machine.speeds.rapidFeed,
+          acceleration: machine.speeds.acceleration,
           maxFeedRate: machine.speeds.maxFeed
         },
 
@@ -593,7 +622,21 @@
             // False when the operation mills nothing of its own, so
             // tool batching can sort it by the bits it actually calls
             // rather than by a number no move in it ever uses.
-            cutsWithOwnTool: t.cutsWithOwnTool !== false
+            cutsWithOwnTool: t.cutsWithOwnTool !== false,
+            // Copper clearing's rest cutter: the smaller tool that cleans
+            // what the main tool could not reach. null when off.
+            rest: (() => {
+              if (operation.type !== 'clearing' || !params.restMachining || !(params.restToolDiameter > 0)) return null;
+              const record = core.toolLibrary?.getTool(params.restTool) || null;
+              const n = Number(params.restToolNumber);
+              return {
+                number: Number.isInteger(n) && n > 0 ? n : null,
+                id: params.restTool || null,
+                name: record ? ToolLibrary.label(record) : null,
+                type: record?.type || null,
+                diameter: params.restToolDiameter
+              };
+            })()
           };
         })(),
 
@@ -622,8 +665,22 @@
             tabs: params.tabs,
             tabWidth: params.tabWidth,
             tabHeight: params.tabHeight,
-            cutSide: params.cutSide
-          }
+            cutSide: params.cutSide,
+            // Panel breakaway tabs (mouse bites): explicit file-space tab
+            // centres that replace automatic placement. Each bridges the
+            // full stock, so the tool lifts clear of the surface over it.
+            tabAnchors: operation.type === 'cutout' && operation.panelTabs?.length ? operation.panelTabs : null
+          },
+          // Profile lead-in / lead-out. MachineProcessor applies it per
+          // contour; 'none' or a non-profile type leaves it null.
+          lead: (operation.type === 'profile' && (params.leadType === 'arc' || params.leadType === 'line') && params.cutSide !== 'on')
+            ? {
+              type: params.leadType,
+              radius: params.leadRadius > 0 ? params.leadRadius : (params.toolDiameter || 0) / 2,
+              angle: params.leadAngle ?? 90,
+              overcut: params.leadOvercut || 0
+            }
+            : null
         },
 
         // Computed Values
@@ -653,6 +710,10 @@
 
         // Laser-specific (only populated in laser/hybrid pipeline)
         laser: laserContext,
+
+        // Rotary 2.5D wrap ({refRadius, axisKind}) or null. CamCore.runStages
+        // hands the translated plans to RotaryWrap.toDeveloped when set.
+        rotaryWrap: rotaryWrap,
 
         // Rotary 4th-axis export routing.
         export: {

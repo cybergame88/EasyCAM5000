@@ -35,34 +35,30 @@
     "gcode.units": { default: "mm", type: "select", category: "post", capability: "supportsUnits", classes: ["router"], options: [{ value: "mm"}, { value: "inch"}] },
     "gcode.lineNumbers": { default: false, type: "checkbox", category: "post", capability: "supportsLineNumbers", classes: ["router"] },
     "gcode.lineNumberStep": { default: 10, type: "number", category: "post", capability: "supportsLineNumbers", classes: ["router"], conditional: "lineNumbers", min: 1, max: 1000, step: 1 },
+    "gcode.arcFitTolerance": { default: 0.005, type: "number", category: "post", capability: "supportsArcCommands", classes: ["router"], min: 0, max: 0.1, step: 0.001, unit: "mm" }, // Merge G1 runs into G2/G3 within this distance; 0 = off.
     "gcode.toolLengthCompMode": { default: "none", type: "select", category: "post", source: "tlcModes", classes: ["router"] },
     "gcode.absoluteZ": { default: false, type: "checkbox", category: "post", capability: "supportsAbsoluteZ", classes: ["router"] }, // Machine Z0 is fixed (the bed), not touched off on the stock.
     "machine.stock.thickness": { default: 1.8, type: "number", category: "stock", min: 0.1, step: 0.1, unit: "mm" },
     "machine.stock.width": { default: 200, type: "number", category: "stock", min: 1, step: 1, unit: "mm" },
     "machine.stock.length": { default: 150, type: "number", category: "stock", min: 1, step: 1, unit: "mm" },
     "machine.stock.margin": { default: 0, type: "number", category: "stock", min: 0, step: 1, unit: "mm" }, // Clearance kept around the geometry when fitting stock to it.
-    "machine.stock.material": { default: "fr", type: "select", category: "stock", options: [
-      { value: "fr" },
-      { value: "plywood" },
-      { value: "mdf" },
-      { value: "hardwood" },
-      { value: "softwood" },
-      { value: "acrylic" },
-      { value: "aluminum" },
-      { value: "foam" },
-      { value: "custom" }
-    ] },
+    "machine.stock.material": { default: "fr", type: "select", category: "stock", source: "materials" }, // Ids from the material library (tools/materials.json, or a custom materialLibrary file).
     "machine.stock.zeroReference": { default: "material", type: "select", category: "stock", options: [{value: "material"}, {value: "bed"}] },
+    "machine.stock.simResolution": { default: 0, type: "number", category: "stock", min: 0, max: 5, step: 0.05, unit: "mm" }, // Stock simulation cell size; 0 = from the finest tool.
 
     "machine.heights.safeZ": { default: 5, type: "number", category: "heights", step: 0.5, unit: "mm", classes: ["router"] },
     "machine.heights.travelZ": { default: 2, type: "number", category: "heights", step: 0.5, unit: "mm", classes: ["router"] },
     "machine.speeds.rapidFeed": { default: 1000, type: "number", category: "heights", step: 100, unit: "mm/min", classes: ["router"] },
+    "machine.speeds.spindleMin": { default: 5000, type: "number", category: "heights", min: 0, max: 100000, step: 500, unit: "RPM", classes: ["router"] }, // Spindle range the feed calculator keeps its RPM inside.
+    "machine.speeds.spindleMax": { default: 24000, type: "number", category: "heights", min: 100, max: 100000, step: 500, unit: "RPM", classes: ["router"] },
+    "machine.speeds.acceleration": { default: 500, type: "number", category: "heights", min: 0, step: 50, unit: "mm/s²", classes: ["router"] }, // Time estimate only: the trapezoidal profile's acceleration. 0 = constant speed.
+    "machine.speeds.toolChangeTime": { default: 30, type: "number", category: "heights", min: 0, step: 5, unit: "s", classes: ["router"] }, // Time estimate only: seconds per tool change.
     "machine.coolant": { default: "none", type: "select", category: "heights", capability: "supportsCoolant", classes: ["router"], options: [{ value: "none" }, { value: "mist" }, { value: "flood" }] },
     "machine.vacuum": { default: false, type: "checkbox", category: "heights", capability: "supportsCoolant", classes: ["router"] },
 
     "machine.heights.feedHeight": { default: 1 }, // Clearance above Z0 where the G0→G1 handoff occurs.
     "machine.heights.maxSafeDepth": { default: -10.1 }, // Negative Z limit. Deeper values raise a warning at generation.
-    "machine.speeds.maxFeed": { default: 2000 },
+    "machine.speeds.maxFeed": { default: 2000, type: "number", category: "heights", min: 10, max: 100000, step: 100, unit: "mm/min", classes: ["router"] }, // Feeds above it are flagged at export; the feed calculator stays under it.
 
     "gcode.rotaryAxis": { default: "x", type: "select", category: "rotary", classes: ["router"], invalidates: ["rotary"], options: [{ value: "x" }, { value: "y" }], }, // invalidates: the operation types whose generated geometry reads the setting - a change strikes them through.
     "gcode.rotaryChuckSide": { default: "low", type: "select", category: "rotary", classes: ["router"], invalidates: ["rotary"], options: [{ value: "low" }, { value: "high" }], }, // The end of the rotary axis the chuck holds: chuck-end parameters apply there, tail-end ones at the other.

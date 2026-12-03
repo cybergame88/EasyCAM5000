@@ -222,7 +222,12 @@
         processors: gen.getAllProcessorDescriptors().sort((a, b) => byCustom(a) - byCustom(b)).map(d => device(d, 'postProcessor')),
         laserProfiles: lasers.getAllProfileDescriptors().sort((a, b) => byCustom(a) - byCustom(b)).map(d => device(d, 'activeProfile')),
         tlcModes: postDesc.capabilities.toolLengthComp.map(m => option('toolLengthCompMode', m)),
-        rotaryRoutes: postDesc.capabilities.rotary.routes.map(r => option('rotaryRoute', r))
+        rotaryRoutes: postDesc.capabilities.rotary.routes.map(r => option('rotaryRoute', r)),
+        // A shipped material is captioned by the language pack; a custom one by its own label.
+        materials: (this.core.materialLibrary?.list() ?? []).map(m => ({
+          value: m.id,
+          label: i18n.has(['params', 'material', 'options', m.id]) ? i18n.t(['params', 'material', 'options', m.id]) : (m.label || m.id)
+        }))
       };
       rend.renderSettingsForm(hosts, schema, {
         sources,
@@ -252,6 +257,21 @@
       row.dataset.classes = 'router';
       row.append(note);
       hosts.default.querySelector('[data-category="post"]').append(row);
+      // A custom material library is named under the material picker.
+      const materials = this.ctrl.customFiles.sourceOf('materialLibrary', 'library');
+      const stockSection = Object.values(hosts).map(h => h?.querySelector('[data-category="stock"]')).find(Boolean);
+      if (materials && stockSection) {
+        const materialNote = document.createElement('p');
+        materialNote.className = 'field-note';
+        materialNote.textContent = i18n.t('devices.inUse.customLibrary', {
+          kind: { key: 'customFiles.kinds.materialLibrary' },
+          file: materials,
+        });
+        const materialRow = document.createElement('div');
+        materialRow.className = 'property-field';
+        materialRow.append(materialNote);
+        stockSection.append(materialRow);
+      }
       this.refreshMachineSettings();
     }
 

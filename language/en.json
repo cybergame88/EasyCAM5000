@@ -72,11 +72,19 @@
       "actions": "Actions",
       "openFiles": "Import Files…",
       "saveProject": "Save Project (.easytrace.json)",
+      "saveShapeProject": "Save Project (.easyshape.json)",
+      "addText": "Add Text…",
+      "editText": "Edit Selected Text…",
       "loadProject": "Open Project…",
       "clearUnusedCopper": "Clear Unused Copper",
       "runDrc": "Run CAM DRC Check",
+      "exportVias": "Export Via/Rivet List (CSV)",
       "exportManager": "Export Files…",
       "exportCanvas": "Export Canvas SVG",
+      "simulateStock": "Simulate Stock & Check Collisions",
+      "nestParts": "Nest Parts on Stock",
+      "snap": "Snap",
+      "snapTip": "Snap while dragging (hold Alt to bypass)",
       "undo": "Undo",
       "undoTip": "Undo (Ctrl+Z)",
       "redo": "Redo",
@@ -187,6 +195,52 @@
     "vcarveChains": "V-Carve: emitting chains"
   },
   "panels": {
+    "arrange": {
+      "title": "Arrange",
+      "align": "Align",
+      "left": "Left",
+      "hcenter": "Centre",
+      "right": "Right",
+      "top": "Top",
+      "vcenter": "Middle",
+      "bottom": "Bottom",
+      "relativeTo": "Relative to",
+      "refSelection": "Selection",
+      "refStock": "Stock",
+      "distributeH": "Distribute H",
+      "distributeV": "Distribute V",
+      "snap": "Snap While Dragging",
+      "snapOn": "Snap",
+      "snapObjects": "Objects",
+      "grid": "Grid (0 = off)",
+      "snapHint": "Hold Alt while dragging to place freely.",
+      "array": "Array",
+      "arrayType": "Type",
+      "rect": "Rectangular",
+      "circular": "Circular",
+      "rows": "Rows",
+      "cols": "Columns",
+      "pitchX": "Pitch X (0 = auto)",
+      "pitchY": "Pitch Y (0 = auto)",
+      "count": "Count",
+      "angle": "Total angle",
+      "centerX": "Centre X",
+      "centerY": "Centre Y",
+      "rotateCopies": "Rotate copies",
+      "createArray": "Create Array",
+      "nest": "Nest on Stock",
+      "spacing": "Spacing",
+      "auto": "auto",
+      "rotations": "Rotations",
+      "rotNone": "None",
+      "rotHalf": "0° / 180°",
+      "rotQuarter": "90° steps",
+      "rotFree15": "15° steps",
+      "rotFree5": "5° steps",
+      "useHoles": "Place small parts inside holes",
+      "nestHint": "Arranges the selected items (or everything) inside the stock, minus its margin. Auto spacing is the largest tool used plus 1 mm.",
+      "nestRun": "Nest Parts"
+    },
     "operations": {
       "title": "Operations",
       "add": {
@@ -234,6 +288,7 @@
       "emptyTitle": "No paths yet",
       "emptyText": "Import an SVG or STL to populate the scene tree.",
       "meshName": "{name} (mesh)",
+      "textName": "Text {text}",
       "lockedByParent": "Locked by parent",
       "containsLocked": "Contains locked items",
       "treeAria": "Scene tree",
@@ -285,7 +340,32 @@
       "panelize": {
         "title": "Panelization (Board Array)",
         "apply": "Apply Panel",
-        "reset": "Reset 1x1"
+        "reset": "Reset 1x1",
+        "separation": "Board Separation",
+        "sepGap": "Routed gap (each board cut out)",
+        "sepMouseBites": "Mouse bites (breakaway tabs)",
+        "sepVScore": "V-score lines",
+        "tabWidth": "Tab width in mm",
+        "tabsPerEdge": "Tabs per edge",
+        "holeDia": "Perforation hole diameter in mm",
+        "holePitch": "Perforation hole pitch in mm",
+        "holeOffset": "Hole row offset into the board edge in mm",
+        "bitesHint": "Gaps are routed by the cutout except at the tabs; the perforation holes go to a \"Mouse Bites\" drill operation. Set the gap to at least the cutout tool diameter.",
+        "vScoreDepth": "V-score depth in mm",
+        "vScoreHint": "Score lines run edge to edge between rows and columns as a \"V-Score\" engraving operation (pick a V-bit); only the panel's outer edge is cut out. Use a gap of 0. Blank depth = one third of the stock thickness."
+      },
+      "fiducial": {
+        "title": "Fiducial Correction (Side 2)",
+        "hint": "After flipping, find 2-3 drill holes with the machine and enter where they really are. Side 2 output is rotated and shifted to match.",
+        "feature": "Reference feature",
+        "pick": "Pick",
+        "apply": "Compute & Apply",
+        "clear": "Clear",
+        "none": "- feature -",
+        "nominal": "Expected X {x} Y {y}",
+        "inactive": "No correction applied.",
+        "summary": "Rotation {angle}°, offset ({dx}, {dy}) mm, RMS {rms} mm",
+        "residual": "Point {n}: residual {d} mm"
       }
     },
     "stock": {
@@ -374,6 +454,22 @@
         "none": "No toolpaths calculated.",
         "note": "Files, ordering and tool changes are set in the Export Manager."
       },
+      "feedCalc": {
+        "title": "Feed & Speed Calculator",
+        "basis": "{material} · tool Ø {diameter} mm, {flutes} flutes",
+        "calculate": "Calculate feeds & speeds",
+        "tip": "Fills feed rate, plunge rate and spindle speed from the stock material's chip load (chip load x flutes x RPM), inside the machine's spindle range and maximum feed.",
+        "noMaterial": "The stock material has no feed data. Pick a material under Machine Settings > Stock.",
+        "noTool": "Pick a tool with a diameter first.",
+        "result": "Chip load {chipLoad} mm/tooth · {rpm} RPM · feed {feed} mm/min · plunge {plunge} mm/min. Suggested: depth per pass {depth} mm, stepover {stepOver}%.",
+        "limited": "Limited by {limits}.",
+        "limits": {
+          "spindleMax": "the maximum spindle speed",
+          "spindleMin": "the minimum spindle speed",
+          "maxFeed": "the machine's maximum feed"
+        },
+        "applied": "Feeds and speeds calculated for the stock material."
+      },
       "drillCard": {
         "peck": "{count} pecked",
         "mill": "{count} milled",
@@ -387,6 +483,27 @@
         "noTools": "No tool numbers assigned yet.",
         "configureTip": "Assign a strategy, a cutter and a T number per row. Holes and slots of one size get a row each.",
         "configureDisabledTip": "No hole sizes detected yet - generate once to build the table."
+      },
+      "netCard": {
+        "title": "Selected nets",
+        "count": {
+          "one": "{count} net selected.",
+          "other": "{count} nets selected."
+        },
+        "hint": "Only the picked copper nets are isolated. Pick them on the 2D canvas.",
+        "hintActive": "Click copper to pick its net; Shift/Ctrl+click adds or removes. Drag pans. Esc ends.",
+        "pick": "Pick Nets on Canvas",
+        "done": "Done Picking",
+        "clear": "Clear Selection"
+      },
+      "vbitCard": {
+        "title": "V-bit cut width",
+        "width": "At <strong>{depth} mm</strong> deep this bit cuts <strong>{width} mm</strong> wide. Offsets use {planned} mm.",
+        "eroded": "Cuts wider than planned: copper edges lose {erosion} mm each side, traces get {narrow} mm narrower. Reduce the depth or use the cut width for the offsets.",
+        "narrower": "Cuts narrower than planned: isolation gaps will be {gap} mm narrower than the offsets suggest.",
+        "apply": "Use {width} mm for offsets",
+        "applyTip": "Sets Tool Diameter to the width cut at this depth. Generated offsets must be regenerated.",
+        "applied": "Tool Diameter set to {width} mm - regenerate the offsets."
       },
       "noDrillOps": "No drill operations loaded. Add a drill file first.",
       "summary": {
@@ -709,7 +826,16 @@
         "lines": "Lines: <value/>",
         "operations": "Operations: <value/>",
         "time": "Est. Time: <value/>",
-        "distance": "Distance: <value/>"
+        "distance": "Distance: <value/>",
+        "opTime": "{op} — {time}",
+        "toolChangeTime": {
+          "one": "{count} tool change: {time}",
+          "other": "{count} tool changes: {time}"
+        },
+        "jobTime": {
+          "one": "Whole job ({count} program): {time}",
+          "other": "Whole job ({count} programs): {time}"
+        }
       },
       "previewPlaceholder": "Click \"Calculate Toolpaths\" to generate G-code",
       "previewAria": "G-code output preview",
@@ -793,6 +919,7 @@
       "excellonCode": "Excellon code: {codes}",
       "holeSize": "{size:mm} holes",
       "slotSize": "{size:mm} slots",
+      "viaSize": "{size:mm} vias",
       "strategyAria": "Strategy for {holes}",
       "toolDiameterAria": "Tool diameter in mm for {holes}",
       "toolNumberAria": "Tool number for {holes}",
@@ -815,6 +942,24 @@
         "machine": "Feeds and spindle speed per row. Leave a field empty to use the operation's value. Strategy, cutter and T number are set at the XY Geometry stage."
       },
       "inherit": "op"
+    },
+    "textTool": {
+      "title": "Add Text",
+      "editTitle": "Edit Text",
+      "text": "Text",
+      "font": "Font",
+      "singleLine": "Single-line (engrave)",
+      "outline": "Outline (loaded fonts)",
+      "loadFont": "Load font file…",
+      "size": "Cap Height (mm)",
+      "spacing": "Letter Spacing (mm)",
+      "lineSpacing": "Line Spacing (× cap height)",
+      "align": "Alignment",
+      "alignLeft": "Left",
+      "alignCenter": "Center",
+      "alignRight": "Right",
+      "hint": "Single-line fonts make open strokes for Engraving or V-Carve on the line. Outline fonts (.ttf, .otf, .woff - drop one on the workspace or pick \"Load font file…\") make closed letters for Profile, Pocket and V-Carve.",
+      "apply": "Apply"
     },
     "warning": {
       "title": "Warning"
@@ -886,6 +1031,43 @@
     }
   },
   "messages": {
+    "vias": {
+      "none": "No vias found. Load the copper layers, or raise Via Max Diameter on the drill operation.",
+      "exported": {
+        "one": "Exported {count} via to the rivet list.",
+        "other": "Exported {count} vias to the rivet list."
+      },
+      "failed": "Via list export failed: {error}"
+    },
+    "drc": {
+      "summary": "Vias: {vias} · thin annular rings: {annular} · holes too small to drill: {undrillable} · copper split: {split} · copper removed: {vanished}",
+      "ringThin": "Annular ring {ring:mm} is below {min:mm} after drilling Ø{drilled:mm} at ({x}, {y}).",
+      "ringBroken": "Drilling Ø{drilled:mm} at ({x}, {y}) breaks out of its pad (ring {ring:mm}).",
+      "holeTooSmall": {
+        "one": "{count} hole of Ø{size:mm} is smaller than the smallest drilling cutter in the library (Ø{smallest:mm}).",
+        "other": "{count} holes of Ø{size:mm} are smaller than the smallest drilling cutter in the library (Ø{smallest:mm})."
+      },
+      "traceSplit": "Copper is cut into {pieces} pieces by the {width:mm} wide V-bit cut near ({x}, {y}).",
+      "copperRemoved": "A copper feature near ({x}, {y}) is cut away entirely by the {width:mm} wide V-bit cut."
+    },
+    "layout": {
+      "selectSomething": "Select one or more items first",
+      "alignNeedsTwo": "Select 2 or more items to align them to each other, or align to the stock",
+      "distributeNeedsThree": "Select 3 or more items to distribute",
+      "noStock": "Set a stock size first (Stock Setup or Fit to Object)",
+      "arrayNothing": "The array settings make no copies",
+      "arrayTooMany": "That array would make more than 2000 copies",
+      "arrayDone": {
+        "one": "Created {count} copy",
+        "other": "Created {count} copies"
+      },
+      "nesting": "Nesting parts",
+      "nestDone": "Nested {placed} part(s) - {percent}% of the sheet used",
+      "nestPartial": "Nested {placed} part(s), {unplaced} did not fit and wait right of the stock - {percent}% of the sheet used",
+      "nestFailed": "Nesting failed: {error}",
+      "snapOn": "Snap on",
+      "snapOff": "Snap off"
+    },
     "theme": {
       "loadFailed": "The theme could not be loaded: {error}"
     },
@@ -906,6 +1088,8 @@
       "multiToolOff": "Single-tool drilling - the operation tool cuts every hole.",
       "modeMilling": "Switched to milling mode",
       "modePecking": "Switched to pecking mode",
+      "viasSeparated": "Vias have their own rows in Drill Tooling - assign them a rivet-sized bit.",
+      "viasMerged": "Vias are drilled with their diameter's row again.",
       "completeTooling": "Complete multi-tool drill tooling setup before generating.",
       "allSkipped": "Every row is set to Skip - nothing would be cut.",
       "missingDiameter": "Tool diameter missing or 0 for {sizes}.",
@@ -984,6 +1168,7 @@
       "noToolChange": "{post} has no tool change, but a file in this job holds more than one tool. Turn off single-file export, split the drill files, or give those operations one tool number.",
       "routeIsReplacement": "Machine rotary route is set to axis replacement, which carries arc length on the Y word.",
       "noRotaryWord": "{post} has no {word} word for a rotary about {axis} - indexed 3+1 cannot be written for it.",
+      "noRotaryRoute": "{post} declares no 4th-axis route - a wrapped design needs an A/B word or axis replacement.",
       "rotaryNeedsMetric": "Rotary (4th-axis) export requires metric units. Switch the G-code units to mm.",
       "postNotFound": "Post-processor '{post}' not found",
       "noToolNumber": "No tool number resolved for this job - the program contains no T word.",
@@ -1050,6 +1235,11 @@
         "one": "Imported {file}: {count} shape",
         "other": "Imported {file}: {count} shapes"
       },
+      "dxfImported": {
+        "one": "Imported {file}: {count} shape from {layers} layer(s)",
+        "other": "Imported {file}: {count} shapes from {layers} layer(s)"
+      },
+      "dxfError": "Could not import {file}: {error}",
       "readFailedShort": "Failed to read file",
       "readFailedNamed": "Failed to read {file}",
       "loadedPrimitives": {
@@ -1066,6 +1256,13 @@
         "one": "{count} warning",
         "other": "{count} warnings"
       },
+      "archiveIgnored": {
+        "one": "Zip: left out {count} file that is not milled: {files}",
+        "other": "Zip: left out {count} files that are not milled: {files}"
+      },
+      "archiveFailed": "Could not open zip archive or board file - {errors}",
+      "boardConverted": "Board {files} converted into {count} layer file(s).",
+      "boardConvertedNotes": "Board {files} converted into {count} layer file(s). Not converted: {notes}",
       "dropNothing": "No loadable files.",
       "dropFailed": {
         "one": "Loaded {count} file - {failed} could not be loaded, see the log.",
@@ -1103,6 +1300,37 @@
       "grabbed": "Item grabbed. Use Up/Down to move, Space to place.",
       "cancelled": "Reorder canceled"
     },
+    "text": {
+      "added": {
+        "one": "Added text: {count} shape",
+        "other": "Added text: {count} shapes"
+      },
+      "updated": {
+        "one": "Updated text: {count} shape. Operations using it need generating again.",
+        "other": "Updated text: {count} shapes. Operations using it need generating again."
+      },
+      "empty": "Type some text first.",
+      "badSize": "Cap height must be greater than 0.",
+      "noFont": "That font is not available.",
+      "fontMissing": "Font {font} is not loaded. Load the font file again.",
+      "fontLoaded": "Loaded font {file} for the text tool.",
+      "fontFailed": "Could not load font {file}: {error}",
+      "missingGlyphs": "No glyph in this font for: {chars}",
+      "noneSelected": "Select a text item (or a shape inside one) to edit it.",
+      "failed": "Could not create the text."
+    },
+    "project": {
+      "invalid": "Not an EasyShape5000 project file.",
+      "newerVersion": "This project was saved by a newer version (format {version}). Update the app to open it.",
+      "nothingToSave": "Nothing to save - import a file first.",
+      "saved": "Saved project to {file}",
+      "saveCancelled": "Project save cancelled.",
+      "saveFailed": "Project save failed: {error}",
+      "opened": "Opened {file}: {shapes} items, {operations} operations. Generate each operation again to rebuild its toolpaths.",
+      "openedWithWarnings": "Opened {file} with problems - could not rebuild: {files}",
+      "openFailed": "Could not open project: {error}",
+      "onlyOne": "Only one project opens at a time; the first one was used."
+    },
     "history": {
       "undone": "Undo: {action}",
       "redone": "Redo: {action}"
@@ -1127,6 +1355,12 @@
       "locked": "Item is locked"
     },
     "operations": {
+      "restToolTooLarge": "Rest machining skipped: the rest tool must be smaller than the main tool.",
+      "noNetsSelected": "No nets selected. Pick copper nets on the canvas, or change Isolation Scope.",
+      "noPadsToIsolate": "No pads to isolate: this layer has no pads outside copper pours.",
+      "netPickActive": "Net picking: click copper on the canvas. Esc to finish.",
+      "netPickMiss": "No copper under the cursor.",
+      "netSelectionChanged": "Net selection changed. Regenerate offsets.",
       "sourceChanged": "Source geometry changed. Regenerate offsets.",
       "toolChanged": "Tool '{tool}' changed in the tool library - regenerate before exporting.",
       "toolsChanged": {
@@ -1176,6 +1410,21 @@
         "other": "Generated {count} offsets"
       },
       "noEngrave": "No engrave paths found or generated",
+      "chamferNeedsVbit": "Chamfer needs a V-bit: pick a V-bit tool for this operation.",
+      "chamferNoWidth": "Chamfer width must be larger than zero (and wider than the bit's flat tip for a centered groove).",
+      "noChamfer": "No chamfer path generated - check the selected shapes",
+      "chamferGenerated": {
+        "one": "Chamfer path generated ({count} path, depth {depth} mm)",
+        "other": "Chamfer path generated ({count} paths, depth {depth} mm)"
+      },
+      "chamferTooWide": "Chamfer generated at depth {depth} mm, but the cone is wider than the bit's cutting diameter there - pick a larger bit or a smaller width.",
+      "threadMillNoCircles": "Thread milling works on circles - none of the selected shapes is a circle.",
+      "threadMillToolTooLarge": "No helix generated - the tool is too large for the circles, or the pitch / thread depth is zero.",
+      "threadMillGenerated": {
+        "one": "Helix generated for {count} circle ({skipped} skipped)",
+        "other": "Helix generated for {count} circles ({skipped} skipped)"
+      },
+      "threadMillSkipped": "A thread-mill helix was skipped ({reason}).",
       "engraveGenerated": {
         "one": "Engrave path generated ({count} path)",
         "other": "Engrave path generated ({count} paths)"
@@ -1185,6 +1434,7 @@
         "other": "{count} open paths detected. Pocket cutting requires closed shapes. Close paths in your SVG editor (the automated tool may not be implemented yet)."
       },
       "noPocket": "No pocket paths generated - tool may be too large for the shape",
+      "pocketNoRest": "Nothing left for rest machining - a Ø{diameter} mm tool already clears this pocket.",
       "pocketGenerated": {
         "one": "Pocket cleared: {paths} across {count} pass",
         "other": "Pocket cleared: {paths} across {count} passes"
@@ -1242,6 +1492,7 @@
       },
       "failed": "Toolpath calculation failed: {error}",
       "noContext": "Could not build a toolpath context for this operation",
+      "wrapOverlap": "{op} - the wrapped design spans {span}mm around the blank, more than its {circumference}mm circumference, so it will cut over itself. Shrink the design or raise Wrap Diameter.",
       "droppedRotary": {
         "one": "{op} - {count} rotary plan skipped: the selected post cannot emit this operation's rotary route.",
         "other": "{op} - {count} rotary plans skipped: the selected post cannot emit this operation's rotary route."
@@ -1306,6 +1557,18 @@
         },
         "partialFacet": "ASCII STL vertex count not divisible by 3 - truncating partial facet"
       },
+      "dxf": {
+        "empty": "The DXF file is empty.",
+        "binary": "Binary DXF is not supported. Save the drawing as ASCII DXF.",
+        "invalid": "Not a valid DXF file: {error}",
+        "noEntities": "The DXF file has no ENTITIES section.",
+        "noGeometry": "The DXF file has no supported geometry (lines, arcs, circles, polylines, ellipses, splines).",
+        "unitless": "The DXF has no drawing units ($INSUNITS). Assuming millimetres.",
+        "skipped": "Skipped unsupported DXF items: {list}",
+        "splineFitPoints": "A spline has only fit points; it was drawn through them as straight segments.",
+        "insertDepth": "Blocks nested too deeply were skipped.",
+        "arrayTooLarge": "A block array with more than 10000 copies was skipped."
+      },
       "svg": {
         "invalid": "Invalid SVG file",
         "invalidDetail": "Invalid SVG file: {detail}",
@@ -1353,6 +1616,9 @@
       }
     },
     "vcarve": {
+      "inlayPlugShallow": "Inlay: the plug cut depth should be at least {need} mm (pocket depth − glue gap + cusps + 0.1 mm), or the boards touch before the walls do.",
+      "inlayTooThin": "Inlay: the design is too thin to inset by {inset} mm for the plug walls. Use a wider design, a shallower pocket or a wider V-bit angle.",
+      "inlayBitReach": "Inlay: this bit only reaches {reach} mm, not the {depth} mm floor - the parts would not fit. Pick a bit with a longer flute or lower the depth.",
       "openPaths": {
         "one": "V-Carve requires closed paths - {count} open path in selection",
         "other": "V-Carve requires closed paths - {count} open paths in selection"
@@ -1425,6 +1691,31 @@
       "depthFlattened": "{percent:%} of the grid is deeper than the {depth:mm} depth window and was flattened to a plane at {z:mm}. Raise the depth or set it to 0 (auto).",
       "noCoverage": "No model coverage on the sliced grid - nothing to machine. Check the rotation axis, the model orientation, and that the mesh is closed.",
       "noLength": "The chuck/tail end offsets leave no machinable length (window [{from}..{to}] of {total} stations). A negative offset trims inward from that end - reduce it, or set it to 0. Nothing was generated."
+    },
+    "fiducial": {
+      "pickHint": "Click near a drill hole on the canvas for point {n}…",
+      "noFeatures": "No drill holes to align on. Load a drill file or create alignment pins.",
+      "picked": "Point {n} set to ({x}, {y}).",
+      "needDoubleSided": "Enable Double-Sided PCB first.",
+      "needPoints": "Pick at least two distinct features and enter their measured machine X/Y.",
+      "applied": "Side 2 correction applied: rotation {angle}°, offset ({dx}, {dy}) mm, RMS {rms} mm.",
+      "cleared": "Side 2 fiducial correction cleared."
+    },
+    "simulation": {
+      "title": "Stock simulation",
+      "running": "Simulating stock removal",
+      "checking": "Checking toolpaths for collisions...",
+      "nothing": "Nothing to simulate: calculate toolpaths and set up the stock first.",
+      "unsupported": "Rotary and indexed toolpaths are not part of the stock simulation.",
+      "clean": "Stock simulation: no collisions found.",
+      "found": "Stock simulation: {count} possible collision(s) - {rapid} rapid move(s) through stock, {flute} cut(s) deeper than the flute length, {below} cut(s) below the stock bottom.",
+      "more": "...and {count} more.",
+      "failed": "Stock simulation failed: {error}",
+      "kind": {
+        "rapid": "Rapid move through stock at {at}",
+        "flute": "Cut deeper than the tool's cutting length at {at}",
+        "belowStock": "Cut below the stock bottom at {at}"
+      }
     }
   },
   "history": {
@@ -1435,6 +1726,22 @@
     },
     "action": "Action",
     "composite": "Composite",
+    "align": {
+      "one": "Align {count} item",
+      "other": "Align {count} items"
+    },
+    "distribute": {
+      "one": "Distribute {count} item",
+      "other": "Distribute {count} items"
+    },
+    "array": {
+      "one": "Array ({count} copy)",
+      "other": "Array ({count} copies)"
+    },
+    "nest": {
+      "one": "Nest {count} part",
+      "other": "Nest {count} parts"
+    },
     "move": {
       "one": "Move {count} item",
       "other": "Move {count} items"
@@ -1549,6 +1856,16 @@
       "short": "Engrave",
       "generate": "Generate Engrave Path"
     },
+    "chamfer": {
+      "label": "Chamfer",
+      "short": "Chamfer",
+      "generate": "Generate Chamfer Path"
+    },
+    "threadmill": {
+      "label": "Thread Mill / Helical Bore",
+      "short": "Thread",
+      "generate": "Generate Helix Paths"
+    },
     "pattern": {
       "label": "Pattern",
       "short": "Pattern"
@@ -1599,6 +1916,8 @@
     "roughing": "Roughing",
     "finishing": "Finishing",
     "tabs": "Holding Tabs",
+    "lead": "Lead-In / Lead-Out",
+    "thread": "Thread & Helix",
     "drill": "Drill Strategy",
     "pattern": "Pattern Layout",
     "quality": "Resolution & Finish",
@@ -1616,6 +1935,10 @@
     "laser_export": "Export Settings"
   },
   "params": {
+    "acceleration": {
+      "label": "Acceleration",
+      "help": "Machine acceleration (mm/s²) used only for the time estimate: moves ramp up and down instead of jumping to the feed. 0 assumes constant speed."
+    },
     "applyOrigin": {
       "label": "Apply Origin",
       "help": "Saves the current previewed offset as the new permanent origin (0,0) for the project."
@@ -1679,6 +2002,104 @@
         "inside": "Inside",
         "on": "On Path (Centerline)"
       }
+    },
+    "leadType": {
+      "label": "Lead-In / Out",
+      "help": "How the cutter enters and leaves each closed profile at depth. Arc rolls on tangentially, Line comes in at the lead angle; both stay on the side away from the part, so the entry leaves no dwell mark on the finished edge. The entry moves to the middle of the longest straight edge (never onto a tab).",
+      "options": { "none": "None (plunge on the path)", "arc": "Arc", "line": "Line" }
+    },
+    "leadRadius": {
+      "label": "Lead Radius / Length",
+      "help": "Radius of the lead arc, or length of the lead line. 0 uses the tool radius."
+    },
+    "leadAngle": {
+      "label": "Lead Angle",
+      "help": "Arc: how much of a circle the lead sweeps (90° = quarter arc). Line: angle between the lead and the path (90° = straight in from the side)."
+    },
+    "leadOvercut": {
+      "label": "Overcut",
+      "help": "How far the cutter keeps going past the start point before the lead-out, so the start and end of the loop overlap and leave no step."
+    },
+    "chamferWidth": {
+      "label": "Chamfer Width",
+      "help": "Width of the bevel on the top face. Depth follows from the V-bit angle: width ÷ tan(angle / 2)."
+    },
+    "chamferSide": {
+      "label": "Chamfer Side",
+      "help": "Outside bevels the outer edge of the shape, Inside the edge of a hole or pocket. Center runs the bit on the line and cuts a V-groove of this width.",
+      "options": { "outside": "Outside edge", "inside": "Inside edge", "center": "Center (V-groove)" }
+    },
+    "threadMode": {
+      "label": "Mode",
+      "help": "Helical Bore spirals down the circle to open it to its drawn diameter with a smaller end mill. Thread mills a single-point thread in a pre-bored hole or on a boss.",
+      "options": { "bore": "Helical Bore", "thread": "Thread" }
+    },
+    "helixPitch": {
+      "label": "Helix Pitch",
+      "help": "Depth gained per revolution while boring. Keep it below about half the tool diameter in hard material."
+    },
+    "threadInternal": {
+      "label": "Thread Type",
+      "help": "Internal: a tapped hole, milled from the inside. External: a bolt-like boss, milled from the outside.",
+      "options": { "internal": "Internal (hole)", "external": "External (boss)" }
+    },
+    "threadPitch": {
+      "label": "Thread Pitch",
+      "help": "Distance between thread crests, e.g. 1.0 for M6, 1.25 for M8."
+    },
+    "threadMajorDiameter": {
+      "label": "Major Diameter",
+      "help": "Nominal thread diameter (6 for M6). 0 uses the drawn circle's diameter."
+    },
+    "threadDepth": {
+      "label": "Thread Depth",
+      "help": "Radial depth of the thread, about 0.61 × pitch for metric internal threads."
+    },
+    "threadPasses": {
+      "label": "Radial Passes",
+      "help": "Spreads the thread depth over several helices so the thread mill is not fully loaded at once."
+    },
+    "threadHand": {
+      "label": "Hand",
+      "help": "Right-hand threads tighten clockwise (the usual kind).",
+      "options": { "right": "Right-hand", "left": "Left-hand" }
+    },
+    "threadClimb": {
+      "label": "Climb Milling",
+      "help": "On: climb cut (CCW inside a hole, CW around a boss with an M3 spindle). With the hand this decides whether the helix runs bottom-up or top-down."
+    },
+    "adaptiveMaxEngagement": {
+      "label": "Max Engagement",
+      "help": "Largest arc of the cutter that may be in the material, in degrees. Sets the adaptive ring step: 90° steps over one tool radius, smaller angles step less. Never wider than the Stepover."
+    },
+    "adaptiveTrochoidStep": {
+      "label": "Trochoid Step",
+      "help": "How far each trochoidal loop advances while cutting the first slot in the middle of the pocket, as a percentage of the tool diameter. Smaller is gentler and slower."
+    },
+    "restFromDiameter": {
+      "label": "Rest From Tool Ø",
+      "help": "Rest machining: the diameter of a larger tool that already cleared this pocket. Only the material it could not reach (corners, narrow gaps) is cut with this tool. 0 = off."
+    },
+    "reliefRestFromDiameter": {
+      "label": "Rest From Tool Ø",
+      "help": "Rest finishing: the diameter of a larger tool (same shape) that already finished this relief. Finishing runs only where that tool left material deeper than the Rest Tolerance. 0 = off."
+    },
+    "reliefRestTolerance": {
+      "label": "Rest Tolerance",
+      "help": "Material the previous tool left that is thinner than this is ignored by rest finishing."
+    },
+    "cornerRelief": {
+      "label": "Corner Relief",
+      "help": "A round cutter cannot reach sharp inside corners - it leaves a fillet the size of its radius, so square parts will not seat. Dogbone overcuts each corner along its bisector; T-Bone overcuts along the longer edge, which hides the notch along one side. Applied to the pass that runs along the walls. Not used for On Path cuts.",
+      "options": {
+        "none": "None",
+        "dogbone": "Dogbone",
+        "tbone": "T-Bone"
+      }
+    },
+    "cornerReliefMinAngle": {
+      "label": "Relief Below Angle",
+      "help": "Only corners with an interior angle smaller than this get a relief cut. 90° corners always qualify; raise it toward 179° to include nearly flat corners, lower it to skip shallow ones."
     },
     "cutouts": {
       "label": "Cutouts"
@@ -1950,6 +2371,10 @@
       "label": "Line Numbers (N)",
       "help": "Prefix G-code blocks with line numbers (N10, N20…). Shown only when the post-processor's control accepts them."
     },
+    "arcFitTolerance": {
+      "label": "Arc Fitting Tolerance",
+      "help": "Merges runs of short straight moves that lie on a circle into G2/G3 arcs, keeping every original point within this distance. Shrinks 3D, v-carve and curved-path programs. 0 turns it off. Rotary (4th-axis) moves are never merged."
+    },
     "lineNumberStep": {
       "label": "Line Number Step",
       "help": "Increment gap between consecutive line numbers (N words). A step of 10 outputs N10, N20, N30… leaving space to insert manual blocks at the machine controller."
@@ -1967,6 +2392,18 @@
         "group": "Group",
         "color": "Color"
       }
+    },
+    "separateVias": {
+      "label": "Separate Vias",
+      "help": "Gives vias their own rows in the drill tooling table, so they can take a rivet-sized bit. Assign them a different tool and enable Split Drill Files at export to get a separate via file."
+    },
+    "viaMaxDiameter": {
+      "label": "Via Max Diameter",
+      "help": "Holes up to this size that sit on copper on every loaded copper layer count as vias. X2 attributes in the files (ViaDrill, ViaPad, ComponentPad) take precedence."
+    },
+    "minAnnularRing": {
+      "label": "Min Annular Ring",
+      "help": "CAM DRC flags holes whose copper ring left after drilling (pad edge to drilled hole edge) is narrower than this."
     },
     "millHoles": {
       "label": "Mill Holes",
@@ -1999,6 +2436,10 @@
       "label": "Stock Thickness",
       "help": "The total thickness of your stock material. Used for cutout depth calculations."
     },
+    "simResolution": {
+      "label": "Simulation Resolution",
+      "help": "Cell size of the stock removal simulation and collision check. 0 picks it from the finest tool (0.1-0.5 mm). Smaller is more exact and slower."
+    },
     "thicknessCopper": {
       "label": "Copper Thickness",
       "help": "Copper foil thickness, typically 0.035mm for 1oz. Used for isolation depth suggestions."
@@ -2017,15 +2458,17 @@
     },
     "material": {
       "label": "Material",
-      "help": "Stock material. Used for feed and speed suggestions; it does not change any generated coordinate.",
+      "help": "Stock material. The feed calculator in each operation's Feeds & Speeds stage reads its chip load; it does not change any generated coordinate. A custom material library (meta.kind materialLibrary) replaces the list.",
       "options": {
-        "fr": "FR",
+        "fr": "FR4 / PCB",
         "plywood": "Plywood",
         "mdf": "MDF",
         "hardwood": "Hardwood",
         "softwood": "Softwood",
         "acrylic": "Acrylic",
-        "aluminum": "Aluminum (soft)",
+        "aluminum": "Aluminum (6061)",
+        "brass": "Brass",
+        "hdpe": "HDPE",
         "foam": "Foam / Modeling Board",
         "custom": "Custom"
       }
@@ -2060,10 +2503,11 @@
       "help": "Speed at which the tool descends into material (mm/min or in/min). Usually slower than feed rate."
     },
     "pocketStrategy": {
-      "help": "How the pocket interior is cleared. Concentric Offsets shrinks inward in passes. Raster sweeps back and forth in straight lines.",
+      "help": "How the pocket interior is cleared. Concentric Offsets shrinks inward in passes. Adaptive starts in the middle with a trochoidal slot and grows outward in rings that advance by the same step everywhere, corners included, so the cutter never takes a full-width bite. Raster sweeps back and forth in straight lines.",
       "label": "Pocket Strategy",
       "options": {
         "offset": "Concentric Offsets",
+        "adaptive": "Adaptive (bounded engagement)",
         "raster": "Raster"
       }
     },
@@ -2078,6 +2522,18 @@
     "previews": {
       "label": "Previews",
       "help": "Show/hide the toolpath previews, which represent the actual path of the tool."
+    },
+    "maxFeed": {
+      "label": "Max Feed Rate",
+      "help": "The fastest cutting feed (mm/min) your machine handles. Export warns about feeds above it, and the feed calculator never suggests more."
+    },
+    "spindleMin": {
+      "label": "Spindle Min Speed",
+      "help": "The slowest spindle speed (RPM) your spindle runs reliably. The feed calculator never suggests less."
+    },
+    "spindleMax": {
+      "label": "Spindle Max Speed",
+      "help": "The fastest spindle speed (RPM). The feed calculator never suggests more; a post-processor with a lower ceiling caps it further."
     },
     "rapidFeed": {
       "label": "Rapid Feed",
@@ -2124,6 +2580,23 @@
       "label": "Cross Finishing Pass",
       "help": "Adds a second finishing pass at 90 degrees to the first. Roughly doubles finishing time and noticeably improves curved surfaces."
     },
+    "reliefFinishStrategy": {
+      "label": "Finishing Strategy",
+      "help": "Raster sweeps parallel lines. Waterline follows the surface at constant Z levels, which finishes steep walls far better. Both runs waterline on the steep parts and raster on the shallow rest.",
+      "options": {
+        "raster": "Raster",
+        "waterline": "Waterline (Z-level)",
+        "both": "Waterline + Raster"
+      }
+    },
+    "reliefWaterlineStepdown": {
+      "label": "Waterline Stepdown",
+      "help": "Height between waterline levels. Smaller leaves finer steps on shallow slopes and takes longer."
+    },
+    "reliefSteepAngle": {
+      "label": "Steep Wall Angle",
+      "help": "Slopes steeper than this get waterline passes; shallower ones get raster."
+    },
     "reliefDepth": {
       "label": "Carve Depth",
       "help": "Total carve depth below the surface. Leave empty to use the model's own height.",
@@ -2147,7 +2620,11 @@
     },
     "reliefInvert": {
       "label": "Invert (Mold Mode)",
-      "help": "Cuts the negative of the model, so the result is a mold of it."
+      "help": "Cuts the negative of the model as a cavity, measured from the model's base. Everything outside the model stays at the surface as a flange."
+    },
+    "reliefMoldMirror": {
+      "label": "Mirror Mold",
+      "help": "Mirrors the cavity in X so a part cast in it reads the right way round. Turn off for symmetric models or when the mold is used face to face."
     },
     "reliefMaskUncovered": {
       "label": "Limit to Model Footprint",
@@ -2323,6 +2800,18 @@
         "chuck_only": "Chuck Only (cantilevered)"
       }
     },
+    "wrapRotary": {
+      "label": "Wrap Around Rotary",
+      "help": "Wraps this flat design around a round blank on the 4th axis. The design's X runs along the rotary axis and its Y wraps around the circumference (on a rotary about Y the two swap): one full turn is π × Wrap Diameter of design. Depths are measured from the blank surface. Arcs are written as short G1 moves because G2/G3 cannot carry the rotary word. Needs a post with a 4th-axis route (A/B word or axis replacement); zero Z on the blank's top for axis replacement, on the rotation centerline otherwise.",
+      "options": {
+        "off": "Off (flat stock)",
+        "wrap": "Wrap around rotary axis"
+      }
+    },
+    "wrapDiameter": {
+      "label": "Wrap Diameter",
+      "help": "Diameter of the round blank the design is wrapped onto. It sets the circumference (π × diameter) the design's wrapping axis maps to 360°, and the radius cut depths are measured from."
+    },
     "rotaryKinematics": {
       "label": "Rotary Kinematics",
       "help": "Radial turns the part continuously under the tool for smooth round surfaces. Indexed 3+1 rotates to a fixed angle, mills that face flat, then rotates again. Indexed needs a post with an A or B word; radial can also run on a machine with the rotary wired to the Y driver.",
@@ -2467,6 +2956,31 @@
       "help": "How far outside the calculated board boundary to place the registration holes.",
       "label": "Registration Margin"
     },
+    "isolationScope": {
+      "label": "Isolation Scope",
+      "help": "Which copper to isolate. All: every feature. Pads Only: pads and flashes outside copper pours - note this cuts through traces attached to them. Selected Nets: only the copper nets you pick on the canvas (overlapping copper counts as one net).",
+      "options": {
+        "all": "All Copper",
+        "padsOnly": "Pads Only",
+        "selected": "Selected Nets"
+      }
+    },
+    "restMachining": {
+      "label": "Rest Machining",
+      "help": "After the main tool, clear the corners and narrow gaps it could not reach with a second, smaller tool. Adds a tool change."
+    },
+    "restTool": {
+      "label": "Rest Tool",
+      "help": "The smaller cutter for the leftover areas. Its feeds follow the operation's."
+    },
+    "restToolDiameter": {
+      "label": "Rest Tool Diameter",
+      "help": "Diameter of the rest cutter. Must be smaller than the main tool."
+    },
+    "restToolNumber": {
+      "label": "Rest Tool Number",
+      "help": "T number the rest pass calls, so the controller swaps cutters between the two passes."
+    },
     "stepOver": {
       "label": "Step Over",
       "help": "Percentage of the tool diameter to overlap on each pass. 50% is a good default."
@@ -2486,6 +3000,10 @@
     "tool": {
       "label": "Tool",
       "help": "Select a tool from your library. The tool's diameter will be used for calculations."
+    },
+    "toolChangeTime": {
+      "label": "Tool Change Time",
+      "help": "Seconds each tool change adds to the time estimate (swap, probe, spindle spin-up)."
     },
     "toolDiameter": {
       "label": "Tool Diameter",
@@ -2539,6 +3057,35 @@
     "vcarveMaxDepth": {
       "help": "Maximum depth for V-carve cuts. Set to 0 for unconstrained natural depth (no flat floor). Set > 0 to clamp depth and generate flat floor loops for wide areas.",
       "label": "Max Carve Depth"
+    },
+    "vcarveInlayMode": {
+      "label": "Inlay",
+      "help": "Female carves the pocket with a flat floor at the pocket depth. Male carves the plug: the design mirrored in X, cut around so it drops into the female upside down. Start and max depth are replaced by the inlay depths.",
+      "options": {
+        "none": "Off",
+        "female": "Female (pocket)",
+        "male": "Male (plug)"
+      }
+    },
+    "vcarveInlayPocketDepth": {
+      "label": "Pocket Depth",
+      "help": "Flat floor depth of the female pocket. Use the same value for both halves."
+    },
+    "vcarveInlayGlueGap": {
+      "label": "Glue Gap",
+      "help": "Space left between the plug's face and the pocket floor when the walls meet. Use the same value for both halves."
+    },
+    "vcarveInlayPlugDepth": {
+      "label": "Plug Cut Depth",
+      "help": "How deep the background around the plug is cut. Must exceed pocket depth minus glue gap; the extra is the gap between the boards before glue-up. The male board must be cut to the cleared area, or the uncut rim stops it seating."
+    },
+    "vcarveInlayClearFloors": {
+      "label": "Clear Flat Floors",
+      "help": "Raster-clears the flat floors with the same V-bit, so no second tool is needed."
+    },
+    "vcarveInlayScallop": {
+      "label": "Floor Cusp Height",
+      "help": "Height of the V-shaped cusps the floor clearing leaves. Keep it under the glue gap; smaller means a tighter stepover and a longer job."
     },
     "vcarveMinChainLength": {
       "label": "Min Path Length",
@@ -2666,6 +3213,7 @@
     "lines/inch": "lines/inch",
     "mm": "mm",
     "mm/min": "mm/min",
+    "mm/s²": "mm/s²",
     "mm/s": "mm/s",
     "RPM": "RPM",
     "s": "s",
@@ -2684,6 +3232,19 @@
     "delete": "Delete",
     "escape": "Esc",
     "home": "Home"
+  },
+  "materials": {
+    "validation": {
+      "notLibrary": "Not a material library: there is no \"materials\" list",
+      "notObject": "a material must be an object",
+      "id": "id must be 2 to 32 lowercase letters, digits or dashes, starting with a letter",
+      "label": "label must be a non-empty string of at most 60 characters when present",
+      "chipLoadShape": "chipLoad needs diameters and values lists of the same length, at least two points",
+      "chipLoadValues": "chipLoad diameters and values must be positive numbers",
+      "chipLoadOrder": "chipLoad diameters must be in ascending order",
+      "range": "{field} is missing or out of range (see the _schema notes in tools/materials.json)",
+      "duplicateId": "id is already used by another material"
+    }
   },
   "tools": {
     "names": {
@@ -2843,7 +3404,8 @@
       "language": "Language",
       "setup": "Post-processor setup",
       "laserProfile": "Laser profile",
-      "toolLibrary": "Tool library"
+      "toolLibrary": "Tool library",
+      "materialLibrary": "Material library"
     },
     "types": {
       "string": "text",
@@ -2867,7 +3429,8 @@
         "language": "In use now, and listed in the language picker on the welcome screen. It is kept while chosen: once another language is chosen, it is removed the next time the page loads.",
         "setup": "Listed under Machine Settings > Post-Processor.",
         "laserProfile": "Listed under Machine Settings > Laser Software.",
-        "toolLibrary": "In use now, in place of the built-in tools. Named under Machine Settings > Post-Processor."
+        "toolLibrary": "In use now, in place of the built-in tools. Named under Machine Settings > Post-Processor.",
+        "materialLibrary": "In use now, in place of the built-in materials. Its materials are listed under Machine Settings > Stock > Material."
       }
     },
     "remove": {
@@ -2899,6 +3462,8 @@
       "checkFailed": "The file could not be checked: {error}",
       "noTools": "No tool in the library passed the checks.",
       "tools": "Not a tool library this app reads: {reason}",
+      "noMaterials": "No material in the library passed the checks.",
+      "materials": "Not a material library this app reads: {reason}",
       "const": "{path} must be {expected}.",
       "enum": "{path} must be one of {expected}.",
       "type": "{path} must be {expected}.",
@@ -2960,6 +3525,7 @@
     },
     "notes": {
       "toolLeftOut": "Tool {id} left out: {reason}",
+      "materialLeftOut": "Material {id} left out: {reason}",
       "notStored": "The browser would not store the file ({error}): it is in use until this page closes.",
       "missingKeys": {
         "one": "{count} key of en.json is missing and shows in English: {keys}",

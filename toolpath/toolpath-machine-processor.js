@@ -275,7 +275,15 @@
         // Standard contour with depth expansion
         const linkType = meta.optimization?.linkType || 'rapid';
         const depthLevels = meta.depthLevels || [meta.cutDepth || 0];
-        const entryPoint = meta.optimization?.optimizedEntryPoint || meta.entryPoint;
+        let entryPoint = meta.optimization?.optimizedEntryPoint || meta.entryPoint;
+        // Lead-in / lead-out (profile): the loop restarts mid-edge and
+        // every level enters and leaves along an arc or line on the side
+        // away from the part. A staydown link arrives at depth on the
+        // loop itself, so it keeps the plain entry.
+        const lead = (meta.lead && linkType !== 'staydown' && !meta.is3DContour && ROOT.LeadPlanner)
+          ? ROOT.LeadPlanner.plan(entryPoint, plan.commands, meta.lead, meta.feedRate)
+          : null;
+        if (lead) entryPoint = { ...entryPoint, x: lead.start.x, y: lead.start.y };
         // Connection move to this plan's entry
         const connectionPlan = new ToolpathPlan('connection');
         connectionPlan.metadata.synthetic = true;
@@ -328,7 +336,8 @@
           const isFirstDepth = (di === 0);
           const useTabs = isTabbedFeature && tabTopZ !== undefined && depth < (tabTopZ - PRECISION);
           // The optimizer only rearranges plan.commands. Strictly use this array.
-          const activeCommands = plan.commands;
+          // With a lead, the level is lead-in + the restarted loop + overcut.
+          const activeCommands = lead ? [...lead.leadIn, ...lead.body, ...lead.overcut] : plan.commands;
           // Prevent plunging through a tab if the entry point lands on one
           const startsOnTab = useTabs && activeCommands.length > 0 && activeCommands[0].metadata?.isTab === true;
           const plungeZ = startsOnTab ? tabTopZ : depth;
@@ -352,7 +361,7 @@
               machineReadyPlans.push(plungePlan);
             }
             this.currentPosition.z = plungeZ;
-          } else if (meta.perLevelReturn === 'retract') {
+          } else if (lead || meta.perLevelReturn === 'retract') {
             // A welded chain ends at its innermost ring. Feeding
             // straight back to the entry at the NEW depth would
             // cut a slot across the pocket, so lift, rapid over
@@ -404,8 +413,16 @@
             if (cmd.y !== null) this.currentPosition.y = cmd.y;
             if (meta.is3DContour && cmd.z !== null) this.currentPosition.z = cmd.z;
           }
-          // Return to standard depth if the path ends while still on a tab
-          if (inTab) cuttingPlan.addLinear(null, null, depth, plungeRate);
+          // Return to standard depth if the path ends while still on a tab.
+          // A lead-out leaves from the tab top instead of dropping into it.
+          if (inTab && !lead) cuttingPlan.addLinear(null, null, depth, plungeRate);
+          if (lead) {
+            for (const cmd of lead.leadOut) {
+              cuttingPlan.addCommand({ ...cmd, z: null });
+              this.currentPosition.x = cmd.x;
+              this.currentPosition.y = cmd.y;
+            }
+          }
 
           machineReadyPlans.push(cuttingPlan);
           if (!meta.is3DContour) this.currentPosition.z = depth;
@@ -489,6 +506,14 @@
       // plan in the batch - the synthetic init/link/retract plans carry
       // developed coordinates too. Safe because executePipeline calls
       // processPlans once per operation, so a batch is never mixed.
+      //
+      // Wrapped 2.5D plans (RotaryWrap) can pick up arcs here - helix
+      // entries are G2/G3 in the developed XY - and an arc cannot carry
+      // the rotary word, nor does the preview wrap one. Linearise them
+      // for preview and export alike. Relief plans hold no arcs.
+      if (developed.length > 0 && ROOT.RotaryWrap) {
+        ROOT.RotaryWrap.linearizeArcs(machineReadyPlans, { ...initialPos });
+      }
       if (developed.length > 0 && rotaryRoute !== 'off' &&
         runOpts.convertRotary !== false) {
         const refR = developed[0].metadata.refRadius || 0;
@@ -1038,6 +1063,17 @@
     }
 
     calculatePathMetrics(plans, context) {
+      // Trapezoidal-profile estimate (acceleration, corner junctions, arc
+      // length, canned cycles). The constant-speed sum below stays as the
+      // fallback where the estimator is not loaded.
+      if (ROOT.ToolpathTimeEstimator) {
+        const m = context?.machine || {};
+        return ROOT.ToolpathTimeEstimator.estimatePlans(plans, {
+          acceleration: m.acceleration ?? 500,
+          rapidFeed: m.rapidFeedRate || 1000,
+          startPos: { x: 0, y: 0, z: m.safeZ ?? 5, a: 0 },
+        });
+      }
       let totalTime = 0;
       let totalDistance = 0;
       const machineContext = context?.machine || { safeZ: 5.0, rapidFeedRate: 1000 };
@@ -1267,10 +1303,10 @@
       return indexed.length;
     }
 
-    // TODO(rotary-2.5d): profile, pocket, engrave and V-carve in rotary space - flat SVG
-    // geometry laid out in developed coordinates (x = axial, y = arc at the blank radius)
-    // and wrapped by this conversion. Trigger: the scene can place 2D geometry in the
-    // rotary frame
+    // Rotary 2.5D: profile, pocket and engrave with wrapRotary on reach this
+    // conversion as developed plans built by RotaryWrap.toDeveloped
+    // (toolpath-rotary-wrap.js). TODO(rotary-2.5d): V-carve - its 3D
+    // contours would need the same frame swap and a radial depth clamp.
 
     /**
      * Developed → 4th-axis conversion, in place.

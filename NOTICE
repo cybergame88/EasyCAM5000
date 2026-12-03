@@ -25,5 +25,15 @@ ISC License - https://www.isc.org/licenses/
 Copyright (c) 2017, Mapbox
 Full text: bundled in geometry/delaunator.5.0.0.min.js
 
+** opentype.js **
+MIT License - https://opensource.org/license/MIT
+Copyright (c) 2020 Frederik De Bleser
+Full text: bundled in parsers/opentype.1.3.4.min.js
+
+** Hershey fonts (via hersheytext) **
+Glyph data by Dr. A. V. Hershey (U.S. National Bureau of Standards), public domain.
+JSON conversion: hersheytext, MIT License, Copyright (c) 2014 James T.
+Full text: easyshape5000/text-fonts-hershey.js
+
 Example files may not belong to this project and carry their own licenses.
 See examples/LICENSE and the LICENSE file in each example directory.

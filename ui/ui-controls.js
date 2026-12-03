@@ -281,7 +281,14 @@
           startIndex = rowsOf().indexOf(targetItem);
           draggedItem.classList.add('dragging');
           e.dataTransfer.effectAllowed = 'move';
+          // Firefox does not start an HTML5 drag whose dataTransfer holds
+          // no data - without this the row never moves there.
+          e.dataTransfer.setData('text/plain', targetItem.dataset.operationId || String(startIndex));
         } else e.preventDefault();
+      });
+      // Firefox opens dropped text as a URL/search unless the drop is taken.
+      container.addEventListener('drop', (e) => {
+        if (draggedItem) e.preventDefault();
       });
       container.addEventListener('dragend', () => {
         if (!draggedItem) return;

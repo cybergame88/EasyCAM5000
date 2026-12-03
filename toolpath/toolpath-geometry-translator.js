@@ -88,6 +88,13 @@
           plans.push(...this.t3d.translate(primitive, ctx));
           continue;
         }
+        // Helical bore / thread mill: the handler already holds the
+        // machine-frame helix; emit it as one fixed-direction 3D chain.
+        if (role === 'thread_mill') {
+          const plan = this.translateThreadMill(primitive, ctx);
+          if (plan) plans.push(plan);
+          continue;
+        }
         // Point-based macros (peck marks)
         if (role === 'peck_mark') {
           plans.push(this.translatePeckMark(primitive, ctx));
@@ -121,7 +128,11 @@
       let processable = primitive;
       if (primitive.type !== 'path') {
         const converted = GeometryUtils.primitiveToPath(primitive);
-        if (converted?.contours?.length > 0) processable = converted;
+        if (converted?.contours?.length > 0) {
+          processable = converted;
+          // The rest-pass flag must survive the conversion.
+          if (primitive.properties?.isRestPass) (processable.properties ||= {}).isRestPass = true;
+        }
       }
 
       // Raw circles and rectangles that could not be converted keep the
@@ -131,7 +142,8 @@
       const parentShapeKey = primitive.properties?.shapeKey ?? null;
       const parentPass = primitive.properties?.pass ?? null;
       const tabCount = ctx.strategy?.cutout?.tabs || 0;
-      const isTabbedCutout = (ctx.operationType === 'cutout' || ctx.operationType === 'profile') && tabCount > 0;
+      const hasTabAnchors = !!ctx.strategy?.cutout?.tabAnchors?.length;
+      const isTabbedCutout = (ctx.operationType === 'cutout' || ctx.operationType === 'profile') && (tabCount > 0 || hasTabAnchors);
 
       const plans = [];
       for (const contour of processable.contours) {
@@ -525,6 +537,7 @@
       const shapeKey = parentShapeKey ?? primitive.properties?.shapeKey ?? null;
       const isClosed = primitive.closed ?? true;
       const plan = this.createPurePlan(contour, ctx, isClosed, isHole, true);
+      if (plan && primitive.properties?.isRestPass) this.applyRestTool(plan, ctx, primitive);
       if (plan) {
         plan.metadata.shapeKey = shapeKey;
         plan.metadata.featureId = featureId ?? null;
@@ -534,9 +547,20 @@
         // is fully engaged whichever way it runs, so forcing CW only
         // scrambles the source artwork's own ordering.
         if (isClosed && !primitive.properties?.preserveDirection)this.enforceClimbMilling(plan, isHole);
+        if (isClosed) this.stampLead(plan, ctx, isHole);
         return [plan];
       }
       return [];
+    }
+
+    /**
+     * A contour plan carries no primitive properties, so a rest-machining
+     * ring is re-stamped here with the rest cutter and its own tool group.
+     */
+    applyRestTool(plan, ctx, primitive) {
+      if (!ctx.tool?.rest || plan.metadata.restPass) return;
+      const fragment = this.stampToolMetadata(plan, ctx, primitive);
+      plan.metadata.groupKey = fragment + String(plan.metadata.groupKey || '').replace(/^_TN:[^_]*/, '');
     }
 
     processStandardPrimitive(primitive, ctx) {
@@ -551,6 +575,7 @@
         plan.metadata.pass = parentPass ?? plan.metadata.pass;
         plan.computeBounds();
         if (isClosed && !primitive.properties?.preserveDirection) this.enforceClimbMilling(plan, isHole);
+        if (isClosed) this.stampLead(plan, ctx, isHole);
         return [plan];
       }
       return [];
@@ -564,7 +589,9 @@
       if (!tabbed) {
         // The planner returns nothing for a contour shorter than its
         // tabs (each needs tabWidth + tool diameter): cut it untabbed.
-        this.warnOperation(ctx, { key: 'messages.toolpaths.tabsSkipped' });
+        // Panel tabs: a contour no tab anchor reaches (the panel's outer
+        // edges) is meant to be cut through - not a warning.
+        if (!tabConfig.tabAnchors?.length) this.warnOperation(ctx, { key: 'messages.toolpaths.tabsSkipped' });
         const tempPlan = new ToolpathPlan(ctx.operationId);
         tempPlan.metadata.transforms = ctx.transforms;
         tempPlan.metadata.isClosed = true;
@@ -583,11 +610,92 @@
       plan.metadata.isTabbedPass = tabbed;
       // Calculate tab top from the absolute bottom machine depth
       const finalDepth = ctx.computed.depthLevels[ctx.computed.depthLevels.length - 1];
-      plan.metadata.tabTopZ = finalDepth + tabConfig.tabHeight;
+      // Panel tabs bridge the whole board: lift clear of the surface over them.
+      plan.metadata.tabTopZ = tabConfig.tabAnchors?.length
+        ? ctx.machine.surfaceZ + 0.2
+        : finalDepth + tabConfig.tabHeight;
       plan.metadata.depthLevels = ctx.computed.depthLevels;
       plan.computeBounds();
       this.enforceClimbMilling(plan, isHole);
+      this.stampLead(plan, ctx, isHole);
       return [plan];
+    }
+
+    /**
+     * Lead-in / lead-out request for a closed profile contour. The free
+     * side is the one away from the kept part: outside the loop for an
+     * outside cut, inside it for an inside cut, and the reverse on a hole
+     * contour. A mirrored workspace keeps it - the side is decided from
+     * the loop's own orientation at machining time.
+     */
+    stampLead(plan, ctx, isHole) {
+      const lead = ctx.strategy?.lead;
+      if (!lead || ctx.operationType !== 'profile') return;
+      const cutSide = ctx.strategy?.cutout?.cutSide || 'outside';
+      if (cutSide === 'on') return;
+      plan.metadata.lead = { ...lead, freeExterior: (cutSide === 'outside') !== !!isHole };
+    }
+
+    /**
+     * One thread-mill / helical-bore chain. The primitive carries the hole
+     * center in workspace coordinates and the parameters; the helix is
+     * built here, in the machine frame, so a mirrored workspace cannot
+     * flip the thread's hand.
+     */
+    translateThreadMill(primitive, ctx) {
+      const props = primitive.properties || {};
+      const spec = props.thread;
+      if (!spec || !ROOT.ThreadMillPath) return null;
+      const center = this.applyTransforms(primitive.center, ctx.transforms);
+      const surfaceZ = ctx.machine?.surfaceZ || 0;
+      const finalDepth = ctx.computed.depthLevels[ctx.computed.depthLevels.length - 1];
+      const built = ROOT.ThreadMillPath.build({
+        ...spec,
+        center,
+        toolRadius: ctx.tool.diameter / 2,
+        topZ: surfaceZ,
+        bottomZ: finalDepth,
+        feed: ctx.cutting.feedRate,
+        plungeFeed: ctx.cutting.plungeRate
+      });
+      if (built.error) {
+        this.warnOperation(ctx, { key: 'messages.operations.threadMillSkipped', values: { reason: built.error } });
+        return null;
+      }
+      const plan = new ToolpathPlan(ctx.operationId);
+      const md = plan.metadata;
+      md.transforms = ctx.transforms;
+      md.operationId = ctx.operationId;
+      md.operationType = ctx.operationType;
+      md.is3DContour = true;
+      // Climb/hand decide the direction; the optimizer must not reverse it.
+      md.fixedDirection = true;
+      md.isClosed = false;
+      md.isClosedLoop = false;
+      md.primitiveType = 'helix';
+      md.feedRate = ctx.cutting.feedRate;
+      md.plungeRate = ctx.cutting.plungeRate;
+      md.spindleSpeed = ctx.cutting.spindleSpeed;
+      md.spindleDwell = ctx.cutting.spindleDwell;
+      md.toolDiameter = ctx.tool.diameter;
+      md.stepOver = 0;
+      md.entryType = 'plunge';
+      md.pass = 1;
+      md.toolpathPolicy = ctx.computed?.toolpathPolicy ?? null;
+      md.groupKey = this.stampToolMetadata(plan, ctx) + `_T:${ctx.tool.diameter.toFixed(3)}_OP:${ctx.operationId}_TYPE:${ctx.operationType}`;
+      md.entryPoint = { ...built.entry };
+      for (const c of built.commands) {
+        if (c.type === 'LINEAR') plan.addLinear(c.x, c.y, c.z, c.f);
+        else plan.addArc(c.x, c.y, c.z, c.i, c.j, c.type === 'ARC_CW', c.f);
+      }
+      md.exitPoint = { ...built.exit };
+      md.cutDepth = 0;
+      md.finalDepth = finalDepth;
+      md.minZ = finalDepth;
+      md.hasArcs = true;
+      md.optimization = { linkType: 'rapid', optimizedEntryPoint: { ...md.entryPoint }, entryCommandIndex: 0 };
+      plan.computeBounds();
+      return plan;
     }
 
     /**
@@ -608,6 +716,13 @@
     stampToolMetadata(plan, ctx, primitive = null) {
       const tool = ctx.tool;
       const props = primitive?.properties;
+      // Copper-clearing rest pass: its own cutter, its own tool group.
+      if (props?.isRestPass && tool.rest) {
+        plan.metadata.tool = { ...tool, ...tool.rest, drillNumbers: null, rest: null };
+        plan.metadata.toolDiameter = tool.rest.diameter;
+        plan.metadata.restPass = true;
+        return `_TN:${tool.rest.number}_REST`;
+      }
       const key = props?.drillKey;
       if (key == null) {
         plan.metadata.tool = tool;
@@ -699,7 +814,8 @@
       // Only drill primitives carry a row; passing a plain contour or a
       // copper primitive here would look up a key that cannot exist.
       const drill = isDrillMilling ? this.resolveDrillRow(primitive, ctx) : null;
-      plan.metadata.groupKey = this.stampToolMetadata(plan, ctx, isDrillMilling ? primitive : null) + `_T:${tool.diameter.toFixed(3)}_OP:${ctx.operationId}_TYPE:${typeKey}`;
+      const stampWith = isDrillMilling || primitive?.properties?.isRestPass ? primitive : null;
+      plan.metadata.groupKey = this.stampToolMetadata(plan, ctx, stampWith) + `_T:${tool.diameter.toFixed(3)}_OP:${ctx.operationId}_TYPE:${typeKey}`;
       if (drill) {
         if (primitive.properties?.toolDiameter > 0) plan.metadata.toolDiameter = primitive.properties.toolDiameter;
         this.applyDrillRowMetadata(plan, drill);

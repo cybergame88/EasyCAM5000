@@ -509,6 +509,220 @@
     },
 
     // ────────────────────────────────────────────────────────────────────
+    // Waterline (Z-level) finishing.
+    //
+    // The view already holds the COMPENSATED tip surface, so an iso-line
+    // of it at value L is exactly where the tool tip may sit at Z = L
+    // without gouging: marching squares per level gives the contour
+    // the tool follows. Levels descend from the top by `stepdown`;
+    // each level's chains are ordered nearest-neighbour from where the
+    // previous one ended, so links stay short.
+    //
+    // steepMask (optional, per cell) keeps only the parts of each
+    // contour that cross steep cells - the 'both' strategy hands the
+    // shallow remainder to rasterFinish. Planar views only (no wrap).
+    // ────────────────────────────────────────────────────────────────────
+
+    /**
+     * Per-cell slope mask: 1 where the field's gradient is steeper than
+     * minAngleDeg. Central differences in value units per mm.
+     * @returns {Uint8Array}
+     */
+    steepMask(view, minAngleDeg) {
+      const cols = view.cols, rows = view.rows;
+      const out = new Uint8Array(cols * rows);
+      const tanMin = Math.tan(Math.max(0, Math.min(89.9, minAngleDeg)) * Math.PI / 180);
+      for (let ir = 0; ir < rows; ir++) {
+        const r0 = Math.max(0, ir - 1), r1 = Math.min(rows - 1, ir + 1);
+        for (let ic = 0; ic < cols; ic++) {
+          const c0 = Math.max(0, ic - 1), c1 = Math.min(cols - 1, ic + 1);
+          const gx = (view.get(c1, ir) - view.get(c0, ir)) / (Math.max(1, c1 - c0) * view.cellCol);
+          const gy = (view.get(ic, r1) - view.get(ic, r0)) / (Math.max(1, r1 - r0) * view.cellRow);
+          if (Math.hypot(gx, gy) > tanMin) out[ir * cols + ic] = 1;
+        }
+      }
+      return out;
+    },
+
+    /**
+     * Marching-squares iso-lines of view at value `level`, chained into
+     * polylines (closed loops repeat their first point).
+     * @returns {Array<Array<{x,y,z}>>}
+     */
+    isoChains(view, level, o = {}) {
+      const cols = view.cols, rows = view.rows;
+      const steep = o.steepMask || null;
+      const z = view.mapZ(level);
+      // Corner values; uncovered cells are lifted above every level so
+      // contours close along the silhouette instead of running into air.
+      const val = new Float64Array(cols * rows);
+      let hi = -Infinity;
+      for (let ir = 0; ir < rows; ir++) {
+        for (let ic = 0; ic < cols; ic++) {
+          const v = view.get(ic, ir);
+          val[ir * cols + ic] = v;
+          if (v > hi) hi = v;
+        }
+      }
+      for (let ir = 0; ir < rows; ir++) {
+        for (let ic = 0; ic < cols; ic++) {
+          if (!view.covered(ic, ir)) val[ir * cols + ic] = Math.max(hi, level) + 1;
+        }
+      }
+      // Edge ids: horizontal (ic,ir)-(ic+1,ir) = 2*(ir*cols+ic),
+      // vertical (ic,ir)-(ic,ir+1) = 2*(ir*cols+ic)+1.
+      const pts = new Map();
+      const edgePoint = (key) => {
+        let p = pts.get(key);
+        if (p) return p;
+        const cell = key >> 1, vertical = key & 1;
+        const ic = cell % cols, ir = (cell / cols) | 0;
+        const a = val[cell];
+        const b = vertical ? val[cell + cols] : val[cell + 1];
+        const t = Math.abs(b - a) > 1e-12 ? Math.min(1, Math.max(0, (level - a) / (b - a))) : 0.5;
+        p = { x: view.colCoord(vertical ? ic : ic + t), y: view.rowCoord(vertical ? ir + t : ir), z };
+        pts.set(key, p);
+        return p;
+      };
+      const adj = new Map();
+      const link = (ka, kb) => {
+        if (!adj.has(ka)) adj.set(ka, []);
+        if (!adj.has(kb)) adj.set(kb, []);
+        adj.get(ka).push(kb);
+        adj.get(kb).push(ka);
+      };
+      for (let ir = 0; ir < rows - 1; ir++) {
+        for (let ic = 0; ic < cols - 1; ic++) {
+          const i = ir * cols + ic;
+          if (steep && !(steep[i] || steep[i + 1] || steep[i + cols] || steep[i + cols + 1])) continue;
+          const v0 = val[i], v1 = val[i + 1], v2 = val[i + cols + 1], v3 = val[i + cols];
+          const code = (v0 > level ? 1 : 0) | (v1 > level ? 2 : 0) | (v2 > level ? 4 : 0) | (v3 > level ? 8 : 0);
+          if (code === 0 || code === 15) continue;
+          const eB = 2 * i, eR = 2 * (i + 1) + 1, eT = 2 * (i + cols), eL = 2 * i + 1;
+          switch (code) {
+            case 1: case 14: link(eL, eB); break;
+            case 2: case 13: link(eB, eR); break;
+            case 3: case 12: link(eL, eR); break;
+            case 4: case 11: link(eR, eT); break;
+            case 6: case 9: link(eB, eT); break;
+            case 7: case 8: link(eL, eT); break;
+            case 5: case 10: {
+              // Saddle: the cell centre decides which corners connect.
+              const centreAbove = (v0 + v1 + v2 + v3) / 4 > level;
+              if ((code === 5) === centreAbove) { link(eL, eT); link(eB, eR); }
+              else { link(eL, eB); link(eR, eT); }
+              break;
+            }
+          }
+        }
+      }
+      const used = new Set();
+      const edgeId = (a, b) => (a < b ? `${a}_${b}` : `${b}_${a}`);
+      const walk = (start) => {
+        const chain = [edgePoint(start)];
+        let cur = start;
+        for (;;) {
+          const next = (adj.get(cur) || []).find(n => !used.has(edgeId(cur, n)));
+          if (next === undefined) break;
+          used.add(edgeId(cur, next));
+          chain.push(edgePoint(next));
+          cur = next;
+          if (cur === start) break;
+        }
+        return chain;
+      };
+      const chains = [];
+      // Open ends first (degree 1), so open runs are walked whole; loops after.
+      for (const [k, list] of adj) {
+        if (list.length === 1 && !used.has(edgeId(k, list[0]))) {
+          const c = walk(k);
+          if (c.length >= 2) chains.push(c);
+        }
+      }
+      for (const [k, list] of adj) {
+        for (const n of list) {
+          if (!used.has(edgeId(k, n))) {
+            const c = walk(k);
+            if (c.length >= 2) chains.push(c);
+          }
+        }
+      }
+      return chains;
+    },
+
+    /**
+     * Waterline finishing over a planar compensated view.
+     * @param {Object} o
+     * @param {number} o.stepdown      - value step between levels (mm)
+     * @param {Uint8Array} [o.steepMask] - keep only steep parts
+     * @param {number} [o.simplifyTolerance]
+     * @param {number} [o.minLength=0] - drop chains shorter than this (mm)
+     * @returns {Array<Array<{x,y,z}>>} chains, top level first
+     */
+    waterlineFinish(view, o = {}) {
+      let fmin = Infinity, fmax = -Infinity;
+      for (let ir = 0; ir < view.rows; ir++) {
+        for (let ic = 0; ic < view.cols; ic++) {
+          if (!view.covered(ic, ir)) continue;
+          const v = view.get(ic, ir);
+          if (v < fmin) fmin = v;
+          if (v > fmax) fmax = v;
+        }
+      }
+      if (!Number.isFinite(fmin)) return [];
+      const step = Math.max(0.01, o.stepdown || 0.25);
+      const simplifyTol = o.simplifyTolerance ?? 0;
+      const minLen = o.minLength || 0;
+      // Start one step below the top so the first level is not the
+      // stock face itself; stop above the floor for the same reason.
+      const levels = [];
+      for (let L = fmax - step; L > fmin + 1e-6; L -= step) levels.push(L);
+      const out = [];
+      let last = null;
+      const total = levels.length || 1;
+      levels.forEach((L, li) => {
+        o.onProgress?.({ frac: li / total, label: { key: 'progress.emitFinishing' } });
+        const chains = this.isoChains(view, L, { steepMask: o.steepMask || null })
+          .map(c => (simplifyTol > 0 ? this.simplifyPolyline3D(c, simplifyTol) : c))
+          .filter(c => c.length >= 2 && (minLen <= 0 || this._chainLength(c) >= minLen));
+        // Nearest-neighbour order; a closed loop may start at any vertex.
+        while (chains.length) {
+          let best = 0, bestD = Infinity, bestStart = 0, bestRev = false;
+          if (last) {
+            for (let k = 0; k < chains.length; k++) {
+              const c = chains[k];
+              const n = c.length;
+              const closed = n > 2 && Math.hypot(c[0].x - c[n - 1].x, c[0].y - c[n - 1].y) < 1e-6;
+              if (closed) {
+                for (let s = 0; s < n - 1; s++) {
+                  const d = Math.hypot(c[s].x - last.x, c[s].y - last.y);
+                  if (d < bestD) { bestD = d; best = k; bestStart = s; bestRev = false; }
+                }
+              } else {
+                const d0 = Math.hypot(c[0].x - last.x, c[0].y - last.y);
+                const d1 = Math.hypot(c[n - 1].x - last.x, c[n - 1].y - last.y);
+                if (d0 < bestD) { bestD = d0; best = k; bestStart = 0; bestRev = false; }
+                if (d1 < bestD) { bestD = d1; best = k; bestStart = 0; bestRev = true; }
+              }
+            }
+          }
+          let c = chains.splice(best, 1)[0];
+          if (bestStart > 0) c = [...c.slice(bestStart, c.length - 1), ...c.slice(0, bestStart + 1)];
+          if (bestRev) c = c.slice().reverse();
+          out.push(c);
+          last = c[c.length - 1];
+        }
+      });
+      return out;
+    },
+
+    _chainLength(c) {
+      let s = 0;
+      for (let i = 1; i < c.length; i++) s += Math.hypot(c[i].x - c[i - 1].x, c[i].y - c[i - 1].y);
+      return s;
+    },
+
+    // ────────────────────────────────────────────────────────────────────
     // Output - is3DContour contract shared with the V-Carve and
     // relief generators. The caller supplies operation-specific
     // properties (role, isRelief/isRotary, machiningPhase - the phase

@@ -233,6 +233,10 @@
         this.closeDropdown();
         EasyTraceFeatures?.runCamDRC(this);
       });
+      document.getElementById('toolbar-export-vias')?.addEventListener('click', () => {
+        this.closeDropdown();
+        EasyTraceFeatures?.exportViaList(this);
+      });
       document.getElementById('btn-undo')?.addEventListener('click', () => this.history?.undo());
       document.getElementById('btn-redo')?.addEventListener('click', () => this.history?.redo());
       document.addEventListener('keydown', (e) => {
@@ -255,6 +259,152 @@
       const target = selected?.matches('.geometry-node') ? selected.querySelector('.geometry-node-content') : selected;
       if (target) this.ui.navTreePanel.setFocusOnItem(document.querySelector('#operations-tree [tabindex="0"]'), target);
       else document.querySelector('.category-header')?.focus();
+    }
+
+    // ────────────────────────────────────────────────────────────────────
+    // Archive Import (.zip Gerber packages)
+    // ────────────────────────────────────────────────────────────────────
+
+    /** Extensions the file pickers offer on top of the profile's. */
+    archiveExtensions() {
+      const zip = typeof ZipReader !== 'undefined' ? ['.zip'] : [];
+      const cad = typeof PcbCadImport !== 'undefined' ? PcbCadImport.extensions : [];
+      return [...zip, ...cad];
+    }
+
+    /** Whether a file expands into several fabrication files (zip or CAD board). */
+    isExpandable(file) {
+      return (typeof ZipReader !== 'undefined' && ZipReader.isArchiveName(file.name))
+        || (typeof PcbCadImport !== 'undefined' && PcbCadImport.isCadName(file.name));
+    }
+
+    /**
+     * The operation type an archived fabrication file loads as, from the
+     * naming conventions of KiCad (-F_Cu.gbr, -Edge_Cuts.gm1, -F_Mask…),
+     * EasyEDA (Gerber_TopLayer.GTL, Drill_PTH_Through.DRL…) and Altium /
+     * Protel extensions. Null for layers that are not milled (fab,
+     * courtyard, inner copper, drill maps, job files…).
+     * @param {string} fileName
+     * @param {Uint8Array} [bytes] content, used to recognise Excellon .txt files
+     * @returns {?string}
+     */
+    classifyArchiveEntry(fileName, bytes = null) {
+      const type = EasyTraceController.archiveTypeFor(fileName, bytes, ext => this.core.ingest.getFileExtension(ext));
+      if (!type || !this.registry.has(type)) return null;
+      const validation = this.core.ingest.validateFileType(fileName, type);
+      return validation && !validation.valid ? null : type;
+    }
+
+    /** Pure name/content rule behind classifyArchiveEntry. */
+    static archiveTypeFor(fileName, bytes = null, extOf = n => (/\.[^.]+$/.exec(n)?.[0] || '')) {
+      const name = String(fileName || '').toLowerCase();
+      const ext = extOf(name).toLowerCase();
+      const has = re => re.test(name);
+      // Not for milling: documentation, assembly, mechanical extras.
+      if (['.gbrjob', '.pdf', '.rpt', '.csv', '.pos', '.ipc', '.md', '.html', '.htm', '.json', '.xml', '.zip'].includes(ext)) return null;
+      if (has(/([_.-][fb][_.]fab|fabrication|courtyard|crtyd|user[_.]|dwgs|cmts|eco\d|margin|adhes|assembly|drill.?drawing|drill.?map|drl.?map|-map\.|drill.?guide)/)) return null;
+      // Inner copper and numbered mechanical layers other than the outline.
+      if (has(/in\d+[_.]cu/) || /^\.g\d+$/.test(ext) || /^\.gp\d+$/.test(ext) || /^\.gm([02-9]|\d{2,})$/.test(ext)) return null;
+
+      if (has(/paste/) || ext === '.gtp' || ext === '.gbp') return 'stencil';
+      if (has(/mask/) || ext === '.gts' || ext === '.gbs') return 'soldermask';
+      if (has(/silk/) || ext === '.gto' || ext === '.gbo') return 'silkscreen';
+      if (has(/edge[_.]cuts|outline|profile/) || ['.gko', '.gm1', '.gml'].includes(ext)) return 'cutout';
+      if (['.drl', '.xln', '.exc', '.drill', '.tap'].includes(ext)) return 'drill';
+      if (ext === '.txt') {
+        const head = bytes ? new TextDecoder().decode(bytes.subarray(0, 512)) : '';
+        return /^\s*M48/m.test(head) || has(/(drill|pth)/) ? 'drill' : null;
+      }
+      if (has(/[_.-][fb][_.]cu|toplayer|bottomlayer|top_layer|bottom_layer|copper/) || ext === '.gtl' || ext === '.gbl') return 'isolation';
+      return null;
+    }
+
+    /**
+     * Unpacks .zip archives into their files, each typed by
+     * classifyArchiveEntry. Files that are not archives pass through.
+     * @param {File[]} files
+     * @returns {Promise<{files: File[], types: Map<File, ?string>, ignored: string[], failed: string[]}>}
+     */
+    async expandArchives(files) {
+      const out = [];
+      const types = new Map();
+      const ignored = [];
+      const failed = [];
+      const converted = [];
+      for (const file of files) {
+        // KiCad .kicad_pcb / IPC-2581: converted into per-layer Gerber X2 +
+        // Excellon text, which loads through the regular parsers.
+        if (typeof PcbCadImport !== 'undefined' && PcbCadImport.isCadName(file.name)) {
+          try {
+            const text = await file.text();
+            if (!PcbCadImport.detect(file.name, text)) {
+              out.push(file); // some other .xml: left to the normal intake
+              continue;
+            }
+            const result = PcbCadImport.convert(file.name, text);
+            for (const layerFile of result.files) {
+              const inner = new File([layerFile.text], layerFile.name);
+              const type = this.classifyArchiveEntry(layerFile.name);
+              out.push(inner);
+              types.set(inner, type);
+              if (!type) ignored.push(layerFile.name);
+            }
+            converted.push({ file: file.name, count: result.files.length, notes: result.warnings });
+          } catch (error) {
+            console.error(`[EasyTrace] Could not convert board ${file.name}:`, error);
+            failed.push(`${file.name}: ${error.message || error}`);
+          }
+          continue;
+        }
+        if (typeof ZipReader === 'undefined' || !ZipReader.isArchiveName(file.name)) {
+          out.push(file);
+          continue;
+        }
+        try {
+          const { entries, skipped } = await ZipReader.read(file);
+          for (const entry of entries) {
+            const inner = new File([entry.bytes], entry.name);
+            const type = this.classifyArchiveEntry(entry.name, entry.bytes);
+            out.push(inner);
+            types.set(inner, type);
+            if (!type) ignored.push(entry.path);
+          }
+          for (const s of skipped) ignored.push(`${s.path} (${s.reason})`);
+        } catch (error) {
+          console.error(`[EasyTrace] Could not read archive ${file.name}:`, error);
+          failed.push(`${file.name}: ${error.message || error}`);
+        }
+      }
+      return { files: out, types, ignored, failed, converted };
+    }
+
+    /**
+     * Archives and CAD boards are opened before the shared intake: each
+     * inner file gets the type its name implies, whichever picker or zone
+     * it came from.
+     */
+    async ingestFiles(files, typeOf = null, options = {}) {
+      const fallback = typeOf || (file => this.routeFile(file));
+      const hasArchive = files.some(file => this.isExpandable(file));
+      if (!hasArchive) return super.ingestFiles(files, fallback, options);
+      const expanded = await this.expandArchives(files);
+      const route = file => expanded.types.has(file) ? expanded.types.get(file) : fallback(file);
+      await super.ingestFiles(expanded.files, route, options);
+      const notes = expanded.converted.flatMap(c => c.notes);
+      if (expanded.failed.length > 0) {
+        this.ui.setStatus(i18n.t('messages.files.archiveFailed', { errors: expanded.failed.join('; ') }), 'error');
+      } else if (expanded.converted.length > 0) {
+        this.ui.setStatus(i18n.t(notes.length ? 'messages.files.boardConvertedNotes' : 'messages.files.boardConverted', {
+          files: expanded.converted.map(c => c.file).join(', '),
+          count: expanded.converted.reduce((sum, c) => sum + c.count, 0),
+          notes: notes.join('; ')
+        }), notes.length ? 'info' : 'success');
+      } else if (expanded.ignored.length > 0) {
+        this.ui.setStatus(i18n.t('messages.files.archiveIgnored', {
+          count: expanded.ignored.length,
+          files: expanded.ignored.join(', ')
+        }), 'info');
+      }
     }
 
     // ────────────────────────────────────────────────────────────────────
@@ -363,8 +513,7 @@
       this.core.getHandler('drill').postParsePrimitives(op);
 
       // Configure depth and tool diameter in parameterStore.
-      this.parameterStore.setParameter(op.id, 'cutDepth', -Math.abs(depth));
-      this.parameterStore.setParameter(op.id, 'toolDiameter', diameter);
+      EasyTraceFeatures.applyOperationParams(this, op, { cutDepth: -Math.abs(depth), toolDiameter: diameter });
 
       const fileId = this.ui.navTreePanel?.addFileNode(op);
       if (this.ui.traceOperationPanel) {

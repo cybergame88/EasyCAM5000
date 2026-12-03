@@ -392,7 +392,8 @@
           // Support custom tool selection keys like engraveTool or
           // vcarveTool (select fields only)
           for (const [name, def] of Object.entries(this.parameterDefinitions)) {
-            if (def.type === 'select' && name.endsWith('Tool') && def.operationTypes?.includes(operationType)) defaults[name] = tool.id;
+            // restTool is a second, smaller cutter with its own declared default.
+            if (def.type === 'select' && name.endsWith('Tool') && name !== 'restTool' && def.operationTypes?.includes(operationType)) defaults[name] = tool.id;
           }
         }
       }

@@ -628,6 +628,20 @@
               <td>Where the tool sits relative to the polygon outline. Outside clears material around the shape. Inside clears within. On Path centers the tool on the line.</td>
             </tr>
             <tr>
+              <td><strong>Corner Relief</strong></td>
+              <td>None / Dogbone / T-Bone</td>
+              <td>None</td>
+              <td>Profile Cut, Pocket Clear</td>
+              <td>A round cutter cannot reach sharp inside corners - it leaves a fillet the size of its radius, so square parts will not seat. Dogbone overcuts each corner along its bisector; T-Bone overcuts along the longer edge, which hides the notch along one side. Applied to the pass that runs along the walls. Not used for On Path cuts.</td>
+            </tr>
+            <tr>
+              <td><strong>Relief Below Angle</strong><br><span class="param-condition">Shown when Corner Relief is Dogbone or T-Bone</span></td>
+              <td>10 - 179 °</td>
+              <td>170</td>
+              <td>Profile Cut, Pocket Clear</td>
+              <td>Only corners with an interior angle smaller than this get a relief cut. 90° corners always qualify; raise it toward 179° to include nearly flat corners, lower it to skip shallow ones.</td>
+            </tr>
+            <tr>
               <td><strong>Pocket Strategy</strong></td>
               <td>Concentric Offsets</td>
               <td>Concentric Offsets</td>

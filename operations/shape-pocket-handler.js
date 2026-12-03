@@ -60,9 +60,20 @@
 
       // Concentric offset pocketing
       const opParams = core.pipelineContext.compileOperationParams(operation, params);
+      const toolDiameter = opParams.toolDiameter || params.toolDiameter;
+      const restFrom = Number(params.restFromDiameter) || 0;
+      const isRest = restFrom > toolDiameter + 1e-6 && !!ROOT.AdaptiveClearing;
+      const isAdaptive = !isRest && params.pocketStrategy === 'adaptive' && !!ROOT.AdaptiveClearing;
+      // Adaptive: the radial step comes from the engagement limit, never
+      // wider than the user's stepover.
+      const userStep = opParams.stepDistance > 0 ? opParams.stepDistance : toolDiameter * ((params.stepOver ?? 40) / 100);
+      const adaptiveStep = isAdaptive
+        ? Math.min(userStep, ROOT.AdaptiveClearing.stepForEngagement(toolDiameter, params.adaptiveMaxEngagement ?? 90))
+        : null;
       await this.generateGeometry(operation, {
         ...params,
         ...opParams,
+        ...(isAdaptive ? { stepDistance: adaptiveStep } : {}),
         combineOffsets: true
       });
 
@@ -72,6 +83,47 @@
           message: { key: 'messages.operations.superseded' },
           status: 'warning'
         };
+      }
+
+      if (isAdaptive) {
+        const res = await ROOT.AdaptiveClearing.applyAdaptive(this, operation, {
+          toolDiameter,
+          step: adaptiveStep,
+          trochoidStepPct: params.adaptiveTrochoidStep ?? 10,
+          token
+        });
+        this.debug(`Adaptive: ${res.rings} ring(s), ${res.chains} chain(s), step ${res.step.toFixed(3)}mm`);
+      } else if (isRest) {
+        const res = await ROOT.AdaptiveClearing.applyRest(this, operation, {
+          toolDiameter,
+          prevDiameter: restFrom
+        });
+        this.debug(`Rest machining from Ø${restFrom}: ${res.pieces} piece(s), leftover ${res.restArea.toFixed(3)}mm²`);
+        if (res.pieces === 0) {
+          return {
+            success: false,
+            message: { key: 'messages.operations.pocketNoRest', values: { diameter: restFrom } },
+            status: 'warning'
+          };
+        }
+      }
+
+      if (this.isStale(operation, token)) {
+        return {
+          success: false,
+          message: { key: 'messages.operations.superseded' },
+          status: 'warning'
+        };
+      }
+
+      // Dogbone / T-bone on the wall pass (pass 1: outer ring and island rings).
+      if (ROOT.CornerRelief) {
+        const relieved = ROOT.CornerRelief.reliefOffsets(operation.offsets, {
+          mode: params.cornerRelief,
+          minAngleDeg: params.cornerReliefMinAngle,
+          internal: true
+        });
+        if (relieved > 0) this.debug(`Corner relief (${params.cornerRelief}): ${relieved} corner(s)`);
       }
 
       const total = operation.offsets?.reduce(

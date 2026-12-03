@@ -80,7 +80,10 @@
         // multiplier clears indexOrder*4 + phaseRank for any plausible
         // face count; assert rather than silently interleave.
         if (base >= 1e3) console.warn('[Optimizer] group rank overflow - tool ordering may interleave.');
-        groupRank.set(k, 1e3 * toolRank + base);
+        // A rest-machining group cleans up after the main cutter, whatever
+        // its T number: always last within its operation.
+        const restLast = g.some(p => p.metadata.restPass) ? 1e10 : 0;
+        groupRank.set(k, restLast + 1e3 * toolRank + base);
       }
       const groupEntries = [...plansByGroupKey.entries()].sort((a, b) => groupRank.get(a[0]) - groupRank.get(b[0]));
       plansByGroupKey.clear();
@@ -121,7 +124,7 @@
             // Enter from the cheaper end. reversePlanCommands
             // rewrites commands, re-derives 3D feeds, and swaps
             // entry/exit AND optimization.optimizedEntryPoint.
-            if (dX < dE - 1e-12) this.reversePlanCommands(plan);
+            if (dX < dE - 1e-12 && !md.fixedDirection) this.reversePlanCommands(plan);
             // Stamp the link so MachineProcessor uses a feed-height
             // hop instead of a full travelZ retract between chains.
             // First chain of the run has no predecessor to hop from.
@@ -509,7 +512,7 @@
       // the NN pass and this one fight over every chain. A glued staydown
       // block is never flipped: its internal links are XYZ-coincident
       // contracts with a specific neighbour.
-      const reversible = (b) => b.length === 1 && b[0].metadata?.is3DContour === true;
+      const reversible = (b) => b.length === 1 && b[0].metadata?.is3DContour === true && !b[0].metadata.fixedDirection;
       const entryOf = (b) => b[0].metadata.entryPoint;
       const exitOf  = (b) => b[b.length - 1].metadata.exitPoint || b[b.length - 1].metadata.entryPoint;
       const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -688,7 +691,7 @@
             // A full circle has one command, so the vertex scan
             // cannot propose a better start - slide it instead.
             this.rotateCircleEntry(chosen, currentPos);
-          } else if (bestResult.commandIndex === -2 && !meta.isClosedLoop) {
+          } else if (bestResult.commandIndex === -2 && !meta.isClosedLoop && !meta.fixedDirection) {
             // Reverses both 2D open engraving paths and 3D contours
             this.reversePlanCommands(chosen);
           } else if (bestResult.commandIndex >= 0 && meta.isClosedLoop) {
@@ -745,7 +748,7 @@
             bestPoint: planMetadata.entryPoint, commandIndex: 0
           };
         }
-        if (meets(planMetadata.exitPoint)) {
+        if (meets(planMetadata.exitPoint) && !planMetadata.fixedDirection) {
           return {
             cost: 0, realDistance: 0, linkType: 'staydown',
             bestPoint: planMetadata.exitPoint, commandIndex: -2
@@ -911,7 +914,7 @@
         const costE = distE + this.entryDepthPenalty(entry, is3D);
         const costX = distX + this.entryDepthPenalty(exit, is3D);
         // commandIndex -2 signals reversal.
-        return (costX < costE - EPSILON)
+        return (costX < costE - EPSILON && !meta.fixedDirection)
           ? { point: exit, distanceSq: distSqX, distance: distX, approachCost: costX, commandIndex: -2 }
           : { point: entry, distanceSq: distSqE, distance: distE, approachCost: costE, commandIndex: 0 };
       }

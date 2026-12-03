@@ -1042,6 +1042,16 @@
   flex-shrink: 0;
 }
 
+/* Per-operation time under the stats line; [hidden] must beat display:flex. */
+.exporter-time-breakdown {
+  margin-top: calc(-1 * var(--spacing-xs));
+  gap: var(--spacing-xs) var(--spacing-md);
+}
+
+.exporter-time-breakdown[hidden] {
+  display: none;
+}
+
 #exporter-preview-text {
   flex: 1;
   min-height: 15rem;

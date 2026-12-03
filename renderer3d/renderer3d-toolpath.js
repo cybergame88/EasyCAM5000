@@ -139,6 +139,20 @@ export function walkPlans(plans, emit) {
       return;
     }
     if (x === pos.x && y === pos.y && z === pos.z) return; // RAW no-op
+    // Developed frame: a straight developed move is a helix on the
+    // blank, so a long one drawn as one chord would cut through the
+    // cylinder. Relief rasters are dense already; wrapped 2.5D lines
+    // (RotaryWrap) are not. Split into pieces of at most 3°.
+    if (devR > 0 && Number.isFinite(pos.y)) {
+      const pieces = Math.ceil(Math.abs(y - pos.y) / devR / (3 * Math.PI / 180));
+      if (pieces > 1) {
+        const x0 = pos.x, y0 = pos.y, z0 = pos.z;
+        for (let k = 1; k < pieces; k++) {
+          const f = k / pieces;
+          seg(x0 + (x - x0) * f, y0 + (y - y0) * f, z0 + (z - z0) * f, kind, feed);
+        }
+      }
+    }
     const a = wrapPt(pos.x, pos.y, pos.z, _wpA);
     const b = wrapPt(x, y, z, _wpB);
     // Finite input still wraps to non-finite through bad frame metadata

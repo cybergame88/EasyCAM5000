@@ -92,6 +92,7 @@ const CONFIG = {
   // Embedded assets
   embedLanguage: 'language/en.json',
   embedTools: 'tools/tools.json',
+  embedMaterials: 'tools/materials.json',
 
   // Profiles to inject directly into the JS controllers
   appProfiles: [
@@ -312,6 +313,7 @@ class Builder {
     // Assets to embed
     this.embedLanguageJSON();
     this.embedToolsJSON();
+    this.embedMaterialsJSON();
     this.embedDeviceLists();
     this.embedFileValidation();
     this.embedAppProfiles();
@@ -418,6 +420,18 @@ class Builder {
     this.embedInto('tools/tool-library.js', 'EMBEDDED_TOOLS', withoutNotes(JSON.parse(readFile(toolsPath))), 'Embedded default tools');
     deleteFile(toolsPath);
     log('  Embedded and removed tools.json');
+  }
+
+  embedMaterialsJSON() {
+    log('Embedding materials.json into material-library.js...');
+
+    const materialsPath = path.join(this.distDir, CONFIG.embedMaterials);
+    if (!fs.existsSync(materialsPath)) throw new Error(`embedMaterials: ${CONFIG.embedMaterials} missing in dist`);
+
+    // _projectInfo and _schema are notes for library authors; the app never reads them.
+    this.embedInto('tools/material-library.js', 'EMBEDDED_MATERIALS', withoutNotes(JSON.parse(readFile(materialsPath))), 'Embedded default materials');
+    deleteFile(materialsPath);
+    log('  Embedded and removed materials.json');
   }
 
   embedDeviceLists() {

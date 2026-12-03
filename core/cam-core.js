@@ -42,6 +42,7 @@
 
       // Tool library reference
       this.toolLibrary = null;
+      this.materialLibrary = null;
 
       // Initialization control
       this.isInitializing = false;
@@ -331,6 +332,8 @@
           return setup.capabilities.toolLengthComp;
         case 'rotaryRoutes':
           return setup.capabilities.rotary.routes;
+        case 'materials':
+          return this.materialLibrary?.ids() ?? [];
       }
       throw new Error(`[Core] Unknown settings source '${source}'`);
     }
@@ -555,6 +558,24 @@
         if (!opPlans || opPlans.length === 0) {
           this.debug(`--- Operation ${operation.type} produced no plans. Skipping. ---`);
           continue;
+        }
+        // Rotary 2.5D: flat plans → developed space, before the optimizer
+        // so it orders the strip the machine actually turns.
+        if (context.rotaryWrap && ROOT.RotaryWrap) {
+          ROOT.RotaryWrap.toDeveloped(opPlans, context.rotaryWrap);
+          // A design longer than one circumference cuts over itself.
+          const span = ROOT.RotaryWrap.arcSpan(opPlans);
+          const circumference = 2 * Math.PI * context.rotaryWrap.refRadius;
+          if (span > circumference + 1e-3) {
+            pipelineWarnings.push({
+              key: 'messages.toolpaths.wrapOverlap',
+              values: {
+                op: { key: `ops.${operation.type}.short` },
+                span: span.toFixed(1),
+                circumference: circumference.toFixed(1)
+              }
+            });
+          }
         }
         // Optimize
         let plansToProcess = opPlans;
@@ -813,6 +834,7 @@
         verboseComments: intent.verboseComments,
         lineNumbers: gcode.lineNumbers,
         lineNumberStep: gcode.lineNumberStep,
+        arcFitTolerance: gcode.arcFitTolerance,
         singleFile: intent.singleFile,
         toolChanges: intent.toolChanges,
         groupByTool: intent.groupByTool,
@@ -1058,13 +1080,22 @@
         : genOptions;
       const gcode = this.gcodeGenerator.generate(plans, options);
       const lineCount = typeof gcode === 'string' && gcode.length > 0 ? gcode.trim().split('\n').length : 0;
+      const toolChanges = this.gcodeGenerator.lastToolChangeCount || 0;
+      const toolChangeTime = toolChanges * (Number(this.settings.machine?.speeds?.toolChangeTime) || 0);
       return {
         gcode,
         lineCount,
         planCount: plans.length,
-        estimatedTime: metrics.estimatedTime,
+        // Motion (acceleration-aware) plus the swaps the program calls for.
+        estimatedTime: metrics.estimatedTime + toolChangeTime,
+        motionTime: metrics.estimatedTime,
+        toolChangeTime,
+        // Seconds per operation id, in cut order.
+        timeByOperation: [...new Set(plans.map((plan) => plan.operationId))]
+          .filter((id) => metrics.perOperation?.[id] != null && this.store.getOperation(id))
+          .map((id) => ({ id, seconds: metrics.perOperation[id] })),
         totalDistance: metrics.totalDistance,
-        toolChanges: this.gcodeGenerator.lastToolChangeCount || 0,
+        toolChanges,
         warnings: [...warnings, ...(this.gcodeGenerator.lastWarnings || [])]
       };
     }

@@ -220,6 +220,26 @@
             <span><svg class="cam-icon" width="16" height="16"><use href="#icon-folder-open"></use></svg></span> <span data-i18n="app.toolbar.openFiles">Import Files</span>
           </button>
           <div class="menu-divider"></div>
+          <button class="menu-item" id="toolbar-save-project">
+            <span><svg class="cam-icon" width="16" height="16"><use href="#icon-file"></use></svg></span> <span data-i18n="app.toolbar.saveShapeProject">Save Project (.easyshape.json)</span>
+          </button>
+          <button class="menu-item" id="toolbar-load-project">
+            <span><svg class="cam-icon" width="16" height="16"><use href="#icon-folder-open"></use></svg></span> <span data-i18n="app.toolbar.loadProject">Open Project…</span>
+          </button>
+          <div class="menu-divider"></div>
+          <button class="menu-item" id="toolbar-nest-parts">
+            <span><svg class="cam-icon" width="16" height="16"><use href="#icon-group"></use></svg></span> <span data-i18n="app.toolbar.nestParts">Nest Parts on Stock</span>
+          </button>
+          <button class="menu-item" id="toolbar-add-text">
+            <span><svg class="cam-icon" width="16" height="16"><use href="#icon-add"></use></svg></span> <span data-i18n="app.toolbar.addText">Add Text…</span>
+          </button>
+          <button class="menu-item" id="toolbar-edit-text">
+            <span><svg class="cam-icon" width="16" height="16"><use href="#icon-op-engrave"></use></svg></span> <span data-i18n="app.toolbar.editText">Edit Selected Text…</span>
+          </button>
+          <div class="menu-divider"></div>
+          <button class="menu-item" id="toolbar-simulate-stock">
+            <span><svg class="cam-icon" width="16" height="16"><use href="#icon-wrench"></use></svg></span> <span data-i18n="app.toolbar.simulateStock">Simulate Stock &amp; Check Collisions</span>
+          </button>
           <button class="menu-item" id="toolbar-export-canvas">
             <span><svg class="cam-icon" width="16" height="16"><use href="#icon-image"></use></svg></span> <span data-i18n="app.toolbar.exportCanvas">Export Canvas SVG</span>
           </button>
@@ -246,6 +266,8 @@
       <button class="btn--tool btn" id="btn-toggle-3d" title="Toggle 2D/3D View (F2)" aria-label="Toggle 2D/3D View" data-i18n-attr="title:app.toolbar.toggle3dTip;aria-label:app.toolbar.toggle3d">
         <svg class="cam-icon" width="18" height="18"><use href="#icon-view-3d"></use></svg>
       </button>
+      <div class="toolbar-separator separator"></div>
+      <button class="btn--tool btn btn-snap" id="btn-snap" aria-pressed="true" title="Snap while dragging (hold Alt to bypass)" data-i18n-attr="title:app.toolbar.snapTip" data-i18n="app.toolbar.snap">Snap</button>
       <div class="toolbar-separator separator"></div>
       <button class="btn--tool btn" id="zoom-fit-btn" title="Fit to View (F)" aria-label="Fit to View" data-i18n-attr="title:app.toolbar.fitTip;aria-label:app.toolbar.fit">
           <svg class="cam-icon" width="18" height="18"><use href="#icon-zoom-fit"></use></svg>
@@ -458,6 +480,96 @@
             <div>
               <span class="meta-line" id="shape-meta-size"></span>
             </div>
+
+            <!-- Arrange: align / distribute, snap, arrays, nesting (shape-layout.js) -->
+            <div class="property-section arrange-section" id="arrange-section">
+              <h3 id="arrange-title" data-i18n="panels.arrange.title">Arrange</h3>
+
+              <h4 class="arrange-subhead" data-i18n="panels.arrange.align">Align</h4>
+              <div class="origin-buttons three" role="group" aria-labelledby="arrange-title">
+                <button class="btn btn--compact btn--secondary" id="arrange-align-left" data-i18n="panels.arrange.left">Left</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-align-hcenter" data-i18n="panels.arrange.hcenter">Centre</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-align-right" data-i18n="panels.arrange.right">Right</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-align-top" data-i18n="panels.arrange.top">Top</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-align-vcenter" data-i18n="panels.arrange.vcenter">Middle</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-align-bottom" data-i18n="panels.arrange.bottom">Bottom</button>
+              </div>
+              <div class="property-field">
+                <label for="arrange-align-ref" data-i18n="panels.arrange.relativeTo">Relative to</label>
+                <select id="arrange-align-ref">
+                  <option value="selection" data-i18n="panels.arrange.refSelection">Selection</option>
+                  <option value="stock" data-i18n="panels.arrange.refStock">Stock</option>
+                </select>
+              </div>
+              <div class="origin-buttons">
+                <button class="btn btn--compact btn--secondary" id="arrange-dist-h" data-i18n="panels.arrange.distributeH">Distribute H</button>
+                <button class="btn btn--compact btn--secondary" id="arrange-dist-v" data-i18n="panels.arrange.distributeV">Distribute V</button>
+              </div>
+
+              <h4 class="arrange-subhead" data-i18n="panels.arrange.snap">Snap While Dragging</h4>
+              <div class="field-row">
+                <label class="checkbox-label"><input type="checkbox" id="arrange-snap-enabled" checked> <span data-i18n="panels.arrange.snapOn">Snap</span></label>
+                <label class="checkbox-label"><input type="checkbox" id="arrange-snap-objects" checked> <span data-i18n="panels.arrange.snapObjects">Objects</span></label>
+              </div>
+              <div class="property-field">
+                <label for="arrange-snap-grid" data-i18n="panels.arrange.grid">Grid (0 = off)</label>
+                <div class="input-unit"><input type="number" id="arrange-snap-grid" min="0" step="0.5" value="1"><span class="unit" data-i18n="units.mm">mm</span></div>
+              </div>
+              <span class="helper-text" data-i18n="panels.arrange.snapHint">Hold Alt while dragging to place freely.</span>
+
+              <h4 class="arrange-subhead" data-i18n="panels.arrange.array">Array</h4>
+              <div class="property-field">
+                <label for="arrange-array-type" data-i18n="panels.arrange.arrayType">Type</label>
+                <select id="arrange-array-type">
+                  <option value="rect" data-i18n="panels.arrange.rect">Rectangular</option>
+                  <option value="circular" data-i18n="panels.arrange.circular">Circular</option>
+                </select>
+              </div>
+              <div id="arrange-array-rect">
+                <div class="field-row">
+                  <div class="property-field"><label for="arrange-array-rows" data-i18n="panels.arrange.rows">Rows</label><input type="number" id="arrange-array-rows" min="1" max="200" step="1" value="2"></div>
+                  <div class="property-field"><label for="arrange-array-cols" data-i18n="panels.arrange.cols">Columns</label><input type="number" id="arrange-array-cols" min="1" max="200" step="1" value="2"></div>
+                </div>
+                <div class="field-row">
+                  <div class="property-field"><label for="arrange-array-dx" data-i18n="panels.arrange.pitchX">Pitch X (0 = auto)</label><div class="input-unit"><input type="number" id="arrange-array-dx" step="1" value="0"><span class="unit" data-i18n="units.mm">mm</span></div></div>
+                  <div class="property-field"><label for="arrange-array-dy" data-i18n="panels.arrange.pitchY">Pitch Y (0 = auto)</label><div class="input-unit"><input type="number" id="arrange-array-dy" step="1" value="0"><span class="unit" data-i18n="units.mm">mm</span></div></div>
+                </div>
+              </div>
+              <div id="arrange-array-circ" class="hidden">
+                <div class="field-row">
+                  <div class="property-field"><label for="arrange-array-count" data-i18n="panels.arrange.count">Count</label><input type="number" id="arrange-array-count" min="2" max="500" step="1" value="6"></div>
+                  <div class="property-field"><label for="arrange-array-angle" data-i18n="panels.arrange.angle">Total angle</label><div class="input-unit"><input type="number" id="arrange-array-angle" step="15" value="360"><span class="unit" data-i18n="units.°">°</span></div></div>
+                </div>
+                <div class="field-row">
+                  <div class="property-field"><label for="arrange-array-cx" data-i18n="panels.arrange.centerX">Centre X</label><div class="input-unit"><input type="number" id="arrange-array-cx" step="1" value="0"><span class="unit" data-i18n="units.mm">mm</span></div></div>
+                  <div class="property-field"><label for="arrange-array-cy" data-i18n="panels.arrange.centerY">Centre Y</label><div class="input-unit"><input type="number" id="arrange-array-cy" step="1" value="0"><span class="unit" data-i18n="units.mm">mm</span></div></div>
+                </div>
+                <label class="checkbox-label"><input type="checkbox" id="arrange-array-rotate" checked> <span data-i18n="panels.arrange.rotateCopies">Rotate copies</span></label>
+              </div>
+              <div class="origin-buttons">
+                <button class="btn btn--compact btn--primary" id="arrange-array-btn" data-i18n="panels.arrange.createArray">Create Array</button>
+              </div>
+
+              <h4 class="arrange-subhead" data-i18n="panels.arrange.nest">Nest on Stock</h4>
+              <div class="field-row">
+                <div class="property-field"><label for="arrange-nest-spacing" data-i18n="panels.arrange.spacing">Spacing</label><div class="input-unit"><input type="number" id="arrange-nest-spacing" min="0" step="0.5" placeholder="auto" data-i18n-attr="placeholder:panels.arrange.auto"><span class="unit" data-i18n="units.mm">mm</span></div></div>
+                <div class="property-field">
+                  <label for="arrange-nest-rotations" data-i18n="panels.arrange.rotations">Rotations</label>
+                  <select id="arrange-nest-rotations">
+                    <option value="none" data-i18n="panels.arrange.rotNone">None</option>
+                    <option value="half" data-i18n="panels.arrange.rotHalf">0° / 180°</option>
+                    <option value="quarter" selected data-i18n="panels.arrange.rotQuarter">90° steps</option>
+                    <option value="free15" data-i18n="panels.arrange.rotFree15">15° steps</option>
+                    <option value="free5" data-i18n="panels.arrange.rotFree5">5° steps</option>
+                  </select>
+                </div>
+              </div>
+              <label class="checkbox-label"><input type="checkbox" id="arrange-nest-holes" checked> <span data-i18n="panels.arrange.useHoles">Place small parts inside holes</span></label>
+              <span class="helper-text" data-i18n="panels.arrange.nestHint">Arranges the selected items (or everything) inside the stock, minus its margin. Auto spacing is the largest tool used plus 1 mm.</span>
+              <div class="origin-buttons">
+                <button class="btn btn--compact btn--primary" id="arrange-nest-btn" data-i18n="panels.arrange.nestRun">Nest Parts</button>
+              </div>
+            </div>
           </div>
 
           <!-- Fresh selection: op type tabs + geometry params -->
@@ -648,6 +760,9 @@
             <button type="button" class="welcome-device" data-kind="toolLibrary">
               <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-op-drilling"></use></svg>
             </button>
+            <button type="button" class="welcome-device" data-kind="materialLibrary">
+              <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-op-relief"></use></svg>
+            </button>
           </div>
         </div>
         <div class="pipeline-selection" role="group" aria-label="Select your workspace mode" data-i18n-attr="aria-label:modals.welcome.subtitle">
@@ -760,10 +875,10 @@
               <div class="quickstart-drop-zone" data-op-type="unassigned" id="qs-unassigned-zone" role="button" tabindex="0" aria-label="Upload Vector or Mesh File. Click or drag file here." data-i18n-attr="aria-label:modals.quickstart.zones.unassigned">
                 <svg class="cam-icon" width="32" height="32" style="margin-bottom: 8px; color: var(--color-text-secondary);"><use href="#icon-image"></use></svg>
                 <span class="zone-label" aria-hidden="true" style="font-size: 1.1rem; font-weight: 500;" data-i18n="modals.quickstart.designFile">Design File</span>
-                <span class="zone-types" aria-hidden="true">.svg, .stl</span>
+                <span class="zone-types" aria-hidden="true">.svg, .dxf, .stl</span>
                 <span class="zone-hint" aria-hidden="true" style="margin-top: 4px;" data-i18n="modals.quickstart.zoneHint">Click or drop</span>
                 <span class="zone-file"></span>
-                <input type="file" accept=".svg,.stl" hidden>
+                <input type="file" accept=".svg,.dxf,.stl" hidden>
               </div>
             </div>
             <button class="btn btn--primary btn--block" id="process-quickstart-files-btn" disabled aria-label="Process uploaded files and open workspace" data-i18n="modals.quickstart.process" data-i18n-attr="aria-label:modals.quickstart.processAria">Process Files</button>
@@ -1080,6 +1195,55 @@
     </tr>
   </template>
 
+  <!-- Text Tool Modal (shape-text.js) -->
+  <div id="text-tool-modal" class="modal" role="dialog" aria-labelledby="text-tool-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="text-tool-title" data-i18n="modals.textTool.title">Add Text</h2>
+        <button class="modal-close" type="button" aria-label="Close" data-i18n-attr="aria-label:common.close">
+          <svg class="cam-icon" width="20" height="20"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="property-field">
+          <label for="text-tool-text" data-i18n="modals.textTool.text">Text</label>
+          <textarea id="text-tool-text" rows="3" spellcheck="false" style="width: 100%; resize: vertical;"></textarea>
+        </div>
+        <div class="property-field">
+          <label for="text-tool-font" data-i18n="modals.textTool.font">Font</label>
+          <select id="text-tool-font"></select>
+          <input type="file" id="text-tool-font-file" accept=".ttf,.otf,.woff" hidden>
+        </div>
+        <div class="property-field">
+          <label for="text-tool-size" data-i18n="modals.textTool.size">Cap Height (mm)</label>
+          <input type="number" id="text-tool-size" min="0.5" max="1000" step="0.5" value="10">
+        </div>
+        <div class="property-field">
+          <label for="text-tool-spacing" data-i18n="modals.textTool.spacing">Letter Spacing (mm)</label>
+          <input type="number" id="text-tool-spacing" min="-50" max="100" step="0.1" value="0">
+        </div>
+        <div class="property-field">
+          <label for="text-tool-line" data-i18n="modals.textTool.lineSpacing">Line Spacing (× cap height)</label>
+          <input type="number" id="text-tool-line" min="0.5" max="10" step="0.1" value="1.6">
+        </div>
+        <div class="property-field">
+          <label for="text-tool-align" data-i18n="modals.textTool.align">Alignment</label>
+          <select id="text-tool-align">
+            <option value="left" data-i18n="modals.textTool.alignLeft">Left</option>
+            <option value="center" data-i18n="modals.textTool.alignCenter">Center</option>
+            <option value="right" data-i18n="modals.textTool.alignRight">Right</option>
+          </select>
+        </div>
+        <p class="modal-notice" data-i18n="modals.textTool.hint">Single-line fonts make open strokes for Engraving or V-Carve on the line. Outline fonts (.ttf, .otf, .woff - drop one on the workspace or pick "Load font file…") make closed letters for Profile, Pocket and V-Carve.</p>
+        <p class="modal-notice" id="text-tool-note" role="status" aria-live="polite"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn--secondary" type="button" data-text-cancel data-i18n="common.cancel">Cancel</button>
+        <button class="btn btn--primary" type="button" id="text-tool-apply" data-i18n="modals.textTool.apply">Apply</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Warning / Confirmation Modal -->
   <div id="warning-modal" class="modal" role="alertdialog" aria-labelledby="warning-title" aria-describedby="warning-body">
     <div class="modal-content modal-warning">
@@ -1117,6 +1281,7 @@
   <script defer src="../geometry/geometry-utils-topology.js"></script>
   <script defer src="../geometry/delaunator.5.0.0.min.js"></script>
   <script defer src="../geometry/geometry-utils-vcarve.js"></script>
+  <script defer src="../geometry/geometry-utils-inlay.js"></script>
   <script defer src="../geometry/geometry-utils-toolprofile.js"></script>
   <script defer src="../geometry/geometry-utils-field.js"></script>
   <script defer src="../geometry/geometry-utils-sections.js"></script>
@@ -1127,10 +1292,14 @@
   <script defer src="../geometry/geometry-utils-relief.js"></script>
   <script defer src="../geometry/geometry-utils-rotary.js"></script>
   <script defer src="../geometry/geometry-offsetter.js"></script>
+  <script defer src="../geometry/geometry-utils-cornerrelief.js"></script>
+  <script defer src="../geometry/geometry-utils-adaptive.js"></script>
   <script defer src="../utils/coordinate-system.js"></script>
   <script defer src="../parsers/primitives.js"></script>
   <script defer src="../parsers/parser-core.js"></script>
   <script defer src="../parsers/parser-svg.js"></script>
+  <script defer src="../parsers/parser-dxf.js"></script>
+  <script defer src="../parsers/opentype.1.3.4.min.js"></script>
   <script defer src="../parsers/parser-stl.js"></script>
   <script defer src="../parsers/parser-plotter.js"></script>
   <script defer src="../renderer/renderer-core.js"></script>
@@ -1143,6 +1312,7 @@
        Don't add them as <script src> or build.js will concatenate ESM into the
        classic bundle. -->
   <script defer src="../tools/tool-library.js"></script>
+  <script defer src="../tools/material-library.js"></script>
   <script defer src="../ui/ui-tooltip.js"></script>
   <script defer src="../ui/ui-operation-registry.js"></script>
   <script defer src="../ui/ui-input-renderer.js"></script>
@@ -1152,11 +1322,17 @@
   <script defer src="../ui/ui-base-operation-panel.js"></script>
   <script defer src="../ui/ui-modal-manager.js"></script>
   <script defer src="../toolpath/toolpath-primitives.js"></script>
+  <script defer src="../toolpath/toolpath-arc-fitter.js"></script>
   <script defer src="../toolpath/toolpath-optimizer.js"></script>
+  <script defer src="../toolpath/toolpath-time-estimator.js"></script>
+  <script defer src="../toolpath/toolpath-rotary-wrap.js"></script>
   <script defer src="../toolpath/toolpath-machine-processor.js"></script>
   <script defer src="../toolpath/toolpath-tab-planner.js"></script>
+  <script defer src="../toolpath/toolpath-lead-planner.js"></script>
+  <script defer src="../toolpath/toolpath-thread-mill.js"></script>
   <script defer src="../toolpath/toolpath-3d-translator.js"></script>
   <script defer src="../toolpath/toolpath-geometry-translator.js"></script>
+  <script defer src="../toolpath/toolpath-stock-simulator.js"></script>
   <script defer src="../export/processors/base-processor.js"></script>
   <script defer src="../operations/base-operation-handler.js"></script>
   <script defer src="../operations/field-operation-handler.js"></script>
@@ -1169,6 +1345,8 @@
   <script defer src="../operations/shape-profile-handler.js"></script>
   <script defer src="../operations/shape-pocket-handler.js"></script>
   <script defer src="../operations/shape-engrave-handler.js"></script>
+  <script defer src="../operations/shape-chamfer-handler.js"></script>
+  <script defer src="../operations/shape-threadmill-handler.js"></script>
   <!-- <script defer src="../operations/shape-pattern-handler.js"></script> -->
   <script defer src="../export/processors/makera-processor.js"></script>
   <script defer src="../export/processors/roland-processor.js"></script>
@@ -1200,6 +1378,10 @@
   <script defer src="ui-shape-buckets-panel.js"></script>
   <script defer src="ui-shape-operation-panel.js"></script>
   <script defer src="ui-core-shape.js"></script>
+  <script defer src="shape-project.js"></script>
+  <script defer src="shape-layout.js"></script>
+  <script defer src="text-fonts-hershey.js"></script>
+  <script defer src="shape-text.js"></script>
   <script defer src="cam-easyshape5000.js"></script>
 
   <!-- Bootstrap -->

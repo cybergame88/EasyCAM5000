@@ -156,6 +156,43 @@
     }
 
     /**
+     * offsetPath through Clipper2's own polygon offset (InflatePaths, round
+     * joins) instead of the stroke-ring boolean. Same result shape, but one
+     * offset call instead of a union of one stroke per edge - that union
+     * grows with the distance and dominated concentric clearing, which
+     * offsets the same complex outline dozens of times. Arc metadata does
+     * not survive it; the G-code arc fitter re-fits arcs downstream.
+     */
+    async offsetPathNative(path, distance) {
+      if (!path?.contours?.length) return null;
+      if (path.contours.length === 1 && this.detectCircleContour(path.contours[0])) return this.offsetPath(path, distance);
+      if (path.properties?.isCenterlinePath) return this.offsetPath(path, distance);
+      const offsetDist = Math.abs(distance);
+      // Every contour as a solid, CCW - as the boolean route treats them.
+      const contours = path.contours.map(c => {
+        let points = GeometryTessellation.contourArcsToPath(c).points;
+        if (GeometryUtils.isClockwise(points)) points = points.slice().reverse();
+        return { points, isHole: false, nestingLevel: 0, parentId: null, arcSegments: [], curveIds: [] };
+      }).filter(c => c.points && c.points.length >= 3);
+      if (contours.length === 0) return null;
+      const mask = new PathPrimitive(contours, { ...path.properties, polarity: 'dark' });
+      let result = await this.geometryProcessor.offsetGeometry([mask], distance, {
+        joinType: 'round',
+        arcTolerance: Math.max(0.0005, Math.min(0.005, offsetDist / 200))
+      });
+      if (!result || result.length === 0) return null;
+      result = this.postProcessBooleanResult(result, offsetDist);
+      if (!result || result.length === 0) return null;
+      result.forEach(p => {
+        p.properties = { ...path.properties, ...(p.properties || {}), polarity: 'dark' };
+        p.properties.isOffset = true;
+        p.properties.offsetDistance = distance;
+        p.properties.offsetType = distance < 0 ? 'internal' : 'external';
+      });
+      return result;
+    }
+
+    /**
      * Boolean offset: builds a stroke-width boundary ring using optimized
      * overlapping shapes, then extracts the outer contour (external offset)
      * or hole contour (internal offset) from the ring.

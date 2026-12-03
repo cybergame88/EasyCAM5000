@@ -156,6 +156,37 @@
       "operationTypes": "drill",
       "default": false
     },
+    "separateVias": {
+      "type": "checkbox",
+      "stage": "geometry",
+      "category": "tool",
+      "operationTypes": "drill",
+      "default": false,
+      "conditional": "drillMultiTool"
+    },
+    "viaMaxDiameter": {
+      "type": "number",
+      "unit": "mm",
+      "min": 0.1,
+      "max": 3.0,
+      "step": 0.05,
+      "default": 0.8,
+      "stage": "geometry",
+      "category": "tool",
+      "operationTypes": "drill"
+    },
+    "minAnnularRing": {
+      "type": "number",
+      "unit": "mm",
+      "min": 0,
+      "max": 2.0,
+      "step": 0.01,
+      "default": 0.15,
+      "invalidates": false,
+      "stage": "geometry",
+      "category": "tool",
+      "operationTypes": "drill"
+    },
     "tool": {
       "type": "select",
       "stage": "geometry",
@@ -213,6 +244,57 @@
       "stage": "geometry",
       "category": "offset",
       "operationTypes": ["isolation"]
+    },
+    "isolationScope": {
+      "type": "select",
+      "default": "all",
+      "stage": "geometry",
+      "category": "offset",
+      "operationTypes": ["isolation"],
+      "options": [
+        { "value": "all" },
+        { "value": "padsOnly" },
+        { "value": "selected" }
+      ]
+    },
+    "restMachining": {
+      "type": "checkbox",
+      "default": false,
+      "stage": "geometry",
+      "category": "offset",
+      "operationTypes": ["clearing"]
+    },
+    "restTool": {
+      "type": "select",
+      "default": "em_0.2mm_flat",
+      "stage": "geometry",
+      "category": "offset",
+      "conditional": "restMachining",
+      "operationTypes": ["clearing"]
+    },
+    "restToolDiameter": {
+      "type": "number",
+      "unit": "mm",
+      "min": 0.01,
+      "max": 10.0,
+      "step": 0.001,
+      "default": 0.2,
+      "stage": "geometry",
+      "category": "offset",
+      "conditional": "restMachining",
+      "operationTypes": ["clearing"]
+    },
+    "restToolNumber": {
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 99,
+      "step": 1,
+      "invalidates": false,
+      "stage": "geometry",
+      "category": "offset",
+      "conditional": "restMachining",
+      "operationTypes": ["clearing"]
     },
     "cutSide": {
       "type": "select",
