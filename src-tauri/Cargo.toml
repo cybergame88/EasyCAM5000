@@ -1,6 +1,6 @@
 [package]
 name = "easycam5000"
-version = "1.0.0"
+version = "1.1.0"
 description = "EasyCAM5000 - Browser & Desktop CAM Suite (EasyTrace5000 & EasyShape5000)"
 authors = ["Eltryus - Ricardo Marques"]
 license = "AGPL-3.0-or-later"
