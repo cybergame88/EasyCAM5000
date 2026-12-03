@@ -43,6 +43,15 @@ The built-in library must pass completely: one tool that fails stops startup, wi
 * Choosing a tool seeds the operation's tool diameter (the effective width for isolation, clearing and engrave), the V-bit tip and angle, and the feeds and speeds from `cutting`.
 * The tool number written to G-code is the one set on the operation or on its drill-table row. Nothing assigns one by itself.
 
+## Tool Manager
+
+**Actions > Tool Library…** in either app opens the Tool Manager, the in-app editor for this library.
+
+* Add, duplicate, edit and delete tools: type, geometry, feeds and speeds, tool number. An existing tool keeps its id, because saved operations refer to it; a tool added in the session can still be renamed.
+* Each operation of the app is marked for the selected tool by [`tool-compat.js`](./tool-compat.js) (`ToolCompat`): ✓ suits, ⚠ works with a caveat (a tapered bit clearing copper, a cutter wider than isolation wants), ✗ the tool type cannot do it. A ✗ operation cannot be newly checked. **Check All Suitable** lists the tool for every ✓ operation of the app and nothing else of it; the other app's choices stay.
+* **Library check** lists every listed tool that does not fully suit its operation, operations no tool is listed for, and tools that fail validation or reuse an id or tool number. A tool that fails validation blocks saving.
+* **Save Library** stores the library as the custom tool library below, so it is checked, kept and restored the same way. **Reset to Built-in** removes it. **Export JSON** saves it as a file to copy to another browser or machine.
+
 ## Custom libraries
 
 A user can replace the library by dropping a JSON file onto either app ([`core/CUSTOM.md`](../core/CUSTOM.md)). Copy `tools.json` and edit `tools`.

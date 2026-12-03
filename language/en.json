@@ -68,6 +68,7 @@
       "progress": "Application loading progress"
     },
     "toolbar": {
+      "toolManager": "Tool Library…",
       "label": "Main toolbar",
       "actions": "Actions",
       "openFiles": "Import Files…",
@@ -942,6 +943,87 @@
         "machine": "Feeds and spindle speed per row. Leave a field empty to use the operation's value. Strategy, cutter and T number are set at the XY Geometry stage."
       },
       "inherit": "op"
+    },
+    "toolManager": {
+      "title": "Tool Library",
+      "builtInLibrary": "Built-in library · {count} tools",
+      "customLibrary": "Your library · {count} tools",
+      "tools": "Tools",
+      "filter": "Show tools for",
+      "allOperations": "All operations",
+      "search": "Search name, id or type",
+      "add": "Add",
+      "duplicate": "Duplicate",
+      "delete": "Delete",
+      "opsShort": "ops",
+      "noMatch": "No tool matches.",
+      "selectTool": "Select a tool to edit it.",
+      "idLocked": "Saved operations refer to tools by id, so an existing tool keeps its id. Duplicate it to get a new one.",
+      "identity": "Tool",
+      "geometry": "Geometry",
+      "cutting": "Feeds and speeds",
+      "operations": "Operations",
+      "operationsHint": "The tool is offered in the tool list of each checked operation. ✓ suits, ⚠ works with a caveat, ✗ unsuited (cannot be added).",
+      "otherApp": "Also listed for the other app's operations: {ops}",
+      "suits": "Suits this operation",
+      "autoAssign": "Check All Suitable",
+      "autoAssignTip": "List the tool for every operation of this app it fully suits, and for no other",
+      "audit": "Library check",
+      "auditClean": "Every listed tool suits its operations.",
+      "auditCount": {
+        "one": "{count} thing to look at",
+        "other": "{count} things to look at"
+      },
+      "uncovered": "No tool is listed for {op}.",
+      "duplicateId": "Another tool already uses this id.",
+      "duplicateNumber": "Tool number {number} is already used by {id}.",
+      "confirmDelete": "Delete {name}?",
+      "confirmDeleteInUse": {
+        "one": "Delete {name}? {count} operation uses it and will need another tool.",
+        "other": "Delete {name}? {count} operations use it and will need another tool."
+      },
+      "confirmReset": "Discard your tool library and go back to the built-in one?",
+      "reset": "Reset to Built-in",
+      "resetTip": "Go back to the tool library that ships with the app",
+      "resetDone": "Built-in tool library restored.",
+      "export": "Export JSON",
+      "save": "Save Library",
+      "fixErrors": "Fix the tools marked ✗ first.",
+      "saved": {
+        "one": "Tool library saved: {count} tool.",
+        "other": "Tool library saved: {count} tools."
+      },
+      "saveFailed": "Saving the tool library failed: {error}",
+      "saveRefused": "The tool library was not saved:\n{reasons}",
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "type": "Type",
+        "toolNumber": "Tool number",
+        "diameter": "Diameter",
+        "cornerRadius": "Corner radius",
+        "tipDiameter": "Tip diameter",
+        "angle": "Included angle",
+        "halfAngle": "Half angle",
+        "effectiveDiameter": "Effective width",
+        "flutes": "Flutes",
+        "cuttingLength": "Cutting length",
+        "shankDiameter": "Shank diameter",
+        "feedRate": "Feed rate",
+        "plungeRate": "Plunge rate",
+        "spindleSpeed": "Spindle speed",
+        "maxDepthPerPass": "Max depth per pass",
+        "stepOver": "Step-over"
+      },
+      "types": {
+        "flat": "Flat end mill",
+        "ball": "Ball nose",
+        "bull": "Bull nose",
+        "corn": "Corn (PCB router)",
+        "drill": "Drill",
+        "vbit": "V-bit",
+        "taperedBall": "Tapered ball"
+      }
     },
     "textTool": {
       "title": "Add Text",
@@ -3247,6 +3329,15 @@
     }
   },
   "tools": {
+    "compat": {
+      "typeNotSuited": "a {type} tool cannot do {op}",
+      "roughCutter": "a corn cutter leaves a rough edge here",
+      "narrowSlow": "a tapered bit cuts a narrow path: clearing takes many passes",
+      "roundFloor": "a rounded tip leaves an uneven floor",
+      "flatEngrave": "cuts a flat-bottomed groove instead of a V",
+      "tooWide": "cuts {width} mm wide, more than the {max} mm this operation is meant for",
+      "tooNarrow": "only {width} mm wide, less than the {min} mm this operation is meant for"
+    },
     "names": {
       "flat": "{diameter:mm} Flat End Mill",
       "ball": "{diameter:mm} Ball Nose End Mill",

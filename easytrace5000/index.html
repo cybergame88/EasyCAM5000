@@ -262,6 +262,11 @@
             </svg> <span data-i18n="app.toolbar.exportVias">Export Via/Rivet List (CSV)</span>
           </button>
           <div class="menu-divider"></div>
+          <button class="menu-item" id="toolbar-tool-manager">
+            <svg class="cam-icon" width="16" height="16">
+              <use href="#icon-wrench"></use>
+            </svg> <span data-i18n="app.toolbar.toolManager">Tool Library...</span>
+          </button>
           <button class="menu-item" id="toolbar-export-manager">
             <svg class="cam-icon" width="16" height="16">
               <use href="#icon-wrench"></use>
@@ -1221,6 +1226,23 @@
   </div>
 
   <!-- Laser Configuration Modal -->
+<!-- Tool Manager Modal (ui/ui-tool-manager.js) -->
+  <div id="tool-manager-modal" class="modal" role="dialog" aria-labelledby="tool-manager-title">
+    <div class="modal-content modal--tools">
+      <div class="modal-header">
+        <div>
+          <h2 id="tool-manager-title" data-i18n="modals.toolManager.title">Tool Library</h2>
+          <span class="modal-subtitle" id="tool-manager-subtitle"></span>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close" data-i18n-attr="aria-label:common.close">
+          <svg class="cam-icon" width="20" height="20"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="tool-manager-body"></div>
+      <div class="modal-footer" id="tool-manager-footer"></div>
+    </div>
+  </div>
+
   <div id="laser-config-modal" class="modal" role="dialog" aria-labelledby="laser-config-title">
     <div class="modal-content">
       <div class="modal-header">
@@ -2022,6 +2044,7 @@
   <script defer src="../input/canvas-readout.js"></script>
   <script defer src="../input/keyboard-manager.js"></script>
   <script defer src="../tools/tool-library.js"></script>
+  <script defer src="../tools/tool-compat.js"></script>
   <script defer src="../tools/material-library.js"></script>
   <script defer src="../ui/ui-tooltip.js"></script>
   <script defer src="../ui/ui-operation-registry.js"></script>
@@ -2031,6 +2054,7 @@
   <script defer src="../ui/ui-base-app.js"></script>
   <script defer src="../ui/ui-base-operation-panel.js"></script>
   <script defer src="../ui/ui-modal-manager.js"></script>
+  <script defer src="../ui/ui-tool-manager.js"></script>
   <script defer src="../toolpath/toolpath-primitives.js"></script>
   <script defer src="../toolpath/toolpath-arc-fitter.js"></script>
   <script defer src="../toolpath/toolpath-optimizer.js"></script>

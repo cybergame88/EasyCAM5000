@@ -1381,6 +1381,10 @@
         this.closeDropdown();
         this.openExportManager();
       });
+      onClick('toolbar-tool-manager', () => {
+        this.closeDropdown();
+        window.ToolManager?.open(this);
+      });
       onClick('toolbar-simulate-stock', async () => {
         this.closeDropdown();
         try {

@@ -1840,3 +1840,170 @@
     font-size: var(--font-size-xs);
   }
 }
+/* ─── Tool Manager (ui/ui-tool-manager.js) ─────────────────────────── */
+.modal--tools {
+  max-width: min(1100px, 96vw);
+  height: min(var(--modal-max-height), 52rem);
+}
+
+.modal--tools .modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.modal--tools .modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.tool-manager__spacer { flex: 1; }
+
+.tool-manager__main {
+  display: grid;
+  grid-template-columns: minmax(220px, 34%) 1fr;
+  gap: var(--spacing-md);
+  min-height: 0;
+  flex: 1;
+}
+
+.tool-manager__list,
+.tool-manager__editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-height: 0;
+}
+
+.tool-manager__editor { overflow-y: auto; padding-right: 4px; }
+
+.tool-manager__filters { display: flex; flex-direction: column; gap: 4px; }
+
+.tool-manager__filters select,
+.tool-manager__filters input,
+.tool-manager__field input,
+.tool-manager__field select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.tool-manager__rows {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 6px;
+  background: var(--color-bg-tertiary);
+}
+
+.tool-manager__row {
+  display: grid;
+  grid-template-columns: 1.4em 1fr auto;
+  gap: var(--spacing-sm);
+  align-items: center;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-primary);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.tool-manager__row:hover { background: var(--color-bg-secondary); }
+.tool-manager__row.is-selected { background: var(--color-accent-primary); color: #fff; }
+.tool-manager__row.is-selected .tool-manager__flag,
+.tool-manager__row.is-selected .tool-manager__row-meta { color: inherit; }
+
+.tool-manager__row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool-manager__row-meta { font-size: 0.85em; color: var(--color-text-secondary); white-space: nowrap; }
+
+.tool-manager__list-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
+
+.tool-manager__group {
+  border: 1px solid var(--color-border-primary);
+  border-radius: 6px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin: 0;
+}
+
+.tool-manager__group legend { padding: 0 4px; font-weight: 600; }
+
+.tool-manager__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.tool-manager__field { display: flex; flex-direction: column; gap: 2px; font-size: 0.9em; }
+.tool-manager__field span { color: var(--color-text-secondary); }
+.tool-manager__field input[readonly] { opacity: 0.7; }
+
+.tool-manager__ops {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 4px var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.tool-manager__op {
+  display: grid;
+  grid-template-columns: auto 1.2em 1fr;
+  gap: 2px 6px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.tool-manager__op.is-no { opacity: 0.6; }
+.tool-manager__op-why { grid-column: 3; font-size: 0.8em; color: var(--color-text-secondary); }
+
+.tool-manager__flag { font-weight: 700; text-align: center; }
+.tool-manager__flag.is-ok { color: var(--color-success); }
+.tool-manager__flag.is-warn { color: var(--color-warning); }
+.tool-manager__flag.is-no { color: var(--color-error); }
+
+.tool-manager__hint { margin: 0 0 var(--spacing-sm); font-size: 0.85em; color: var(--color-text-secondary); }
+.tool-manager__empty { padding: var(--spacing-md); color: var(--color-text-secondary); }
+
+.tool-manager__error {
+  padding: 6px 10px;
+  border-left: 3px solid var(--color-error);
+  background: color-mix(in srgb, var(--color-error) 12%, transparent);
+  border-radius: 4px;
+}
+
+.tool-manager__audit {
+  flex: 0 0 auto;
+  max-height: 30%;
+  overflow-y: auto;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.tool-manager__audit summary { cursor: pointer; }
+.tool-manager__audit-head { display: inline-flex; gap: var(--spacing-sm); }
+.tool-manager__audit-list { list-style: none; margin: 6px 0 0; padding: 0; font-size: 0.88em; }
+.tool-manager__audit-list li { display: grid; grid-template-columns: 1.4em 1fr; gap: 4px; padding: 2px 0; }
+
+.tool-manager__link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+
+@media (max-width: 720px) {
+  .tool-manager__main { grid-template-columns: 1fr; }
+  .tool-manager__rows { max-height: 30vh; }
+}
