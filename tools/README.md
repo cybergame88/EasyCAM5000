@@ -33,7 +33,7 @@ The `_schema` block at the top of the file is the reference for every field, and
 | `geometry` | Millimetres and degrees. Always `diameter`, the widest cutting diameter. `bull` adds `cornerRadius`; `vbit` adds `tipDiameter` and `angle` (included); `taperedBall` adds `tipDiameter` and `halfAngle` (per side). Optional: `effectiveDiameter` (the width a tapered bit cuts at engraving depth, `tipDiameter` when absent), `flutes`, `pointAngle`, `cuttingLength`, `shankDiameter`, `totalLength`, and the pair `holderDiameter` + `holderStickout`, which also needs `shankDiameter` and `cuttingLength`. |
 | `cutting` | Required: `feedRate` and `plungeRate` (mm/min), `spindleSpeed` (RPM). Optional: `maxDepthPerPass` (mm), `stepOver` (%), `peckDepth` (mm), `spindleDwell` (s). |
 | `operations` | The operation types whose tool list includes this tool. |
-| `toolNumber` | Optional changer slot: a positive integer, unique in the library. |
+| `toolNumber` | Optional changer slot (the T word): a positive integer, unique in the library. Operations that pick the tool take it. |
 
 The built-in library must pass completely: one tool that fails stops startup, with the reason in the console.
 
@@ -41,7 +41,8 @@ The built-in library must pass completely: one tool that fails stops startup, wi
 
 * A tool picker lists the tools whose `operations` include that operation type. The default is the profile's `defaultTool` for the type, else the first tool listed.
 * Choosing a tool seeds the operation's tool diameter (the effective width for isolation, clearing and engrave), the V-bit tip and angle, and the feeds and speeds from `cutting`.
-* The tool number written to G-code is the one set on the operation or on its drill-table row. Nothing assigns one by itself.
+* The tool number written to G-code is the one set on the operation or on its drill-table row. Picking a tool that has a `toolNumber` fills it in, and saving the library in the Tool Manager updates the operations and drill rows that use a numbered tool. A tool without one leaves the operation's number as it is.
+* With comments on, the G-code header carries a tool table: every T number the program calls, with the tool's name and diameter, and a warning line when one number is carried by two different tools.
 
 ## Tool Manager
 

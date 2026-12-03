@@ -993,6 +993,8 @@
         "one": "Tool library saved: {count} tool.",
         "other": "Tool library saved: {count} tools."
       },
+      "toolNumberTip": "The changer slot (T word) for automatic tool changers. Operations that use this tool take this number, and the G-code header lists it in its tool table. Each number may belong to one tool only.",
+      "numbersSynced": { "one": "{count} operation now uses its tool's number.", "other": "{count} operations now use their tool's number." },
       "saveFailed": "Saving the tool library failed: {error}",
       "saveRefused": "The tool library was not saved:\n{reasons}",
       "fields": {
@@ -3419,6 +3421,10 @@
         "separator": "---",
         "operationCount": "Operations: {count}",
         "operationEntry": "- {type}: {file}",
+        "toolTable": "Tool table:",
+        "toolTableEntry": "T{number}: {name}, D{diameter:mm}",
+        "toolTableEntryUnnamed": "T{number}: D{diameter:mm}",
+        "toolTableClash": "WARNING: T{number} is used for {count} different tools - give each its own number",
         "initialTool": "Initial tool: {name}",
         "toolChange": "Tool change: {name}",
         "toolDiameter": "Diameter: {diameter:mm}",

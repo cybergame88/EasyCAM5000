@@ -368,7 +368,10 @@
         stepOver: cutting.stepOver,
         drillStepOver: cutting.stepOver,
         peckDepth: cutting.peckDepth,
-        dwellTime: cutting.dwellTime
+        dwellTime: cutting.dwellTime,
+        // The library's changer slot, when the tool has one: the T word
+        // the program calls it by. Without one the operation keeps its own.
+        toolNumber: Number.isInteger(tool.toolNumber) && tool.toolNumber > 0 ? tool.toolNumber : null
       };
       const out = {};
       for (const [name, value] of Object.entries(values)) {

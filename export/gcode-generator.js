@@ -105,6 +105,42 @@
       };
     }
 
+
+    /**
+     * The tool table for the header: every T number the program uses, once,
+     * with the tool's name and diameter - what an operator loads into an
+     * automatic tool changer before the run. A T number carried by two
+     * different tools gets a warning line: the changer would pick the
+     * wrong one.
+     * @returns {string[]} comment texts, none when no plan has a T number
+     */
+    toolTableComments(plans, text) {
+      const byNumber = new Map();
+      for (const plan of plans) {
+        if (plan.metadata?.synthetic) continue;
+        const tool = plan.metadata?.tool;
+        if (!(tool?.number > 0)) continue;
+        const diameter = Number(plan.metadata?.toolDiameter ?? tool.diameter);
+        const identity = `${tool.id ?? ''}|${Number.isFinite(diameter) ? diameter.toFixed(3) : ''}`;
+        const entry = byNumber.get(tool.number) || { tools: new Map() };
+        if (!entry.tools.has(identity)) entry.tools.set(identity, { name: tool.name, diameter });
+        byNumber.set(tool.number, entry);
+      }
+      if (byNumber.size === 0) return [];
+      const lines = [text('comments.toolTable')];
+      for (const number of [...byNumber.keys()].sort((a, b) => a - b)) {
+        const { tools } = byNumber.get(number);
+        for (const { name, diameter } of tools.values()) {
+          lines.push(name
+            ? text('comments.toolTableEntry', { number, name, diameter: Number.isFinite(diameter) ? diameter : 0 })
+            : text('comments.toolTableEntryUnnamed', { number, diameter: Number.isFinite(diameter) ? diameter : 0 }));
+        }
+        if (tools.size > 1) lines.push(text('comments.toolTableClash', { number, count: tools.size }));
+      }
+      lines.push(text('comments.separator'));
+      return lines;
+    }
+
     generate(toolpathPlans, options) {
       // No plans, no program: the caller omits the file and says so.
       if (toolpathPlans.length === 0) return '';
@@ -263,6 +299,7 @@
             ...verbose(op.id),
           ]),
           text('comments.separator'),
+          ...this.toolTableComments(toolpathPlans, text),
         ];
         // 4th-axis frame disclosure. A wrong Z touch-off on a rotary
         // job cuts the antipode of the part - say the reference out

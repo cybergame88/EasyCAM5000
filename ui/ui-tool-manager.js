@@ -243,7 +243,7 @@
           el('label', { class: 'tool-manager__field', for: 'tm-id' }, [el('span', { text: t('fields.id') + ' *' }), idInput]),
           el('label', { class: 'tool-manager__field', for: 'tm-name' }, [el('span', { text: t('fields.name') }), nameInput]),
           el('label', { class: 'tool-manager__field', for: 'tm-type' }, [el('span', { text: t('fields.type') + ' *' }), typeSelect]),
-          el('label', { class: 'tool-manager__field', for: 'tm-toolNumber' }, [el('span', { text: t('fields.toolNumber') }), numberInput])
+          el('label', { class: 'tool-manager__field', for: 'tm-toolNumber', title: t('toolNumberTip') }, [el('span', { text: t('fields.toolNumber') + ' (T)' }), numberInput])
         ])
       ]));
 
@@ -451,6 +451,8 @@
         return;
       }
       const notes = result.notes.map(n => i18n.t(n.key, n.values));
+      const synced = this.syncToolNumbers();
+      if (synced > 0) notes.push(t('numbersSynced', { count: synced }));
       this.dirty = false;
       this.fresh = new Set();
       this.refreshPanels();
@@ -474,6 +476,38 @@
       const data = this.libraryData();
       const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
       if (typeof this.ctrl.saveBlob === 'function') await this.ctrl.saveBlob(blob, 'tools.json');
+    },
+
+    /**
+     * Operations (and drill-table rows) cut with a library tool that has a
+     * tool number take that number, so the program calls the changer slot
+     * the library names. Tools without a number leave the operation's own.
+     * @returns {number} operations changed
+     */
+    syncToolNumbers() {
+      const { core, parameterStore } = this.ctrl;
+      const def = parameterStore.parameterDefinitions.toolNumber;
+      let changed = 0;
+      for (const op of core.operations) {
+        let touched = false;
+        const params = parameterStore.getAllParameters(op.id);
+        const tool = core.toolLibrary.getTool(params.tool);
+        const number = tool?.toolNumber;
+        if (def && Number.isInteger(number) && number > 0 && Number(params.toolNumber) !== number &&
+          (!def.operationTypes || def.operationTypes.includes(op.type))) {
+          parameterStore.setParameter(op.id, def.stage, 'toolNumber', number);
+          touched = true;
+        }
+        for (const row of Object.values(op.drillTable?.rows || {})) {
+          const rowNumber = core.toolLibrary.getTool(row.toolId)?.toolNumber;
+          if (Number.isInteger(rowNumber) && rowNumber > 0 && row.toolNumber !== rowNumber) {
+            row.toolNumber = rowNumber;
+            touched = true;
+          }
+        }
+        if (touched) changed++;
+      }
+      return changed;
     },
 
     /** Tool pickers in an open operation form read the new library. */
