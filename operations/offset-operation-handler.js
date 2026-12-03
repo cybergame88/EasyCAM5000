@@ -277,8 +277,20 @@
         const combinedWidth = primitive.properties.strokeWidth + distance * 2;
         return this.core.geometryOffsetter.expandStroke(primitive, combinedWidth);
       }
+      const offsetter = this.core.geometryOffsetter;
+      if (this.usesNativeOffset() && primitive?.type === 'path' && Math.abs(distance) >= PRECISION &&
+        typeof offsetter.offsetPathNative === 'function') {
+        return offsetter.offsetPathNative(primitive, distance);
+      }
       return super.offsetSinglePrimitive(primitive, distance);
     }
+
+    /**
+     * Area-clearing types (many concentric passes over one complex
+     * outline) offset paths with Clipper2's native offset; the rest keep
+     * the arc-preserving boolean route.
+     */
+    usesNativeOffset() { return false; }
 
     // MAIN OFFSET PIPELINE
 

@@ -40,6 +40,9 @@
       return false;
     }
 
+    /** Dozens of concentric passes: the native offset keeps each one cheap. */
+    usesNativeOffset() { return true; }
+
     /**
      * Both tiers: pour fragments contain each other, and an inner fragment
      * left unmerged collapses under the internal offset instead of acting as
