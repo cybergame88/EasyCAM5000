@@ -227,6 +227,21 @@
       }
     }
 
+    /** Pin settings as typed in the Placement panel (preview before the pins exist). */
+    dsPinOptions() {
+      const num = (id, d) => { const v = parseFloat(document.getElementById(id)?.value); return Number.isFinite(v) ? v : d; };
+      return {
+        margin: num('alignment-pin-margin', 5),
+        diameter: num('alignment-pin-diameter', 3),
+        asymmetric: !!document.getElementById('alignment-pin-asymmetric')?.checked
+      };
+    }
+
+    /** World-space 2D overlay: the double-sided fixture. */
+    renderOverlay(ctx, core) {
+      if (this.scene?.getDoubleSided?.().enabled) window.DoubleSidedDiagram?.drawWorld(ctx, core, this.scene, this.dsPinOptions());
+    }
+
     setupDoubleSidedControls() {
       const toggle = document.getElementById('double-sided-toggle');
       const panel = document.getElementById('double-sided-controls');
@@ -243,13 +258,11 @@
       const createPinsBtn = document.getElementById('create-alignment-pins-btn');
 
       const drawDiagram = () => {
-        const num = (id, d) => { const v = parseFloat(document.getElementById(id)?.value); return Number.isFinite(v) ? v : d; };
-        window.DoubleSidedDiagram?.render(document.getElementById('ds-diagram'), this.scene, {
-          margin: num('alignment-pin-margin', 5),
-          asymmetric: !!document.getElementById('alignment-pin-asymmetric')?.checked
-        });
+        window.DoubleSidedDiagram?.render(document.getElementById('ds-diagram'), this.scene, this.dsPinOptions());
+        this.renderer?.render();
+        if (this.ctrl.renderMode === '3d') this.ctrl.refresh3D();
       };
-      ['alignment-pin-margin', 'alignment-pin-asymmetric'].forEach(id =>
+      ['alignment-pin-margin', 'alignment-pin-asymmetric', 'alignment-pin-diameter'].forEach(id =>
         document.getElementById(id)?.addEventListener('change', drawDiagram));
 
       const syncUI = () => {

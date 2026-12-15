@@ -462,6 +462,15 @@
      * Creates or updates a Side 1 ('top') drill operation with alignment pin
      * holes lying directly on the double-sided flip axis.
      */
+    /** Double-sided fixture for the 3D view, in machine coordinates (render3D). */
+    fixture3DSpec(box) {
+      const scene = this.core.scene;
+      if (!window.DoubleSidedDiagram || !scene?.getDoubleSided?.().enabled) return null;
+      const spec = DoubleSidedDiagram.fixtureSpec(scene, this.ui.dsPinOptions());
+      if (!spec) return null;
+      return { ...spec, z: box ? box.surfaceZ : 0, thickness: box ? box.thickness : 1.6 };
+    }
+
     async generateAlignmentPins({ diameter = 3.0, margin = 5.0, depth = 3.5, asymmetric = true } = {}) {
       const b = this.core.scene?.getBoardBounds();
       if (!b || !(b.maxX > b.minX && b.maxY > b.minY)) {

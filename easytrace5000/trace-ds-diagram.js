@@ -54,17 +54,6 @@
     svg.appendChild(el('text', { x, y, 'font-size': 10, fill: 'currentColor', ...attrs }, text));
   }
 
-  /** L-shaped stop at p; dx/dy say which way the board extends from it. */
-  function stop(svg, v, p, dx, dy, color) {
-    const L = 14;
-    const x = v.x(p.x), y = v.y(p.y);
-    svg.appendChild(el('path', {
-      d: `M ${x + dx * L} ${y} L ${x} ${y} L ${x} ${y - dy * L}`,
-      fill: 'none', stroke: color, 'stroke-width': 4, 'stroke-linecap': 'square'
-    }));
-    svg.appendChild(el('circle', { cx: x, cy: y, r: 2.5, fill: color }));
-  }
-
   function renderJig(svg, notes, ds, w, h) {
     const s1 = ds.jig.side1, s2 = ds.jig.side2;
     const horiz = ds.flipAxis !== 'vertical';
@@ -83,9 +72,8 @@
     label(svg, v.x(b1.x0) + 4, v.y(b1.y1) + 12, t('side1', 'Side 1 (Top)'), { fill: '#3b82f6' });
     label(svg, v.x(b2.x1) - 4, v.y(b2.y1) + (horiz ? 24 : 12), t('side2', 'Side 2 (Flipped)'), { fill: '#f59e0b', 'text-anchor': 'end' });
 
-    stop(svg, v, s1, 1, 1, '#3b82f6');
-    if (horiz) stop(svg, v, s2, -1, 1, '#f59e0b');
-    else stop(svg, v, s2, 1, -1, '#f59e0b');
+    for (const r of jigBars(s1, s2, horiz, w, h)) rect(svg, v, r, { fill: r.color, 'fill-opacity': 0.7, stroke: 'none' });
+    for (const [p, c] of [[s1, C1], [s2, C2]]) svg.appendChild(el('circle', { cx: v.x(p.x), cy: v.y(p.y), r: 3, fill: c }));
     label(svg, v.x(s1.x), v.y(s1.y) + 13, `A (${fmt(s1.x)}, ${fmt(s1.y)})`, { 'font-size': 9, 'text-anchor': 'middle', fill: '#3b82f6' });
     label(svg, v.x(s2.x), v.y(s2.y) + (horiz ? 13 : -6), `A (${fmt(s2.x)}, ${fmt(s2.y)})`, { 'font-size': 9, 'text-anchor': 'middle', fill: '#f59e0b' });
 
@@ -102,10 +90,7 @@
 
   function renderPins(svg, notes, ds, b, center, pin, toMachine) {
     const horiz = ds.flipAxis !== 'vertical';
-    const asym = pin.asymmetric ? 5 : 0;
-    const pins = horiz
-      ? [{ x: center.x, y: b.minY - pin.margin }, { x: center.x, y: b.maxY + pin.margin + asym }]
-      : [{ x: b.minX - pin.margin, y: center.y }, { x: b.maxX + pin.margin + asym, y: center.y }];
+    const pins = pinPoints(ds, b, center, pin);
     const box = { x0: b.minX, y0: b.minY, x1: b.maxX, y1: b.maxY };
     const v = makeView([box, ...pins.map(p => ({ x0: p.x - 2, y0: p.y - 2, x1: p.x + 2, y1: p.y + 2 }))]);
 
@@ -136,17 +121,160 @@
   }
 
   /** Source point -> Side 1 machine coordinates (workspace matrix, then origin). */
-  function machineMapper(scene) {
+  function machineMapper(scene, side = 'top') {
     if (!window.TransformMath || !scene.getWorkspaceMatrixForSide || !scene.getEffectiveTransform) return null;
-    const m = scene.getWorkspaceMatrixForSide('top');
-    const o = scene.getEffectiveTransform('top').origin || { x: 0, y: 0 };
+    const m = scene.getWorkspaceMatrixForSide(side);
+    const o = scene.getEffectiveTransform(side).origin || { x: 0, y: 0 };
     return p => {
       const q = window.TransformMath.applyToPoint(m, p);
       return { x: q.x - o.x, y: q.y - o.y };
     };
   }
 
+  function pinPoints(ds, b, center, pin) {
+    const asym = pin.asymmetric ? 5 : 0;
+    return ds.flipAxis !== 'vertical'
+      ? [{ x: center.x, y: b.minY - pin.margin }, { x: center.x, y: b.maxY + pin.margin + asym }]
+      : [{ x: b.minX - pin.margin, y: center.y }, { x: b.maxX + pin.margin + asym, y: center.y }];
+  }
+
+  const C1 = '#3b82f6', C2 = '#f59e0b', CJ = '#94a3b8';
+  const BAR = 3; // fence thickness, mm
+
+  /**
+   * Fence bars (machine-space rects) of the jig. Two stops on one line facing
+   * each other (horizontal flip, Side 2 to the right) are a U-shaped jig: a
+   * base joining both corners and an arm at each end. Otherwise two L stops.
+   */
+  function jigBars(s1, s2, horiz, w, h) {
+    const T = BAR;
+    if (horiz && Math.abs(s1.y - s2.y) < 0.01 && s2.x > s1.x) {
+      const arm = Math.max(15, Math.min(h, 60));
+      return [
+        { x0: s1.x - T, y0: s1.y - T, x1: s2.x + T, y1: s1.y, color: CJ },
+        { x0: s1.x - T, y0: s1.y, x1: s1.x, y1: s1.y + arm, color: CJ },
+        { x0: s2.x, y0: s2.y, x1: s2.x + T, y1: s2.y + arm, color: CJ }
+      ];
+    }
+    const L = 15;
+    const ell = (s, dx, dy, color) => [
+      { x0: dx > 0 ? s.x - T : s.x - L, y0: dy > 0 ? s.y - T : s.y, x1: dx > 0 ? s.x + L : s.x + T, y1: dy > 0 ? s.y : s.y + T, color },
+      { x0: dx > 0 ? s.x - T : s.x, y0: dy > 0 ? s.y : s.y - L, x1: dx > 0 ? s.x : s.x + T, y1: dy > 0 ? s.y + L : s.y, color }
+    ];
+    return [...ell(s1, 1, 1, C1), ...(horiz ? ell(s2, -1, 1, C2) : ell(s2, 1, -1, C2))];
+  }
+
+  /**
+   * The fixture in machine coordinates for the side in view: board footprints,
+   * jig stops, alignment pins and the flip axis. Null when there is nothing to show.
+   */
+  function fixtureSpec(scene, pin) {
+    const ds = scene.getDoubleSided();
+    const b = scene.getBoardBounds?.();
+    if (!ds.enabled || !b || !(b.maxX > b.minX)) return null;
+    const view = ds.viewSide === 'bottom' ? 'bottom' : 'top';
+    const w = b.maxX - b.minX, h = b.maxY - b.minY;
+    if (ds.alignmentMode === 'jig') {
+      const s1 = ds.jig.side1, s2 = ds.jig.side2;
+      const horiz = ds.flipAxis !== 'vertical';
+      const r1 = { x0: s1.x, y0: s1.y, x1: s1.x + w, y1: s1.y + h };
+      const r2 = horiz ? { x0: s2.x - w, y0: s2.y, x1: s2.x, y1: s2.y + h } : { x0: s2.x, y0: s2.y - h, x1: s2.x + w, y1: s2.y };
+      return {
+        view,
+        boards: [
+          { ...r1, color: C1, dashed: view !== 'top', label: t('side1', 'Side 1 (Top)') },
+          { ...r2, color: C2, dashed: view !== 'bottom', label: t('side2', 'Side 2 (Flipped)') }
+        ],
+        bars: jigBars(s1, s2, horiz, w, h),
+        stops: [
+          { x: s1.x, y: s1.y, color: C1, label: `A1 (${fmt(s1.x)}, ${fmt(s1.y)})` },
+          { x: s2.x, y: s2.y, color: C2, label: `A2 (${fmt(s2.x)}, ${fmt(s2.y)})` }
+        ],
+        pins: [],
+        axis: null
+      };
+    }
+    const map = machineMapper(scene, view);
+    if (!map) return null;
+    const corners = [[b.minX, b.minY], [b.maxX, b.minY], [b.maxX, b.maxY], [b.minX, b.maxY]].map(([x, y]) => map({ x, y }));
+    const xs = corners.map(p => p.x), ys = corners.map(p => p.y);
+    const box = { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
+    const pins = pinPoints(ds, b, scene.getEffectiveFlipCenter(), pin).map((p, i) => {
+      const q = map(p);
+      return { x: q.x, y: q.y, r: (pin.diameter || 3) / 2, color: '#10b981', label: `${t('pin', 'Pin')} ${i + 1} (${fmt(q.x)}, ${fmt(q.y)})` };
+    });
+    const ext = 8;
+    const axis = ds.flipAxis !== 'vertical'
+      ? { x1: pins[0].x, y1: Math.min(pins[0].y, pins[1].y) - ext, x2: pins[0].x, y2: Math.max(pins[0].y, pins[1].y) + ext }
+      : { x1: Math.min(pins[0].x, pins[1].x) - ext, y1: pins[0].y, x2: Math.max(pins[0].x, pins[1].x) + ext, y2: pins[0].y };
+    return { view, boards: [{ ...box, color: view === 'top' ? C1 : C2, dashed: false }], bars: [], stops: [], pins, axis };
+  }
+
+  /** 2D canvas overlay (world space, Y up, mm). World = machine + origin of the side in view. */
+  function drawWorld(ctx, core, scene, pin) {
+    const spec = fixtureSpec(scene, pin);
+    if (!spec) return;
+    const o = scene.getEffectiveTransform(spec.view).origin || { x: 0, y: 0 };
+    const px = (core.frameCache?.invScale || 1) * (core.devicePixelRatio || 1);
+    const W = p => ({ x: p.x + o.x, y: p.y + o.y });
+    const text = (p, str, color, align = 'left', dy = 0) => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.scale(px, -px);
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = align;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(0,0,0,0.7)';
+      ctx.strokeText(str, align === 'left' ? 8 : 0, dy);
+      ctx.fillStyle = color;
+      ctx.fillText(str, align === 'left' ? 8 : 0, dy);
+      ctx.restore();
+    };
+    ctx.save();
+    ctx.lineWidth = 1.5 * px;
+    for (const r of spec.boards) {
+      const a = W({ x: r.x0, y: r.y0 }), c = W({ x: r.x1, y: r.y1 });
+      ctx.setLineDash(r.dashed ? [6 * px, 4 * px] : []);
+      ctx.strokeStyle = r.color;
+      ctx.strokeRect(a.x, a.y, c.x - a.x, c.y - a.y);
+      if (r.label) text({ x: a.x, y: c.y }, r.label, r.color, 'left', -4);
+    }
+    ctx.setLineDash([]);
+    for (const r of spec.bars) {
+      const a = W({ x: r.x0, y: r.y0 });
+      ctx.fillStyle = r.color;
+      ctx.globalAlpha = 0.6;
+      ctx.fillRect(a.x, a.y, r.x1 - r.x0, r.y1 - r.y0);
+      ctx.globalAlpha = 1;
+    }
+    for (const s of spec.stops) {
+      const p = W(s);
+      ctx.fillStyle = s.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3 * px, 0, Math.PI * 2); ctx.fill();
+      text(p, s.label, s.color, 'center', 16);
+    }
+    if (spec.axis) {
+      const a = W({ x: spec.axis.x1, y: spec.axis.y1 }), c = W({ x: spec.axis.x2, y: spec.axis.y2 });
+      ctx.strokeStyle = '#ef4444';
+      ctx.setLineDash([6 * px, 4 * px]);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y); ctx.stroke();
+      ctx.setLineDash([]);
+      text(c, t('axis', 'Flip axis'), '#ef4444', 'left', 0);
+    }
+    for (const p of spec.pins) {
+      const q = W(p);
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = 2 * px;
+      ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(p.r, 4 * px), 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(q.x - 6 * px, q.y); ctx.lineTo(q.x + 6 * px, q.y); ctx.moveTo(q.x, q.y - 6 * px); ctx.lineTo(q.x, q.y + 6 * px); ctx.stroke();
+      text(q, p.label, p.color, 'left', 4);
+    }
+    ctx.restore();
+  }
+
   const DoubleSidedDiagram = {
+    fixtureSpec,
+    drawWorld,
     render(container, scene, pin) {
       if (!container) return;
       const ds = scene.getDoubleSided();

@@ -503,6 +503,7 @@
         this.ui?.syncSimulatorHUD?.(view.simulator);
       }
       this.updateStockSim(view, radial ? [] : plans, box);
+      view.setFixture?.(radial ? null : (this.fixture3DSpec?.(box) || null));
       view.setFrameAxis(frameAxis);
     }
 

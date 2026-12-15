@@ -36,6 +36,7 @@ import { Orbit3DTool } from "./renderer3d-orbit-tool.js";
 import { OrientationCue3D } from "./renderer3d-orientation.js";
 import { TransformCue3D } from './renderer3d-transform-cue.js';
 import { WorkholdingLayer3D } from './renderer3d-workholding.js';
+import { FixtureLayer3D } from './renderer3d-fixture.js';
 
 // Machine coordinates are Z-up. Must be set before cameras/controls exist.
 THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
@@ -139,6 +140,7 @@ export class Renderer3D {
     this.toolpaths = new ToolpathLayer3D(this);
     this.stock = new StockLayer3D(this);
     this.workholding = new WorkholdingLayer3D(this);
+    this.fixture = new FixtureLayer3D(this);
     this.simulator = new Simulator3D(this);
     this.stockSim = new StockSimLayer3D(this);
     this.geometry = new GeometryLayer3D(this);
@@ -379,6 +381,15 @@ export class Renderer3D {
    * Transform field does to it.
    * @param {?Object} cue - see TransformCue3D.show; null clears it
    */
+  /**
+   * Double-sided fixture (jig stops, alignment pins) in machine coordinates.
+   * @param {?Object} spec - see FixtureLayer3D.set; null clears it
+   */
+  setFixture(spec) {
+    this.fixture?.set(spec);
+    this.requestRender();
+  }
+
   setTransformCue(cue) {
     this.transformCue.show(cue);
     this.requestRender();
