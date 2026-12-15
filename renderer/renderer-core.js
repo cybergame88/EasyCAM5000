@@ -660,7 +660,12 @@
     // Origin Position
     // ────────────────────────────────────────────────────────────────────────
     get originPosition() {
-      return this.scene ? this.scene.transform.origin : { x: 0, y: 0 };
+      if (!this.scene) return { x: 0, y: 0 };
+      // Double-sided: the machine zero of the side in view (jig mode moves it per side).
+      if (this.scene.doubleSided?.enabled && this.scene.getEffectiveTransform) {
+        return this.scene.getEffectiveTransform().origin || this.scene.transform.origin;
+      }
+      return this.scene.transform.origin;
     }
 
     // ────────────────────────────────────────────────────────────────────────

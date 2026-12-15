@@ -333,15 +333,28 @@
         this.ctrl.refresh3D();
       });
 
+      // Switching sides keeps machine coordinates still on screen, so in jig mode
+      // the board visibly moves from stop 1 to stop 2 (world = machine + origin).
+      const switchSide = (side) => {
+        const r = this.renderer;
+        const before = r?.originPosition ? { ...r.originPosition } : null;
+        this.scene.setDoubleSided({ viewSide: side });
+        const after = r?.originPosition;
+        if (before && after && r.viewOffset && r.viewScale) {
+          r.viewOffset.x -= (after.x - before.x) * r.viewScale;
+          r.viewOffset.y += (after.y - before.y) * r.viewScale;
+        }
+      };
+
       topBtn?.addEventListener('click', () => {
-        this.scene.setDoubleSided({ viewSide: 'top' });
+        switchSide('top');
         syncUI();
         this.updateOriginDisplay();
         this.ctrl.refresh3D();
       });
 
       bottomBtn?.addEventListener('click', () => {
-        this.scene.setDoubleSided({ viewSide: 'bottom' });
+        switchSide('bottom');
         syncUI();
         this.updateOriginDisplay();
         this.ctrl.refresh3D();
