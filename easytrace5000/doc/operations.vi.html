@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/operations.html
+    @description EasyTrace5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tài liệu EasyTrace5000 - Hướng dẫn thao tác</title>
+
+  <meta name="description" content="Mỗi thao tác của EasyTrace5000 làm gì và khi nào nên dùng: phay cách ly, khoan, phay bỏ đồng, cắt viền bo và khuôn in kem hàn (stencil).">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/operations">
+  <meta property="og:title" content="Tài liệu EasyTrace5000 - Hướng dẫn thao tác">
+  <meta property="og:description" content="Mỗi thao tác của EasyTrace5000 làm gì: cách ly, khoan, phay bỏ đồng, cắt viền bo và khuôn in kem hàn (stencil).">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="vi_VN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "name": "EasyTrace5000 Doc - Operation Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article",
+        "headline": "EasyTrace5000 Operation Guide",
+        "description": "What each EasyTrace5000 operation does and when to use it: isolation routing, drilling, copper clearing, board cutout, and solder stencil.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Operations", "item": "https://cam.eltryus.design/easytrace5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Trang chủ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Đường dẫn">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.vi.html" draggable="false">Tài liệu</a></li>
+        <li><span aria-current="page">Thao tác</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Bật/tắt menu điều hướng" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Điều hướng chính">
+      <a href="cnc.vi.html" draggable="false">Hướng dẫn CNC</a>
+      <a href="laser.vi.html" draggable="false">Hướng dẫn laser</a>
+      <a href="operations.vi.html" class="active" aria-current="page" draggable="false">Operations</a>
+      <a href="parameters.vi.html" draggable="false">Thông số</a>
+      <a href="accessibility.vi.html" draggable="false">Trợ năng</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Mở ứng dụng</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Kho GitHub (mở trong tab mới)">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="Đổi giao diện" aria-label="Đổi giao diện">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Mục lục">
+      <p class="doc-sidebar-title">Mục lục</p>
+      <ol>
+        <li><a href="#overview" draggable="false">Tổng quan</a></li>
+        <li><a href="#op-isolation" draggable="false">Phay cách ly đồng</a></li>
+        <li><a href="#op-drill" draggable="false">Khoan</a></li>
+        <li><a href="#op-clearing" draggable="false">Phay bỏ đồng</a></li>
+        <li><a href="#op-cutout" draggable="false">Cắt viền bo</a></li>
+        <li><a href="#op-stencil" draggable="false">Stencil</a></li>
+        <li><a href="#ordering" draggable="false">Thứ tự chạy</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+        <div class="callout callout--warning">
+            <p>Dự án phát triển nhanh nên tài liệu có thể đã lỗi thời. Hãy thận trọng khi áp dụng.</p>
+        </div>
+
+        <section class="hero">
+            <h1>Hướng dẫn thao tác EasyTrace5000</h1>
+            <p class="tagline">Mỗi thao tác làm gì và khi nào nên dùng</p>
+        </section>
+
+        <section id="overview">
+          <h2>Tổng quan</h2>
+          <p>Mỗi thao tác là một mục riêng trong cây. Bạn chọn tệp nguồn, đặt thông số rồi tạo. Các thao tác độc lập với nhau - tạo thao tác này không ảnh hưởng đến thao tác khác. Mọi thông số nêu dưới đây đều được mô tả đầy đủ trong <a href="parameters.vi.html" draggable="false">Hướng dẫn thông số</a>.</p>
+
+          <p>Năm thao tác bao quát toàn bộ một bo mạch. Mỗi thao tác hỗ trợ một số loại máy, và loại máy bạn chọn quyết định số thông số phải nhập: máy phay router cần chiều sâu, tốc độ tiến dao và đường chạy dao, còn máy laser hoặc dao cắt thì không cần.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Thao tác</th>
+                <th scope="col">Tệp nguồn</th>
+                <th scope="col">Máy</th>
+                <th scope="col">Dao đề xuất</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Phay cách ly đồng</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>Router, Laser</td>
+                <td>Mũi V (V-bit) 45°, đầu 0.2 mm</td>
+              </tr>
+              <tr>
+                <td>Khoan</td>
+                <td><code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code> <code>.svg</code></td>
+                <td>Router, Laser</td>
+                <td>Dao phay ngón 1.0 mm</td>
+              </tr>
+              <tr>
+                <td>Phay bỏ đồng</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>Router, Laser</td>
+                <td>Dao phay ngón 0.8 mm</td>
+              </tr>
+              <tr>
+                <td>Cắt viền bo</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code> <code>.svg</code></td>
+                <td>Router, Laser</td>
+                <td>Dao phay ngón 1.0 mm</td>
+              </tr>
+              <tr>
+                <td>Stencil</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtp</code> <code>.gbp</code> <code>.gts</code> <code>.gbs</code> <code>.svg</code></td>
+                <td>Router, Laser, máy cắt decal/dao kéo (drag knife)</td>
+                <td>Dao phay ngón 0.5 mm</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Hình học cong được giữ nguyên dạng cong đến tận tệp xuất, nên một pad đã offset sẽ được xuất thành cung tròn thực sự thay vì chuỗi đoạn thẳng nhỏ - chương trình gọn hơn và máy không bị giật khi phải chạy qua một đa giác xấp xỉ.</p>
+        </section>
+
+        <section id="op-isolation">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-isolation"></use></svg> Phay cách ly đồng</h2>
+          <p>Cắt một rãnh cách ly quanh phần đồng để các đường mạch và pad được tách biệt về điện. Các lượt chạy mở rộng dần ra ngoài từ mép đồng; mỗi lượt thêm sẽ làm dải đồng được bỏ rộng hơn.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+            <figcaption>Các lượt dịch dần ra ngoài; lượt đầu cách mép đồng một bán kính dao</figcaption>
+          </figure>
+
+          <p><strong>Dùng cho:</strong> lượt tách đồng chính trên bất kỳ bo một mặt nào.</p>
+          <p><strong>Thông số chính:</strong> đường kính dao, số lượt, bước ngang, gộp lượt. Nhiều lượt hơn sẽ bỏ được nhiều đồng hơn giữa các đường mạch nhưng cắt lâu hơn.</p>
+          <p>V-bit thường là lựa chọn ở đây, và bề rộng rãnh cắt phụ thuộc vào độ sâu - vì vậy các offset được tính theo bề rộng thực tế mũi sẽ cắt ra ở chiều sâu cắt của bạn, chứ không phải con số in trên bao bì. Đổi chiều sâu thì bề rộng cách ly cũng đổi theo.</p>
+          <p><strong>Với laser</strong>, cùng bề rộng cách ly này xác định một dải quanh phần đồng để đốt bỏ, được lấp đầy theo chiến lược bạn chọn. Xem <a href="laser.vi.html#strategies" draggable="false">Hướng dẫn laser</a>.</p>
+        </section>
+
+        <section id="op-drill">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> Khoan</h2>
+          <p>Xử lý lỗ từ tệp Excellon cũng như từ hình tròn và hình oblong trong SVG. Mỗi lỗ được so với dao của bạn và tự động gán một chiến lược: khoan thẳng xuống khi dao khớp, phay theo vòng tròn khi lỗ lớn hơn.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+            <figcaption>Màu xanh lá, vàng và đỏ trong ứng dụng tương ứng với cùng ba trường hợp này</figcaption>
+          </figure>
+
+          <p>Lỗ quá nhỏ so với dao vẫn được đánh dấu, nên không có gì bị bỏ qua âm thầm - lỗ sẽ ra lớn hơn kích thước và bạn biết chính xác nó ở đâu. Rãnh oblong được phay thành rãnh dọc theo đường tâm. Mọi thứ khác trong tệp sẽ bị bỏ qua kèm cảnh báo thay vì đoán mò.</p>
+          <p><strong>Nguồn SVG</strong> có thêm một tùy chọn: hình tròn và đường dẫn dạng oblong có thể được coi là lỗ khi nhập, nhờ đó bo vẽ tay vẫn khoan được mà không cần tệp Excellon.</p>
+
+          <h3>Khoan nhiều dao</h3>
+          <p>Bật <em>Khoan nhiều dao</em> để có một bảng với mỗi hàng ứng với một cỡ lỗ. Mỗi hàng có chiến lược riêng (khoan nhấp, phay hoặc bỏ qua), đường kính dao riêng và số dao riêng. Các trường dành cho một dao sẽ ẩn đi khi bật chế độ này, vì bảng đã đảm nhận các quyết định đó.</p>
+          <ul>
+            <li><strong>Tự khớp thư viện dao</strong> điền chiến lược và dao từ thư viện dao của bạn.</li>
+            <li><strong>Sao chép số T Excellon</strong> lấy các số từ phần đầu tệp. Đó là chỉ số riêng của tệp, không phải vị trí dao trên máy của bạn - hãy kiểm tra trước khi cắt.</li>
+            <li>Mỗi hàng không bị bỏ qua đều cần có dao và số dao riêng: bảng sẽ không cho tạo cho đến khi mỗi hàng có đủ cả hai.</li>
+          </ul>
+          <p>Khi xuất, một tệp duy nhất sẽ chứa các lệnh thay dao ngay trong chương trình nếu bật <em>Chèn lệnh thay dao</em> và bộ hậu xử lý hỗ trợ. Nếu không, <em>Tách tệp khoan theo mũi</em> sẽ ghi mỗi mũi khoan một chương trình - đây là cách chạy công việc khoan nhiều dao trên máy không có bộ thay dao.</p>
+          <p><strong>Dùng cho:</strong> lỗ xuyên, via và lỗ lắp dạng rãnh.</p>
+          <p><strong>Thông số chính:</strong> phay lỗ và bước ngang khi phay; chu trình khoan (G81/G82/G83/G73), chiều sâu mỗi lần nhấp, thời gian dừng, độ cao rút dao; kiểu vào dao và nhiều lượt chiều sâu cho lỗ phay.</p>
+        </section>
+
+        <section id="op-clearing">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-clearing"></use></svg> Phay bỏ đồng</h2>
+          <p>Loại bỏ các vùng đồng lớn - vùng đổ đồng nối đất, vùng lấp đầy - thay vì chỉ cách ly chúng. Các lượt chạy tiến dần vào trong cho đến khi hết vùng đó, và các đảo bên trong vùng đổ đồng được nhận diện và giữ lại.</p>
+          <p>Hết vật liệu chính là trạng thái kết thúc dự kiến, nên thông báo hình học đã co lại hết ở một lượt nào đó nghĩa là thao tác này đã hoàn tất bình thường.</p>
+          <p><strong>Dùng cho:</strong> các bo mà chỉ cách ly sẽ để lại quá nhiều đồng dẫn điện - mass RF, vùng đổ đồng hở, mọi chỗ bạn định hàn gần đó.</p>
+          <p><strong>Thông số chính:</strong> đường kính dao và bước ngang. Dao lớn hơn bỏ đồng nhanh hơn nhiều và là lựa chọn đúng trừ khi vùng đó có chi tiết nhỏ.</p>
+          <p><strong>Với laser</strong>, chính phần đồng là vùng cần đốt bỏ và chiến lược bạn chọn sẽ lấp đầy vùng đó.</p>
+        </section>
+
+        <section id="op-cutout">
+            <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-cutout"></use></svg> Cắt viền bo</h2>
+            <p>Cắt bo rời khỏi phôi dọc theo đường viền, đồng thời cắt các lỗ hở bên trong.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+              <figcaption>Phía cắt quyết định cạnh nào của dao nằm trên đường viền của bạn</figcaption>
+            </figure>
+
+            <p><strong>Cầu giữ (tab)</strong> để lại các cầu nhỏ không cắt để bo không bị xê dịch ở lượt cuối. Chiều cao tab được tính từ đáy rãnh cắt lên: tab 0.5 mm trên rãnh cắt sâu 1.8 mm để lại 0.5 mm vật liệu giữ bo.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+              <figcaption>Các tab ngắt đường cắt tại những vị trí cách đều nhau</figcaption>
+            </figure>
+
+            <p>Nếu đường viền có những khe nhỏ nơi các đoạn không khớp hẳn, bạn sẽ nhận được lời nhắc đề nghị đóng kín thay vì một đường hở tạo ra đường chạy dao vô nghĩa. Nhiều bo trong một tệp, kể cả các lỗ hở lồng nhau, được xử lý như các đường viền riêng biệt.</p>
+            <p><strong>Dùng cho:</strong> lượt cắt viền ngoài cuối cùng và mọi chỗ cắt bên trong - ô cửa, rãnh lớn, tách panel.</p>
+            <p><strong>Thông số chính:</strong> phía cắt; số tab, độ rộng tab, chiều cao tab.</p>
+        </section>
+
+        <section id="op-stencil">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-stencil"></use></svg> Stencil</h2>
+          <p>Tạo các lỗ hở cho kem hàn từ hình học pad của bạn. Công cụ lọc nguồn chỉ còn pad, thu nhỏ hoặc nới rộng từng lỗ cho phù hợp với kem hàn, và tạo ra một lớp sẵn sàng để cắt từ tấm làm stencil.</p>
+          <p>Máy nào cũng làm được, và cùng một hình học dùng được cho cả ba loại:</p>
+          <dl>
+            <dt>Laser</dt>
+            <dd>Cắt trực tiếp các lỗ hở. Không cần cấu hình thêm - xem <a href="laser.vi.html#stencil" draggable="false">Hướng dẫn laser</a>.</dd>
+            <dt>Dao cắt decal/dao kéo (drag knife)</dt>
+            <dd>Tạo tệp vector đã áp dụng offset lưỡi dao, dùng cho máy cắt dao kéo hoặc máy cắt decal.</dd>
+            <dt>Router</dt>
+            <dd>Phay các lỗ hở trên tấm mỏng, với chiều sâu và tốc độ tiến dao như mọi thao tác phay khác.</dd>
+          </dl>
+          <p>Với máy CNC, bạn chọn giữa router và dao cắt bằng cài đặt <strong>Đầu ra khuôn</strong>, phần còn lại của biểu mẫu sẽ thay đổi theo. Với laser thì không có gì để chọn.</p>
+
+          <h3>Offset lỗ hở</h3>
+          <p>Thu nhỏ hoặc nới rộng tất cả lỗ hở cùng lúc. Giá trị âm nhỏ như -0.05 mm thường là điểm khởi đầu - lỗ hở nhỏ hơn một chút sẽ phủ ít kem hàn hơn một chút, nhờ đó tránh được cầu nối giữa các pad gần nhau trên linh kiện bước chân nhỏ.</p>
+
+          <h3>Bán kính góc</h3>
+          <p>Bo tròn các góc của từng lỗ hở. Máy cắt decal hoặc dao kéo cần tùy chọn này vì lưỡi dao về mặt vật lý không thể quay ở góc nhọn - nếu không có bán kính, lưỡi có thể bị kéo lê qua và làm biến dạng vật liệu. Nếu đặt bán kính nhỏ hơn mức lưỡi dao có thể tạo ra thì các góc vẫn sẽ ra vuông.</p>
+          <p>Với laser hoặc router, bán kính này là tùy chọn. Lỗ hở bo tròn nhả kem hàn sạch hơn một chút, nên đáng thử với linh kiện bước chân nhỏ, nhưng góc vuông vẫn dùng tốt.</p>
+
+          <h3>Lỗ định vị</h3>
+          <p>Các lỗ căn chỉnh tùy chọn nằm ngoài bo, dùng để ghim stencil lên PCB. Chúng bỏ qua offset lỗ hở và bán kính góc - chúng phải khớp với chốt định vị của bạn, không phải với kem hàn.</p>
+
+          <p><strong>Dùng cho:</strong> stencil kem hàn để lắp ráp SMD, cắt bằng laser, máy cắt dao kéo hoặc phay trên router.</p>
+          <p><strong>Thông số chính:</strong> đầu ra stencil (chỉ với máy CNC); offset lỗ hở; bỏ qua vùng đặc; loại trừ pad nằm trên lỗ khoan; bán kính góc; lỗ định vị với đường kính và lề.</p>
+        </section>
+
+        <section id="ordering">
+          <h2>Thứ tự chạy</h2>
+          <p>Các thao tác độc lập với nhau, nhưng thứ tự xuất thì không. Một thứ tự mặc định hợp lý:</p>
+          <ol>
+            <li><strong>Phay cách ly đồng</strong> - xác định ranh giới đường mạch khi bo vẫn còn được đỡ hoàn toàn.</li>
+            <li><strong>Phay bỏ đồng</strong> - loại bỏ phần lớn đồng, sau khi các ranh giới đã có.</li>
+            <li><strong>Khoan</strong> - thường dùng chung một dao với cắt viền, điều này đáng lưu ý khi lập kế hoạch trên máy không có bộ thay dao.</li>
+            <li><strong>Cắt viền bo</strong> - làm cuối cùng, để bo vẫn dính với phôi trong mọi bước trước đó.</li>
+          </ol>
+          <p>Stencil là một tấm phôi riêng và có thể cắt vào bất kỳ lúc nào. Đặt thứ tự trong Trình quản lý xuất; thứ tự trong cây không ảnh hưởng đến kết quả xuất.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Chân trang">
+      <p>
+        <a href="#doc-content" draggable="false">Về đầu trang</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Ủng hộ phát triển</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Giấy phép AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">bởi ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);  
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="operations" hreflang="en" data-doc-lang="en">English</a> · <a href="operations.vi.html" hreflang="vi" data-doc-lang="vi" aria-current="true" style="font-weight:700">Tiếng Việt</a> · <a href="operations.zh.html" hreflang="zh" data-doc-lang="zh">中文</a></nav>
+<script>
+(function () {
+  var here = "vi", map = {"en":"operations","vi":"operations.vi.html","zh":"operations.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

@@ -1,0 +1,3530 @@
+{
+  "_projectInfo": {
+    "file": "language/zh.json",
+    "description": "Simplified Chinese strings for the EasyCAM5000 Suite.",
+    "author": "Eltryus - Ricardo Marques",
+    "see": "https://github.com/RicardoJCMarques/EasyCAM5000",
+    "license": "AGPL-3.0-or-later",
+    "copyright": "Copyright (C) 2025-2026 Eltryus - Ricardo Marques"
+  },
+  "meta": {
+    "kind": "language",
+    "locale": "zh",
+    "name": "中文",
+    "dir": "ltr",
+    "fallback": null
+  },
+  "common": {
+    "ok": "确定",
+    "cancel": "取消",
+    "close": "关闭",
+    "delete": "删除",
+    "apply": "应用",
+    "reset": "重置",
+    "back": "返回",
+    "done": "完成",
+    "load": "加载",
+    "loading": "加载中…",
+    "toggleVisibility": "切换可见性",
+    "mirrorX": "水平",
+    "mirrorY": "垂直",
+    "hide": "隐藏",
+    "show": "显示",
+    "lock": "锁定",
+    "unlock": "解锁",
+    "holesOfSize": "⌀{diameter:mm} x {count}",
+    "slotsOfSize": "{width} x {length:mm} x {count}",
+    "millimeters": "{value:mm}",
+    "micrometers": "{value:μm}",
+    "meters": "{value}m"
+  },
+  "app": {
+    "skipToCanvas": "跳到画布",
+    "viewportBar": {
+      "dismiss": "关闭警告",
+      "message": "屏幕过窄，请旋转设备或使用更大的屏幕。"
+    },
+    "loading": {
+      "progress": "应用加载进度"
+    },
+    "toolbar": {
+      "toolManager": "刀具库…",
+      "label": "主工具栏",
+      "actions": "操作",
+      "openFiles": "导入文件…",
+      "saveProject": "保存项目 (.easytrace.json)",
+      "saveShapeProject": "保存项目 (.easyshape.json)",
+      "addText": "添加文字…",
+      "editText": "编辑所选文字…",
+      "loadProject": "打开项目…",
+      "clearUnusedCopper": "清除未使用的铜",
+      "runDrc": "运行 CAM DRC 检查",
+      "exportVias": "导出过孔/铆钉列表 (CSV)",
+      "exportManager": "导出文件…",
+      "exportCanvas": "导出画布 SVG",
+      "simulateStock": "毛坯仿真并检查碰撞",
+      "nestParts": "在毛坯上排样零件",
+      "snap": "吸附",
+      "snapTip": "拖动时吸附（按住 Alt 可临时禁用）",
+      "undo": "撤销",
+      "undoTip": "撤销 (Ctrl+Z)",
+      "redo": "重做",
+      "redoTip": "重做 (Ctrl+Shift+Z)",
+      "toggle3d": "切换 2D/3D 视图",
+      "toggle3dTip": "切换 2D/3D 视图 (F2)",
+      "fit": "适合视图",
+      "fitTip": "适合视图 (F)",
+      "zoomIn": "放大",
+      "zoomInTip": "放大 (+)",
+      "zoomOut": "缩小",
+      "zoomOutTip": "缩小 (-)",
+      "help": "帮助",
+      "helpTip": "帮助 (F1)",
+      "theme": "切换主题",
+      "toggle3dLocked": "仅限 3D，此场景没有 2D 几何",
+      "undoAction": "撤销：{action}",
+      "redoAction": "重做：{action}"
+    },
+    "canvas": {
+      "label": "画布",
+      "view2d": "2D 渲染画布",
+      "view3d": "3D 视口。方向键旋转视角，Shift 加方向键平移，加号和减号缩放，Home 适合视图。"
+    },
+    "sidebars": {
+      "right": "设置"
+    },
+    "footer": {
+      "zoom": "缩放：<value/>",
+      "versionTip": "版本",
+      "versionAria": "更新日志（在新标签页中打开）",
+      "home": "主页",
+      "homeTip": "返回主页",
+      "licenseTip": "查看许可证",
+      "licenseAria": "查看 AGPLv3 许可证（在新标签页中打开）",
+      "doc": "文档",
+      "docTip": "文档",
+      "docAria": "文档（在新标签页中打开）",
+      "help": "帮助",
+      "helpAria": "打开帮助窗口",
+      "issues": "报告问题",
+      "issuesTip": "GitHub Issues",
+      "issuesAria": "在 GitHub Issues 上报告问题（在新标签页中打开）",
+      "repoTip": "仓库",
+      "repoAria": "GitHub 仓库（在新标签页中打开）",
+      "support": "支持开发",
+      "supportTip": "支持本项目",
+      "supportAria": "打开支持项目窗口",
+      "developer": "by ELTRYUS",
+      "developerAria": "Eltryus，EasyCAM5000 的开发者"
+    }
+  },
+  "status": {
+    "ready": "就绪 - 添加文件以开始",
+    "readyStats": "就绪：{operations}，{primitives}",
+    "operationCount": {
+      "other": "{count} 个操作"
+    },
+    "primitiveCount": {
+      "other": "{count} 个图元"
+    },
+    "withNotes": {
+      "other": "{message} - {count} 条警告，请查看日志"
+    },
+    "working": "处理中",
+    "initFailed": "初始化失败：{error}",
+    "wasmFailed": "警告：WASM 加载失败",
+    "expandLog": "点击展开日志",
+    "toggleLog": "切换状态日志",
+    "progress": "操作进度",
+    "logHintViz": "在可视化面板中切换详细调试信息。"
+  },
+  "progress": {
+    "overlay": "{label}…",
+    "overlayPercent": "{label}… {percent:%}",
+    "generating": "正在生成",
+    "preview": "正在生成预览",
+    "toolpaths": "正在计算刀具路径",
+    "cancelling": "正在取消",
+    "loadingFile": "正在加载 {file}",
+    "exporting": "正在导出文件",
+    "exportingPaced": "正在导出文件 - 为 WebKit 限速下载",
+    "slicingModel": "正在切片模型",
+    "medialSkeleton": "正在构建中轴骨架",
+    "drillHoles": {
+      "other": "钻孔 {done}/{count} 个孔"
+    },
+    "jobs": "任务 {done}/{total} 已完成 - {stage}",
+    "offsetPass": "{op} 第 {pass} 层",
+    "offsetPassOf": "{op} 第 {pass}/{total} 层",
+    "vcarveShapes": {
+      "other": "V刻 {done}/{count} 个形状"
+    },
+    "vcarveFloors": "正在准备底面 {done}/{total}",
+    "slicingMesh": "正在切片网格",
+    "compensating": "正在补偿",
+    "upsampling": "正在上采样",
+    "emitRoughing": "正在输出粗加工",
+    "emitFinishing": "正在输出精加工",
+    "emitSpiral": "正在输出螺旋",
+    "vcarveContours": "V刻：轮廓",
+    "vcarveMedial": "V刻：中轴线",
+    "vcarveChains": "V刻：正在输出路径链"
+  },
+  "panels": {
+    "arrange": {
+      "title": "排列",
+      "align": "对齐",
+      "left": "左",
+      "hcenter": "水平居中",
+      "right": "右",
+      "top": "上",
+      "vcenter": "垂直居中",
+      "bottom": "下",
+      "relativeTo": "相对于",
+      "refSelection": "所选对象",
+      "refStock": "毛坯",
+      "distributeH": "水平分布",
+      "distributeV": "垂直分布",
+      "snap": "拖动时吸附",
+      "snapOn": "吸附",
+      "snapObjects": "对象",
+      "grid": "网格（0 = 关闭）",
+      "snapHint": "拖动时按住 Alt 可自由放置。",
+      "array": "阵列",
+      "arrayType": "类型",
+      "rect": "矩形",
+      "circular": "环形",
+      "rows": "行数",
+      "cols": "列数",
+      "pitchX": "X 间距（0 = 自动）",
+      "pitchY": "Y 间距（0 = 自动）",
+      "count": "数量",
+      "angle": "总角度",
+      "centerX": "中心 X",
+      "centerY": "中心 Y",
+      "rotateCopies": "旋转副本",
+      "createArray": "创建阵列",
+      "nest": "在毛坯上排样",
+      "spacing": "间距",
+      "auto": "自动",
+      "rotations": "旋转",
+      "rotNone": "无",
+      "rotHalf": "0° / 180°",
+      "rotQuarter": "90° 步进",
+      "rotFree15": "15° 步进",
+      "rotFree5": "5° 步进",
+      "useHoles": "将小零件放入孔内",
+      "nestHint": "将所选项目（或全部）排列在毛坯内，并扣除其边距。自动间距为所用最大刀具加 1 mm。",
+      "nestRun": "排样零件"
+    },
+    "operations": {
+      "title": "操作",
+      "add": {
+        "isolation": "点击添加隔离文件",
+        "drill": "点击添加钻孔文件",
+        "clearing": "点击添加清铜文件",
+        "cutout": "点击添加外形切割文件",
+        "stencil": "点击添加钢网文件",
+        "soldermask": "点击添加阻焊文件",
+        "silkscreen": "点击添加丝印文件"
+      },
+      "unsaved": "有未保存的更改",
+      "deleteGeometry": "删除几何",
+      "empty": "选择几何并生成偏移以创建操作对象。",
+      "deleteAria": "删除 {name}",
+      "visibilityAria": "切换 {name} 的可见性",
+      "nodes": {
+        "laserPaths": "激光路径",
+        "offsets": {
+          "other": "偏移（{count} 层）"
+        },
+        "pass": "第 {number} 层",
+        "invalid": "无效"
+      },
+      "treeAria": "操作",
+      "invalidatedNote": "（已失效，导出前请重新生成）",
+      "stageVisibilityAria": "切换 {stage} 的可见性",
+      "shapeCount": {
+        "other": "{count} 个形状"
+      },
+      "hideGenerated": "隐藏已生成的几何",
+      "showGenerated": "显示已生成的几何",
+      "generatedVisibilityAria": "切换已生成几何的可见性"
+    },
+    "scene": {
+      "title": "已导入对象",
+      "add": "添加几何",
+      "addTip": "添加几何 (SVG / STL)",
+      "group": "编组 (Ctrl+G)",
+      "ungroup": "取消编组 (Ctrl+Shift+G)",
+      "lock": "切换锁定",
+      "delete": "删除所选",
+      "emptyTitle": "暂无路径",
+      "emptyText": "导入 SVG 或 STL 以填充场景树。",
+      "meshName": "{name}（网格）",
+      "textName": "文字 {text}",
+      "lockedByParent": "被父级锁定",
+      "containsLocked": "包含已锁定的项目",
+      "treeAria": "场景树",
+      "unnamedGroup": "组",
+      "rowAction": "{action}：{name}",
+      "deleteGroup": "删除组",
+      "deleteGroupAria": "删除组：{name}",
+      "unnamedShape": "形状",
+      "remove": "移除",
+      "removeAria": "移除 {name}",
+      "untitled": "未命名",
+      "compoundShape": "复合形状",
+      "shapeName": "{type} {number}",
+      "groupedShape": "{group} · {type}",
+      "types": {
+        "path": "路径",
+        "circle": "圆",
+        "rectangle": "矩形",
+        "obround": "长圆形",
+        "arc": "圆弧",
+        "elliptical_arc": "椭圆弧",
+        "bezier": "贝塞尔曲线"
+      }
+    },
+    "placement": {
+      "title": "板件放置",
+      "notLoaded": "未加载",
+      "xOffset": "X 值（毫米）",
+      "yOffset": "Y 值（毫米）",
+      "rotation": "板件旋转角度（度）",
+      "doubleSided": {
+        "enable": "双面 PCB",
+        "flipAxis": "翻转轴",
+        "flipHorizontal": "水平（X 镜像）",
+        "flipVertical": "垂直（Y 镜像）",
+        "viewSide": "查看面",
+        "top": "顶面",
+        "bottomFlipped": "底面（翻转）",
+        "alignmentMode": "对位方式",
+        "modePins": "定位销（钻孔）",
+        "modeJig": "固定夹具/挡边",
+        "alignmentPins": "定位销",
+        "asymmetricPins": "非对称（+5mm 防旋转）",
+        "createPins": "创建定位销",
+        "jigSide1": "第 1 面角点（顶面）",
+        "jigSide2": "第 2 面角点（翻转）",
+        "jigHint": "第 1 面时板角靠在第 1 面位置；翻转后，同一板角靠在第 2 面位置。"
+      },
+      "panelize": {
+        "title": "拼板（板阵列）",
+        "apply": "应用拼板",
+        "reset": "重置为 1x1",
+        "separation": "板间分离方式",
+        "sepGap": "铣槽间隙（每块板单独切出）",
+        "sepMouseBites": "邮票孔（可掰断连接桥）",
+        "sepVScore": "V 形割线",
+        "tabWidth": "连接桥宽度（mm）",
+        "tabsPerEdge": "每边连接桥数",
+        "holePitch": "穿孔间距（mm）",
+        "holeDia": "穿孔直径（mm）",
+        "holeOffset": "孔列向板边内的偏移（mm）",
+        "bitesHint": "除连接桥外，间隙由外形切割铣出；穿孔将归入“邮票孔”钻孔操作。请将间隙设为至少等于外形切割刀具直径。",
+        "vScoreDepth": "V 形割线深度（mm）",
+        "vScoreHint": "割线在行与列之间贯穿边到边，作为“V 形割线”雕刻操作（请选择 V型刀）；仅切出拼板的外边缘。请使用 0 间隙。深度留空 = 毛坯厚度的三分之一。"
+      },
+      "fiducial": {
+        "title": "基准点校正（第 2 面）",
+        "hint": "翻转后，用机床找到 2-3 个钻孔，并输入它们的实际位置。第 2 面的输出会相应旋转和平移以匹配。",
+        "feature": "参考特征",
+        "pick": "拾取",
+        "apply": "计算并应用",
+        "clear": "清除",
+        "none": "- 特征 -",
+        "nominal": "预期 X {x} Y {y}",
+        "inactive": "未应用校正。",
+        "summary": "旋转 {angle}°，偏移 ({dx}, {dy}) mm，RMS {rms} mm",
+        "residual": "点 {n}：残差 {d} mm"
+      }
+    },
+    "stock": {
+      "title": "毛坯设置",
+      "originOffset": "毛坯原点偏移",
+      "xOffset": "毛坯原点 X 偏移（mm）",
+      "yOffset": "毛坯原点 Y 偏移（mm）",
+      "fit": "适合对象",
+      "fitTip": "使毛坯适合形状尺寸。3D 对象同时设置厚度。"
+    },
+    "transform": {
+      "title": "形状变换",
+      "alignBottomLeft": "左下",
+      "alignChuck": "卡盘",
+      "offset": "偏移",
+      "offsetOnAxis": "轴偏移",
+      "rotation": "旋转",
+      "scale": "缩放",
+      "mirror": "镜像",
+      "size": "尺寸：{width} x {height:mm}",
+      "size3d": "尺寸：{width} x {depth} x {height:mm}"
+    },
+    "machine": {
+      "title": "机床设置"
+    },
+    "inspector": {
+      "title": "操作设置",
+      "empty": "← 从“操作”列表中选择文件几何以显示更多内容。",
+      "noDesignTitle": "未加载设计",
+      "noDesignText": "导入 SVG 以开始分配切削。",
+      "noSelectionTitle": "未选择任何内容",
+      "noSelectionText": "选择一条路径以创建操作。",
+      "mixedSelection": "无法将 2D 矢量形状与 3D 网格模型合并",
+      "needsVector": "{operation} 需要 2D 矢量 (SVG) 几何",
+      "needsMesh": "{operation} 需要 3D 网格 (STL) 几何",
+      "incompatibleTitle": "所选内容不兼容",
+      "incompatibleText": "无法将 2D 矢量形状与 3D 网格模型合并为单个操作。",
+      "operationTitle": "{type} - {file}",
+      "operationTypeAria": "操作类型"
+    },
+    "viz": {
+      "open": "可视化设置",
+      "title": "可视化",
+      "display": "显示",
+      "layers": "图层",
+      "advanced": "高级",
+      "log": "日志",
+      "geometry": "几何",
+      "toolpaths": "刀具路径",
+      "generatedPaths": "已生成路径",
+      "toolPreviews": "刀具预览"
+    },
+    "invalidation": {
+      "title": "几何已失效",
+      "redo": "删除无效几何并重做"
+    },
+    "warnings": {
+      "header": {
+        "other": "{count} 条警告"
+      }
+    },
+    "operation": {
+      "actions": {
+        "generate": "生成",
+        "laserPaths": "生成激光路径",
+        "offsets": "生成偏移",
+        "preview": "生成预览",
+        "toolpaths": "计算刀具路径",
+        "exportManager": "导出管理器",
+        "withTools": {
+          "other": "{action}（{count} 把刀具）"
+        },
+        "comingSoon": "即将推出",
+        "regenerateOffsets": "重新生成偏移",
+        "exportGcode": "导出 G-code",
+        "generateArtifact": "生成{artifact}"
+      },
+      "output": {
+        "title": "输出",
+        "summary": {
+          "other": "<strong>{count} 条刀具路径</strong>，约 {time}，{distance:mm}"
+        },
+        "none": "尚未计算刀具路径。",
+        "note": "文件、顺序和换刀在导出管理器中设置。"
+      },
+      "feedCalc": {
+        "title": "进给与转速计算器",
+        "basis": "{material} · 刀具 Ø {diameter} mm，{flutes} 刃",
+        "calculate": "计算进给与转速",
+        "tip": "根据毛坯材料的每齿进给量（每齿进给量 x 刃数 x RPM）填充进给速度、下刀速度和主轴转速，并限制在机床主轴范围和最大进给之内。",
+        "noMaterial": "毛坯材料没有进给数据。请在“机床设置 > 毛坯”下选择材料。",
+        "noTool": "请先选择带直径的刀具。",
+        "result": "每齿进给量 {chipLoad} mm/齿 · {rpm} RPM · 进给 {feed} mm/min · 下刀 {plunge} mm/min。建议：每层深度 {depth} mm，步距 {stepOver}%。",
+        "limited": "受限于{limits}。",
+        "limits": {
+          "spindleMax": "最大主轴转速",
+          "spindleMin": "最小主轴转速",
+          "maxFeed": "机床最大进给"
+        },
+        "applied": "已为毛坯材料计算进给与转速。"
+      },
+      "drillCard": {
+        "peck": "{count} 个啄钻",
+        "mill": "{count} 个铣削",
+        "skip": "{count} 个跳过",
+        "rows": {
+          "other": "<strong>{count} 行：</strong>{parts}"
+        },
+        "noSizes": "尚未检测到孔尺寸。",
+        "tools": "刀具：{tools}",
+        "noTools": "尚未分配刀号。",
+        "configureTip": "为每行分配策略、刀具和 T 号。同一尺寸的孔和槽各占一行。",
+        "configureDisabledTip": "尚未检测到孔尺寸 - 请先生成一次以建立表格。"
+      },
+      "netCard": {
+        "title": "所选网络",
+        "count": {
+          "other": "已选择 {count} 个网络。"
+        },
+        "hint": "仅隔离所选的铜网络。请在 2D 画布上选取。",
+        "hintActive": "点击铜以选取其网络；Shift/Ctrl+点击可添加或移除。拖动可平移。按 Esc 结束。",
+        "pick": "在画布上选取网络",
+        "done": "完成选取",
+        "clear": "清除选择"
+      },
+      "vbitCard": {
+        "title": "V型刀切削宽度",
+        "width": "在 <strong>{depth} mm</strong> 深度下，此刀具切削宽度为 <strong>{width} mm</strong>。偏移使用 {planned} mm。",
+        "eroded": "切削宽度大于计划值：铜边每侧损失 {erosion} mm，走线变窄 {narrow} mm。请减小深度，或将切削宽度用于偏移。",
+        "narrower": "切削宽度小于计划值：隔离间隙将比偏移所示窄 {gap} mm。",
+        "apply": "偏移使用 {width} mm",
+        "applyTip": "将刀具直径设为此深度下的切削宽度。已生成的偏移需要重新生成。",
+        "applied": "刀具直径已设为 {width} mm - 请重新生成偏移。"
+      },
+      "noDrillOps": "未加载钻孔操作。请先添加钻孔文件。",
+      "summary": {
+        "title": "源几何",
+        "primitives": "<strong>图元：</strong>{count}",
+        "types": {
+          "path": {
+            "other": "{count} 条路径"
+          },
+          "circle": {
+            "other": "{count} 个圆"
+          },
+          "rectangle": {
+            "other": "{count} 个矩形"
+          },
+          "obround": {
+            "other": "{count} 个长圆形"
+          },
+          "arc": {
+            "other": "{count} 段圆弧"
+          },
+          "elliptical_arc": {
+            "other": "{count} 段椭圆弧"
+          },
+          "bezier": {
+            "other": "{count} 条曲线"
+          }
+        },
+        "holes": "<strong>孔：</strong>{holes}",
+        "slots": "<strong>槽：</strong>{slots}",
+        "rejected": {
+          "other": "<strong>已拒绝：</strong>{count} 个不支持的形状"
+        },
+        "roles": {
+          "drill_hole": {
+            "other": "{count} 个孔"
+          },
+          "drill_slot": {
+            "other": "{count} 个槽"
+          },
+          "drill_milling_path": {
+            "other": "{count} 条铣削路径"
+          },
+          "unclassified": {
+            "other": "{count} 个未分类特征"
+          }
+        },
+        "features": "<strong>特征：</strong>{features}",
+        "output": "<strong>生成的输出：</strong>",
+        "apertures": "光圈：{count}",
+        "skippedOverlapping": "已跳过（重叠）：{count}",
+        "paths": "<strong>已生成路径：</strong>{count}",
+        "achievedWidth": "<strong>实际宽度：</strong>{actual:mm}（目标：{target:mm}）",
+        "clearingDepth": "<strong>清除深度：</strong>{actual:mm}",
+        "noPaths": "未生成路径。刀具直径或偏移可能过大。"
+      },
+      "exportSummary": {
+        "stencilTitle": "钢网导出摘要",
+        "laserTitle": "激光导出摘要",
+        "operation": "<strong>操作：</strong>{type}",
+        "strategy": "<strong>策略：</strong>{strategy}",
+        "passes": "<strong>层数：</strong>{count}",
+        "paths": "<strong>路径数：</strong>{count}",
+        "skippedPads": "<strong>已跳过的重叠焊盘：</strong>{count}"
+      }
+    }
+  },
+  "modals": {
+    "narrow": {
+      "title": "此工具建议/需要更宽的屏幕。",
+      "text": "如有可能，请旋转设备或切换到更大的屏幕。"
+    },
+    "welcome": {
+      "title": "欢迎使用 {app}",
+      "subtitle": "选择工作流程",
+      "status": {
+        "ready": "就绪",
+        "beta": "测试版"
+      },
+      "prefs": {
+        "label": "偏好设置"
+      },
+      "devices": {
+        "label": "机床输出"
+      },
+      "sponsors": {
+        "title": "项目赞助商",
+        "fabAcademyAria": "访问 Fab Lab Benfica 的 Fab Academy 页面。",
+        "fabAcademyAlt": "赞助商 - Fab Academy @ Fab Lab Benfica",
+        "slotAria": "赞助位空缺",
+        "yourLogo": "您的标志",
+        "cta": "了解如何成为赞助商",
+        "ctaAria": "打开“支持项目”对话框"
+      }
+    },
+    "laserConfig": {
+      "title": "选择激光类型",
+      "intro": "请选择您的激光类型。使用相同的 PCB 文件，仅输出格式不同。",
+      "types": {
+        "uv": {
+          "title": "UV 激光",
+          "badge": "已测试",
+          "text": "支持所有激光操作：铜层隔离、清铜、钻孔和外形切割。",
+          "action": "选择 UV"
+        },
+        "fiber": {
+          "title": "光纤激光",
+          "badge": "部分测试",
+          "text": "隔离和清铜操作使用激光。钻孔和外形切割使用 CNC G-code。",
+          "action": "使用光纤+CNC"
+        }
+      },
+      "diodeNote": "<strong>二极管激光 / G-code 激光：</strong>如果您的激光使用标准 G-code（例如 GRBL-LPC、Marlin），请使用 CNC 流程并搭配兼容激光的后处理器。激光流程输出矢量/栅格文件，供独立激光软件（LightBurn、RDWorks、LaserGRBL）使用。"
+    },
+    "quickstart": {
+      "title": "开始项目",
+      "example": "加载示例：",
+      "loadAria": "加载所选示例项目",
+      "zones": {
+        "isolation": "上传隔离铣削文件。点击或将文件拖到此处。",
+        "drill": "上传钻孔文件。点击或将文件拖到此处。",
+        "clearing": "上传清铜文件。点击或将文件拖到此处。",
+        "cutout": "上传外形切割文件。点击或将文件拖到此处。",
+        "unassigned": "上传矢量或网格文件。点击或将文件拖到此处。"
+      },
+      "designFile": "设计文件",
+      "zoneHint": "点击或拖放",
+      "process": "处理文件",
+      "processAria": "处理已上传的文件并打开工作区",
+      "backAria": "返回欢迎对话框",
+      "dontShow": "不再显示",
+      "startEmpty": "空白开始",
+      "startEmptyAria": "关闭对话框并以空工作区开始",
+      "loading": "加载中…"
+    },
+    "support": {
+      "title": "支持 {app}",
+      "intro": "本项目免费且开源。您的支持有助于承担开发时间、托管费用和测试硬件的成本。",
+      "sponsor": {
+        "title": "成为赞助商",
+        "text": "您的标志将展示在欢迎界面、文档和代码仓库中。我也在积极寻求硬件合作。",
+        "copyHint": "点击复制邮箱",
+        "copyAria": "将赞助邮箱地址复制到剪贴板",
+        "copied": "已复制到剪贴板！"
+      },
+      "donate": {
+        "title": "支持本项目",
+        "text": "个人捐助将直接用于项目的基础设施和开发时间。无论金额多少，都有助于项目持续运转。",
+        "kofi": "在 Ko-fi 上支持",
+        "kofiAria": "在 Ko-fi 上支持（在新标签页中打开）"
+      }
+    },
+    "help": {
+      "title": "工作流程与键盘快捷键",
+      "workflow": {
+        "title": "工作流程",
+        "loadSources": {
+          "title": "加载源文件",
+          "text": "将 Gerber、Excellon 或 SVG 文件添加到操作类别中"
+        },
+        "placeBoard": {
+          "title": "设置板件位置",
+          "text": "配置原点、旋转和机床设置"
+        },
+        "generate": {
+          "title": "生成几何",
+          "text": "选择文件，设置刀具参数，点击“生成偏移”"
+        },
+        "previewExport": {
+          "title": "预览与导出",
+          "text": "生成预览，然后使用操作管理器导出 G-code"
+        },
+        "importFiles": {
+          "title": "导入文件",
+          "text": "从 Illustrator、Inkscape 或 Affinity Designer 加载您的设计"
+        },
+        "assignOperations": {
+          "title": "分配操作",
+          "text": "选择路径并分配轮廓切割、挖槽、钻孔或雕刻"
+        },
+        "setParameters": {
+          "title": "设置参数",
+          "text": "为每个操作配置刀具、深度、进给和策略"
+        },
+        "exportGcode": {
+          "title": "导出 G-code",
+          "text": "生成并下载可直接用于机床的文件"
+        }
+      },
+      "shortcuts": {
+        "title": "键盘快捷键",
+        "general": "常规",
+        "view": "视图控制",
+        "origin": "原点控制",
+        "display": "显示切换",
+        "operations": "操作选择",
+        "global": "全局快捷键",
+        "toggle3d": "在 2D 和 3D 渲染之间切换",
+        "undo": "撤销",
+        "redo": "重做",
+        "selectAll": "全选",
+        "group": "编组所选",
+        "deleteSelection": "删除所选",
+        "deselect": "取消选择 / 关闭对话框",
+        "importSvg": "导入文件",
+        "zoomIn": "放大",
+        "zoomOut": "缩小",
+        "zoomInOut": "放大 / 缩小",
+        "fit": "适应视图",
+        "pan": "平移画布",
+        "shiftArrows": "<kbd/> + 方向键",
+        "panFast": "快速平移",
+        "originBottomLeft": "原点移至左下角",
+        "originCenter": "原点移至中心",
+        "originSave": "保存当前原点",
+        "toggleGrid": "切换网格",
+        "toggleWireframe": "切换线框",
+        "cycleOperations": "循环切换已加载的同类型操作：1 隔离铣削，2 钻孔，3 清铜，4 钢网，5 外形切割",
+        "focusZones": "循环切换焦点区域",
+        "removeOperation": "移除所选操作",
+        "toggleVisibility": "切换图层可见性",
+        "showHelp": "显示此帮助"
+      },
+      "a11y": {
+        "title": "无障碍导航",
+        "zones": "焦点区域",
+        "zonesIntro": "界面分为多个区域。按 <kbd/> 可在它们之间循环切换焦点：",
+        "toolbar": "<strong>工具栏：</strong>顶部操作和视图模式",
+        "tree": "<strong>操作树：</strong>左侧边栏（文件导航）",
+        "properties": "<strong>属性：</strong>右侧边栏（设置）",
+        "skipNote": "注意：使用<strong>跳转链接</strong>（加载时按 Tab）可直接跳到画布。"
+      },
+      "tips": {
+        "title": "快速提示",
+        "firefox": "Firefox 的 JS/WASM 代码执行速度似乎最快",
+        "dragDetect": "将文件直接拖到画布上可自动识别操作类型",
+        "protel": "使用 Protel 扩展名有助于高效分配拖入的文件",
+        "eyeIcon": "使用树中的眼睛图标切换图层可见性",
+        "mouse": "鼠标滚轮缩放；中键或右键拖动可平移",
+        "vizPanel": "在左下角的可视化面板中查看调试选项"
+      },
+      "feedback": {
+        "title": "问题与反馈",
+        "text": "遇到问题？请搜索已有问题，或在 <link>GitHub 问题跟踪器</link>上新建一个。",
+        "linkAria": "GitHub 问题跟踪器（在新标签页中打开）"
+      },
+      "docs": "完整文档",
+      "docsAria": "阅读完整文档（在新标签页中打开）",
+      "gotIt": "知道了"
+    },
+    "exporter": {
+      "title": "操作与导出管理器",
+      "operationsTitle": "选择要处理的操作",
+      "orderHint": "勾选以包含。拖动可设置合并文件内的顺序。",
+      "order": {
+        "label": "处理顺序",
+        "help": "勾选操作即可导出。合并到同一文件的操作按从上到下的顺序切削，可拖动重新排序。"
+      },
+      "outputTitle": "输出文件",
+      "filename": {
+        "label": "基础名称",
+        "help": "每个导出文件都以此名称开头，后接其包含的操作，ZIP 文件也使用该名称。留空时，使用列表中第一个操作的名称。"
+      },
+      "singleFile": {
+        "label": "导出为单个文件",
+        "help": "将在同一机床上运行的操作合并为一个文件，按列表顺序切削。需要同类的两个或更多操作；钢网始终单独导出。"
+      },
+      "splitDrills": {
+        "label": "按钻头拆分钻孔文件",
+        "help": "每个钻头写入一个文件，适用于没有换刀器的机床。同一钻头切削的孔径保留在一个文件中，因此仅在钻孔作业使用多个钻头时才会出现此选项。"
+      },
+      "zip": {
+        "label": "将文件打包为一个 .zip",
+        "help": "将所有文件放入一个以基础名称命名的压缩包。关闭时，每个文件单独下载。"
+      },
+      "includeComments": {
+        "label": "包含操作注释",
+        "help": "为每个文件添加可读的注释：G-code 中每个操作一条注释，SVG 中为头部注释块。当后处理器不支持注释时不可用。"
+      },
+      "verboseComments": {
+        "label": "详细注释",
+        "help": "在 G-code 头部添加每个操作的刀具、进给、深度和最深 Z 值，这样无需项目也能读懂旧文件。G-code 注释始终为英文。"
+      },
+      "cncTitle": "CNC 输出选项",
+      "postProcessor": "使用后处理器：<post/>。",
+      "toolLibrary": "来自自定义库 <file/> 的刀具。",
+      "toolChanges": {
+        "label": "插入换刀指令",
+        "help": "在文件切换刀具处输出 T 和 M6，以及刀具长度补偿指令。需要文件中包含多个刀号（开启单文件导出，或为各操作指定各自的 T 号），且后处理器支持换刀。"
+      },
+      "groupByTool": {
+        "label": "按刀具分组操作",
+        "help": "重新排列合并文件，使使用同一刀具的操作连续运行，覆盖列表顺序。需要开启单文件导出，且文件中有多个刀号。"
+      },
+      "optimize": {
+        "label": "优化路径顺序（整个作业）",
+        "help": "重新排列路径以缩短切削之间的移动。排查意外移动时，可关闭此项以保留生成的顺序。"
+      },
+      "laserTitle": "激光导出选项",
+      "laserPadding": "导出板件边界外的实际留白，单位 mm",
+      "laserProfile": "使用配置：<profile/>。",
+      "settingsHint": "请在机床设置（右侧边栏）中更改。",
+      "stencilTitle": "钢网导出选项",
+      "stencilPadding": "钢网边界外的留白，单位 mm",
+      "previewTitle": "G-code 预览",
+      "previewing": "正在预览：",
+      "stats": {
+        "lines": "行数：<value/>",
+        "operations": "操作数：<value/>",
+        "time": "预计时间：<value/>",
+        "distance": "距离：<value/>",
+        "opTime": "{op} — {time}",
+        "toolChangeTime": {
+          "other": "{count} 次换刀：{time}"
+        },
+        "jobTime": {
+          "other": "整个作业（{count} 个程序）：{time}"
+        }
+      },
+      "previewPlaceholder": "点击“计算刀具路径”以生成 G-code",
+      "previewAria": "G-code 输出预览",
+      "copy": "复制到剪贴板",
+      "cancelAria": "取消并关闭对话框",
+      "calculate": {
+        "label": "计算刀具路径",
+        "help": "处理所选操作，并根据当前顺序和设置生成 G-code 预览。"
+      },
+      "calculateAria": "生成 G-code 预览",
+      "export": "导出文件",
+      "exportAria": "导出所选文件",
+      "reasons": {
+        "commentsOff": "注释已关闭",
+        "gcodeOnly": "仅限 G-code",
+        "nothingToCombine": "无可合并内容",
+        "singleFileOn": "单文件已开启",
+        "noDrill": "未选择钻孔",
+        "oneBit": "仅一个钻头",
+        "oneFile": "仅一个文件",
+        "notOnPost": "此后处理器不支持",
+        "oneToolPerFile": "每个文件一把刀具",
+        "singleFileOnly": "仅限单文件",
+        "oneToolInFile": "文件中仅一把刀具"
+      },
+      "summary": {
+        "none": "未选择操作",
+        "files": {
+          "other": "{count} 个文件 - {kinds}"
+        },
+        "kind": "{count} 个 {format}",
+        "zip": "{name} - {kinds}"
+      },
+      "toolNotice": {
+        "shared": "T{number} 被调用一次，用于 {sizes}",
+        "title": "部分刀号被不同尺寸共用",
+        "text": "如果它们是同一把实际刀具则没有问题 - EasyCAM 比较的是尺寸，而不是刀具库名称。如果是不同的刀具，请在几何阶段的刀具部分为每把刀指定各自的刀号。",
+        "size": "⌀{diameter:mm}（{label}）"
+      },
+      "stencilSeparate": "作为单独的文件导出 - 钢网毛坯属于不同的装夹设置。"
+    },
+    "drillTooling": {
+      "title": "钻孔刀具",
+      "configure": "配置钻孔刀具…",
+      "empty": "未检测到钻孔特征。请先加载钻孔文件并生成钻孔策略。",
+      "subtitle": {
+        "other": "{file} - {count} 种直径"
+      },
+      "holes": {
+        "other": "{count} 个孔"
+      },
+      "slots": {
+        "other": "{count} 个槽"
+      },
+      "columns": {
+        "size": "尺寸",
+        "features": "特征",
+        "strategy": "策略",
+        "tool": "刀具 ⌀ (mm)",
+        "toolNumber": "T#",
+        "peck": "啄钻",
+        "feed": "进给",
+        "plunge": "下刀",
+        "rpm": "RPM"
+      },
+      "help": {
+        "size": "孔径或槽宽。对于 Excellon 文件，将鼠标悬停在尺寸上可查看其刀具代码。",
+        "features": "该行包含的孔或槽的数量。同一尺寸的孔和槽各占一行，因此各自可采用不同的策略和刀具。",
+        "strategy": "啄钻在每个孔以及槽的两端下刀。铣削：对比刀具更宽的特征铣出环形；宽度与刀具相近的特征单次切削完成，槽沿中心线切削，孔则直接下刀。跳过：该行不切削。",
+        "tool": "该行的刀具直径。留空则使用特征自身的尺寸。更改后将丢弃已生成的路径。",
+        "toolNumber": "调用该行刀具（其刀位或夹头）的 T 号。除“跳过”外，每行都需要一个；使用同一刀具的行可共用一个刀号。",
+        "peck": "啄钻行中每次啄钻的深度。使用固定循环时，它是 G83 和 G73 的 Q 字；在不支持固定循环的后处理器上，EasyCAM 自行写出啄钻循环。留空则使用操作的啄钻深度。0 或固定循环为“无”时，一次下刀钻透。",
+        "feed": "该行铣削移动的进给，单位 mm/min。留空则使用操作的进给速度。",
+        "plunge": "该行啄钻和 Z 向切入的下刀速度，单位 mm/min。留空则使用操作的下刀速度。",
+        "rpm": "该行刀具的主轴转速。留空则使用操作的主轴转速。"
+      },
+      "excellonCode": "Excellon 代码：{codes}",
+      "holeSize": "{size:mm} 孔",
+      "slotSize": "{size:mm} 槽",
+      "viaSize": "{size:mm} 过孔",
+      "strategyAria": "{holes} 的策略",
+      "toolDiameterAria": "{holes} 的刀具直径，单位 mm",
+      "toolNumberAria": "{holes} 的刀号",
+      "feedRateAria": "{holes} 的进给速度",
+      "plungeRateAria": "{holes} 的下刀速度",
+      "spindleSpeedAria": "{holes} 的主轴 RPM",
+      "peckDepthAria": "{holes} 的啄钻深度",
+      "strategies": {
+        "peck": "啄钻",
+        "mill": "铣削",
+        "skip": "跳过"
+      },
+      "presets": {
+        "flatten": "恢复默认",
+        "match": "自动匹配刀具库"
+      },
+      "notice": {
+        "geometry": "同一尺寸的孔和槽各占一行。请为每行指定策略、刀具和 T 号；跳过的行则都不需要。更改策略或刀具会丢弃已生成的路径；更改 T 号则不会。",
+        "strategy": "按行设置啄钻深度。留空则使用操作的啄钻深度。策略、刀具和 T 号在 XY 几何阶段设置。",
+        "machine": "按行设置进给和主轴转速。字段留空则使用操作的值。策略、刀具和 T 号在 XY 几何阶段设置。"
+      },
+      "inherit": "操作"
+    },
+    "toolManager": {
+      "title": "刀具库",
+      "builtInLibrary": "内置库 · {count} 把刀具",
+      "customLibrary": "您的库 · {count} 把刀具",
+      "tools": "刀具",
+      "filter": "显示以下操作的刀具",
+      "allOperations": "所有操作",
+      "search": "搜索名称、ID 或类型",
+      "add": "添加",
+      "duplicate": "复制",
+      "delete": "删除",
+      "opsShort": "操作",
+      "noMatch": "没有匹配的刀具。",
+      "selectTool": "选择一把刀具进行编辑。",
+      "idLocked": "已保存的操作通过 ID 引用刀具，因此现有刀具会保留其 ID。请复制它以获得新的 ID。",
+      "identity": "刀具",
+      "geometry": "几何",
+      "cutting": "进给与转速",
+      "operations": "操作",
+      "operationsHint": "该刀具会出现在每个已勾选操作的刀具列表中。✓ 适用，⚠ 有条件可用，✗ 不适用（无法添加）。",
+      "otherApp": "同时列于另一应用的操作：{ops}",
+      "suits": "适用于此操作",
+      "autoAssign": "勾选所有适用项",
+      "autoAssignTip": "将刀具列于本应用中其完全适用的每个操作，其余操作则不列",
+      "audit": "刀具库检查",
+      "auditClean": "所列每把刀具都适用于其操作。",
+      "auditCount": {
+        "other": "{count} 项需要查看"
+      },
+      "uncovered": "{op} 没有列出任何刀具。",
+      "duplicateId": "另一把刀具已使用此 ID。",
+      "duplicateNumber": "刀号 {number} 已被 {id} 使用。",
+      "confirmDelete": "删除 {name}？",
+      "confirmDeleteInUse": {
+        "other": "删除 {name}？有 {count} 个操作正在使用它，需要改用其他刀具。"
+      },
+      "confirmReset": "放弃您的刀具库并恢复为内置刀具库？",
+      "reset": "恢复为内置库",
+      "resetTip": "恢复为随应用提供的刀具库",
+      "resetDone": "已恢复内置刀具库。",
+      "export": "导出 JSON",
+      "save": "保存刀具库",
+      "fixErrors": "请先修正标有 ✗ 的刀具。",
+      "saved": {
+        "other": "刀具库已保存：{count} 把刀具。"
+      },
+      "toolNumberTip": "自动换刀器的刀位（T 字）。使用此刀具的操作将采用该编号，G-code 头部的刀具表中也会列出。每个编号只能属于一把刀具。",
+      "numbersSynced": {
+        "other": "{count} 个操作现在使用其刀具的编号。"
+      },
+      "saveFailed": "保存刀具库失败：{error}",
+      "saveRefused": "刀具库未保存：\n{reasons}",
+      "fields": {
+        "id": "ID",
+        "name": "名称",
+        "type": "类型",
+        "toolNumber": "刀号",
+        "diameter": "直径",
+        "cornerRadius": "圆角半径",
+        "tipDiameter": "刀尖直径",
+        "angle": "夹角",
+        "halfAngle": "半角",
+        "effectiveDiameter": "有效宽度",
+        "flutes": "刃数",
+        "cuttingLength": "刃长",
+        "shankDiameter": "刀柄直径",
+        "feedRate": "进给速度",
+        "plungeRate": "下刀速度",
+        "spindleSpeed": "主轴转速",
+        "maxDepthPerPass": "每层最大深度",
+        "stepOver": "步距"
+      },
+      "types": {
+        "flat": "平底立铣刀",
+        "ball": "球头刀",
+        "bull": "圆鼻刀",
+        "corn": "玉米铣刀（PCB 铣刀）",
+        "drill": "钻头",
+        "vbit": "V型刀",
+        "taperedBall": "锥度球头刀"
+      }
+    },
+    "textTool": {
+      "title": "添加文字",
+      "editTitle": "编辑文字",
+      "text": "文字",
+      "font": "字体",
+      "singleLine": "单线（雕刻）",
+      "outline": "轮廓（已加载字体）",
+      "loadFont": "加载字体文件…",
+      "size": "大写字母高度 (mm)",
+      "spacing": "字间距 (mm)",
+      "lineSpacing": "行距（× 大写字母高度）",
+      "align": "对齐",
+      "alignLeft": "左对齐",
+      "alignCenter": "居中",
+      "alignRight": "右对齐",
+      "hint": "单线字体生成开放笔画，用于沿线雕刻或 V刻。轮廓字体（.ttf、.otf、.woff - 拖到工作区或选择“加载字体文件…”）生成封闭字形，用于轮廓切割、挖槽和 V刻。",
+      "apply": "应用"
+    },
+    "warning": {
+      "title": "警告"
+    }
+  },
+  "dialogs": {
+    "deleteGeometry": {
+      "title": "删除几何",
+      "items": {
+        "other": "{count} 个项目"
+      },
+      "message": "删除 {items}？可用 Ctrl+Z 撤销。",
+      "messageWithOps": {
+        "other": "删除 {items}？这也会移除 {count} 个操作。可用 Ctrl+Z 撤销。"
+      }
+    },
+    "openCutout": {
+      "probeFailed": "探测失败。",
+      "joined": {
+        "other": "{count} 段中已连接 {joined} 段"
+      },
+      "closed": "已使用 {tolerance:mm} 的公差成功闭合路径。",
+      "remaining": {
+        "other": "仍有 {count} 段未连接。"
+      },
+      "increase": "增大公差以桥接更大的间隙。",
+      "intro": "<strong>{file}</strong> 中的外形切割几何包含未连接的线段。",
+      "partial": {
+        "other": "已成功提取 <strong>{count}</strong> 个闭合环，但 {segments}无法连接。"
+      },
+      "segmentCount": {
+        "other": "{count} 段"
+      },
+      "gaps": "<strong>检测到的间隙：</strong>{gaps}",
+      "setTolerance": "请设置足以桥接最大间隙的公差：",
+      "unknownGaps": "未知",
+      "tolerance": "公差：",
+      "test": "测试",
+      "title": "检测到开放的外形切割路径",
+      "confirm": "闭合路径",
+      "cancel": "保持原样",
+      "positive": "请输入正的公差值。"
+    },
+    "drillRecovery": {
+      "intro": {
+        "other": "SVG 文件 <strong>{file}</strong> 包含 {count} 个与已知钻孔形状匹配的复合路径。"
+      },
+      "circles": "圆形候选（{count}）",
+      "circlesHint": "构成完整圆形的复合路径。",
+      "obrounds": "长圆形候选（{count}）",
+      "obroundsHint": "构成体育场形/胶囊形的复合路径。",
+      "question": "将这些转换为钻孔操作可用的有效孔和槽几何？",
+      "title": "可恢复的钻孔几何",
+      "confirm": "转换",
+      "cancel": "跳过"
+    },
+    "deleteOperation": {
+      "title": "删除操作",
+      "shape": "移除 {name} 及其生成的路径？可用 Ctrl+Z 撤销。",
+      "unnamed": "此操作",
+      "trace": "移除 {name} 及由其生成的所有内容？此操作无法撤销。"
+    }
+  },
+  "messages": {
+    "vias": {
+      "none": "未找到过孔。请加载铜层，或在钻孔操作中提高过孔最大直径。",
+      "exported": {
+        "other": "已将 {count} 个过孔导出到铆钉列表。"
+      },
+      "failed": "过孔列表导出失败：{error}"
+    },
+    "drc": {
+      "summary": "过孔：{vias} · 焊环过窄：{annular} · 孔太小无法钻：{undrillable} · 铜被分割：{split} · 铜被移除：{vanished}",
+      "ringThin": "在 ({x}, {y}) 处钻 Ø{drilled:mm} 后，焊环 {ring:mm} 低于 {min:mm}。",
+      "ringBroken": "在 ({x}, {y}) 处钻 Ø{drilled:mm} 会钻出焊盘（焊环 {ring:mm}）。",
+      "holeTooSmall": {
+        "other": "{count} 个 Ø{size:mm} 的孔小于刀具库中最小的钻头（Ø{smallest:mm}）。"
+      },
+      "traceSplit": "在 ({x}, {y}) 附近，{width:mm} 宽的 V型刀切削将铜切成 {pieces} 块。",
+      "copperRemoved": "({x}, {y}) 附近的铜特征被 {width:mm} 宽的 V型刀切削完全切除。"
+    },
+    "layout": {
+      "selectSomething": "请先选择一个或多个对象",
+      "alignNeedsTwo": "请选择 2 个或更多对象以相互对齐，或对齐到毛坯",
+      "distributeNeedsThree": "请选择 3 个或更多对象以进行分布",
+      "noStock": "请先设置毛坯尺寸（毛坯设置或适配对象）",
+      "arrayNothing": "阵列设置不会产生任何副本",
+      "arrayTooMany": "该阵列将产生超过 2000 个副本",
+      "arrayDone": {
+        "other": "已创建 {count} 个副本"
+      },
+      "nesting": "正在排样",
+      "nestDone": "已排样 {placed} 个零件，板材利用率 {percent}%",
+      "nestPartial": "已排样 {placed} 个零件，{unplaced} 个放不下，已置于毛坯右侧，板材利用率 {percent}%",
+      "nestFailed": "排样失败：{error}",
+      "snapOn": "吸附已开启",
+      "snapOff": "吸附已关闭"
+    },
+    "theme": {
+      "loadFailed": "无法加载主题：{error}"
+    },
+    "language": {
+      "loadFailed": "无法加载语言：{error}"
+    },
+    "storage": {
+      "settingsNotSaved": "无法保存设置：浏览器存储已满或被阻止。更改仅在关闭此页面前有效。"
+    },
+    "drill": {
+      "toolingChanged": "生成后钻孔刀具已更改，导出前请重新生成。",
+      "recovered": {
+        "other": "已恢复 {count} 个钻孔形状"
+      },
+      "recoverySkipped": "已跳过复合形状",
+      "multiToolOn": "多刀钻孔已开启，请在钻孔刀具中为每行指定刀具。",
+      "multiToolOff": "单刀钻孔，由操作刀具切削所有孔。",
+      "modeMilling": "已切换到铣削模式",
+      "modePecking": "已切换到啄钻模式",
+      "viasSeparated": "过孔在钻孔刀具中有单独的行，请为其指定铆钉尺寸的钻头。",
+      "viasMerged": "过孔再次按其直径所在行钻孔。",
+      "completeTooling": "生成前请先完成多刀钻孔刀具设置。",
+      "allSkipped": "所有行均设为跳过，不会切削任何内容。",
+      "missingDiameter": "{sizes} 的刀具直径缺失或为 0。",
+      "missingNumber": "请为 {sizes} 输入刀号 (T#)。",
+      "squareAsHole": "正方形 ({size:mm}) 按圆孔处理",
+      "rectangleRejected": "非正方形矩形 ({width} x {height:mm}) 被拒绝，钻孔请使用圆形或长圆形",
+      "shapeRejected": "{type} 形状被拒绝，钻孔操作仅支持圆形和长圆形",
+      "laserMarks": {
+        "other": "已生成 {count} 个激光钻孔标记"
+      },
+      "peckPositions": {
+        "other": "{count} 个啄钻位置"
+      },
+      "millPaths": {
+        "other": "{count} 条铣削路径"
+      },
+      "features": {
+        "other": "{count} 个特征"
+      },
+      "generated": {
+        "other": "已生成 {detail}，涉及 {count} 个刀具组"
+      },
+      "withWarnings": {
+        "other": "{message}，{count} 条警告"
+      },
+      "noToolSkipped": {
+        "other": "{feature}：已跳过 {count} 个特征，未指定可用刀具"
+      }
+    },
+    "quickstart": {
+      "willShow": "快速入门将在下次访问时显示"
+    },
+    "examples": {
+      "loadFailed": "无法加载该示例：{error}",
+      "notFound": "未找到示例：{id}",
+      "loading": "正在加载示例：{name}…",
+      "loaded": "示例“{name}”加载成功。"
+    },
+    "export": {
+      "nothingToCopy": "没有可复制的已生成 G-code。",
+      "copied": "G-code 已复制到剪贴板！",
+      "copyFailed": "复制到剪贴板失败，请检查浏览器权限。",
+      "noneSelected": "未选择要导出的操作。",
+      "producedNothing": "导出未产生任何输出。",
+      "failed": "导出失败：{error}",
+      "cancelled": "导出已取消。",
+      "notReady": "未就绪：{files}。请先完成各操作的所有阶段。",
+      "noCncOperations": "未选择要计算的 CNC 操作",
+      "noGcode": "计算未返回 G-code",
+      "calculationFailed": "失败：{error}",
+      "noneReady": "没有可导出的操作。请先将各操作生成到输出阶段。",
+      "skippedFile": "{file}（{reason}）",
+      "nothingExported": "未导出任何内容：{files}",
+      "noFiles": "未生成文件。",
+      "archive": {
+        "other": "{name}（{count} 个文件）"
+      },
+      "fileCount": {
+        "other": "{count} 个文件"
+      },
+      "exportedSkipped": "已导出 {written}。已跳过：{skipped}",
+      "exported": "已导出 {written}。",
+      "reasonNotReady": "刀具路径未计算",
+      "reasonNoGcode": "未产生 G-code",
+      "operationLabel": "{type}：{name}",
+      "featureLabel": "{operation} - {feature}",
+      "noToolChange": "{post} 不支持换刀，但此作业中有文件包含多把刀具。请关闭单文件导出、拆分钻孔文件，或让这些操作使用同一刀号。",
+      "routeIsReplacement": "机床旋转路径设为轴替换，其弧长由 Y 字承载。",
+      "noRotaryWord": "{post} 没有绕 {axis} 旋转的 {word} 字，无法为其写出分度 3+1。",
+      "noRotaryRoute": "{post} 未声明第四轴路径，包裹设计需要 A/B 字或轴替换。",
+      "rotaryNeedsMetric": "旋转（第四轴）导出需要公制单位。请将 G-code 单位切换为 mm。",
+      "postNotFound": "未找到后处理器“{post}”",
+      "noToolNumber": "此作业未解析出刀号，程序中不含 T 字。",
+      "spindleCapped": "主轴转速 {rpm} RPM 高于 {post} 的最大值 {max} RPM，程序将以 {max} RPM 运行主轴。",
+      "validationFailed": "验证失败：{errors}",
+      "faultLine": "第 {line} 行：\"{text}\"",
+      "nonNumeric": "导出被拒绝：程序中 {faults} 处存在非数值",
+      "droppedWords": {
+        "other": "导出被拒绝：{count} 个坐标或进给值解析为非有限数并已被丢弃。请重新生成受影响的操作。"
+      },
+      "nonFiniteWord": "命令字 {word} 为 {value}，刀具路径含有非有限值。",
+      "zeroFeed": "切削移动的进给速度为零。",
+      "belowFloor": "指令 Z {z:mm} 低于机床 Z0 ({floor:mm})，绝对 Z0 无法到达。请将毛坯的 Z 零点设为工作台面，或检查旋转轴高度。",
+      "absoluteZFrames": "绝对 Z0 暂不支持在同一程序中混合平面操作和第四轴操作。请将它们导出为单独文件。",
+      "absoluteZWrapped": "绝对 Z0 暂不支持轴替换第四轴路径。请在机床设置中选择旋转字路径。",
+      "absoluteZHeight": "请在机床设置中设置旋转轴高度：绝对 Z0 需要它来放置第四轴程序。",
+      "feedOverMax": {
+        "other": "{count} 个移动超过机床最大进给 F{max}，首个为 F{feed}。"
+      },
+      "inverseTimeOverMax": {
+        "other": "{count} 个反时进给移动超过后处理器的最大值 F{max}，首个为 F{feed}。"
+      },
+      "depthOverMax": {
+        "other": "{count} 个移动超过机床最大安全深度 ({max:mm})，首个位于 Z {z:mm}。请检查毛坯厚度和 Z 零点。"
+      },
+      "winpcFeedUnit": "进给单位 mm/s 不能与英制输出组合。请将进给单位设为 mm/min，或将 G-code 单位切换为 mm。",
+      "laserProfileMissing": "激光配置“{id}”未注册",
+      "reasonNoGeometry": "无已生成的几何",
+      "reasonNoData": "渲染器未返回数据",
+      "pngUnavailable": "PNG 导出需要 OffscreenCanvas 或 DOM 画布，此浏览器均不可用。请改为导出 SVG。",
+      "pngTooLarge": "无法分配 {width} x {height} 的画布。请降低导出 DPI。",
+      "pngEmpty": "PNG 编码未返回数据。"
+    },
+    "view": {
+      "no3dContainer": "页面中缺少 3D 视口容器",
+      "view3dActive": "3D 视图已启用。按 F2 返回 2D。",
+      "view3dFailed": "3D 预览失败：{error}",
+      "only3d": "此场景仅包含 3D 几何，2D 中没有可显示的内容。",
+      "verboseOn": "详细调试已开启",
+      "verboseOff": "详细调试已关闭",
+      "zoneFocused": "已聚焦 {zone}",
+      "canvasEmpty": "画布上没有可导出的内容",
+      "canvasExported": "画布导出成功",
+      "canvasFailed": "画布导出失败：{error}",
+      "gpuLost": "3D 视图丢失了 GPU 设备（{error}）。重新加载页面可能恢复，也可能无效。",
+      "enableFirst": "请先启用“{option}”",
+      "uiInitFailed": "初始化错误：{error}",
+      "fusionFailed": "融合失败：{error}"
+    },
+    "files": {
+      "loadFailed": "加载 {file} 失败：{error}",
+      "unsupportedType": "不支持的文件类型：.{ext}",
+      "readFailed": "读取 {file} 失败：{error}",
+      "stlParseError": "STL 解析错误：{errors}",
+      "parseError": "解析错误：{errors}",
+      "stlLoaded": "已加载 {file}：{triangles} 个三角形，模型高度 {height:mm}",
+      "stlLoadedMeshes": "已加载 {file}：{count} 个网格共 {triangles} 个三角形，模型高度 {height:mm}",
+      "plotterError": "绘图仪错误：{error}",
+      "svgImported": {
+        "other": "已导入 {file}：{count} 个形状"
+      },
+      "dxfImported": {
+        "other": "已导入 {file}：来自 {layers} 个图层的 {count} 个形状"
+      },
+      "dxfError": "无法导入 {file}：{error}",
+      "readFailedShort": "读取文件失败",
+      "readFailedNamed": "读取 {file} 失败",
+      "loadedPrimitives": {
+        "other": "已加载 {file}：{count} 个图元"
+      },
+      "processingError": "处理 {file} 时出错：{error}",
+      "dropSkipped": {
+        "other": "已跳过 {count} 个本应用无法加载的文件。"
+      },
+      "dropWithSkipped": "{message} {skipped}",
+      "warningCount": {
+        "other": "{count} 条警告"
+      },
+      "archiveIgnored": {
+        "other": "Zip：已忽略 {count} 个不用于铣削的文件：{files}"
+      },
+      "archiveFailed": "无法打开 zip 压缩包或板文件：{errors}",
+      "boardConverted": "板文件 {files} 已转换为 {count} 个图层文件。",
+      "boardConvertedNotes": "板文件 {files} 已转换为 {count} 个图层文件。未转换：{notes}",
+      "dropNothing": "没有可加载的文件。",
+      "dropFailed": {
+        "other": "已加载 {count} 个文件，{failed} 个无法加载，请查看日志。"
+      },
+      "dropWarnings": {
+        "other": "已加载 {count} 个文件，含 {warnings}。请查看日志。"
+      },
+      "dropLoaded": {
+        "other": "已加载 {count} 个文件。"
+      },
+      "dropSuccess": {
+        "other": "已成功加载 {count} 个文件。"
+      },
+      "fileWarning": "{file}：{warning}",
+      "drillsGuessed": {
+        "other": "已加载 {file}：{count} 个钻孔（格式为推测！）"
+      },
+      "unknownOperationType": "未知的操作类型：{type}",
+      "invalidType": "{type} 的文件类型无效。应为：{extensions}"
+    },
+    "machine": {
+      "postSwitched": "已切换到 {post}。请重新计算刀具路径以应用更改。"
+    },
+    "origin": {
+      "saved": "原点已保存在当前位置",
+      "reset": "已重置为保存的原点"
+    },
+    "reorder": {
+      "placed": "项目已放置",
+      "grabbed": "项目已拾取。使用上/下键移动，空格键放置。",
+      "cancelled": "重新排序已取消"
+    },
+    "text": {
+      "added": {
+        "other": "已添加文字：{count} 个形状"
+      },
+      "updated": {
+        "other": "已更新文字：{count} 个形状。使用它的操作需要重新生成。"
+      },
+      "empty": "请先输入文字。",
+      "badSize": "大写字高必须大于 0。",
+      "noFont": "该字体不可用。",
+      "fontMissing": "字体 {font} 未加载。请重新加载字体文件。",
+      "fontLoaded": "已为文字工具加载字体 {file}。",
+      "fontFailed": "无法加载字体 {file}：{error}",
+      "missingGlyphs": "此字体中没有以下字符的字形：{chars}",
+      "noneSelected": "请选择一个文字项目（或其中的形状）进行编辑。",
+      "failed": "无法创建文字。"
+    },
+    "project": {
+      "invalid": "不是 EasyShape5000 项目文件。",
+      "newerVersion": "此项目由更新版本保存（格式 {version}）。请更新应用后再打开。",
+      "nothingToSave": "没有可保存的内容，请先导入文件。",
+      "saved": "项目已保存到 {file}",
+      "saveCancelled": "项目保存已取消。",
+      "saveFailed": "项目保存失败：{error}",
+      "opened": "已打开 {file}：{shapes} 个项目，{operations} 个操作。请重新生成各操作以重建其刀具路径。",
+      "openedWithWarnings": "已打开 {file}，但有问题，无法重建：{files}",
+      "openFailed": "无法打开项目：{error}",
+      "onlyOne": "一次只能打开一个项目，已使用第一个。"
+    },
+    "history": {
+      "undone": "撤销：{action}",
+      "redone": "重做：{action}"
+    },
+    "scene": {
+      "lockedByParent": "已被父级锁定，请先解锁父级",
+      "skippedLocked": {
+        "other": "已跳过 {count} 个项目（被父级锁定）"
+      },
+      "groupNeedsTwo": "请选择 2 个或更多对象以编组",
+      "grouped": {
+        "other": "已编组 {count} 个项目"
+      },
+      "nothingToUngroup": "所选内容中没有可取消编组的组",
+      "ungrouped": {
+        "other": "已取消编组 {count} 个组"
+      },
+      "tooManyMeshes": "已选择 {count} 个网格，每个模型需要单独的操作。",
+      "locked": "项目已锁定"
+    },
+    "operations": {
+      "restToolTooLarge": "已跳过清根加工：清根刀具必须小于主刀具。",
+      "noNetsSelected": "未选择网络。请在画布上选取铜网络，或更改隔离范围。",
+      "noPadsToIsolate": "没有可隔离的焊盘：此层在铺铜区之外没有焊盘。",
+      "netPickActive": "网络拾取：在画布上点击铜。按 Esc 结束。",
+      "netPickMiss": "光标下没有铜。",
+      "netSelectionChanged": "网络选择已更改。请重新生成偏移。",
+      "sourceChanged": "源几何已更改。请重新生成偏移。",
+      "toolChanged": "刀具“{tool}”在刀具库中已更改，导出前请重新生成。",
+      "toolsChanged": {
+        "other": "{count} 个操作使用的刀具已在库中更改，导出前请重新生成。"
+      },
+      "categorySelected": "{category}类别",
+      "generationFailed": "生成失败：{error}",
+      "removed": "操作已移除",
+      "paramChanged": "“{param}”在生成后已更改，导出前请重新生成。",
+      "machineChanged": "机床已更改为 {machine}，导出前请重新生成。",
+      "notFound": "未找到操作 {id}",
+      "noHandler": "“{type}”没有处理程序：{error}",
+      "needToolNumber": "生成前请输入刀号（控制器接收的 T 字）。如果机床没有换刀器，填 1 即可。",
+      "generateFirst": "请先生成几何",
+      "previewFailed": "预览生成失败（请检查刀具直径）",
+      "previewGenerated": "预览已生成",
+      "depthWarning": "切削到达 Z {z:mm}，超过机床最大安全深度 ({max:mm})。请检查毛坯厚度和 Z 零点。",
+      "invalidCleared": "无效几何已清除。可以重新生成。",
+      "stageFailed": "{stage}失败：{error}",
+      "staleParams": "参数在生成后已更改，导出前请重新生成。",
+      "postChangedIndexed": "后处理器已更改为 {post}。分度 3+1 需要以度为单位的旋转字，请重新生成以再次检查。",
+      "transformChanged": "工作区变换已更改，导出前请重新计算刀具路径。",
+      "superseded": "生成已被较新的请求取代",
+      "cancelled": "生成已取消，该操作保持未生成状态。",
+      "fieldGenerated": {
+        "other": "已生成 {count} 条{kind}路径 [{passes}]"
+      },
+      "fieldKinds": {
+        "relief": "浮雕",
+        "rotary": "旋转",
+        "indexed": "分度"
+      },
+      "passRoles": {
+        "roughing": "粗加工",
+        "finishing": "精加工"
+      },
+      "noPaths": "未生成路径",
+      "noGeometry": "未生成几何，刀具相对特征可能过大",
+      "laserPaths": {
+        "other": "已生成 {count} 条激光路径 [{strategy}]"
+      },
+      "offsets": {
+        "other": "已生成 {count} 个偏移"
+      },
+      "noEngrave": "未找到或未生成雕刻路径",
+      "chamferNeedsVbit": "倒角需要 V型刀：请为此操作选择 V型刀。",
+      "chamferNoWidth": "倒角宽度必须大于零（居中开槽时还需大于刀具平头宽度）。",
+      "noChamfer": "未生成倒角路径，请检查所选形状",
+      "chamferGenerated": {
+        "other": "倒角路径已生成（{count} 条路径，深度 {depth} mm）"
+      },
+      "chamferTooWide": "倒角已按深度 {depth} mm 生成，但该处锥面宽于刀具切削直径，请选择更大的刀具或更小的宽度。",
+      "threadMillNoCircles": "螺纹铣削适用于圆，所选形状中没有圆。",
+      "threadMillToolTooLarge": "未生成螺旋线：刀具相对圆过大，或螺距/螺纹深度为零。",
+      "threadMillGenerated": {
+        "other": "已为 {count} 个圆生成螺旋线（跳过 {skipped} 个）"
+      },
+      "threadMillSkipped": "已跳过一条螺纹铣削螺旋线（{reason}）。",
+      "engraveGenerated": {
+        "other": "雕刻路径已生成（{count} 条路径）"
+      },
+      "pocketOpenPaths": {
+        "other": "检测到 {count} 条开放路径。挖槽切削需要封闭形状。请在 SVG 编辑器中闭合路径（自动工具可能尚未实现）。"
+      },
+      "noPocket": "未生成挖槽路径，刀具相对形状可能过大",
+      "pocketNoRest": "无需清根加工：Ø{diameter} mm 的刀具已清除此挖槽。",
+      "pocketGenerated": {
+        "other": "挖槽已清除：{paths}，共 {count} 层"
+      },
+      "pathCount": {
+        "other": "{count} 条路径"
+      },
+      "profileOpenPaths": {
+        "other": "检测到 {count} 条开放路径。轮廓切割需要封闭形状。"
+      },
+      "noProfile": "未生成轮廓路径，刀具相对形状可能过大",
+      "profileGenerated": "轮廓路径已生成（{side}切削）",
+      "noRelief": "未生成浮雕路径，模型可能过平或低于分辨率",
+      "noReliefSource": "无浮雕源，请为此操作导入 STL 模型",
+      "noRotary": "未生成旋转路径，模型可能已是圆棒料或低于分辨率",
+      "noRotarySource": "无旋转源，请为此操作导入 STL 模型",
+      "noIndexed": "未生成分度路径，模型可能过平、低于分辨率，或完全位于面窗口之外",
+      "noIndexedSource": "无分度源，请为此操作导入 STL 模型"
+    },
+    "stock": {
+      "noOriginTarget": "没有可放置原点的对象",
+      "nothingToFit": "没有可适配毛坯的对象"
+    },
+    "cutout": {
+      "closed": "外形路径已自动闭合。",
+      "cannotClose": "无法闭合，请先用更大的公差测试。",
+      "orphansDiscarded": "已丢弃孤立线段，板外形已保留。",
+      "leftOpen": "外形保留为开放路径。",
+      "openSegments": {
+        "other": "{count} 条线段未形成封闭环。间隙：{gaps}"
+      },
+      "generated": "外形路径已生成"
+    },
+    "board": {
+      "rotationSet": "板旋转已设为 {angle:°}",
+      "rotationReset": "板旋转已重置（位置不变）",
+      "mirrorXOn": "水平镜像已启用",
+      "mirrorXOff": "水平镜像已禁用",
+      "mirrorYOn": "垂直镜像已启用",
+      "mirrorYOff": "垂直镜像已禁用",
+      "originCenter": "预览：原点位于板中心（未保存）",
+      "cannotCenter": "无法居中，尚无板边界",
+      "originBottomLeft": "预览：原点位于板左下角（未保存）",
+      "cannotBottomLeft": "无法设为左下角，尚无板边界"
+    },
+    "toolpaths": {
+      "needFeeds": "计算刀具路径前，请将 {feeds} 设为大于零。进给值取自所选刀具，请选择刀具或输入数值。",
+      "noMotion": "刀具路径计算未产生任何运动",
+      "calculated": {
+        "other": "{count} 条刀具路径，约 {time}，{distance:mm}（仅此操作）"
+      },
+      "failed": "刀具路径计算失败：{error}",
+      "noContext": "无法为此操作构建刀具路径上下文",
+      "wrapOverlap": "{op}：包裹的设计在坯料上跨度 {span}mm，超过其周长 {circumference}mm，将与自身重叠切削。请缩小设计或提高包裹直径。",
+      "droppedRotary": {
+        "other": "{op}：已跳过 {count} 个旋转方案，所选后处理器无法输出此操作的旋转路径。"
+      },
+      "droppedIndexed": "{op}：已跳过分度 3+1 方案，所选后处理器未声明 A/B 旋转字，或机床旋转路径设为轴替换而无法定位旋转轴。请选择兼容的后处理器，并将 {param} 设为 {route}。",
+      "operationNote": "{op}：{note}",
+      "slotDropped": "已丢弃中心线槽，请在操作上设置 {missing} 并重新生成。",
+      "slotTooShort": "已跳过中心线槽，生成的路径少于两个点。",
+      "slotNoExit": "已跳过中心线槽，未能从其轮廓解析出退出点。",
+      "tabsSkipped": "轮廓过短无法容纳连接桥，已跳过连接桥。"
+    },
+    "parser": {
+      "invalidDecimal": "无效的十进制坐标：{value}",
+      "invalidFormatted": "无效的格式化坐标：{value}",
+      "fatal": "致命错误：{error}",
+      "excellon": {
+        "formatGuessed": "未找到明确的格式。默认使用 {format}（{units}）。如果孔/槽位置错位，文件可能使用了其他格式。",
+        "metric": "公制",
+        "inch": "英制",
+        "unknownFmat": "第 {line} 行：未知的 FMAT {code}",
+        "invalidTool": "第 {line} 行：无效的刀具语法“{text}”",
+        "invalidDiameter": "第 {line} 行：无效的直径“{value}”",
+        "toolUndefined": "第 {line} 行：刀具 {tool} 未定义",
+        "m16Orphan": "第 {line} 行：发现 M16，但没有活动的槽或刀具。",
+        "noToolSelected": "第 {line} 行：坐标命令前未选择刀具，已忽略。",
+        "slotCoordinates": "第 {line} 行：解析槽坐标出错：{error}",
+        "malformedG85": "第 {line} 行：G85 槽命令格式错误：\"{text}\"",
+        "slotNoTool": "第 {line} 行：槽操作未选择刀具。",
+        "noTools": "发现孔但未定义刀具"
+      },
+      "atLine": "第 {line} 行：{error}",
+      "largeBoard": "大型板：{width} x {height:mm}",
+      "nonFiniteBounds": "几何边界为非有限值：源产生了 NaN/无穷坐标（请检查变换/单位）。",
+      "parseError": "解析错误：{error}",
+      "gerber": {
+        "invalidAperture": "第 {line} 行：无效的光圈定义：{block}",
+        "undefinedMacroIn": "第 {line} 行：光圈 {code} 中的宏“{macro}”未定义",
+        "unparsedAperture": "第 {line} 行：无法解析光圈定义：{block}",
+        "macroEmpty": "宏 {macro} 没有有效图元",
+        "unclosedRegion": "文件结束时存在未闭合的区域",
+        "regionTooSmall": {
+          "other": "仅有 {count} 个点的区域已丢弃"
+        },
+        "regionDeduped": "去重后区域缩减为 {count} 个点（原为 {from}）",
+        "regionDespiked": "去除尖刺后区域缩减为 {count} 个点（原为 {from}）",
+        "regionSimplified": "RDP 简化后区域缩减为 {count} 个点",
+        "drawNoAperture": "({x}, {y}) 处的绘制操作没有光圈",
+        "undefinedAperture": "未定义的光圈 {aperture}",
+        "flashNoAperture": "({x}, {y}) 处的闪光操作没有光圈",
+        "undefinedMacro": "未定义的宏：{macro}",
+        "macroNoGeometry": "宏 {macro} 未产生几何",
+        "macroConvertFailed": "无法将宏 {macro} 转换为几何",
+        "unsupportedFlash": "不支持的闪光形状：{shape}"
+      },
+      "invalidData": "无效的解析器数据格式",
+      "stl": {
+        "noTriangles": "STL 中未找到三角形",
+        "trailingBytes": {
+          "other": "STL 有 {count} 个尾随字节（已忽略）"
+        },
+        "partialFacet": "ASCII STL 顶点数不能被 3 整除，正在截断不完整的面片"
+      },
+      "dxf": {
+        "empty": "DXF 文件为空。",
+        "binary": "不支持二进制 DXF。请将图纸另存为 ASCII DXF。",
+        "invalid": "不是有效的 DXF 文件：{error}",
+        "noEntities": "DXF 文件没有 ENTITIES 段。",
+        "noGeometry": "DXF 文件没有受支持的几何（直线、圆弧、圆、多段线、椭圆、样条）。",
+        "unitless": "DXF 没有图纸单位 ($INSUNITS)。按毫米处理。",
+        "skipped": "已跳过不支持的 DXF 项目：{list}",
+        "splineFitPoints": "某条样条只有拟合点，已用直线段穿过这些点绘制。",
+        "insertDepth": "嵌套过深的块已被跳过。",
+        "arrayTooLarge": "超过 10000 个副本的块阵列已被跳过。"
+      },
+      "svg": {
+        "invalid": "无效的 SVG 文件",
+        "invalidDetail": "无效的 SVG 文件：{detail}",
+        "parseError": "SVG 解析错误：{error}",
+        "nonUniformScale": "SVG 的 viewBox 缩放不均匀，几何可能变形。",
+        "viewBoxUnits": "SVG 没有明确尺寸。按 viewBox 单位为 mm 处理。",
+        "assumed96dpi": "SVG 没有尺寸或 viewBox。按标准 96 DPI 比例处理。",
+        "textElements": {
+          "other": "发现 {count} 个文本元素。请在编辑器中将文字转换为路径以正确渲染。"
+        },
+        "fillRule": {
+          "other": "在 {count} 个元素上发现 fill-rule 属性。重叠几何的渲染可能与预期不同。"
+        },
+        "stylesheets": "SVG 包含内嵌样式表。基于类的样式未完全支持。",
+        "useElements": {
+          "other": "发现 {count} 个“use”元素。尚不支持符号克隆。"
+        },
+        "clipPaths": "SVG 包含不受支持的裁剪路径或蒙版。"
+      },
+      "noParser": "没有为 {file} 注册解析器",
+      "errors": "{errors}",
+      "failed": "解析失败"
+    },
+    "rotary": {
+      "radial": {
+        "depthPastModel": "雕刻深度 {depth:mm} 超过模型自身的最小半径 ({minRadius:mm})：{floor:mm} 以下的部分将成为等半径圆棒。请将深度设为 0（自动）以跟随模型。",
+        "uncovered": "圆柱网格有 {percent:%} 未被覆盖，这些区域保持周围半径而非模型形状。请检查旋转轴、模型方向，以及网格是否封闭。",
+        "stubUnderTool": "驱动端半径 {stub:mm} 小于刀具的作用范围 {tool:mm}，该端头将按刀具对核心圆柱的偏移形成（安全，但比设定值更宽）。",
+        "nearCenterline": "自动雕刻深度接近中心线（底部半径 {floor:mm}，坯料半径 {radius:mm}），请设置明确的旋转深度：接近轴线时生成会急剧变慢，且网格可能并非绕轴为圆。"
+      },
+      "indexed": {
+        "blankDerived": "未设置 {param}，已根据模型自身的面法线支撑推算出对边宽度 {width:mm}。实际坯料至少要这么宽，且 Z0 为其面顶部。",
+        "modelTruncated": "模型在 {angle:°} 面上距轴 {reach:mm}，超过坯料边心距 ({apothem:mm})，该部分材料将被截断到面平面。请将 {param} 设为至少 {width:mm}。",
+        "stubUnderTool": "驱动端半径 {stub:mm} 小于刀具半径 {tool:mm}，该端头将按刀具对核心圆柱的偏移形成（安全，但比设定值更宽）。",
+        "depthClamped": "{param} 已限制为面平面以下 {depth:mm}。",
+        "depthWindowShort": "深度窗口 {window:mm} 距切断深度还差 {short:mm}，机床 Z {z} 以下的所有表面将被截断为平面。除非有意限制切入，否则请将 {param} 保持为 0（自动）。",
+        "noRoutes": "{post} 未声明第四轴路径，G-code 导出将丢弃此操作。",
+        "needsAWord": "分度 3+1 需要 {route} 路径（{word} 上的绝对角度）；{post} 仅声明了 {routes}，导出将丢弃此操作。",
+        "needsWord": "{axis} 旋转轴需要“{word}”字；{post} 声明了 [{words}]，导出将丢弃此操作。",
+        "fluteShort": "刃长 {flute:mm} 无法到达旋转轴（面平面以下 {depth:mm}）。刀柄包络限制了逐单元的刀具，轴线附近会有未切削的材料。",
+        "axialMismatch": "各面看到的轴向模型范围不同（低端相差 {low:mm}，高端 {high:mm}），端壁将无法围绕零件对齐。请检查旋转轴和模型方向。"
+      }
+    },
+    "vcarve": {
+      "inlayPlugShallow": "镶嵌：嵌块切削深度至少应为 {need} mm（挖槽深度 − 胶缝 + 刀痕 + 0.1 mm），否则板会在侧壁接触前就贴合。",
+      "inlayTooThin": "镶嵌：设计太细，无法为嵌块侧壁内缩 {inset} mm。请使用更宽的设计、更浅的挖槽或更大角度的 V型刀。",
+      "inlayBitReach": "镶嵌：此刀具只能到达 {reach} mm，达不到 {depth} mm 的底面，零件将无法配合。请选择刃更长的刀具或降低深度。",
+      "openPaths": {
+        "other": "V刻需要封闭路径，所选内容中有 {count} 条开放路径"
+      },
+      "none": "未生成 V刻路径，形状可能已退化或过小",
+      "skippedShapes": {
+        "other": "{message}，{count} 个形状无法雕刻，请查看日志"
+      },
+      "failedShape": "{shape}：{error}",
+      "failedHint": "自相交、细长碎片和近似重复的点是常见原因，可在图纸中修复。如果形状看起来没有问题，请将其作为问题提交并附上文件。",
+      "generated": {
+        "other": "已生成 {count} 条 V刻路径"
+      },
+      "floors": {
+        "depthLimit": {
+          "other": "{message}，{count} 个平坦区域轮廓触及深度限制"
+        },
+        "bitReach": {
+          "other": "{message}，{count} 个平坦区域轮廓触及刀具作用范围极限"
+        }
+      },
+      "floorsRidges": {
+        "depthLimit": {
+          "other": "{message}，{count} 个平坦区域轮廓触及深度限制（宽于刀具覆盖范围：在实现平面清除前，中央会留下脊线）"
+        },
+        "bitReach": {
+          "other": "{message}，{count} 个平坦区域轮廓触及刀具作用范围极限（宽于刀具覆盖范围：在实现平面清除前，中央会留下脊线）"
+        }
+      }
+    },
+    "stencil": {
+      "regHolesSkipped": "已跳过定位孔，没有可用的板边界。",
+      "cornersSquare": {
+        "other": "{count} 个开孔太小，无法使用 {radius:mm} 的圆角半径，保持为方角。"
+      },
+      "padsExcluded": {
+        "other": "已排除 {count} 个钢网焊盘，因为它们与通孔重叠。"
+      },
+      "cornerBelowCutter": "圆角半径 {radius:mm} 小于刀具半径 {cutter:mm}，开孔将以 {cutter:mm} 的圆角生成。",
+      "needsTool": "CNC 钢网铣削需要有效的刀具直径。请在几何阶段选择刀具。",
+      "none": "未生成开孔（全部被过滤）",
+      "noneSkipped": "未生成开孔（跳过 {skipped} 个）",
+      "generated": {
+        "other": "已生成 {count} 个钢网开孔"
+      },
+      "generatedSkipped": {
+        "other": "已生成 {count} 个钢网开孔（跳过 {skipped} 个）"
+      },
+      "skippedPads": {
+        "other": "{count} 个重叠焊盘"
+      }
+    },
+    "mesh": {
+      "degenerateAxial": "网格轴向范围退化",
+      "degenerateAxis": "网格绕旋转轴退化",
+      "ambiguousWinding": "网格绕向不明确（有向体积接近零），此模型上的外壳剔除可能不可靠。",
+      "outsideBlank": "模型表面有 {percent:%} 位于坯料半径 ({radius:mm}) 之外，已被压平到坯料表面，该部分材料不会被加工。请提高 {param} 或将其设为 0（自动）。",
+      "degenerateXY": "网格 XY 范围退化",
+      "depthFlattened": "网格有 {percent:%} 深于 {depth:mm} 的深度窗口，已被压平到 {z:mm} 处的平面。请提高深度或将其设为 0（自动）。",
+      "noCoverage": "切片网格上没有模型覆盖，无可加工内容。请检查旋转轴、模型方向，以及网格是否封闭。",
+      "noLength": "夹头/尾端偏移后没有可加工长度（{total} 个工位中的窗口 [{from}..{to}]）。负偏移会从该端向内修剪，请减小它或设为 0。未生成任何内容。"
+    },
+    "fiducial": {
+      "pickHint": "请在画布上点击钻孔附近以选取点 {n}…",
+      "noFeatures": "没有可用于对齐的钻孔。请加载钻孔文件或创建对位销。",
+      "picked": "点 {n} 已设为 ({x}, {y})。",
+      "needDoubleSided": "请先启用双面 PCB。",
+      "needPoints": "请至少选取两个不同的特征，并输入其实测机床 X/Y。",
+      "applied": "已应用第 2 面校正：旋转 {angle}°，偏移 ({dx}, {dy}) mm，RMS {rms} mm。",
+      "cleared": "第 2 面基准点校正已清除。"
+    },
+    "simulation": {
+      "title": "毛坯仿真",
+      "running": "正在仿真毛坯去除",
+      "checking": "正在检查刀具路径碰撞...",
+      "nothing": "没有可仿真的内容：请先计算刀具路径并设置毛坯。",
+      "unsupported": "旋转和分度刀具路径不属于毛坯仿真范围。",
+      "clean": "毛坯仿真：未发现碰撞。",
+      "found": "毛坯仿真：{count} 处可能的碰撞，{rapid} 次快速移动穿过毛坯，{flute} 次切削深于刃长，{below} 次切削低于毛坯底部。",
+      "more": "……还有 {count} 项。",
+      "failed": "毛坯仿真失败：{error}",
+      "kind": {
+        "rapid": "在 {at} 处快速移动穿过毛坯",
+        "flute": "在 {at} 处切削深于刀具切削长度",
+        "belowStock": "在 {at} 处切削低于毛坯底部"
+      }
+    }
+  },
+  "history": {
+    "deleteItems": "删除 {items}",
+    "ungroupMany": {
+      "other": "取消编组 {count} 个组"
+    },
+    "action": "操作",
+    "composite": "复合",
+    "align": {
+      "other": "对齐 {count} 个项目"
+    },
+    "distribute": {
+      "other": "分布 {count} 个项目"
+    },
+    "array": {
+      "other": "阵列（{count} 个副本）"
+    },
+    "nest": {
+      "other": "排样 {count} 个零件"
+    },
+    "move": {
+      "other": "移动 {count} 个项目"
+    },
+    "deleteShapes": {
+      "other": "删除 {count} 个形状"
+    },
+    "group": {
+      "other": "编组 {count} 个项目"
+    },
+    "ungroup": "取消编组",
+    "removeOperations": {
+      "other": "移除 {count} 个操作"
+    },
+    "show": {
+      "other": "显示 {count} 个项目"
+    },
+    "hide": {
+      "other": "隐藏 {count} 个项目"
+    },
+    "lock": {
+      "other": "锁定 {count} 个项目"
+    },
+    "unlock": {
+      "other": "解锁 {count} 个项目"
+    },
+    "editTransform": "编辑变换"
+  },
+  "form": {
+    "noCompatibleTools": "无兼容刀具",
+    "toolOptionTapered": "{name}（切削直径 {diameter:mm}）",
+    "valueInUnit": "{label}，单位 {unit}",
+    "notAvailable": "暂不可用",
+    "lockedBy": "由 {setup} 设置",
+    "incompatible": "{label}（不兼容）"
+  },
+  "validation": {
+    "mustBeNumber": "{field} 必须是数字",
+    "min": "{field} 不得小于 {min}",
+    "max": "{field} 不得大于 {max}"
+  },
+  "ops": {
+    "isolation": {
+      "label": "隔离铣削",
+      "short": "隔离"
+    },
+    "drill": {
+      "label": "钻孔",
+      "short": "钻孔",
+      "generate": "生成钻孔策略",
+      "generateLaser": "生成钻孔标记"
+    },
+    "clearing": {
+      "label": "清铜",
+      "short": "清铜"
+    },
+    "cutout": {
+      "label": "外形切割",
+      "short": "外形",
+      "generate": "生成外形切割路径",
+      "generateLaser": "生成激光切割路径"
+    },
+    "stencil": {
+      "label": "锡膏钢网",
+      "short": "钢网",
+      "generate": "生成钢网"
+    },
+    "soldermask": {
+      "label": "阻焊",
+      "short": "阻焊",
+      "generate": "生成阻焊开窗"
+    },
+    "silkscreen": {
+      "label": "丝印",
+      "short": "丝印",
+      "generate": "生成丝印"
+    },
+    "profile": {
+      "label": "轮廓切割",
+      "short": "轮廓",
+      "generate": "生成轮廓路径"
+    },
+    "pocket": {
+      "label": "挖槽",
+      "short": "挖槽",
+      "generate": "生成挖槽路径"
+    },
+    "vcarve": {
+      "label": "V刻",
+      "short": "V刻",
+      "generate": "生成 V刻路径"
+    },
+    "relief": {
+      "label": "浮雕 / 2.5D雕刻",
+      "short": "浮雕",
+      "generate": "生成浮雕路径"
+    },
+    "rotary": {
+      "label": "旋转轴 / 第四轴",
+      "short": "旋转",
+      "generate": "生成旋转轴路径"
+    },
+    "engrave": {
+      "label": "雕刻",
+      "short": "雕刻",
+      "generate": "生成雕刻路径"
+    },
+    "chamfer": {
+      "label": "倒角",
+      "short": "倒角",
+      "generate": "生成倒角路径"
+    },
+    "threadmill": {
+      "label": "螺纹铣削 / 螺旋镗孔",
+      "short": "螺纹",
+      "generate": "生成螺旋路径"
+    },
+    "pattern": {
+      "label": "图案",
+      "short": "图案"
+    },
+    "unassigned": {
+      "label": "未分配的形状",
+      "short": "未分配的形状"
+    }
+  },
+  "artifacts": {
+    "offsets": {
+      "label": "偏移",
+      "label3d": "3D 路径"
+    },
+    "preview": {
+      "label": "预览"
+    },
+    "toolpath": {
+      "label": "刀具路径"
+    }
+  },
+  "stages": {
+    "geometry": {
+      "label": "XY 几何"
+    },
+    "strategy": {
+      "label": "Z 策略"
+    },
+    "machine": {
+      "label": "进给与刀具路径"
+    },
+    "output": {
+      "label": "输出"
+    }
+  },
+  "categories": {
+    "post": "后处理器",
+    "stock": "毛坯",
+    "heights": "高度与进给",
+    "rotary": "第四轴",
+    "tool": "刀具选择",
+    "blank": "坯料与轴",
+    "bounds": "模型边界",
+    "holding": "工件夹持与端部",
+    "offset": "切削设置",
+    "depth": "深度与层数",
+    "passes": "层数与步距",
+    "roughing": "粗加工",
+    "finishing": "精加工",
+    "tabs": "夹持连接桥",
+    "lead": "切入/切出",
+    "thread": "螺纹与螺旋",
+    "drill": "钻孔策略",
+    "pattern": "图案布局",
+    "quality": "分辨率与表面质量",
+    "feeds": "进给与转速",
+    "toolpath": "刀具路径选项",
+    "general": "常规设置",
+    "laser": "激光输出",
+    "stencil": "钢网设置",
+    "laser_geometry": "隔离",
+    "laser_strategy": "清除策略",
+    "laser_cutout": "切削设置",
+    "strategy": "切削策略",
+    "cutout": "外形切割设置",
+    "machine": "机床配置",
+    "laser_export": "导出设置"
+  },
+  "params": {
+    "acceleration": {
+      "label": "加速度",
+      "help": "机床加速度（mm/s²），仅用于时间估算：移动时按加减速曲线变化，而不是瞬间达到进给速度。0 表示按匀速计算。"
+    },
+    "applyOrigin": {
+      "label": "应用原点",
+      "help": "将当前预览的偏移保存为项目新的永久原点 (0,0)。"
+    },
+    "applyRotation": {
+      "label": "应用旋转",
+      "help": "将指定的旋转应用到所有几何图形。"
+    },
+    "arcReconstruction": {
+      "label": "圆弧重建",
+      "help": "尝试将融合几何中的线段重建为圆弧。需要启用融合模式。"
+    },
+    "boardBounds": {
+      "label": "板边界",
+      "help": "显示一个表示所有已加载文件总尺寸的方框。"
+    },
+    "boardRotation": {
+      "label": "板旋转",
+      "help": "将所有文件绕自身旋转指定角度（单位：度）。"
+    },
+    "boardSize": {
+      "label": "板尺寸",
+      "help": "所有已加载文件的计算总尺寸。"
+    },
+    "bottomLeft": {
+      "label": "左下角",
+      "help": "在板边界框的左下角预览原点。"
+    },
+    "bwMode": {
+      "label": "黑白",
+      "help": "以黑白方式渲染画布，忽略图层颜色。"
+    },
+    "cannedCycle": {
+      "label": "固定循环",
+      "help": "预设的钻孔循环。G83（啄钻）会定期退刀以排屑。",
+      "options": {
+        "none": "无 (G0 + G1)",
+        "G81": "G81 - 简单钻孔",
+        "G82": "G82 - 暂停",
+        "G83": "G83 - 啄钻（完全退刀）",
+        "G73": "G73 - 啄钻（断屑）"
+      }
+    },
+    "center": {
+      "label": "中心",
+      "help": "在板边界框的中心预览原点。"
+    },
+    "combineOffsets": {
+      "label": "合并偏移路径",
+      "help": "将所有偏移层合并为单一几何图形。可降低 G-code 复杂度，但无法单独控制每一层。"
+    },
+    "cutDepth": {
+      "label": "切削深度",
+      "help": "所有切削的最终目标深度，相对于材料表面 (Z=0)。应为负值（例如 -0.05mm）。"
+    },
+    "cutSide": {
+      "label": "切削侧",
+      "help": "刀具相对于多边形轮廓的位置。外侧：清除形状外围的材料。内侧：清除形状内部。路径上：刀具中心沿线运行。",
+      "options": {
+        "outside": "外侧",
+        "inside": "内侧",
+        "on": "路径上（中心线）"
+      }
+    },
+    "leadType": {
+      "label": "引入 / 引出",
+      "help": "刀具在深度处进入和离开每个闭合轮廓的方式。圆弧为切向切入，直线按引入角度切入；两者都位于远离工件的一侧，因此入刀不会在成品边缘留下停顿痕迹。入刀点移至最长直边的中点（绝不会落在连接片上）。",
+      "options": {
+        "none": "无（沿路径下刀）",
+        "arc": "圆弧",
+        "line": "直线"
+      }
+    },
+    "leadRadius": {
+      "label": "引入半径 / 长度",
+      "help": "引入圆弧的半径，或引入直线的长度。0 表示使用刀具半径。"
+    },
+    "leadAngle": {
+      "label": "引入角度",
+      "help": "圆弧：引入段扫过的圆弧角度（90° = 四分之一圆弧）。直线：引入线与路径之间的夹角（90° = 从侧面垂直切入）。"
+    },
+    "leadOvercut": {
+      "label": "过切",
+      "help": "刀具在引出之前越过起点继续前进的距离，使回路的起点与终点重叠，不留台阶。"
+    },
+    "chamferWidth": {
+      "label": "倒角宽度",
+      "help": "顶面斜边的宽度。深度由 V型刀角度决定：宽度 ÷ tan(角度 / 2)。"
+    },
+    "chamferSide": {
+      "label": "倒角侧",
+      "help": "外侧：对形状的外边缘倒角；内侧：对孔或挖槽的边缘倒角。中心：刀具沿线运行，切出此宽度的 V 形槽。",
+      "options": {
+        "outside": "外边缘",
+        "inside": "内边缘",
+        "center": "中心（V形槽）"
+      }
+    },
+    "threadMode": {
+      "label": "模式",
+      "help": "螺旋扩孔：用较小的立铣刀沿圆周螺旋下降，将孔扩至绘制的直径。螺纹：在预钻孔或凸台上用单齿铣削螺纹。",
+      "options": {
+        "bore": "螺旋扩孔",
+        "thread": "螺纹"
+      }
+    },
+    "helixPitch": {
+      "label": "螺旋螺距",
+      "help": "扩孔时每转下降的深度。在硬质材料中应保持在刀具直径的一半以下。"
+    },
+    "threadInternal": {
+      "label": "螺纹类型",
+      "help": "内螺纹：攻丝孔，从内部铣削。外螺纹：类似螺栓的凸台，从外部铣削。",
+      "options": {
+        "internal": "内螺纹（孔）",
+        "external": "外螺纹（凸台）"
+      }
+    },
+    "threadPitch": {
+      "label": "螺纹螺距",
+      "help": "螺纹牙顶之间的距离，例如 M6 为 1.0，M8 为 1.25。"
+    },
+    "threadMajorDiameter": {
+      "label": "大径",
+      "help": "螺纹公称直径（M6 为 6）。0 表示使用所绘圆的直径。"
+    },
+    "threadDepth": {
+      "label": "螺纹深度",
+      "help": "螺纹的径向深度，公制内螺纹约为螺距的 0.61 倍。"
+    },
+    "threadPasses": {
+      "label": "径向层数",
+      "help": "将螺纹深度分配到多圈螺旋上，使螺纹铣刀不会一次满负荷切削。"
+    },
+    "threadHand": {
+      "label": "旋向",
+      "help": "右旋螺纹顺时针拧紧（常见类型）。",
+      "options": {
+        "right": "右旋",
+        "left": "左旋"
+      }
+    },
+    "threadClimb": {
+      "label": "顺铣",
+      "help": "开启：顺铣（M3 主轴下，孔内为逆时针，凸台外为顺时针）。结合旋向，决定螺旋是自下而上还是自上而下。"
+    },
+    "adaptiveMaxEngagement": {
+      "label": "最大啮合角",
+      "help": "刀具允许进入材料的最大圆弧角度（单位：度）。决定自适应环的步距：90° 对应一个刀具半径的步距，角度越小步距越小。绝不会超过步距设置。"
+    },
+    "adaptiveTrochoidStep": {
+      "label": "摆线步距",
+      "help": "在挖槽中心切削第一条槽时，每个摆线环前进的距离，以刀具直径的百分比表示。越小越平稳，但速度越慢。"
+    },
+    "restFromDiameter": {
+      "label": "余料加工起始刀具 Ø",
+      "help": "余料加工：已清理过此挖槽的较大刀具的直径。仅用当前刀具切削其无法到达的材料（拐角、窄缝）。0 = 关闭。"
+    },
+    "reliefRestFromDiameter": {
+      "label": "余料加工起始刀具 Ø",
+      "help": "余料精加工：已对此浮雕完成精加工的较大刀具（形状相同）的直径。精加工仅在该刀具留下的材料深度超过余料公差的位置进行。0 = 关闭。"
+    },
+    "reliefRestTolerance": {
+      "label": "余料公差",
+      "help": "上一把刀具留下的材料若薄于此值，余料精加工将忽略。"
+    },
+    "cornerRelief": {
+      "label": "拐角清根",
+      "help": "圆形刀具无法到达尖锐的内拐角，会留下与其半径相当的圆角，导致方形零件无法装入。狗骨形沿拐角平分线过切；T 形沿较长的边过切，使缺口隐藏在一侧。应用于沿壁面运行的刀路。不适用于路径上切削。",
+      "options": {
+        "none": "无",
+        "dogbone": "狗骨形",
+        "tbone": "T 形"
+      }
+    },
+    "cornerReliefMinAngle": {
+      "label": "清根角度上限",
+      "help": "仅内角小于此值的拐角才会进行清根切削。90° 拐角始终符合条件；调高至 179° 可包含接近平直的拐角，调低则跳过较平缓的拐角。"
+    },
+    "cutouts": {
+      "label": "切口"
+    },
+    "debugArcs": {
+      "label": "调试圆弧",
+      "help": "显示所有成功重建的圆弧/圆"
+    },
+    "debugPoints": {
+      "label": "调试点",
+      "help": "显示所有几何图形中的每个点。"
+    },
+    "depthPerPass": {
+      "label": "每层深度",
+      "help": "多层深度切削时每一层的增量深度。越小对刀具越温和。"
+    },
+    "detectNesting": {
+      "label": "检测嵌套",
+      "help": "启用后，完全包含在其他形状内部的形状将被视为孔，并在生成偏移时从外边界中减去。"
+    },
+    "drillMultiTool": {
+      "label": "多刀具钻孔",
+      "help": "为钻孔表的每一行分配策略、刀具和刀号。每种孔径和每种槽尺寸各占一行。"
+    },
+    "drillStepOver": {
+      "label": "步距",
+      "help": "在超大孔内，每个同心铣削环之间重叠的刀具直径百分比。"
+    },
+    "drillMultiDepth": {
+      "label": "多层深度铣削",
+      "help": "分多个 Z 层铣削超大孔，而不是一次全深度切削。对小直径刀具更友好。"
+    },
+    "drillDepthPerPass": {
+      "label": "每层深度",
+      "help": "铣削超大孔时每个 Z 层去除的材料深度。"
+    },
+    "drillEntryType": {
+      "label": "进刀方式",
+      "help": "刀具进入超大孔的方式。螺旋：螺旋下降，对刀具负载平缓；直接下刀：垂直切入，需要使用中心切削刀具。",
+      "options": {
+        "helix": "螺旋（螺旋进刀）",
+        "plunge": "直接下刀（垂直）"
+      }
+    },
+    "drills": {
+      "label": "钻孔"
+    },
+    "dwellTime": {
+      "label": "暂停时间",
+      "help": "孔底的暂停时长（秒）。便于排屑并减少毛刺。"
+    },
+    "startCode": {
+      "label": "起始 G-code",
+      "help": "此后处理器的自定义起始代码块，添加在程序开头。每个后处理器各自保存，初始值来自其预设。{{toolNumber}} 将替换为第一把刀具的刀号。"
+    },
+    "endCode": {
+      "label": "结束 G-code",
+      "help": "此后处理器的自定义结束代码块，添加在程序结尾。每个后处理器各自保存，初始值来自其预设。{{safeZ}} 和 {{travelZ}} 将替换为对应高度，且不会低于程序结束时的位置。"
+    },
+    "entryType": {
+      "label": "进刀类型",
+      "help": "刀具进入材料的方式。直接下刀：垂直向下。斜线下刀：沿斜线。螺旋：螺旋向下。",
+      "options": {
+        "plunge": "直接下刀（垂直）"
+      }
+    },
+    "feedRate": {
+      "label": "进给速度",
+      "help": "刀具切削时的移动速度（mm/min 或 in/min）。"
+    },
+    "finishStepover": {
+      "help": "精加工刀路的步距百分比。值越低，表面质量越好。",
+      "label": "精加工步距"
+    },
+    "finishingPass": {
+      "help": "在全深度处增加一道步距较小的轻量最终刀路，使挖槽底面更光滑。",
+      "label": "精加工刀路"
+    },
+    "fusionMode": {
+      "label": "融合模式",
+      "help": "合并所有重叠的隔离/清铜几何图形。圆弧重建所必需。"
+    },
+    "units": {
+      "label": "G-code 单位",
+      "help": "设置导出 G-code 文件的单位（G21 为毫米，G20 为英寸）。",
+      "options": {
+        "mm": "毫米 (G21)",
+        "inch": "英寸 (G20)"
+      }
+    },
+    "grid": {
+      "label": "网格",
+      "help": "切换画布网格的显示。"
+    },
+    "indexDwell": {
+      "help": "每次分度旋转之后、刀具重新进入材料之前的暂停，使皮带传动的旋转轴得以稳定。初始值取自后处理器；伺服或齿轮传动的旋转轴通常不需要。",
+      "label": "分度稳定暂停"
+    },
+    "rotaryAxisHeight": {
+      "label": "旋转轴高度",
+      "help": "旋转中心线高于机床 Z0 的距离。第四轴程序中的每个 Z 值都从该线起算，因此需用它换算到机床坐标系。使用绝对 Z0 导出第四轴程序时，若此项为空将被拒绝。",
+      "placeholder": "未设置"
+    },
+    "indexedAxisOvercut": {
+      "label": "轴线过切",
+      "help": "每个面可越过旋转轴切削的距离。相对的面若恰好停在轴线上，则只是相切而非重叠，反向间隙或对刀误差会在中心线上留下一道脊。留空表示一个刀具半径；0 表示恰好停在轴线上。这只会加深废料区域，绝不会切入最小半径的驱动端，因此两者可同时设置。",
+      "placeholder": "自动"
+    },
+    "indexedBlankWidth": {
+      "label": "坯料宽度（对边距）",
+      "help": "原始坯料的对边距离。留空则根据模型推算。模型上凸出坯料之外的部分无法加工，会被削平，因此若零件比您声明的更大，请调大此值。",
+      "placeholder": "自动"
+    },
+    "indexedCollisionGuard": {
+      "label": "碰撞保护",
+      "help": "限制刀尖深度，使刀柄和刀夹不会接触表面。需要刀具记录中包含 cuttingLength、shankDiameter、holderDiameter 和 holderStickout；缺少时将被静默跳过。"
+    },
+    "indexedCrossFinish": {
+      "label": "交叉精加工刀路",
+      "help": "增加与第一道刀路成 90 度的第二道精加工刀路。精加工时间大约翻倍，并能明显改善曲面的表面质量。"
+    },
+    "indexedDepth": {
+      "label": "雕刻深度",
+      "help": "每个面可在坯料面平面以下切削的深度。留空则刚好越过旋转轴，这是单个面能有效达到的最大深度——更深的部分属于相对的面。仅在需要比此更浅时才设置数值。",
+      "placeholder": "自动"
+    },
+    "indexedFaceCount": {
+      "label": "面数",
+      "help": "围绕零件铣削的平面数量。面数越多越接近圆形表面，但加工时间成倍增加。方形坯料用 4 个面，预车削的圆形坯料用 6 或 8 个面。",
+      "options": {
+        "2": "2（正面 / 背面）",
+        "3": "3（三棱柱）",
+        "4": "4（方形坯料）",
+        "6": "6（六角坯料）",
+        "8": "8（八角坯料）"
+      }
+    },
+    "indexedRasterAxis": {
+      "label": "光栅方向",
+      "help": "每个面上精加工线的走向。沿旋转轴可得到长而连续的刀路。横跨面适用于细节环绕零件而非沿零件轴向分布的情况。",
+      "options": {
+        "axial": "沿旋转轴",
+        "cross": "横跨面"
+      }
+    },
+    "indexedRoughStepdown": {
+      "label": "粗加工下切量",
+      "help": "每个粗加工层在一个面上去除的深度。越小对刀具越温和，但耗时更长。约为刀具直径的三分之一是较安全的起点。"
+    },
+    "indexedStartAngle": {
+      "label": "起始角度",
+      "help": "旋转整套面。可用于使第一个面与模型上的特征对齐，或将分型线放在不介意被看到的位置。"
+    },
+    "laserClearStrategy": {
+      "label": "清除策略",
+      "help": "激光填充需去除铜的区域的方式。\n\n• 填充多边形：导出实心形状，填充图案由激光软件处理。仅限 SVG。\n• 偏移路径：向内收缩的同心路径。防止条纹最可靠。\n• 平行线填充：固定角度的直线。速度快，但仅单一方向。\n• 交叉线填充：相互垂直的线组。更多层数会使各组之间的角度发生偏移。",
+      "options": {
+        "filled": "填充多边形 - 由激光软件控制填充",
+        "offset": "偏移路径 - 同心，无条纹",
+        "hatch": "线条填充 - 定向线条覆盖"
+      }
+    },
+    "laserClearingPadding": {
+      "label": "清除边距",
+      "help": "在铜区域自身轮廓之外额外烧蚀的边距。为铺铜边缘处的光束留出余量。"
+    },
+    "laserHatchPasses": {
+      "label": "填充线层数",
+      "help": "运行的填充线层数。每增加一层都会相对基准角度旋转，使覆盖更均匀，而不是沿单一方向出现条纹。"
+    },
+    "colorPerPass": {
+      "help": "自动为每个切削层分配不同的颜色。适用于允许按颜色设置加工顺序的软件。",
+      "label": "每个隔离/清铜层使用唯一颜色"
+    },
+    "laserCutSide": {
+      "label": "切削侧",
+      "help": "激光切缝相对于板轮廓的位置。\n\n• 外侧：激光在线外切割（板保持完整尺寸）。\n• 内侧：激光在线内切割（板缩小一个切缝宽度）。\n• 线上：激光沿准确的线切割（板每侧缩小半个切缝宽度）。",
+      "options": {
+        "outside": "外侧（切缝向外）",
+        "inside": "内侧（切缝向内）",
+        "on": "线上（无补偿）"
+      }
+    },
+    "laserExportPadding": {
+      "label": "导出边距",
+      "help": "在导出几何图形周围增加的实际边距，单位 mm。为激光软件的对齐留出余量。"
+    },
+    "exportDPI": {
+      "label": "导出 DPI",
+      "help": "导出 PNG 图像的分辨率。DPI 越高细节越精细，但文件越大。1000 DPI 适用于大多数 PCB 工作。请使其与激光软件的雕刻分辨率设置保持一致。"
+    },
+    "exportFormat": {
+      "label": "导出格式",
+      "help": "SVG 导出矢量路径，激光软件（LightBurn、RDWorks）会按每个颜色图层使用各自的功率/速度设置来解析。PNG 按指定 DPI 导出光栅图像，适用于直接图像雕刻模式。",
+      "options": {
+        "svg": "SVG - 矢量",
+        "png": "PNG - 光栅图像"
+      }
+    },
+    "laserHatchAngle": {
+      "label": "填充线角度",
+      "help": "填充线的角度（单位：度）。平行线填充时，线按此角度运行。交叉线填充时，第二组线垂直于此角度（角度 + 90°）。45° 是不错的默认值，可同时穿过水平和垂直走线。"
+    },
+    "heatManagement": {
+      "label": "热管理",
+      "help": "重新排序刀路，使连续的切削不相邻，给材料留出冷却时间。关闭时按几何顺序输出路径。",
+      "options": {
+        "off": "关闭",
+        "standard": "标准"
+      }
+    },
+    "laserIsolationWidth": {
+      "label": "隔离宽度",
+      "help": "在走线周围需烧蚀的铜总宽度，从走线边缘向外测量。激光刀路数由该值、光斑大小和步距百分比自动计算。"
+    },
+    "laserLinesPerCm": {
+      "help": "每厘米的激光刀路数。值越高，覆盖越密。",
+      "label": "每厘米线数"
+    },
+    "laserLinesPerInch": {
+      "help": "每英寸的激光刀路数。值越高，覆盖越密。",
+      "label": "每英寸线数"
+    },
+    "language": {
+      "label": "语言"
+    },
+    "theme": {
+      "label": "主题",
+      "options": {
+        "dark": "深色",
+        "light": "浅色",
+        "hc-dark": "深色（高对比度）",
+        "hc-light": "浅色（高对比度）"
+      }
+    },
+    "activeProfile": {
+      "label": "激光软件",
+      "help": "您将用来打开导出文件的程序。它决定图层如何分组、颜色是否表示刀路，以及使用哪种调色板。",
+      "options": {
+        "generic": "通用"
+      }
+    },
+    "reverseCutOrder": {
+      "label": "反转切削顺序",
+      "help": "从最后一层到第一层输出图层。适用于导入程序自下而上处理文件的情况，使预期的第一刀最终排在最前。"
+    },
+    "laserSpacingMode": {
+      "help": "选择如何定义相邻激光刀路之间的距离。步距使用光斑大小的百分比。线数/厘米和 LPI 直接设置密度。",
+      "label": "刀路间距模式",
+      "options": {
+        "stepover": "步距 %",
+        "lpcm": "每厘米线数",
+        "lpi": "每英寸线数"
+      }
+    },
+    "laserSpotSize": {
+      "label": "激光光斑大小",
+      "help": "机床设置中所设光斑大小的只读提示，需在机床设置中修改。偏移和填充线策略据此确定刀路间距。"
+    },
+    "spotSize": {
+      "label": "激光光斑大小",
+      "help": "激光束的有效切割宽度。制造商应在规格表中列出。典型值：紫外激光 0.02-0.08mm，光纤激光 0.03-0.15mm。"
+    },
+    "layerColors": {
+      "label": "图层颜色",
+      "help": "导出文件中分配给每种操作类型的颜色。大多数激光软件会将颜色映射到切削设置。"
+    },
+    "lineNumbers": {
+      "label": "行号 (N)",
+      "help": "为 G-code 程序段添加行号前缀（N10、N20…）。仅当后处理器的控制器支持时才显示。"
+    },
+    "arcFitTolerance": {
+      "label": "圆弧拟合公差",
+      "help": "将位于同一圆上的连续短直线移动合并为 G2/G3 圆弧，并使每个原始点保持在此距离之内。可缩减 3D、V刻和曲线路径程序的体积。0 表示关闭。旋转（第四轴）移动绝不会被合并。"
+    },
+    "lineNumberStep": {
+      "label": "行号步长",
+      "help": "相邻行号（N 字）之间的增量。步长为 10 时输出 N10、N20、N30…，便于在机床控制器上手动插入程序段。"
+    },
+    "laserStepOver": {
+      "label": "步距",
+      "help": "相邻路径重叠的光斑直径百分比。值越低（重叠越多），去铜效果越好，但处理时间增加。50% 是不错的起点；若出现条纹，可降至 30%。"
+    },
+    "svgGrouping": {
+      "label": "SVG 分组",
+      "help": "文件中路径的分组方式。取决于您的激光软件能读取什么：有些导入图层，有些导入组，有些只识别颜色。",
+      "options": {
+        "none": "无",
+        "layer": "图层",
+        "group": "组",
+        "color": "颜色"
+      }
+    },
+    "separateVias": {
+      "label": "单独处理过孔",
+      "help": "使过孔在钻孔刀具表中拥有独立的行，以便使用铆钉尺寸的钻头。为它们分配不同的刀具，并在导出时启用拆分钻孔文件，即可得到单独的过孔文件。"
+    },
+    "viaMaxDiameter": {
+      "label": "过孔最大直径",
+      "help": "在每个已加载铜层上都位于铜上、且不超过此尺寸的孔视为过孔。文件中的 X2 属性（ViaDrill、ViaPad、ComponentPad）优先。"
+    },
+    "minAnnularRing": {
+      "label": "最小环宽",
+      "help": "CAM DRC 会标记钻孔后剩余铜环（焊盘边缘到钻孔边缘）窄于此值的孔。"
+    },
+    "millHoles": {
+      "label": "铣孔",
+      "help": "勾选后，在大于刀具的钻孔内生成圆形铣削路径。未勾选时，在中心生成简单的啄钻/钻孔。"
+    },
+    "mirrorGeometry": {
+      "help": "翻转文件几何图形。适用于底层隔离。",
+      "label": "镜像几何"
+    },
+    "multiDepth": {
+      "label": "多层深度切削",
+      "help": "为深切削启用不同深度的多道刀路。减小刀具应力。"
+    },
+    "offsets": {
+      "label": "偏移",
+      "help": "显示/隐藏计算出的偏移几何图形。生成预览时会自动隐藏。"
+    },
+    "originOffset": {
+      "label": "原点偏移",
+      "help": "设置新的 X/Y 原点。点击“应用原点”将此位置保存为新的 (0,0)。"
+    },
+    "pads": {
+      "label": "焊盘"
+    },
+    "passes": {
+      "label": "刀路数",
+      "help": "要创建的偏移刀路数量。刀路越多清除的铜越多，但耗时更长。"
+    },
+    "thickness": {
+      "label": "毛坯厚度",
+      "help": "毛坯材料的总厚度。用于外形切割深度计算。"
+    },
+    "simResolution": {
+      "label": "仿真分辨率",
+      "help": "毛坯去除仿真和碰撞检查的单元格大小。0 表示根据最细的刀具选取（0.1-0.5 mm）。越小越精确，但越慢。"
+    },
+    "thicknessCopper": {
+      "label": "铜厚",
+      "help": "铜箔厚度，1oz 通常为 0.035mm。用于隔离深度建议。"
+    },
+    "width": {
+      "label": "宽度",
+      "help": "毛坯沿 X 方向的宽度。"
+    },
+    "length": {
+      "label": "长度",
+      "help": "毛坯沿 Y 方向的长度。"
+    },
+    "margin": {
+      "label": "适配边距",
+      "help": "使用“适配对象”时在几何图形周围增加的间隙。"
+    },
+    "material": {
+      "label": "材料",
+      "help": "毛坯材料。每个操作“进给与转速”阶段的进给计算器会读取其每齿进给量；它不会改变任何生成的坐标。自定义材料库（meta.kind materialLibrary）将替换此列表。",
+      "options": {
+        "fr": "FR4 / PCB",
+        "plywood": "胶合板",
+        "mdf": "MDF",
+        "hardwood": "硬木",
+        "softwood": "软木",
+        "acrylic": "亚克力",
+        "aluminum": "铝 (6061)",
+        "brass": "黄铜",
+        "hdpe": "HDPE",
+        "foam": "泡沫 / 模型板",
+        "custom": "自定义"
+      }
+    },
+    "zeroReference": {
+      "label": "Z 零点参考",
+      "help": "Z0 的位置。“材料表面”表示在毛坯顶部对零；“机床台面”表示在牺牲板上对零，深度从该处起算。",
+      "options": {
+        "material": "材料表面（顶部）",
+        "bed": "机床台面（牺牲板）"
+      }
+    },
+    "coolant": {
+      "label": "冷却液",
+      "help": "程序在开始时开启、结束时关闭的冷却液：喷雾或浇注，使用后处理器自身的代码（大多数后处理器为 M7/M8 和 M9）。选“无”则由操作员自行处理冷却液。",
+      "options": {
+        "none": "无",
+        "mist": "喷雾",
+        "flood": "浇注"
+      }
+    },
+    "vacuum": {
+      "label": "吸尘",
+      "help": "在程序开始时开启、结束时关闭吸尘或排屑装置，使用后处理器自身的代码（大多数后处理器为 M10/M11，Makera 为 M331/M332，WinPC-NC 为辅助输出）。"
+    },
+    "peckDepth": {
+      "label": "啄钻深度",
+      "help": "钻头退刀排屑之前每次啄钻的深度。使用固定循环时，它是 G83 和 G73 的 Q 字；对于没有固定循环的后处理器，EasyCAM 自行写出啄钻循环。0，或固定循环为“无”，则一次钻到底。钻孔刀具表的某一行可设置自己的值。"
+    },
+    "plungeRate": {
+      "label": "下刀速度",
+      "help": "刀具下降进入材料的速度（mm/min 或 in/min）。通常低于进给速度。"
+    },
+    "pocketStrategy": {
+      "help": "挖槽内部的清除方式。同心偏移：分层向内收缩。自适应：从中间以摆线槽开始，按处处相同的步距（包括拐角）逐环向外扩展，因此刀具不会全宽切入。光栅：沿直线往复扫掠。",
+      "label": "挖槽策略",
+      "options": {
+        "offset": "同心偏移",
+        "adaptive": "自适应（限定啮合）",
+        "raster": "光栅"
+      }
+    },
+    "postProcessor": {
+      "label": "后处理器",
+      "help": "选择适用于您的 CNC 控制器的预设：它输出的 G-code，以及这些设置的初始值。预设还可以锁定其中一些设置。"
+    },
+    "preprocessed": {
+      "label": "预处理",
+      "help": "显示融合之后、圆弧重建之前的几何图形。需要启用融合模式。"
+    },
+    "previews": {
+      "label": "预览",
+      "help": "显示/隐藏刀具路径预览，它代表刀具的实际路径。"
+    },
+    "maxFeed": {
+      "label": "最大进给速度",
+      "help": "机床能处理的最快切削进给（mm/min）。超出此值的进给在导出时会发出警告，进给计算器也绝不会建议更高的值。"
+    },
+    "spindleMin": {
+      "label": "主轴最低转速",
+      "help": "主轴可可靠运行的最低转速（RPM）。进给计算器绝不会建议更低的值。"
+    },
+    "spindleMax": {
+      "label": "主轴最高转速",
+      "help": "主轴的最高转速（RPM）。进给计算器绝不会建议更高的值；上限更低的后处理器会进一步限制它。"
+    },
+    "rapidFeed": {
+      "label": "快速进给",
+      "help": "G0 快速移动（空行程和安全 Z 移动）的进给速度（mm/min）。"
+    },
+    "rasterAngle": {
+      "help": "光栅挖槽扫掠线的角度。0° 为水平，90° 为垂直，45° 为对角。",
+      "label": "光栅角度"
+    },
+    "rasterBidirectional": {
+      "help": "勾选后刀具双向切削。未勾选时，每条线之后抬刀返回，仅进行顺铣。",
+      "label": "双向光栅"
+    },
+    "optimizeToolpath": {
+      "label": "优化刀具路径",
+      "help": "对完成的刀具路径重新排序并简化，以缩短空行程时间。关闭后，路径将严格按生成顺序保留。"
+    },
+    "regions": {
+      "label": "区域"
+    },
+    "reliefBoundaryMm": {
+      "label": "边界延伸",
+      "help": "边界在轮廓外侧延伸形成的距离。用于“翻边”和“延伸”。"
+    },
+    "reliefBoundaryMode": {
+      "label": "轮廓边界",
+      "help": "模型轮廓处的处理方式。“停止”保留周围毛坯；“翻边”在边缘外向下形成一道壁；“延伸”在边缘外继续切削一段设定距离。",
+      "options": {
+        "stop": "在模型边缘停止",
+        "rollover": "翻边（形成边界壁）",
+        "extend": "超出边缘延伸（+mm）"
+      }
+    },
+    "reliefCellSize": {
+      "label": "网格单元尺寸",
+      "help": "采样网格间距，单位 mm。留空则根据模型尺寸和下方的分辨率上限自动计算。",
+      "placeholder": "自动"
+    },
+    "reliefCornerRadius": {
+      "label": "圆角半径",
+      "help": "圆鼻刀的圆角半径。对球头和平底刀尖无效。"
+    },
+    "reliefCrossFinish": {
+      "label": "交叉精加工",
+      "help": "在第一遍精加工的基础上增加一道成 90 度的精加工。精加工时间约翻倍，曲面质量明显提升。"
+    },
+    "reliefFinishStrategy": {
+      "label": "精加工策略",
+      "help": "光栅沿平行线扫描。等高线沿恒定 Z 层跟随曲面，对陡壁的精加工效果好得多。“两者”在陡峭区域用等高线，在平缓区域用光栅。",
+      "options": {
+        "raster": "光栅",
+        "waterline": "等高线（Z 层）",
+        "both": "等高线 + 光栅"
+      }
+    },
+    "reliefWaterlineStepdown": {
+      "label": "等高线步进",
+      "help": "等高线层之间的高度。越小，平缓斜面上的台阶越细，耗时越长。"
+    },
+    "reliefSteepAngle": {
+      "label": "陡壁角度",
+      "help": "比此角度更陡的斜面使用等高线刀路，更平缓的使用光栅。"
+    },
+    "reliefDepth": {
+      "label": "雕刻深度",
+      "help": "表面以下的总雕刻深度。留空则使用模型自身高度。",
+      "placeholder": "自动"
+    },
+    "reliefDepthMapping": {
+      "label": "深度映射",
+      "help": "“缩放”将模型高度范围拉伸以适应雕刻深度，适用于艺术作品。“原值”保留模型真实毫米尺寸，适用于有尺寸要求的零件。",
+      "options": {
+        "scaled": "缩放到深度（艺术浮雕）",
+        "literal": "模型原始高度（有尺寸零件）"
+      }
+    },
+    "reliefFinishStepoverPct": {
+      "label": "精加工步距",
+      "help": "精加工刀路之间的侧向步进，以刀具直径的百分比表示。越小越光滑，也越慢。"
+    },
+    "reliefGridMaxDim": {
+      "label": "自动网格分辨率",
+      "help": "推导网格最长边的上限。越高越能捕捉细节，但会增加切片时间和内存占用。"
+    },
+    "reliefInvert": {
+      "label": "反转（模具模式）",
+      "help": "将模型的负形作为型腔切削，从模型底面起算。模型之外的部分保留在表面，形成凸缘。"
+    },
+    "reliefMoldMirror": {
+      "label": "镜像模具",
+      "help": "沿 X 轴镜像型腔，使浇铸出的零件方向正确。对称模型或模具面对面使用时请关闭。"
+    },
+    "reliefMaskUncovered": {
+      "label": "限制在模型投影范围内",
+      "help": "仅在模型实际所在位置切削。关闭则将整个网格清除到底面。"
+    },
+    "reliefMinSegmentLength": {
+      "label": "最小粗加工线段",
+      "help": "丢弃短于此值的粗加工线段。可消除顿挫而不改变切削结果。"
+    },
+    "reliefMode": {
+      "label": "刀次",
+      "help": "粗加工分层去除大部分材料，精加工对表面进行光栅切削。“两者”使用同一把刀依次执行。",
+      "options": {
+        "roughing": "粗加工",
+        "finishing": "精加工",
+        "both": "两者（单把刀）"
+      }
+    },
+    "reliefRasterAxis": {
+      "label": "光栅方向",
+      "help": "刀路扫描的方向。应垂直于模型的长细节方向，而不是沿着它们。",
+      "options": {
+        "x": "沿 X",
+        "y": "沿 Y"
+      }
+    },
+    "reliefRoughStepdown": {
+      "label": "粗加工步深",
+      "help": "每层粗加工去除的 Z 深度。"
+    },
+    "reliefRoughStepoverPct": {
+      "label": "粗加工步距",
+      "help": "粗加工刀路之间的侧向步进，以刀具直径的百分比表示。"
+    },
+    "reliefRoughStock": {
+      "label": "精加工余量",
+      "help": "留在表面上、供精加工去除的材料。"
+    },
+    "reliefSimplifyTolerance": {
+      "label": "路径简化",
+      "help": "拉直精加工路径时允许的最大偏差。值越大，G-code 越小。"
+    },
+    "reliefSkipFloor": {
+      "label": "跳过平底",
+      "help": "跳过平底刀路。当粗加工已用同一把刀清完底面时可安全使用。"
+    },
+    "reliefStartDepth": {
+      "label": "起始深度",
+      "help": "浮雕起始表面的深度。可用于在已有挖槽底面内雕刻。"
+    },
+    "reliefToolShape": {
+      "label": "刀尖形状",
+      "help": "补偿器所建模的刀尖几何形状。球头最适合曲面，平底在平缓浮雕上更快，圆鼻刀是带圆角的平底刀。",
+      "options": {
+        "ball": "球头刀",
+        "flat": "平底立铣刀",
+        "bull": "圆鼻刀（圆角半径）"
+      }
+    },
+    "resetRotation": {
+      "label": "重置旋转",
+      "help": "将板子旋转重置为 0，不改变原点位置。"
+    },
+    "resetUnsaved": {
+      "label": "重置未保存的更改",
+      "help": "放弃所有未保存的原点偏移更改，恢复到上次保存的原点。"
+    },
+    "retractHeight": {
+      "label": "退刀高度",
+      "help": "孔与孔之间的退刀高度。应避开板子，同时尽量缩短空行程时间。"
+    },
+    "rolandModel": {
+      "help": "选择您的 Roland 机床。其每毫米步数、进给限制、主轴控制以及起止序列均来自设置中的型号表；表中没有的机床需要使用带有自有型号的自定义设置。",
+      "label": "机床型号",
+      "options": {
+        "custom": "自定义机床"
+      },
+      "notes": {
+        "mdx15": "串口接口需要硬件流控（RTS/CTS）。请使用基于 FTDI 的 USB 转串口适配器以确保可靠握手。",
+        "mdx20": "串口接口需要硬件流控（RTS/CTS）。",
+        "imodela": "刚性较低，PCB 加工请使用保守的进给速度。",
+        "srm20": "VPanel 会因语法错误拒绝 RML。RML 模式分辨率为 0.01mm；NC Code 模式可达 0.001mm，适合超精细加工。",
+        "egx350": "主轴转速高，非常适合使用 V型刀进行 PCB 隔离。",
+        "custom": "自定义配置，请对照机床手册核对每个参数。"
+      }
+    },
+    "rolandZMode": {
+      "help": "3D 模式使用 Z 指令进行 XYZ 同步插补（MDX-40A 及以上）。2.5D 模式使用 PU/PD，仅支持在由 !PZ 设定的固定深度进行 XY 切削。",
+      "label": "Z 指令模式",
+      "options": {
+        "3d": "3D - Z x,y,z（XYZ 同步）",
+        "2.5d": "2.5D - PU/PD（仅抬笔/落笔）"
+      }
+    },
+    "rotaryAxis": {
+      "label": "机床旋转轴",
+      "help": "旋转台绕哪根机床轴旋转：X 对应 A 字，Y 对应 B 字。这取决于旋转台的安装方式，因此所有第四轴操作都会使用它，更改后会将这些操作标记为需重新生成。仅能导出后处理器声明的字。",
+      "options": {
+        "x": "A - 沿工作区 X",
+        "y": "B - 沿工作区 Y"
+      }
+    },
+    "rotaryChuckSide": {
+      "label": "卡盘侧",
+      "help": "卡盘夹持旋转轴的哪一端。每个操作的卡盘端边界设置作用于该端，尾端设置作用于另一端。",
+      "options": {
+        "low": "低端（朝向 -X / -Y）",
+        "high": "高端（朝向 +X / +Y）"
+      }
+    },
+    "rotaryGrid": {
+      "label": "第四轴视图中的网格",
+      "help": "在 3D 视图的第四轴场景中，于程序 Z0 处绘制地面网格：旋转中心线；若为绝对 Z0 则为床面（旋转轴中心线下方的高度）；在轴替换路径下则为坯料顶面。仅用于显示。"
+    },
+    "rotaryWorkholding": {
+      "label": "卡盘与尾座",
+      "help": "在 3D 视图的第四轴场景中，于零件被卡盘夹持的一端绘制简化卡盘；当操作采用两顶尖夹持时，在另一端绘制尾座。仅用于显示。"
+    },
+    "rotaryBlankDiameter": {
+      "label": "坯料直径",
+      "help": "原始毛坯的外径。留空则自动按模型适配坯料。设置得比模型小会削平其外侧的一切，因此仅在毛坯确实更小时才减小。",
+      "placeholder": "自动"
+    },
+    "rotaryCellSize": {
+      "label": "网格单元尺寸",
+      "help": "模型表面上单个采样单元的大小。留空则根据下方的分辨率设置推导。手动设置会覆盖该推导，并可能使大型零件的生成非常缓慢。",
+      "placeholder": "自动"
+    },
+    "rotaryChuckEndMm": {
+      "label": "卡盘端偏移",
+      "help": "沿轴向移动模型在卡盘端被视为终止的位置。负值在真实边缘之前停止，适用于斜底面或刀具无法顺利切入的相切斜坡。正值则向边缘外继续加工，同时将废料车削至最小半径。负值过大会导致无可加工内容并出现警告。在“翻边”和“锥形”模式下，它改为表示凸缘深度或锥长，且始终为正。"
+    },
+    "rotaryChuckEndMode": {
+      "label": "卡盘端边界",
+      "help": "模型在卡盘处终止时的处理方式。“在几何处停止”是默认且可靠的选择：废料被车削至最小半径，刀具在零件处停止。“翻边”在边缘周围留下一圈小凸缘，但仅适用于平整且与轴线基本垂直的端面，倾斜、圆顶或偏心的端面会出现扇形环纹，并给出警告。“锥形”则呈锥状收至驱动柄，而不是阶梯状。",
+      "options": {
+        "stop": "在几何处停止（车削至中心）",
+        "rollover": "翻边 - 凸缘（需要平整端面）",
+        "taper": "锥形 - 锥状收至驱动柄"
+      }
+    },
+    "rotaryCornerRadius": {
+      "label": "圆角半径",
+      "help": "圆鼻刀的圆角半径。仅在刀尖形状为圆鼻刀时使用，必须小于刀具直径的一半。"
+    },
+    "rotaryDepth": {
+      "label": "雕刻深度",
+      "help": "在坯料表面以下切削的深度，以半径计量。留空则沿模型向下切到其最薄处。旋转轴附近使用自动深度会使生成非常缓慢，因此对于高大的模型请设置明确的值。",
+      "placeholder": "自动"
+    },
+    "rotaryFinishPattern": {
+      "label": "精加工方式",
+      "help": "“螺旋”是单入口、无接刀痕的连续螺旋线，是最佳默认选择。“沿轴向”适合具有轴向特征的零件。“环绕”切削闭合环，适合具有回转细节的零件。",
+      "options": {
+        "spiral": "螺旋（连续螺旋线）",
+        "along": "沿轴向",
+        "around": "环绕（环形）"
+      }
+    },
+    "rotaryFinishStepoverPct": {
+      "label": "精加工步距",
+      "help": "精加工刀路之间的距离，以刀具直径的百分比表示。10% 可获得精细表面。值越大越快，但会留下明显的残留波纹。"
+    },
+    "rotaryGridMaxDim": {
+      "label": "自动网格分辨率",
+      "help": "沿模型最长维度的采样分辨率，在单元尺寸为自动时使用。越高越能捕捉细节，耗时越长。1024 适合大多数加工。"
+    },
+    "rotaryHoldingMode": {
+      "label": "装夹方式",
+      "help": "“两顶尖”假定尾座支撑远端，因此超出该端的材料受到保护。“仅卡盘”假定零件为悬臂，远端悬空。",
+      "options": {
+        "between_centers": "两顶尖（尾座支撑）",
+        "chuck_only": "仅卡盘（悬臂）"
+      }
+    },
+    "wrapRotary": {
+      "label": "环绕旋转轴",
+      "help": "将此平面设计环绕到第四轴上的圆形坯料上。设计的 X 沿旋转轴方向，Y 绕圆周卷绕（绕 Y 旋转的旋转台则两者互换）：一整圈为 π × 设计的环绕直径。深度从坯料表面起算。由于 G2/G3 无法携带旋转字，圆弧会写成短的 G1 移动。需要具有第四轴路径（A/B 字或轴替换）的后处理器；轴替换时将 Z 零点设在坯料顶面，否则设在旋转中心线上。",
+      "options": {
+        "off": "关闭（平面毛坯）",
+        "wrap": "环绕旋转轴"
+      }
+    },
+    "wrapDiameter": {
+      "label": "环绕直径",
+      "help": "设计所环绕的圆形坯料的直径。它决定设计的环绕轴映射到 360° 的周长（π × 直径），以及切削深度所起算的半径。"
+    },
+    "rotaryKinematics": {
+      "label": "旋转运动方式",
+      "help": "“径向”在刀具下连续转动零件，获得光滑的圆形表面。“分度 3+1”转到固定角度，将该面铣平，再转到下一角度。分度需要带有 A 或 B 字的后处理器；径向也可用于旋转台接在 Y 驱动器上的机床。",
+      "options": {
+        "radial": "径向（连续曲面加工）",
+        "indexed": "分度 3+1（固定角度的平面）"
+      }
+    },
+    "rotaryMinRadius": {
+      "label": "最小半径",
+      "help": "刀具从不切入的驱动柄半径：即卡盘夹持和尾座顶尖承托的部位。也是“锥形”端收锥到的半径。在分度 3+1 中，它作为绕中心线的圆柱面生效，因此这里的值是任何面在轴线附近切削深度的硬下限，默认的 2mm 保留 2mm 的芯部，任何面都不会切穿。若需将自由端完全切断，请设为 0。"
+    },
+    "rotaryMode": {
+      "label": "刀次",
+      "help": "要生成哪些刀次。粗加工按等半径分层去除大部分材料。精加工沿表面走刀。“两者”使用单把刀按顺序执行。",
+      "options": {
+        "roughing": "粗加工",
+        "finishing": "精加工",
+        "both": "两者（单把刀）"
+      }
+    },
+    "rotaryRoughAxis": {
+      "label": "粗加工方向",
+      "help": "粗加工扫描线的方向。“沿轴向”适合细长零件。“绕圆周”适合短粗零件，并使刀具切削更均匀。",
+      "options": {
+        "x": "沿轴向",
+        "y": "绕圆周"
+      }
+    },
+    "rotaryRoughStepdown": {
+      "label": "粗加工步深",
+      "help": "每层粗加工去除的半径量。越小对刀具越温和，耗时越长。约为刀具直径的三分之一是安全的起点。"
+    },
+    "rotaryRoughStepoverPct": {
+      "label": "粗加工步距",
+      "help": "粗加工扫描线之间的距离，以刀具直径的百分比表示。45% 是粗加工的良好默认值。"
+    },
+    "rotaryRoughStock": {
+      "label": "精加工余量",
+      "help": "粗加工留在表面上、供精加工去除的材料。0.3mm 是良好的默认值。太少会透出粗加工痕迹，太多则精加工负担过重。"
+    },
+    "rotaryRoute": {
+      "help": "第四轴如何连接到机床。“旋转字”发送 A 或 B 并去掉 Y（由 CAM 完成环绕），单位为度，或对于以线性单位标定的旋转台则为弧长毫米。“轴替换”让 Y 按参考半径承载弧长毫米，适用于接在 Y 驱动器上且已标定每毫米步数的旋转台。仅提供后处理器声明的路径。",
+      "label": "第四轴路径",
+      "options": {
+        "a-word": "旋转字（A/B，单位度）",
+        "a-linear": "旋转字（A/B，弧长 mm）",
+        "wrapped-linear": "轴替换（Y 承载弧长）"
+      }
+    },
+    "rotaryStockShape": {
+      "label": "毛坯截面",
+      "help": "原始坯料的截面。“圆形”从坯料直径处开始切削。“方形”从角部半径处开始，并在向下过程中将毛坯车圆，会增加粗加工时间，但省去预先车圆。",
+      "options": {
+        "round": "圆形（坯料直径）",
+        "square": "方形（边长 = 坯料直径）"
+      }
+    },
+    "rotaryTailEndMm": {
+      "label": "尾端偏移",
+      "help": "沿轴向移动模型在尾座端被视为终止的位置。负值在真实边缘之前停止，适用于斜顶面或刀具无法顺利切入的相切斜坡。正值则向边缘外继续加工，同时将废料车削至最小半径。负值过大会导致无可加工内容并出现警告。在“翻边”和“锥形”模式下，它改为表示凸缘深度或锥长，且始终为正。"
+    },
+    "rotaryTailEndMode": {
+      "label": "尾端边界",
+      "help": "模型在尾座处终止时的处理方式。“在几何处停止”是默认且可靠的选择：废料被车削至最小半径，刀具在零件处停止。“翻边”在边缘周围留下一圈小凸缘，但仅适用于平整且与轴线基本垂直的端面，倾斜、圆顶或偏心的端面会出现扇形环纹，并给出警告。“锥形”则呈锥状收至驱动柄，而不是阶梯状。",
+      "options": {
+        "stop": "在几何处停止（车削至中心）",
+        "rollover": "翻边 - 凸缘（需要平整端面）",
+        "taper": "锥形 - 锥状收至驱动柄"
+      }
+    },
+    "rotaryToolShape": {
+      "label": "刀尖形状",
+      "help": "切削刀尖的形状。球头可获得最光滑的曲面。平底在曲面上会留下残留波纹，但能干净地切削平面。圆鼻刀是带圆角的平底立铣刀。",
+      "options": {
+        "ball": "球头刀",
+        "flat": "平底立铣刀",
+        "bull": "圆鼻刀（圆角半径）"
+      }
+    },
+    "rulers": {
+      "label": "标尺",
+      "help": "显示/隐藏画布周围的标尺。"
+    },
+    "safeZ": {
+      "label": "安全 Z",
+      "help": "快速移动和换刀（G0）的最大安全高度。必须避开所有夹具和压板。"
+    },
+    "spindleDwell": {
+      "help": "等待时间，单位为秒。对于需要更长时间升速的高惯量主轴至关重要。",
+      "label": "主轴延时"
+    },
+    "spindleSpeed": {
+      "label": "主轴转速",
+      "help": "主轴的转速（RPM）。刀具越小，转速越高。"
+    },
+    "spotDepth": {
+      "help": "定位钻引导孔的深度。",
+      "label": "定位深度"
+    },
+    "spotDrill": {
+      "help": "在主要钻孔刀次之前，于每个位置钻一个浅引导孔。可提高在曲面或不平表面上的精度。",
+      "label": "定位钻"
+    },
+    "stencilAddRegHoles": {
+      "help": "在板子外侧生成 4 个圆形对位孔，便于手动贴合时固定钢网。",
+      "label": "对位孔"
+    },
+    "stencilExcludeDrillPads": {
+      "help": "自动移除正好位于通孔上方的钢网开孔，防止锡膏掉入孔中。",
+      "label": "排除钻孔焊盘"
+    },
+    "stencilExportPadding": {
+      "help": "导出的 SVG 中钢网几何周围添加的实际边距（单位 mm）。为乙烯基切割机和激光绘图机的对位留出余量。",
+      "label": "导出边距"
+    },
+    "stencilIgnoreRegions": {
+      "help": "勾选后，忽略大面积铜皮和走线，仅为实际元件焊盘（flash）生成开孔。",
+      "label": "忽略区域"
+    },
+    "stencilOffset": {
+      "help": "缩小（负值）或扩大（正值）钢网开孔。-0.05mm 是防止锡桥的常用默认值。",
+      "label": "开孔偏移"
+    },
+    "stencilMachine": {
+      "label": "钢网输出",
+      "help": "钢网的切割方式。“铣床”铣削开孔并导出 G-code；“刀切”沿线用刀具偏移切割并导出矢量文件。更改此项会改变该操作的参数和阶段。",
+      "options": {
+        "router": "CNC 铣削（G-code）",
+        "knife": "乙烯基 / CO2 激光（SVG）"
+      }
+    },
+    "stencilCornerRadius": {
+      "label": "开孔圆角半径",
+      "help": "将每个开孔的角倒圆，以便拖刀或乙烯基切割机能够跟随。小于刀具补偿的半径会保持直角，因为圆形刀具无法切出比自身更小的角。"
+    },
+    "stencilRegDiameter": {
+      "help": "您计划使用的对位销/定位销的实际直径。",
+      "label": "对位孔直径"
+    },
+    "stencilRegMargin": {
+      "help": "对位孔放置在计算所得板边界之外的距离。",
+      "label": "对位边距"
+    },
+    "isolationScope": {
+      "label": "隔离范围",
+      "help": "隔离哪些铜。全部：每个特征。仅焊盘：铜皮之外的焊盘和 flash，注意这会切断与之相连的走线。所选网络：仅在画布上选取的铜网络（重叠的铜算作同一个网络）。",
+      "options": {
+        "all": "全部铜",
+        "padsOnly": "仅焊盘",
+        "selected": "所选网络"
+      }
+    },
+    "restMachining": {
+      "label": "余料加工",
+      "help": "主刀之后，用第二把更小的刀清除主刀无法到达的拐角和窄缝。会增加一次换刀。"
+    },
+    "restTool": {
+      "label": "余料刀具",
+      "help": "用于剩余区域的较小刀具。其进给速度沿用该操作的设置。"
+    },
+    "restToolDiameter": {
+      "label": "余料刀具直径",
+      "help": "余料刀具的直径。必须小于主刀。"
+    },
+    "restToolNumber": {
+      "label": "余料刀号",
+      "help": "余料加工调用的 T 号，使控制器在两道加工之间更换刀具。"
+    },
+    "stepOver": {
+      "label": "步距",
+      "help": "每道刀路的刀具直径重叠百分比。50% 是良好的默认值。"
+    },
+    "tabHeight": {
+      "label": "连接桥高度",
+      "help": "连接桥的厚度。在 -1.8mm 的切削上设为 -0.5mm，将留下 0.5mm 厚的连接桥。"
+    },
+    "tabWidth": {
+      "label": "连接桥宽度",
+      "help": "每个固定桥接的长度，单位 mm。"
+    },
+    "tabs": {
+      "label": "桥接数量",
+      "help": "留下不切断的小桥接数量，用于固定板子。"
+    },
+    "tool": {
+      "label": "刀具",
+      "help": "从刀具库中选择刀具。其直径将用于计算。"
+    },
+    "toolChangeTime": {
+      "label": "换刀时间",
+      "help": "每次换刀为时间估算增加的秒数（更换、对刀、主轴升速）。"
+    },
+    "toolDiameter": {
+      "label": "刀具直径",
+      "help": "刀具的切削直径，即其切出的最宽圆。在铜隔离和雕刻中，它以 V型刀在所需深度处的有效宽度为初始值，因为偏移必须采用该宽度。"
+    },
+    "toolLengthCompMode": {
+      "help": "换刀后控制器从何处获取新刀具的 Z 长度。“控制器刀具表”假定您已将每把刀测量并录入控制器的偏置表。“由 T 得 H”：控制器从 T 字取偏置寄存器。“换刀时测量”表示由控制器宏对刀并负责 Z，因此不输出 G43。“无”不输出任何内容，需自行在新刀上重新设定 Z 零点。",
+      "label": "刀具长度偏置",
+      "options": {
+        "none": "无",
+        "table": "控制器刀具表（G43 Hn）",
+        "table-implicit": "控制器刀具表，由 T 得 H（Tn M06 G43）",
+        "probe": "换刀时测量（控制器宏）"
+      }
+    },
+    "absoluteZ": {
+      "label": "绝对 Z0",
+      "help": "Z0 固定在机床上（床面），而不是在毛坯上对刀。任何加工都不得低于它，因此请将毛坯的 Z 零点设在床面。第四轴程序会按旋转轴高度抬升。目前暂不支持平面与第四轴操作混合的程序以及轴替换路径。"
+    },
+    "toolNumber": {
+      "label": "刀号",
+      "help": "此操作所用刀具所在的刀库位、刀盘位或夹头，即控制器将收到的 T 字。如果机床没有换刀装置，所有操作都保留为 1 即可。"
+    },
+    "traces": {
+      "label": "走线"
+    },
+    "travelZ": {
+      "label": "空行程 Z",
+      "help": "刀具在切削路径之间移动时，板面（Z=0）上方的高度。"
+    },
+    "vbitAngle": {
+      "label": "V型刀角度",
+      "help": "V型刀的夹角。常见值为 60、90 和 120 度。决定给定深度处的切削宽度。"
+    },
+    "vbitTipRadius": {
+      "label": "刀尖半径",
+      "help": "刀具最尖端的半径。0 表示理想尖点；实际刀具通常有较小的尖端半径或平头。"
+    },
+    "vcarveCornerAngle": {
+      "label": "拐角阈值",
+      "help": "分离角度低于该值的中轴分支视为辅助线并被丢弃。调高可在弯曲轮廓上舍弃更多细节。"
+    },
+    "vcarveSampleSpacing": {
+      "label": "边界采样间距",
+      "help": "构建中轴之前对轮廓重新采样的步长。对于很小的文字应调低；它必须小于最细笔画的宽度。"
+    },
+    "vcarveNoiseThreshold": {
+      "label": "噪声阈值",
+      "help": "丢弃间隙变化小于此值的中轴分支。0 表示禁用。"
+    },
+    "vcarveMaxDepth": {
+      "help": "V刻切削的最大深度。设为 0 表示不限制的自然深度（无平底）。设为大于 0 则限制深度，并为宽阔区域生成平底回路。",
+      "label": "最大雕刻深度"
+    },
+    "vcarveInlayMode": {
+      "label": "镶嵌",
+      "help": "“阴模”以挖槽深度切出带平底的凹槽。“阳模”切出嵌块：设计沿 X 镜像，沿外轮廓切割，使其倒扣后能嵌入阴模。起始深度和最大深度由镶嵌深度取代。",
+      "options": {
+        "none": "关闭",
+        "female": "阴模（凹槽）",
+        "male": "阳模（嵌块）"
+      }
+    },
+    "vcarveInlayPocketDepth": {
+      "label": "挖槽深度",
+      "help": "阴模凹槽的平底深度。两半请使用相同的值。"
+    },
+    "vcarveInlayGlueGap": {
+      "label": "胶缝间隙",
+      "help": "壁面贴合时嵌块表面与凹槽底面之间留出的空间。两半请使用相同的值。"
+    },
+    "vcarveInlayPlugDepth": {
+      "label": "嵌块切削深度",
+      "help": "嵌块周围背景的切削深度。必须大于挖槽深度减去胶缝间隙；多出的部分是粘合前两块板之间的间隙。阳模板必须切到已清除的区域，否则未切的边缘会妨碍其就位。"
+    },
+    "vcarveInlayClearFloors": {
+      "label": "清除平底",
+      "help": "使用同一把 V型刀对平底进行光栅清除，因此无需第二把刀。"
+    },
+    "vcarveInlayScallop": {
+      "label": "底面残留高度",
+      "help": "平底清除所留下的 V 形残留的高度。应保持小于胶缝间隙；越小意味着步距越密、加工时间越长。"
+    },
+    "vcarveMinChainLength": {
+      "label": "最小路径长度",
+      "help": "丢弃短于此值的雕刻链。可去除噪点轮廓留下的碎屑。"
+    },
+    "vcarveStartDepth": {
+      "help": "起始深度偏移。用于在已有挖槽底面以下雕刻。",
+      "label": "起始深度"
+    },
+    "verboseDebug": {
+      "label": "详细调试",
+      "help": "在状态日志和浏览器控制台中显示更详细的“调试”消息。需要刷新页面才能看到启动消息。"
+    },
+    "wireframe": {
+      "label": "线框",
+      "help": "将所有几何体渲染为细轮廓，而不是填充形状。"
+    },
+    "makeraToolChangeMode": {
+      "label": "换刀模式",
+      "options": {
+        "atc": "自动（ATC）",
+        "manual": "手动（MTC）"
+      }
+    },
+    "fanucProgramNumber": {
+      "label": "程序号（O）"
+    },
+    "fanucProgramName": {
+      "label": "程序名（O 行注释）"
+    },
+    "fanucWorkOffset": {
+      "label": "工件偏置",
+      "options": {
+        "G54": "G54",
+        "G55": "G55",
+        "G56": "G56",
+        "G57": "G57",
+        "G58": "G58",
+        "G59": "G59"
+      }
+    },
+    "fanucRotaryUnwind": {
+      "label": "程序结束时的旋转轴位置",
+      "options": {
+        "none": "停在原处（不运动）",
+        "g92": "原地清零（G92）- 不运动",
+        "g28": "旋转轴回零（G28）- 完全解绕"
+      }
+    },
+    "winpcProgramName": {
+      "label": "程序名（% 行）"
+    },
+    "winpcFeedUnit": {
+      "label": "进给单位",
+      "options": {
+        "mmmin": "mm/min",
+        "mms": "mm/s"
+      }
+    },
+    "winpcAuxOutput": {
+      "label": "真空 / 辅助输出",
+      "options": {
+        "70": "输出 100（M70 / M-70）",
+        "71": "输出 101（M71 / M-71）",
+        "72": "输出 102（M72 / M-72）",
+        "73": "输出 103（M73 / M-73）",
+        "none": "未接线"
+      }
+    },
+    "patternType": {
+      "label": "图案类型",
+      "options": {
+        "grid": "矩形网格",
+        "hex": "六边形",
+        "radial": "径向阵列",
+        "linear": "线性阵列"
+      }
+    },
+    "patternRows": {
+      "label": "行数"
+    },
+    "patternCols": {
+      "label": "列数"
+    },
+    "patternSpacingX": {
+      "label": "X 间距"
+    },
+    "patternSpacingY": {
+      "label": "Y 间距"
+    },
+    "patternCount": {
+      "label": "数量"
+    },
+    "patternRadius": {
+      "label": "半径"
+    },
+    "patternStartAngle": {
+      "label": "起始角度"
+    },
+    "patternEndAngle": {
+      "label": "结束角度"
+    },
+    "patternRotateInstances": {
+      "label": "旋转实例使其朝外"
+    },
+    "patternLinearAngle": {
+      "label": "阵列角度"
+    },
+    "patternMirror": {
+      "label": "镜像",
+      "options": {
+        "none": "无",
+        "horizontal": "水平",
+        "vertical": "垂直",
+        "both": "双轴"
+      }
+    }
+  },
+  "units": {
+    "%": "%",
+    "°": "°",
+    "cells": "cells",
+    "DPI": "DPI",
+    "lines/cm": "lines/cm",
+    "lines/inch": "lines/inch",
+    "mm": "mm",
+    "mm/min": "mm/min",
+    "mm/s²": "mm/s²",
+    "mm/s": "mm/s",
+    "RPM": "RPM",
+    "s": "s",
+    "steps/mm": "steps/mm",
+    "x": "x"
+  },
+  "quantities": {
+    "%": "{value}%",
+    "°": "{value}°",
+    "mm": "{value}mm",
+    "μm": "{value}μm"
+  },
+  "keys": {
+    "ctrl": "Ctrl",
+    "shift": "Shift",
+    "delete": "Delete",
+    "escape": "Esc",
+    "home": "Home"
+  },
+  "materials": {
+    "validation": {
+      "notLibrary": "不是材料库：缺少 \"materials\" 列表",
+      "notObject": "材料必须是对象",
+      "id": "id 必须是 2 到 32 个小写字母、数字或连字符，且以字母开头",
+      "label": "label 存在时必须是不超过 60 个字符的非空字符串",
+      "chipLoadShape": "chipLoad 需要长度相同的 diameters 和 values 列表，且至少有两个点",
+      "chipLoadValues": "chipLoad 的 diameters 和 values 必须是正数",
+      "chipLoadOrder": "chipLoad 的 diameters 必须按升序排列",
+      "range": "{field} 缺失或超出范围（参见 tools/materials.json 中的 _schema 注释）",
+      "duplicateId": "该 id 已被其他材料使用"
+    }
+  },
+  "tools": {
+    "compat": {
+      "typeNotSuited": "{type} 刀具无法执行 {op}",
+      "roughCutter": "玉米铣刀在此处会留下粗糙的边缘",
+      "narrowSlow": "锥形刀具切出的路径较窄：清除需要多层切削",
+      "roundFloor": "圆形刀尖会留下不平整的底面",
+      "flatEngrave": "切出平底沟槽而非 V 形",
+      "tooWide": "切削宽度 {width} mm，超过此操作适用的 {max} mm",
+      "tooNarrow": "宽度仅 {width} mm，小于此操作适用的 {min} mm"
+    },
+    "names": {
+      "flat": "{diameter:mm} 平底立铣刀",
+      "ball": "{diameter:mm} 球头立铣刀",
+      "bull": "{diameter:mm} 圆鼻立铣刀 (R{cornerRadius:mm})",
+      "corn": "{diameter:mm} 玉米铣刀",
+      "drill": "{diameter:mm} 钻头",
+      "vbit": "{angle:°} V型刀 刀尖 {tipDiameter:mm}",
+      "taperedBall": "{tipDiameter:mm} 锥度球头刀（单侧 {halfAngle:°}）",
+      "withHolder": "{name} + {holderDiameter:mm} 刀柄"
+    },
+    "validation": {
+      "notLibrary": "不是刀具库：缺少 \"tools\" 列表",
+      "missingId": "缺少 id",
+      "duplicateId": "该 id 已被其他刀具使用",
+      "unknownType": "未知类型 '{type}'（应为 {types}）",
+      "name": "name 存在时必须是非空字符串",
+      "missingGeometry": "缺少 geometry",
+      "positive": "{field} 必须是正数",
+      "cornerRadius": "geometry.cornerRadius 大于刀具半径",
+      "vbitAngle": "geometry.angle 必须小于 180",
+      "halfAngle": "geometry.halfAngle 必须小于 90",
+      "tipWider": "geometry.tipDiameter 大于 geometry.diameter",
+      "effectiveWider": "geometry.effectiveDiameter 大于 geometry.diameter",
+      "holderPair": "geometry.holderDiameter 和 geometry.holderStickout 必须同时提供",
+      "holderNeeds": "刀柄需要 geometry.shankDiameter 和 geometry.cuttingLength",
+      "missingCutting": "缺少 cutting",
+      "operations": "operations 必须是列表",
+      "toolNumber": "toolNumber 必须是正整数",
+      "toolNumberTaken": "toolNumber {number} 已被 '{id}' 使用"
+    }
+  },
+  "devices": {
+    "maturity": {
+      "less-experimental": {
+        "label": "{name}（较少实验性）",
+        "note": "已测试，但尚无十足把握。首次运行前请检查输出。"
+      },
+      "experimental": {
+        "label": "{name}（实验性）",
+        "note": "已在少数机床上测试，反馈良好。运行前请仔细检查输出。"
+      },
+      "very-experimental": {
+        "label": "{name}（高度实验性）",
+        "note": "仅在少数配置上做过简单测试。可能出现问题，运行前请检查输出。"
+      },
+      "radioactive": {
+        "label": "{name}（高风险）",
+        "note": "几乎未经测试。请先空运行输出，并极其谨慎地继续。"
+      },
+      "custom": {
+        "label": "{name}（自定义）",
+        "note": "从自定义文件加载。首次运行前请检查其输出。"
+      }
+    },
+    "inUse": {
+      "device": "{kind}：{name}",
+      "customDevice": "{kind}：{name}，来自 {file}",
+      "library": "{kind}：内置",
+      "customLibrary": "{kind}：来自 {file}"
+    }
+  },
+  "examples": {
+    "exampleSMD1": "示例 1 - SMD",
+    "exampleThroughHole1": "示例 2 - 通孔",
+    "line": "直线测试",
+    "calibration": "100mm 步数/mm 方块",
+    "mesa": "平板咖啡桌",
+    "vcarve-sign": "V刻 - 叶形心",
+    "relief-tile": "平面浮雕 - Setúbal Peninsula",
+    "rotary-pawn": "圆柱浮雕 - Viking By Printical（修改版）"
+  },
+  "output": {
+    "svg": {
+      "header": "{app} SVG 导出",
+      "date": "日期：{date}",
+      "operationCount": "操作数：{count}",
+      "operationEntry": "- {type}：{file}"
+    },
+    "canvas": {
+      "header": "{app} 画布导出 | {date}",
+      "view": "模式：{mode} | 几何：{geometry}",
+      "wireframe": "线框",
+      "solid": "实体",
+      "fused": "融合",
+      "source": "源"
+    }
+  },
+  "customFiles": {
+    "kinds": {
+      "theme": "主题",
+      "language": "语言",
+      "setup": "后处理器配置",
+      "laserProfile": "激光配置文件",
+      "toolLibrary": "刀具库",
+      "materialLibrary": "材料库"
+    },
+    "types": {
+      "string": "文本",
+      "number": "数字",
+      "integer": "整数",
+      "boolean": "true 或 false",
+      "object": "对象",
+      "array": "列表",
+      "null": "null"
+    },
+    "report": {
+      "title": "自定义文件",
+      "summary": "自定义文件：已添加 {added} 个，已拒绝 {refused} 个。",
+      "added": "{file}：已添加 {items}。",
+      "item": "{kind} {name}",
+      "itemReplacing": "{kind} {name}（替换 {previous}）",
+      "refused": "{file} 未被添加：",
+      "importFailed": "无法检查自定义文件：{error}",
+      "where": {
+        "theme": "当前正在使用，并列于欢迎界面的主题选择器中。选中期间会保留：选择其他主题后，将在下次加载页面时移除。",
+        "language": "当前正在使用，并列于欢迎界面的语言选择器中。选中期间会保留：选择其他语言后，将在下次加载页面时移除。",
+        "setup": "列于“机床设置 > 后处理器”下。",
+        "laserProfile": "列于“机床设置 > 激光软件”下。",
+        "toolLibrary": "当前正在使用，取代内置刀具。在“机床设置 > 后处理器”下命名。",
+        "materialLibrary": "当前正在使用，取代内置材料。其材料列于“机床设置 > 毛坯 > 材料”下。"
+      }
+    },
+    "remove": {
+      "tip": "{device} - 点击移除此自定义文件",
+      "title": "移除自定义文件",
+      "message": "停止使用 {file}？它将从此浏览器中移除，并由内置文件取代。您计算机上的文件不会被改动。",
+      "done": "已移除 {file} - 现在使用内置文件。",
+      "failed": "无法移除 {file}：{error}"
+    },
+    "restore": {
+      "noRules": "未加载已存储的自定义文件：缺少文件规则。",
+      "superseded": "存储在此浏览器中的 {kind} {id} 已被移除：内置项现在使用该 id。",
+      "refused": {
+        "other": "存储在此浏览器中的 {kind} {id} 已被移除：{reason}（{count} 个问题）"
+      },
+      "failed": "存储在此浏览器中的 {kind} {id} 未能加载，并保留到下次启动：{reason}",
+      "fallback": "{kind} {id} 不可用；本次会话使用 {fallback}。"
+    },
+    "problems": {
+      "tooLarge": "文件为 {size} KiB；自定义文件最大为 {max} KiB。",
+      "json": "不是有效的 JSON 文件：{error}",
+      "kindMissing": "文件未说明其内容：缺少 meta.kind（应为 {kinds} 之一）。",
+      "kind": "meta.kind '{kind}' 不是此应用可读取的文件类型（应为 {kinds} 之一）。",
+      "logic": "{path}（'{value}'）不是此应用具备的后处理器逻辑（{expected}）。",
+      "builtIn": "{kind} '{id}' 已随应用提供；请为自定义项另选一个 id。",
+      "labelTaken": "{path}：'{label}' 已是配置 {id} 的名称。请为此项另起名称。",
+      "registerFailed": "无法启用该文件：{error}",
+      "checkFailed": "无法检查该文件：{error}",
+      "noTools": "库中没有刀具通过检查。",
+      "tools": "不是此应用可读取的刀具库：{reason}",
+      "noMaterials": "库中没有材料通过检查。",
+      "materials": "不是此应用可读取的材料库：{reason}",
+      "const": "{path} 必须是 {expected}。",
+      "enum": "{path} 必须是 {expected} 之一。",
+      "type": "{path} 必须是{expected}。",
+      "minLength": "{path} 太短：至少 {limit} 个字符。",
+      "maxLength": "{path} 太长：最多 {limit} 个字符。",
+      "pattern": {
+        "default": "{path}（'{value}'）的格式不符合要求。",
+        "id": "{path}（'{value}'）必须是 2 到 32 个小写字母、数字或连字符，且以字母开头。",
+        "hex": "{path}（'{value}'）必须是 6 位十六进制颜色，例如 #1a2b3c。",
+        "gcode": "{path} 只能包含可打印的 ASCII 字符和换行符。",
+        "fileExtension": "{path}（'{value}'）必须是一个点加最多 5 个字母或数字，例如 .nc。",
+        "mWord": "{path}（'{value}'）必须是 M 代码，例如 M3。"
+      },
+      "placeholder": "{path} 使用了 {name}，此处无法填充（可使用 {expected}）。",
+      "minimum": "{path} 必须至少为 {limit}。",
+      "maximum": "{path} 必须至多为 {limit}。",
+      "exclusiveMinimum": "{path} 必须大于 {limit}。",
+      "minItems": "{path} 至少需要 {limit} 项。",
+      "maxItems": "{path} 最多可有 {limit} 项。",
+      "uniqueItems": "{path} 列出了重复的项。",
+      "minProperties": "{path} 至少需要 {limit} 项。",
+      "required": "缺少 {path}。",
+      "unknown": "{path} 不是此类文件的键。",
+      "unused": "{path}：此配置不使用该设置，因此无法设置或锁定它。",
+      "byName": {
+        "unknown": "{path} 不是参数 {expected} 之一。",
+        "duplicate": "{path} 第二次声明了 {name}。"
+      },
+      "format": {
+        "color": "{path}（'{value}'）不是 CSS 颜色。",
+        "cssValue": "{path} 不得加载任何内容：不允许 url()、image-set()、image()、element()、@import 或 expression()。",
+        "declaredProperty": "{path}：'{value}' 不是 css/base.css 声明的令牌。",
+        "locale": "{path}（'{value}'）不是语言标签；请使用如 pt-BR 或 de-x-test 的形式。",
+        "localeForm": "{path}（'{value}'）必须写作 {canonical}。",
+        "shippedLocale": "{path}：应用已自带 '{value}' 语言包。若要试验修改，请使用私有标签，例如 {value}-x-test。",
+        "listedLocale": "{path}：'{value}' 不是应用自带的语言包。"
+      },
+      "reference": {
+        "unavailable": "无法加载用于对照的内置主题：{error}",
+        "missing": {
+          "other": "{path} 缺少内置主题声明的 {count} 种颜色：{keys}"
+        },
+        "extra": {
+          "other": "{path} 声明了内置主题没有的 {count} 种颜色：{keys}"
+        },
+        "hex": "{path}（'{value}'）必须是 6 位十六进制颜色，与内置主题一致。",
+        "colorFunction": "{path}（'{value}'）必须是 rgb() 或 hsl() 颜色，与内置主题一致。"
+      },
+      "language": {
+        "plural": "{path} 必须是文本，或包含 other 的复数形式（zero、one、two、few、many、other）。",
+        "notText": "{path} 必须是文本。",
+        "pluralNoCount": "{path} 不能使用复数形式：英文文本没有 count。",
+        "tokens": "{path} 必须保留英文占位符 {expected}，且不得添加其他占位符。",
+        "slots": "{path} 必须保留英文标签 {expected}。",
+        "empty": "{path} 为空：请省略该键，将显示英文文本。"
+      }
+    },
+    "notes": {
+      "toolLeftOut": "刀具 {id} 已排除：{reason}",
+      "materialLeftOut": "材料 {id} 已排除：{reason}",
+      "notStored": "浏览器无法存储该文件（{error}）：在关闭此页面之前仍可使用。",
+      "missingKeys": {
+        "other": "en.json 中有 {count} 个键缺失，将显示英文：{keys}"
+      },
+      "extraKeys": {
+        "other": "有 {count} 个键不在 en.json 中，将被忽略：{keys}"
+      },
+      "pluralForms": {
+        "other": "有 {count} 个复数缺少该语言使用的形式（{forms}），此处将显示 other：{keys}"
+      }
+    },
+    "rules": {
+      "toolChangeSwap": "{path}：supportsToolChange 需要 useM6 或 pauseAfterToolChange，否则换刀时不会写入任何换刀指令。",
+      "useM6NeedsToolChange": "{path}：useM6 仅在 supportsToolChange 时有效。若仅对第一把刀使用 M6，请使用 initialToolUsesM6。",
+      "pauseNeedsToolChange": "{path}：pauseAfterToolChange 仅在 supportsToolChange 时有效。",
+      "lengthCompNeedsSwap": "{path}：除 none 外的刀具长度模式需要 supportsToolChange 和 useM6。第一把刀通过 M6 换刀获得 G43，而 probe 依赖控制器的 M6 宏。",
+      "rotaryWords": "{path}：a-word 和 a-linear 路由至少需要在 rotary.axisWords 中有一项。",
+      "rotaryRouteDefault": "{path}：声明了旋转路由的配置需要 defaults.rotaryRoute，且为其中之一。",
+      "lineNumberRange": "{path}：defaults.lineNumberStep 必须小于 flags.lineNumberMax。",
+      "lumpingNeedsPalette": "{path}：paletteLumping 需要 palette。",
+      "defaultInOptions": "{path}：default 必须是选项之一。"
+    }
+  },
+  "apps": {
+    "easytrace5000": {
+      "app": {
+        "title": "{app} - 用于 PCB 铣削与激光的浏览器 CAM",
+        "toolbar": {
+          "title": "{app} - PCB CAM 工作区"
+        },
+        "sidebars": {
+          "left": "操作"
+        }
+      },
+      "modals": {
+        "welcome": {
+          "tagline": "通过 CNC 铣削或激光制造 PCB 的 CAM。",
+          "sibling": "EasyCAM5000 套件中还有：<link/>，用于通用 CNC 雕刻加工。",
+          "pipelines": {
+            "cnc": {
+              "title": "CNC 铣削",
+              "text": "隔离铣削、清铜、钻孔和外形切割。",
+              "action": "从 CNC 开始"
+            },
+            "laser": {
+              "title": "激光加工",
+              "text": "用于烧蚀、钢网和外形切割的矢量或栅格文件。",
+              "action": "从激光开始"
+            }
+          }
+        },
+        "quickstart": {
+          "subtitle": "加载 PCB 制造文件",
+          "dropIntro": "或将文件拖放到各操作类型中：",
+          "hint": "注意：您也可以将文件拖到工作区画布上，或使用侧边栏的 + 按钮。由于也能识别 Protel 扩展名，拖放时会自动分配到正确的操作。"
+        }
+      }
+    },
+    "easyshape5000": {
+      "app": {
+        "title": "{app} - 用于 CNC 雕刻机的浏览器 CAM",
+        "toolbar": {
+          "title": "{app} - CNC 雕刻机 CAM 工作区"
+        },
+        "sidebars": {
+          "left": "场景与操作"
+        }
+      },
+      "modals": {
+        "welcome": {
+          "tagline": "用于 CNC 雕刻加工的 CAM，从 2.5D 轮廓到 3D 浮雕。",
+          "sibling": "EasyCAM5000 套件中还有：<link/>，用于 PCB 制造。",
+          "pipelines": {
+            "cnc": {
+              "title": "2D 工作区",
+              "text": "2.5D 轮廓、挖槽、钻孔和雕刻。",
+              "action": "开始 2D"
+            },
+            "3d": {
+              "title": "3D 工作区",
+              "text": "同上，另加 V刻和浮雕图，平面或旋转轴均可",
+              "action": "开始 3D"
+            }
+          }
+        },
+        "quickstart": {
+          "subtitle": "加载矢量或网格设计文件",
+          "dropIntro": "将设计文件拖放到下方以开始：",
+          "hint": "注意：您也可以将文件直接拖到工作区画布上。在右侧边栏中打开<strong>毛坯设置</strong>以配置材料尺寸。"
+        }
+      }
+    }
+  }
+}

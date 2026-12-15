@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/operations.html
+    @description EasyShape5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 文档 - 操作指南</title>
+  <meta name="description" content="EasyShape5000 每种操作的作用：轮廓切割、挖槽、钻孔、雕刻、V刻、3D浮雕，以及径向和分度 3+1 运动学的第四轴旋转。">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/operations">
+  <meta property="og:title" content="EasyShape5000 文档 - 操作指南">
+  <meta property="og:description" content="EasyShape5000 每种操作的作用：轮廓切割、挖槽、钻孔、雕刻、V刻、3D浮雕，以及径向和分度 3+1 运动学的第四轴旋转。">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="zh_CN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Documentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations",
+        "name": "EasyShape5000 Doc - Operation Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article",
+        "headline": "EasyShape5000 Operation Guide",
+        "description": "What each EasyShape5000 operation does and when to use it: profile, pocket, drill, engrave, V-carve, 3D relief and 4th-axis rotary in radial and indexed 3+1 kinematics.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Operations", "item": "https://cam.eltryus.design/easyshape5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">跳到主要内容</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 首页">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.zh.html" draggable="false">文档</a></li>
+        <li><span aria-current="page">操作</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="切换导航菜单" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="主导航">
+      <a href="guide.zh.html" draggable="false">工作流程指南</a>
+      <a href="operations.zh.html" class="active" aria-current="page" draggable="false">操作</a>
+      <a href="parameters.zh.html" draggable="false">参数</a>
+      <a href="accessibility.zh.html" draggable="false">无障碍</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">启动应用</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 仓库（在新标签页打开）">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="切换主题" aria-label="切换主题">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="目录">
+      <p class="doc-sidebar-title">内容</p>
+      <ol>
+        <li><a href="#overview" draggable="false">概览</a></li>
+        <li>
+          <a href="#ops-flat" draggable="false">平面操作</a>
+          <ol>
+            <li><a href="#op-profile" draggable="false">轮廓切割</a></li>
+            <li><a href="#op-pocket" draggable="false">挖槽</a></li>
+            <li><a href="#op-drill" draggable="false">钻孔</a></li>
+            <li><a href="#op-engrave" draggable="false">雕刻</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#ops-3d" draggable="false">3D 操作</a>
+          <ol>
+            <li><a href="#op-vcarve" draggable="false">V刻</a></li>
+            <li><a href="#op-relief" draggable="false">浮雕 / 2.5D雕刻</a></li>
+            <li><a href="#op-rotary-radial" draggable="false">旋转 - 径向</a></li>
+            <li><a href="#op-rotary-indexed" draggable="false">旋转 - 分度 3+1</a></li>
+          </ol>
+        </li>
+        <li><a href="#not-yet" draggable="false">暂不可用</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>开发进展很快，文档可能已过时。请谨慎使用。</p>
+      </div>
+
+      <section class="hero">
+        <h1>EasyShape5000 操作指南</h1>
+        <p class="tagline">每种操作的作用、何时使用以及所需条件</p>
+      </section>
+
+      <section id="overview">
+        <h2>概览</h2>
+        <p>EasyShape5000 按形状分配操作 <strong>按形状</strong>。在画布或场景树中选择一个或多个形状，将其拖入 <strong>操作组</strong>，设置参数，然后生成。各操作组相互独立，每次更改都可以撤销。此处提到的每个参数都详细记录在 <a href="parameters.zh.html" draggable="false">参数指南</a>。</p>
+
+        <p>有七种操作可生成刀具路径。其中四种是以设定深度切削的平面操作；另外三种在每个点上以不同深度切削，并在后台运行，同时提供结果的 3D 视图。</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">操作</th>
+              <th scope="col">来源</th>
+              <th scope="col">建议刀具</th>
+              <th scope="col">需要封闭形状</th>
+              <th scope="col">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>轮廓切割</td><td>SVG</td><td>3.175 mm 平底立铣刀</td><td>是</td><td>稳定</td></tr>
+            <tr><td>挖槽</td><td>SVG</td><td>3.175 mm 平底立铣刀</td><td>是</td><td>稳定</td></tr>
+            <tr><td>钻孔</td><td>SVG</td><td>3.175 mm 钻头</td><td>圆和长圆孔</td><td>稳定</td></tr>
+            <tr><td>雕刻</td><td>SVG</td><td>10° V型刀，刀尖 0.1 mm</td><td>无</td><td>稳定</td></tr>
+            <tr><td>V刻</td><td>SVG</td><td>90° V型刀，刀尖 0.3 mm</td><td>是</td><td>测试版</td></tr>
+            <tr><td>浮雕 / 2.5D雕刻</td><td>STL</td><td>3.175 mm 球头刀</td><td>不适用</td><td>测试版</td></tr>
+            <tr><td>旋转轴 / 第四轴</td><td>STL</td><td>3.175 mm 球头刀</td><td>不适用</td><td>测试版</td></tr>
+          </tbody>
+        </table>
+
+        <p>七种操作全部输出面向 CNC 雕刻机的 G-code。激光和拖刀加工位于 <a href="/easytrace5000/doc/index.zh.html" draggable="false">EasyTrace5000</a>。</p>
+      </section>
+
+      <section id="ops-flat">
+        <h2>平面操作</h2>
+        <p>这四种操作以您设定的深度切削，层数按需而定。弯曲的几何图形一直到文件中都保持弯曲，因此偏移后的圆弧会导出为真正的圆弧，而不是一串微小的线段。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>切削深度被分成若干层；所有平面操作都是这样工作的</figcaption>
+        </figure>
+
+        <h3 id="op-profile"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-profile"></use></svg> 轮廓切割 <span class="doc-badge doc-badge--stable">稳定</span></h3>
+        <p>沿形状轮廓切割。 <strong>切削侧</strong> 决定刀具的哪一侧落在您的线上。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+          <figcaption>外侧保持零件尺寸，内侧保持开口尺寸，线上则取二者之间</figcaption>
+        </figure>
+
+        <p><strong>连接桥</strong> 留下小段未切断的连接，使零件在最后一层不会脱落。连接桥高度从切削底面向上测量：在 18 mm 深的切削上设置 2 mm 的连接桥，会留下 2 mm 的材料固定零件。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+          <figcaption>连接桥在轮廓周围等距位置打断切削</figcaption>
+        </figure>
+
+        <p><strong>检测嵌套孔</strong> 将完全位于另一个形状内部的形状视为孔，因此其中带圆的矩形会正确切割外边界和内边界，而不是当作两个无关的轮廓。</p>
+        <p><strong>用于：</strong> 切出零件、内部窗口和中心线划线。</p>
+        <p><strong>关键参数：</strong> 切削侧、检测嵌套孔、连接桥（数量、宽度、高度），以及深度设置。</p>
+
+        <h3 id="op-pocket"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-pocket"></use></svg> 挖槽 <span class="doc-badge doc-badge--stable">稳定</span></h3>
+        <p>清除封闭形状的整个内部，按您设定的步距逐层由外向内加工。边界内部的嵌套形状被视为岛屿并保留。</p>
+        <p>没有可去除的材料是预期的结束状态，因此提示几何图形在某一层坍缩的信息，表示此操作正常完成。如果挖槽完全没有输出，说明刀具比形状更宽。</p>
+        <p><strong>用于：</strong> 凹槽、嵌入腔体和有边界区域的面铣。</p>
+        <p><strong>关键参数：</strong> 步距、检测嵌套、可选的精加工及精加工步距，以及深度和进刀设置。向内偏移的层是唯一的挖槽策略。</p>
+
+        <h3 id="op-drill"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> 钻孔 <span class="doc-badge doc-badge--stable">稳定</span></h3>
+        <p>将 SVG 圆和长圆视为孔，并通过比较其尺寸与刀具来为每个孔选择策略：刀具与孔相符时直接钻下，孔更大时则按圆铣削。太小而无法铣削的孔仍会被标记，因此不会有任何内容被悄悄丢弃。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+          <figcaption>每个孔都与您的刀具进行比较，并在画布上以颜色标记</figcaption>
+        </figure>
+
+        <h4>铣孔和铣槽</h4>
+        <p>开启 <em>Mill Holes</em> 后，任何比刀具更宽的孔都会被切出而不是钻出：刀具落入内部，沿着向内缩进自身半径的圆走刀，按步距需要的层数清除中间部分。这就是用 3 mm 立铣刀加工 12 mm 孔的方法，它比钻孔慢——所以这是一个可选项。</p>
+        <p>长圆槽沿一条线以同样方式加工。刀具沿槽的中心线运行，并在每端之前停一个半径，因此成品槽与您绘制的宽度和长度一致。所选内容中既不是圆也不是长圆的任何对象，会被跳过并给出警告，而不是猜测处理。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-mill-holes.svg"></div>
+          <figcaption>铣削超大孔，以及铣削长圆槽</figcaption>
+        </figure>
+        <p><strong>多刀具钻孔。</strong> 开启 <em>Multi-Tool Drilling</em> 会出现一张表，每种孔径一行——每行都有各自的策略、刀具直径和刀号。Auto-match 会根据刀具库填写策略和刀具。每个未跳过的行都需要自己的刀具和刀号：在每行都具备两者之前，表格拒绝生成。在没有换刀装置的机床上，请在导出管理器中使用 <em>按钻头拆分钻孔文件</em> ，使每个文件只装载一个钻头。</p>
+        <p><strong>用于：</strong> 安装孔、销孔和槽。</p>
+        <p><strong>关键参数：</strong> mill holes 和 mill step-over；钻孔循环（G81/G82/G83/G73）、啄钻深度、暂停、退刀高度；可选的定心钻；进刀类型和多层深度设置。</p>
+
+        <h3 id="op-engrave"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-engrave"></use></svg> 雕刻 <span class="doc-badge doc-badge--stable">稳定</span></h3>
+        <p>精确沿路径加工，无偏移——刀具中心沿着线运行。由于没有任何偏移， <strong>开放路径与封闭路径同样适用</strong>，并且当刀具比形状更宽时也不会坍缩。</p>
+        <p><strong>用于：</strong> 文字、轮廓、划线以及任何单线图稿。</p>
+        <p><strong>关键参数：</strong> 切削深度、多层切削和每层深度、进给和转速。</p>
+        <div class="callout callout--info">
+          <h4>无填充</h4>
+          <p>雕刻只沿路径加工——目前没有影线或区域填充模式。如果您需要，请在 GitHub Issue Tracker 上告诉我。</p>
+        </div>
+      </section>
+
+      <section id="ops-3d">
+        <h2>3D 操作 <span class="doc-badge doc-badge--dev">测试版</span></h2>
+        <p>这三种操作在每个点上以不同深度切削，而不是每层一个固定的平面深度，因此完全跳过深度步骤——高度是路径的一部分。它们在后台生成，并在 3D 视图中渲染（<kbd>F2</kbd>）。</p>
+        <p>它们是套件中最新的部分。切削前请在 3D 视图中检查结果并空跑。</p>
+
+        <h3 id="op-vcarve"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-vcarve"></use></svg> V刻 <span class="doc-badge doc-badge--dev">测试版</span></h3>
+        <p>使用 V型刀进行变深度雕刻。形状宽的地方刀具下得更深，变窄的地方则抬起，因此切削宽度随形状变化，转角形成干净的尖角——这是雕刻文字和标牌上常见的效果。</p>
+        <p>在区域宽于刀具在最大深度所能触及的范围的地方，底面会在该深度被压平，并在其周围增加一层，使宽阔区域得到合格的加工底面，而不是不可能的底面。</p>
+        <p><strong>用于：</strong> 雕刻文字、装饰嵌入和标牌制作。</p>
+        <p><strong>关键参数：</strong> V型刀夹角和刀尖半径；起始深度；最大深度；以及四个质量设置——最小链长、转角角度、采样间距和噪声阈值——它们控制保留多少精细细节。如果雕刻结果有噪点请放宽它们；如果精细细节丢失请收紧它们。</p>
+        <div class="callout callout--warning">
+          <h4>刀具直径是刀具切削的最大宽度</h4>
+          <p>对于 V型刀， <em>Tool Diameter</em> 是其最宽的切削直径，决定了雕刻所能触及的宽度上限； <em>Tip Radius</em> 是刀尖处平面（或球面）的一半——真正的尖点为 0。两者都在您选择刀具时来自刀具库。更窄的 <em>V-Bit Angle</em> 会把同样的形状切得更深。</p>
+        </div>
+
+        <h3 id="op-relief"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-relief"></use></svg> 浮雕 / 2.5D雕刻 <span class="doc-badge doc-badge--dev">测试版</span></h3>
+        <p>将导入的 STL 作为曲面雕刻，用粗加工清除大部分材料，再用精加工呈现细节。</p>
+        <p><strong>选择正确的刀尖形状。</strong> 球头刀、平底立铣刀和圆鼻刀在同一斜坡上各自触及的深度不同，路径是按您声明的刀具形状计算的。选错会损伤模型或残留材料——这不是外观设置。</p>
+        <p><strong>Depth mapping</strong> 在以下两者中选择： <em>Scaled</em>，将模型的高度范围拉伸以充满您的雕刻深度——适合艺术作品——以及 <em>Literal</em>，按模型的真实毫米数雕刻——适合有尺寸要求的零件。</p>
+        <p><strong>Silhouette boundary</strong> 决定模型边缘处的处理方式： <em>Stop</em> 不动周围的毛坯， <em>Roll Over</em> 在边缘之外向下形成一道壁，而 <em>Extend</em> 则继续切削超出边缘一段设定的距离。</p>
+        <p><strong>摆放位置。</strong> 模型顶部位于毛坯表面，在 X 和 Y 方向由形状变换放置。其 <em>Z</em> 会从该位置移动它：负值使其沉入毛坯以获得更深的雕刻，正值使其抬升，表面以上的任何部分在表面处保持平整。Rotation X 和 Y 会在切片前倾斜网格。参见 <a href="guide.zh.html#coordinates" draggable="false">毛坯、Z 零点和坐标</a>。</p>
+        <p><strong>用于：</strong> 模具、地形瓦片、纪念章，以及任何由网格得到的雕刻曲面。</p>
+        <p><strong>关键参数：</strong> 刀尖形状和圆角半径；depth mapping、雕刻深度和起始深度；silhouette boundary、其延伸量和轮廓范围限制；pass（粗加工、精加工或两者）；粗加工步进深度、步距和精加工余量；精加工步距、光栅方向、交叉精加工和跳过平底；网格单元大小和分辨率。</p>
+        <div class="callout callout--info">
+          <h4>模具模式暂不可用</h4>
+          <p>深度反转开关可以运行，但目前还不会产生值得切削的输出。在此提及是为了让表单中的这个控件不再神秘。</p>
+        </div>
+
+        <h3 id="op-rotary-radial"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-rotary"></use></svg> 旋转 - 径向 <span class="doc-badge doc-badge--dev">测试版</span></h3>
+        <p>连续第四轴加工。毛坯在刀具下旋转，同时刀具沿其移动，因此整个表面一次操作即可加工——就像车床能触及所有位置一样，只是轮廓是成形的而不是圆形的。</p>
+        <p>旋转在自己的坐标系中工作：零点是 <strong>旋转中心线</strong> 而不是工作台的某个角点，因此轴以下的负 Z 是正确的输出。工作区旋转、镜像和原点不适用，最大深度检查同样不适用——该检查假定毛坯为平面。请在您的第一个旋转作业之前参见 <a href="guide.zh.html#rotary-frame" draggable="false">旋转坐标系</a> 。</p>
+        <p>旋转轴的安装方式是机床设置中的选择，由所有旋转操作共用： <em>Machine Rotary Axis</em> （X 对应 A 字，Y 对应 B 字）和 <em>Chuck Side</em> （卡盘夹持轴的哪一端）。更改其中任一项都会将旋转操作标记为需要重新生成。</p>
+        <p>方向和位置来自形状变换。当 3D 视图显示旋转坐标系时——旋转操作的某个阶段，或在旋转选项卡下选中的网格——其旋转会在轴上确定网格的方向； <em>Chuck</em> 将卡盘夹持的一端置于原点， <em>Center</em> 将其中点置于原点， <em>Reset</em> 恢复其文件自身的位置，X、Y 和 Z 随后从该处移动它。</p>
+        <p>操作设定您正在切削的毛坯以及零件的装夹方式。 <strong>Workholding</strong> 和两个端部设置决定刀具可以越过模型每一端多远：卡盘端设置应用于卡盘夹持的一端，尾端设置应用于另一端，每一端可以停在模型处、翻出一道唇边，或逐渐收细至驱动凸台。</p>
+        <p>3D 视图绘制毛坯、旋转轴、位于程序 Z0 处的地面网格，以及卡盘——零件装夹在两顶尖之间时还有尾座——立于切削两端之外。两者都可以在机床设置的 4th Axis 下关闭。</p>
+        <p><strong>Minimum radius</strong> 是刀具绝不会切入的驱动凸台——卡盘夹持、尾座顶尖顶住的部分。请留足够的量。</p>
+        <p><strong>用于：</strong> 桌腿、棋子、立柱，以及任何车削或完全圆形的物件。</p>
+        <p><strong>关键参数：</strong> 运动学；刀尖形状和圆角半径；毛坯截面和毛坯直径；雕刻深度；最小半径；workholding 以及两个端部边界及其偏移；pass、粗加工步进深度、步距、精加工余量、粗加工方向和精加工图案；网格单元大小和分辨率。</p>
+        <div class="callout callout--warning">
+          <h4>Roll Over 需要平整的轴上端面</h4>
+          <p>在倾斜、圆顶、偏心或偏离轴线的端面上，唇边会不均匀——这是形状造成的结果，无法通过调整消除。 <em>Stop</em> 是默认值，自有其道理，当您的端面不太适合时会给出警告。</p>
+        </div>
+
+        <h3 id="op-rotary-indexed"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-rotary"></use></svg> 旋转 - 分度 3+1 <span class="doc-badge doc-badge--dev">测试版</span></h3>
+        <p>同一操作，将运动学设为分度。毛坯不是边切边转，而是旋转到固定角度并锁定，用普通三轴运动加工一个平面。然后旋转到下一个面并重复。</p>
+        <p>这样可以触及连续缠绕无法加工的倒扣和平面，代价是毛坯呈多面体。 <strong>Face count</strong> 是固定集合——2、3、4、6 或 8——因为毛坯必须是真正的棱柱。 <strong>Blank width</strong> 是对边距离；保持为 0 可根据网格自动计算，或输入您自己的值。它同时也是您的 Z 基准，因此只会在重新生成时增大——模型的微小改动不会悄悄移动您的零点。</p>
+        <p><strong>Axis overcut</strong> 会在驱动芯之外的废料中稍微切深一点，使相对的面重叠而不是刚好相接。它与驱动凸台是分开的，一个作业可以也常常应该同时有两者。</p>
+        <p><strong>用于：</strong> 多面体零件，以及连续缠绕无法触及的倒扣。</p>
+        <p><strong>关键参数：</strong> face count、起始角度、blank width、雕刻深度、axis over-cut、粗加工步进深度、光栅方向和交叉精加工——以及与径向共用的所有设置。</p>
+        <div class="callout callout--warning">
+          <h4>分度作业取决于后处理器</h4>
+          <p>分度 3+1 需要一个为机床旋转轴声明了真实旋转字（A 绕 X，B 绕 Y）且路线不是轴替换的后处理器；在任何其他后处理器上，该选项会变灰并附有原因。更改后处理器会使所有已生成的分度操作失效，导出前必须重新生成。</p>
+        </div>
+      </section>
+
+      <section id="not-yet">
+        <h2>暂不可用</h2>
+        <p>在此列出，以免本页描述任何不存在的东西：</p>
+        <ul>
+          <li><strong>图案生成器（Pattern generator）</strong> ——不可用，很可能成为独立工具而不是操作。</li>
+          <li><strong>铣削光栅策略（挖槽）</strong> ——尚未提供；向内的层是唯一的挖槽策略。</li>
+          <li><strong>分度碰撞防护</strong> ——在表单中显示，尚未启用。</li>
+          <li><strong>雕刻填充</strong> ——仅路径，无影线。</li>
+          <li><strong>浮雕模具模式</strong> ——反转可运行但不可用。</li>
+          <li><strong>灰度图像高度图</strong> ——计划与 STL 一同推出。目前 STL 是唯一的网格输入。</li>
+          <li><strong>刀具路径回放</strong> ——3D 视图绘制路径和毛坯，但不会为其生成动画。</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="页脚">
+      <p>
+        <a href="#doc-content" draggable="false">返回顶部</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">支持开发</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">AGPLv3 许可</a> |
+        <a href="https://www.eltryus.design/" draggable="false">由 ELTRYUS 出品</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="operations" hreflang="en" data-doc-lang="en">English</a> · <a href="operations.vi.html" hreflang="vi" data-doc-lang="vi">Tiếng Việt</a> · <a href="operations.zh.html" hreflang="zh" data-doc-lang="zh" aria-current="true" style="font-weight:700">中文</a></nav>
+<script>
+(function () {
+  var here = "zh", map = {"en":"operations","vi":"operations.vi.html","zh":"operations.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/parameters.html
+    @description EasyTrace5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tài liệu EasyTrace5000 - Hướng dẫn thông số</title>
+
+  <meta name="description" content="Mọi thông số của EasyTrace5000 kèm phạm vi và giá trị mặc định - số dao, khoan nhiều dao, chiều sâu, tốc độ tiến dao và cài đặt laser, nhóm theo từng bước.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/parameters">
+  <meta property="og:title" content="Tài liệu EasyTrace5000 - Hướng dẫn thông số">
+  <meta property="og:description" content="Mọi thông số của EasyTrace5000 kèm phạm vi và giá trị mặc định - số dao, khoan nhiều dao, chiều sâu, tốc độ tiến dao và cài đặt laser, nhóm theo từng bước.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="vi_VN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "name": "EasyTrace5000 Doc - Parameter Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article",
+        "headline": "EasyTrace5000 Parameter Guide",
+        "description": "Every EasyTrace5000 parameter: ranges, defaults, and what it does, grouped by Geometry, Strategy, Machine, and Laser.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Parameters", "item": "https://cam.eltryus.design/easytrace5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Trang chủ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Đường dẫn">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.vi.html" draggable="false">Tài liệu</a></li>
+        <li><span aria-current="page">Thông số</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Bật/tắt menu điều hướng" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Điều hướng chính">
+      <a href="cnc.vi.html" draggable="false">Hướng dẫn CNC</a>
+      <a href="laser.vi.html" draggable="false">Hướng dẫn laser</a>
+      <a href="operations.vi.html" draggable="false">Thao tác</a>
+      <a href="parameters.vi.html" class="active" aria-current="page" draggable="false">Thông số</a>
+      <a href="accessibility.vi.html" draggable="false">Trợ năng</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Mở ứng dụng</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Kho GitHub (mở trong tab mới)">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="Đổi giao diện" aria-label="Đổi giao diện">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Mục lục">
+      <p class="doc-sidebar-title">Mục lục</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">Cách đọc trang này</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">Cài đặt máy</a></li>
+        <li><a href="#stage-geometry" draggable="false">Hình học XY</a></li>
+        <li><a href="#stage-strategy" draggable="false">Chiến lược Z</a></li>
+        <li><a href="#stage-machine" draggable="false">Tốc độ tiến và đường chạy dao</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>Dự án phát triển nhanh nên tài liệu có thể đã lỗi thời. Hãy thận trọng khi áp dụng.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Hướng dẫn thông số EasyTrace5000</h1>
+        <p class="tagline">Mọi trường nhập, phạm vi, giá trị mặc định và tác dụng của nó</p>
+      </section>
+
+      <section id="reading-this-page">
+        <h2>Cách đọc trang này</h2>
+        <p>Các thông số được nhóm theo <strong>bước</strong> mà chúng xuất hiện, rồi theo tiêu đề mục trong bảng điều khiển. Đó cũng là thứ tự bạn gặp chúng trong ứng dụng: Hình học nguồn trước khi tạo offset, Chiến lược Z trước khi xem trước, Tốc độ tiến và đường chạy dao trước khi tạo đường chạy dao.</p>
+
+        <p>Có bốn cột cần giải thích:</p>
+        <dl>
+          <dt>Giá trị</dt>
+          <dd>Phạm vi trường chấp nhận, hoặc các lựa chọn trong danh sách thả xuống. Giá trị ngoài phạm vi sẽ bị biểu mẫu từ chối thay vì bị tự động cắt về giới hạn một cách âm thầm.</dd>
+          <dt>Mặc định</dt>
+          <dd>Giá trị một thao tác mới bắt đầu với. Các trường lấy từ dao không có mặc định - chúng được điền sẵn từ dao bạn chọn.</dd>
+          <dt>Áp dụng cho</dt>
+          <dd>Những thao tác nào hiển thị trường này. Trường bạn không tìm thấy thường thuộc về một loại thao tác khác.</dd>
+          <dt>Hiển thị khi</dt>
+          <dd>Một số trường có điều kiện và chỉ xuất hiện khi một cài đặt khác được bật hoặc đặt về một giá trị cụ thể. Nếu một thông số có trong tài liệu này nhưng không thấy trong bảng điều khiển của bạn, đó là lý do.</dd>
+        </dl>
+
+        <div class="callout callout--info">
+          <h4>Loại máy cũng lọc biểu mẫu</h4>
+          <p>Một số thông số chỉ tồn tại trên một loại máy. Trường được đánh dấu theo loại máy sẽ không xuất hiện trên các loại còn lại - cài đặt tô laser không bao giờ hiện trong thao tác router, còn chiều sâu và tốc độ tiến dao không bao giờ hiện trong thao tác laser. Trường nào không được đánh dấu thì là trường của router.</p>
+        </div>
+
+        <div class="callout callout--info">
+          <h4>Cùng nội dung này có trong ứng dụng</h4>
+          <p>Mỗi mô tả bên dưới chính là nội dung chú giải (tooltip) của trường đó - di chuột vào dấu <strong>?</strong> cạnh bất kỳ nhãn nào để xem ngay tại chỗ. Trang này và ứng dụng đọc từ cùng một gói chuỗi, nên chúng không thể lệch nhau.</p>
+        </div>
+
+        <p>Để biết mỗi thao tác <em>làm gì</em>, xem <a href="operations.vi.html" draggable="false">Hướng dẫn thao tác</a>. Để biết các bước kết hợp với nhau ra sao, xem <a href="cnc.vi.html#how-a-job-works" draggable="false">Một công việc vận hành thế nào</a>.</p>
+
+        <div class="callout callout--warning">
+          <h4>Cài đặt máy không nằm trên trang này</h4>
+          <p>Bộ hậu xử lý, Z an toàn và Z di chuyển, tốc độ chạy nhanh, đơn vị, độ dày PCB, số dòng, bù chiều dài dao và kích thước điểm laser áp dụng cho toàn bộ công việc chứ không theo từng thao tác. Chúng được trình bày trong <a href="cnc.vi.html#machine-reference" draggable="false">Tham chiếu cài đặt máy</a>.</p>
+        </div>
+      </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>Cài đặt máy</h2>
+        <p>Các cài đặt này áp dụng cho mọi thao tác. Giá trị mặc định là của ứng dụng: thiết lập của bộ hậu xử lý có thể khởi tạo một trường bằng giá trị riêng, hoặc khóa trường đó khi được chọn. Các trường riêng của bộ hậu xử lý, như khối bắt đầu và khối kết thúc, xuất hiện bên dưới nó.</p>
+        <h3>Bộ hậu xử lý</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Cài đặt</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bộ hậu xử lý</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>Chọn thiết lập cho bộ điều khiển CNC của bạn: G-code nó viết ra và các giá trị khởi đầu của những cài đặt này. Một thiết lập cũng có thể khóa một số cài đặt.</td>
+            </tr>
+            <tr>
+              <td><strong>Đơn vị G-code</strong><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Milimét (G21) / Inch (G20)</td>
+              <td>Milimét (G21)</td>
+              <td>Đặt đơn vị cho tệp G-code xuất ra (G21 cho mm, G20 cho inch).</td>
+            </tr>
+            <tr>
+              <td><strong>Số dòng (N)</strong><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Thêm số dòng (N10, N20…) vào đầu các khối G-code. Chỉ hiển thị khi bộ điều khiển của bộ hậu xử lý chấp nhận.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước số dòng</strong><br><span class="param-condition">Hiển thị khi Số dòng (N) đang bật</span><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>Khoảng cách tăng giữa các số dòng liên tiếp (từ N). Bước 10 xuất N10, N20, N30… chừa chỗ để chèn các khối thủ công tại bộ điều khiển máy.</td>
+            </tr>
+            <tr>
+              <td><strong>Độ dịch chiều dài dao</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Không / Bảng dao của bộ điều khiển (G43 Hn) / Bảng dao của bộ điều khiển, H lấy từ T (Tn M06 G43) / Đo khi thay dao (macro của bộ điều khiển) (tùy theo bộ hậu xử lý cung cấp)</td>
+              <td>do bộ hậu xử lý quy định</td>
+              <td>Nơi bộ điều khiển lấy chiều dài Z của dao mới sau khi thay dao. 'Controller tool table' (Bảng dao của bộ điều khiển) giả định bạn đã đo từng dao và nhập vào bảng offset của bộ điều khiển. 'H from T': bộ điều khiển lấy thanh ghi offset từ từ T. 'Measured at change time' (Đo khi thay dao) nghĩa là một macro của bộ điều khiển dò dao và quản lý Z, nên không xuất G43. 'None' (Không) không xuất gì và bạn tự đặt lại Z=0 trên mũi dao mới.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Phôi</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Cài đặt</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Độ dày phôi</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>1.8</td>
+              <td>Tổng độ dày của vật liệu phôi. Dùng để tính chiều sâu cắt viền.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Độ cao và tốc độ tiến</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Cài đặt</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Z an toàn</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>&mdash;</td>
+              <td>5</td>
+              <td>Độ cao an toàn tối đa cho di chuyển nhanh và thay dao (G0). Phải vượt qua mọi kẹp và đồ gá.</td>
+            </tr>
+            <tr>
+              <td><strong>Z di chuyển</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>&mdash;</td>
+              <td>2</td>
+              <td>Độ cao phía trên bo (Z=0) nơi dao di chuyển giữa các đường cắt.</td>
+            </tr>
+            <tr>
+              <td><strong>Tốc độ chạy nhanh</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>&mdash;</td>
+              <td>1000</td>
+              <td>Tốc độ tiến dao (mm/min) cho các chuyển động chạy nhanh G0 (di chuyển và đưa lên Z an toàn).</td>
+            </tr>
+            <tr>
+              <td><strong>Dung dịch làm mát</strong><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Không / Sương / Tưới tràn</td>
+              <td>Không</td>
+              <td>Dung dịch làm mát mà chương trình bật ở đầu và tắt ở cuối: sương hoặc tưới tràn, theo mã riêng của post (M7/M8 và M9 ở hầu hết các post). Không: để người vận hành tự xử lý.</td>
+            </tr>
+            <tr>
+              <td><strong>Hút chân không</strong><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Bật hút chân không hoặc hút bụi ở đầu chương trình và tắt ở cuối, theo mã riêng của post (M10/M11 ở hầu hết các post, M331/M332 trên Makera, một ngõ ra phụ trên WinPC-NC).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Trục thứ 4</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Cài đặt</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Trục xoay của máy</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>A - dọc theo X không gian làm việc / B - dọc theo Y không gian làm việc</td>
+              <td>A - dọc theo X không gian làm việc</td>
+              <td>Trục máy mà bàn xoay quay quanh: X dùng từ A, Y dùng từ B. Đây là cách gắn bàn xoay, nên mọi thao tác trục thứ 4 đều dùng nó, và thay đổi sẽ đánh dấu chúng cần tạo lại. Chỉ xuất được các từ mà bộ hậu xử lý khai báo.</td>
+            </tr>
+            <tr>
+              <td><strong>Phía mâm cặp</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Đầu thấp (hướng -X / -Y) / Đầu cao (hướng +X / +Y)</td>
+              <td>Đầu thấp (hướng -X / -Y)</td>
+              <td>Đầu nào của trục xoay được mâm cặp giữ. Cài đặt biên phía mâm cặp của mỗi thao tác áp dụng ở đầu đó, còn cài đặt phía đuôi áp dụng ở đầu kia.</td>
+            </tr>
+            <tr>
+              <td><strong>Kiểu trục thứ 4</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Từ xoay (A/B theo độ) / Từ xoay (A/B theo mm cung) / Thay thế trục (Y mang chiều dài cung) (tùy theo bộ hậu xử lý cung cấp)</td>
+              <td>do bộ hậu xử lý quy định</td>
+              <td>Cách trục thứ 4 đến máy. 'Từ trục xoay' gửi A hoặc B và bỏ Y - CAM tự xử lý việc quấn - theo độ, hoặc theo milimét cung cho bàn xoay hiệu chuẩn theo đơn vị tuyến tính. 'Thay thế trục' giữ Y mang milimét cung tại bán kính tham chiếu, cho bàn xoay đấu vào driver Y đã hiệu chuẩn bước/mm. Chỉ hiển thị các kiểu mà bộ hậu xử lý của bạn khai báo.</td>
+            </tr>
+            <tr>
+              <td><strong>Dừng ổn định khi chia độ</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>Dừng sau mỗi lần xoay chia độ, trước khi dao vào lại vật liệu, để trục xoay truyền động bằng dây đai ổn định. Bắt đầu từ giá trị của bộ hậu xử lý; trục xoay servo hoặc bánh răng thường không cần.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Đầu ra laser</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Cài đặt</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phần mềm laser</strong><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>Chung (Generic), LaserGRBL, xTool Studio, LightBurn, RDWorks / Ruida</td>
+              <td>xTool Studio</td>
+              <td>Chương trình bạn sẽ mở tệp đã xuất. Nó quyết định cách nhóm các lớp, màu có mã hóa lượt hay không và bảng màu nào được dùng.</td>
+            </tr>
+            <tr>
+              <td><strong>Kích thước điểm laser</strong><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>0.02</td>
+              <td>Bề rộng cắt hiệu dụng của chùm laser. Nhà sản xuất thường ghi trong bảng thông số. Giá trị tiêu biểu: laser UV 0.02-0.08mm, laser fiber 0.03-0.15mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Định dạng xuất</strong><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>SVG - Vector / PNG - Ảnh raster</td>
+              <td>SVG - Vector</td>
+              <td>SVG xuất các đường vector mà phần mềm laser (LightBurn, RDWorks) diễn giải bằng cài đặt công suất/tốc độ riêng cho từng lớp màu. PNG xuất ảnh raster ở DPI đã chọn - hữu ích cho chế độ khắc ảnh trực tiếp.</td>
+            </tr>
+            <tr>
+              <td><strong>DPI xuất</strong><br><span class="param-condition">Hiển thị khi Định dạng xuất là PNG - Ảnh raster</span><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>100 - 4000 DPI</td>
+              <td>1000</td>
+              <td>Độ phân giải của ảnh PNG xuất ra. DPI cao hơn cho chi tiết mịn hơn nhưng tệp lớn hơn. 1000 DPI phù hợp với hầu hết công việc PCB. Hãy đặt khớp với cài đặt độ phân giải khắc của phần mềm laser.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-geometry">
+        <h2>Hình học XY</h2>
+        <h3>Cài đặt stencil</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Đầu ra khuôn</strong><br><span class="param-condition">Loại máy: router, dao cắt</span></td>
+              <td>Phay CNC (G-code) / Vinyl / Laser CO2 (SVG)</td>
+              <td>Phay CNC (G-code)</td>
+              <td>Khuôn in kem hàn (stencil)</td>
+              <td>Khuôn được cắt bằng gì. Router phay các khe và xuất G-code; Dao cắt cắt theo đường với độ dịch dao và xuất tệp vector. Thay đổi mục này sẽ đổi các tham số và công đoạn của thao tác.</td>
+            </tr>
+            <tr>
+              <td><strong>Độ dịch khe</strong><br><span class="param-condition">Loại máy: router, laser, dao cắt</span></td>
+              <td>-1 - 1 mm</td>
+              <td>-0.05</td>
+              <td>Khuôn in kem hàn (stencil)</td>
+              <td>Thu nhỏ (âm) hoặc nới rộng (dương) các khe khuôn. -0.05mm là mặc định phổ biến để tránh cầu hàn.</td>
+            </tr>
+            <tr>
+              <td><strong>Bỏ qua vùng</strong><br><span class="param-condition">Loại máy: router, laser, dao cắt</span></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>Khuôn in kem hàn (stencil)</td>
+              <td>Nếu chọn, bỏ qua các mảng đồng lớn và đường mạch, chỉ tạo khe cho pad linh kiện thực (flash).</td>
+            </tr>
+            <tr>
+              <td><strong>Loại trừ pad khoan</strong><br><span class="param-condition">Loại máy: router, laser, dao cắt</span></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>Khuôn in kem hàn (stencil)</td>
+              <td>Tự động loại bỏ các khe khuôn nằm ngay trên lỗ xuyên để kem hàn không rơi xuống lỗ.</td>
+            </tr>
+            <tr>
+              <td><strong>Lỗ định vị</strong><br><span class="param-condition">Loại máy: router, laser, dao cắt</span></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Khuôn in kem hàn (stencil)</td>
+              <td>Tạo 4 lỗ định vị tròn bên ngoài biên bo để giúp ghim khuôn tại chỗ khi dán thủ công.</td>
+            </tr>
+            <tr>
+              <td><strong>Đường kính lỗ định vị</strong><br><span class="param-condition">Hiển thị khi Lỗ định vị đang bật</span><br><span class="param-condition">Loại máy: router, laser, dao cắt</span></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>Khuôn in kem hàn (stencil)</td>
+              <td>Đường kính thực của chốt/pin định vị bạn định dùng.</td>
+            </tr>
+            <tr>
+              <td><strong>Lề lỗ định vị</strong><br><span class="param-condition">Hiển thị khi Lỗ định vị đang bật</span><br><span class="param-condition">Loại máy: router, laser, dao cắt</span></td>
+              <td>1 - 25 mm</td>
+              <td>5</td>
+              <td>Khuôn in kem hàn (stencil)</td>
+              <td>Khoảng cách đặt lỗ định vị ra ngoài biên bo đã tính.</td>
+            </tr>
+            <tr>
+              <td><strong>Bán kính góc khe</strong><br><span class="param-condition">Loại máy: dao cắt</span></td>
+              <td>0 - 2 mm</td>
+              <td>0</td>
+              <td>Khuôn in kem hàn (stencil)</td>
+              <td>Bo tròn mỗi góc khe để dao kéo hoặc máy cắt decal có thể đi theo. Bán kính nhỏ hơn bù dao sẽ ra góc vuông, vì dao tròn không cắt được góc hẹp hơn chính nó.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Chọn dao</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Khoan nhiều dao</strong></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Khoan</td>
+              <td>Gán chiến lược, dao và số dao cho từng hàng của bảng khoan. Mỗi cỡ lỗ và mỗi cỡ rãnh có một hàng riêng.</td>
+            </tr>
+            <tr>
+              <td><strong>Dao</strong><br><span class="param-condition">Hiển thị khi Khoan nhiều dao đang tắt</span></td>
+              <td>thư viện dao</td>
+              <td>&mdash;</td>
+              <td>Phay cách ly, Phay bỏ đồng, Cắt viền bo, Khoan, Khuôn in kem hàn (stencil)</td>
+              <td>Chọn một dao từ thư viện của bạn. Đường kính của dao sẽ được dùng để tính toán.</td>
+            </tr>
+            <tr>
+              <td><strong>Số dao</strong><br><span class="param-condition">Hiển thị khi Khoan nhiều dao đang tắt</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>Phay cách ly, Phay bỏ đồng, Cắt viền bo, Khoan, Khuôn in kem hàn (stencil)</td>
+              <td>Ô kho dao, ngăn băng chuyền hoặc collet mà dao của thao tác này nằm - từ T mà bộ điều khiển sẽ nhận. Nếu máy không có bộ thay dao, để 1 cho mọi thao tác là an toàn.</td>
+            </tr>
+            <tr>
+              <td><strong>Đường kính dao</strong><br><span class="param-condition">Hiển thị khi Khoan nhiều dao đang tắt</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>Phay cách ly, Phay bỏ đồng, Cắt viền bo, Khoan, Khuôn in kem hàn (stencil)</td>
+              <td>Đường kính cắt của dao - đường tròn rộng nhất mà nó cắt. Với phay cách ly đồng và khắc, giá trị này được lấy từ độ rộng hiệu dụng của mũi V tại chiều sâu yêu cầu, vì đó là giá trị mà độ dịch phải dùng.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Cài đặt cắt</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Số lượt</strong></td>
+              <td>1 - 30</td>
+              <td>3</td>
+              <td>Phay cách ly</td>
+              <td>Số lượt offset cần tạo. Nhiều lượt hơn bỏ được nhiều đồng hơn nhưng lâu hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước ngang</strong></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>Phay cách ly, Phay bỏ đồng</td>
+              <td>Phần trăm đường kính dao chồng lên nhau mỗi lượt. 50% là mặc định tốt.</td>
+            </tr>
+            <tr>
+              <td><strong>Gộp đường offset</strong></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>Phay cách ly</td>
+              <td>Hợp nhất tất cả các lượt offset thành một hình học duy nhất. Giảm độ phức tạp của G-code nhưng mất khả năng điều khiển từng lượt.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Cách ly</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bề rộng cách ly</strong><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>0.05 - 2.5 mm</td>
+              <td>0.3</td>
+              <td>Phay cách ly</td>
+              <td>Tổng bề rộng đồng cần đốt bỏ quanh các đường mạch, đo từ mép đường mạch ra ngoài. Số lượt laser được tự động tính từ giá trị này, kích thước điểm laser và phần trăm bước ngang.</td>
+            </tr>
+            <tr>
+              <td><strong>Lề bỏ đồng</strong><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>0 - 10 mm</td>
+              <td>1</td>
+              <td>Phay bỏ đồng</td>
+              <td>Phần lề thêm được đốt bỏ quanh vùng đồng, ngoài đường viền của chính nó. Cho chùm tia có chỗ ở mép của vùng đổ đồng.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Chiến lược phay bỏ đồng</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chiến lược phay bỏ đồng</strong><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>Đa giác đặc - Phần mềm laser điều khiển kiểu tô / Đường offset - Đồng tâm, không vệt / Tô gạch - Phủ bằng các đường theo hướng</td>
+              <td>Đa giác đặc - Phần mềm laser điều khiển kiểu tô</td>
+              <td>Phay cách ly, Phay bỏ đồng</td>
+              <td>Cách laser tô các vùng cần bỏ đồng. • Filled Polygon (Đa giác đặc): xuất các hình đặc - phần mềm laser của bạn tự xử lý kiểu tô. Chỉ với SVG. • Offset Paths (Đường offset): các đường đồng tâm thu nhỏ dần vào trong. Đáng tin cậy nhất để tránh vệt. • Parallel Hatch (Tô gạch song song): các đường thẳng theo một góc cố định. Nhanh nhưng chỉ một hướng. • Hatch (Tô gạch): các bộ đường vuông góc nhau. Nhiều lượt hơn sẽ làm góc giữa chúng lệch dần.</td>
+            </tr>
+            <tr>
+              <td><strong>Kích thước điểm laser</strong><br><span class="param-condition">Hiển thị khi Chiến lược phay bỏ đồng là Đường offset - Đồng tâm, không vệt hoặc Tô gạch - Phủ bằng các đường theo hướng</span><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Phay cách ly, Phay bỏ đồng</td>
+              <td>Nhắc nhở chỉ đọc về kích thước điểm được đặt trong Cài đặt máy, nơi bạn thay đổi nó. Các chiến lược offset và gạch dùng nó để tính khoảng cách giữa các lượt.</td>
+            </tr>
+            <tr>
+              <td><strong>Chế độ khoảng cách lượt</strong><br><span class="param-condition">Hiển thị khi Chiến lược phay bỏ đồng là Đường offset - Đồng tâm, không vệt hoặc Tô gạch - Phủ bằng các đường theo hướng</span><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>Bước ngang % / Số đường mỗi cm / Số đường mỗi inch</td>
+              <td>Bước ngang %</td>
+              <td>Phay cách ly, Phay bỏ đồng</td>
+              <td>Chọn cách xác định khoảng cách giữa các lượt laser liên tiếp. Bước ngang dùng phần trăm kích thước điểm. Số đường/cm và LPI đặt trực tiếp mật độ.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước ngang</strong><br><span class="param-condition">Hiển thị khi Chiến lược phay bỏ đồng là Đường offset - Đồng tâm, không vệt hoặc Tô gạch - Phủ bằng các đường theo hướng và Chế độ khoảng cách lượt là Bước ngang %</span><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>Phay cách ly, Phay bỏ đồng</td>
+              <td>Phần trăm đường kính điểm mà các đường liền kề chồng lên nhau. Giá trị thấp hơn (chồng nhiều hơn) bỏ đồng tốt hơn nhưng tăng thời gian xử lý. 50% là điểm khởi đầu tốt; giảm xuống 30% nếu xuất hiện vệt.</td>
+            </tr>
+            <tr>
+              <td><strong>Số đường mỗi cm</strong><br><span class="param-condition">Hiển thị khi Chiến lược phay bỏ đồng là Đường offset - Đồng tâm, không vệt hoặc Tô gạch - Phủ bằng các đường theo hướng và Chế độ khoảng cách lượt là Số đường mỗi cm</span><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>1 - 1000 lines/cm</td>
+              <td>200</td>
+              <td>Phay cách ly, Phay bỏ đồng</td>
+              <td>Số lượt laser trên mỗi centimet. Giá trị cao hơn cho độ phủ dày hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Số đường mỗi inch</strong><br><span class="param-condition">Hiển thị khi Chiến lược phay bỏ đồng là Đường offset - Đồng tâm, không vệt hoặc Tô gạch - Phủ bằng các đường theo hướng và Chế độ khoảng cách lượt là Số đường mỗi inch</span><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>5 - 2540 lines/inch</td>
+              <td>508</td>
+              <td>Phay cách ly, Phay bỏ đồng</td>
+              <td>Số lượt laser trên mỗi inch. Giá trị cao hơn cho độ phủ dày hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Số lượt gạch</strong><br><span class="param-condition">Hiển thị khi Chiến lược phay bỏ đồng là Tô gạch - Phủ bằng các đường theo hướng</span><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>1 - 8</td>
+              <td>2</td>
+              <td>Phay cách ly, Phay bỏ đồng</td>
+              <td>Số lượt gạch cần chạy. Mỗi lượt thêm được xoay so với góc gốc, nên độ phủ đều hơn thay vì tạo vệt theo một hướng.</td>
+            </tr>
+            <tr>
+              <td><strong>Góc gạch</strong><br><span class="param-condition">Hiển thị khi Chiến lược phay bỏ đồng là Tô gạch - Phủ bằng các đường theo hướng</span><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>0 - 180 °</td>
+              <td>45</td>
+              <td>Phay cách ly, Phay bỏ đồng</td>
+              <td>Góc của các đường gạch, tính bằng độ. Với gạch song song, các đường chạy theo góc này. Với gạch chéo, bộ thứ hai chạy vuông góc (góc + 90°). 45° là mặc định tốt - nó cắt ngang cả đường mạch ngang lẫn dọc.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Cài đặt cắt</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phía cắt</strong><br><span class="param-condition">Loại máy: laser</span></td>
+              <td>Ngoài (khe cắt hướng ra) / Trong (khe cắt hướng vào) / Trên đường (không bù)</td>
+              <td>Ngoài (khe cắt hướng ra)</td>
+              <td>Cắt viền bo, Khoan</td>
+              <td>Vị trí khe cắt laser so với đường viền bo. • Outside (Ngoài): laser cắt ngoài đường (bo giữ nguyên kích thước). • Inside (Trong): laser cắt trong đường (bo nhỏ đi một khe cắt). • On Line (Trên đường): laser đi đúng theo đường (bo nhỏ đi nửa khe cắt mỗi bên).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Cài đặt cắt viền</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phía cắt</strong></td>
+              <td>Ngoài / Trong / Trên đường (đường tâm)</td>
+              <td>Ngoài</td>
+              <td>Cắt viền bo</td>
+              <td>Vị trí của dao so với đường viền đa giác. Ngoài: lấy vật liệu xung quanh hình. Trong: lấy vật liệu bên trong. Trên đường: đặt tâm dao trên đường.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Chiến lược khoan</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phay lỗ</strong><br><span class="param-condition">Hiển thị khi Khoan nhiều dao đang tắt</span></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>Khoan</td>
+              <td>Nếu chọn, tạo đường phay tròn bên trong mọi lỗ khoan lớn hơn dao. Nếu bỏ chọn, tạo một lệnh khoan/khoan từng nấc đơn giản ở tâm.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước ngang</strong><br><span class="param-condition">Hiển thị khi Khoan nhiều dao đang tắt và Phay lỗ đang bật</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>Khoan</td>
+              <td>Phần trăm đường kính dao chồng lên nhau ở mỗi vòng phay đồng tâm bên trong các lỗ quá cỡ.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>Chiến lược Z</h2>
+        <h3>Chiến lược cắt</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kiểu vào dao</strong></td>
+              <td>Ăn thẳng (theo phương đứng)</td>
+              <td>Ăn thẳng (theo phương đứng)</td>
+              <td>Phay cách ly, Phay bỏ đồng, Cắt viền bo, Khuôn in kem hàn (stencil)</td>
+              <td>Cách dao vào vật liệu. Ăn thẳng: đi thẳng xuống. Dốc: đi chéo. Xoắn ốc: đi xoắn xuống.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Chiều sâu và lượt cắt</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chiều sâu cắt</strong></td>
+              <td>-10 - 0 mm</td>
+              <td>-0.1</td>
+              <td>Phay cách ly, Phay bỏ đồng, Cắt viền bo, Khoan, Khuôn in kem hàn (stencil)</td>
+              <td>Chiều sâu đích cuối cùng của mọi đường cắt, tính từ bề mặt vật liệu (Z=0). Nên là giá trị âm (ví dụ: -0.05mm).</td>
+            </tr>
+            <tr>
+              <td><strong>Cắt nhiều lớp sâu</strong></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>Phay cách ly, Phay bỏ đồng, Cắt viền bo, Khuôn in kem hàn (stencil)</td>
+              <td>Bật nhiều lượt ở các độ sâu khác nhau cho các đường cắt sâu. Giảm tải lên dao.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều sâu mỗi lượt</strong><br><span class="param-condition">Hiển thị khi Cắt nhiều lớp sâu đang bật</span></td>
+              <td>0.001 - 5 mm</td>
+              <td>0.1</td>
+              <td>Phay cách ly, Phay bỏ đồng, Cắt viền bo, Khuôn in kem hàn (stencil)</td>
+              <td>Chiều sâu tăng thêm của mỗi lượt khi cắt nhiều lớp. Nhỏ hơn = nhẹ dao hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Phay nhiều lớp sâu</strong><br><span class="param-condition">Hiển thị khi Phay lỗ đang bật</span></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>Khoan</td>
+              <td>Phay lỗ quá cỡ theo nhiều mức Z thay vì một lượt đủ sâu. Nhẹ hơn cho dao nhỏ.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều sâu mỗi lượt</strong><br><span class="param-condition">Hiển thị khi Phay lỗ đang bật và Phay nhiều lớp sâu đang bật</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>0.5</td>
+              <td>Khoan</td>
+              <td>Lượng vật liệu lấy đi mỗi mức Z khi phay lỗ quá cỡ.</td>
+            </tr>
+            <tr>
+              <td><strong>Cách vào dao</strong><br><span class="param-condition">Hiển thị khi Phay lỗ đang bật</span></td>
+              <td>Xoắn ốc (vào xoắn) / Ăn thẳng (theo phương đứng)</td>
+              <td>Xoắn ốc (vào xoắn)</td>
+              <td>Khoan</td>
+              <td>Cách dao vào lỗ quá cỡ. Xoắn ốc: đi xoắn xuống, tải lên dao nhẹ nhàng; Ăn thẳng: đâm thẳng xuống và cần mũi cắt được tâm.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Cài đặt cắt viền</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Số cầu giữ</strong></td>
+              <td>0 - 12</td>
+              <td>0</td>
+              <td>Cắt viền bo</td>
+              <td>Số chốt nhỏ để lại không cắt, giữ bo tại chỗ.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều rộng cầu giữ</strong></td>
+              <td>0.1 - 10 mm</td>
+              <td>0.5</td>
+              <td>Cắt viền bo</td>
+              <td>Chiều dài của mỗi cầu giữ tính bằng mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều cao cầu giữ</strong></td>
+              <td>0.1 - 5 mm</td>
+              <td>0.5</td>
+              <td>Cắt viền bo</td>
+              <td>Độ dày của cầu giữ. Giá trị -0.5mm trên đường cắt -1.8mm sẽ để lại chốt dày 0.5mm.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Chiến lược khoan</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chiều sâu mỗi nấc khoan</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>Khoan</td>
+              <td>Chiều sâu của mỗi nấc trước khi mũi khoan rút lên để thoát phoi. Với chu trình khoan có sẵn, đó là từ Q của G83 và G73; với post không có chu trình đó, EasyCAM tự viết vòng khoan từng nấc. 0, hoặc Chu trình khoan có sẵn là Không, khoan một lần ăn xuống. Một hàng trong Bảng dao khoan có thể đặt giá trị riêng.</td>
+            </tr>
+            <tr>
+              <td><strong>Thời gian dừng</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>Khoan</td>
+              <td>Thời gian dừng ở đáy lỗ (giây). Giúp thoát phoi và giảm ba via.</td>
+            </tr>
+            <tr>
+              <td><strong>Độ cao lùi dao</strong></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Khoan</td>
+              <td>Độ cao lùi dao giữa các lỗ. Cần vượt qua bo nhưng giảm thiểu thời gian di chuyển.</td>
+            </tr>
+            <tr>
+              <td><strong>Chu trình khoan có sẵn</strong></td>
+              <td>Không (G0 + G1) / G81 - Khoan đơn giản / G82 - Dừng tại đáy / G83 - Khoan từng nấc (rút hết) / G73 - Khoan từng nấc (bẻ phoi)</td>
+              <td>Không (G0 + G1)</td>
+              <td>Khoan</td>
+              <td>Chu trình khoan lập trình sẵn. G83 (khoan từng nấc) rút dao lên định kỳ để thoát phoi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>Tốc độ tiến và đường chạy dao</h2>
+        <h3>Tốc độ tiến dao và trục chính</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tốc độ tiến dao</strong></td>
+              <td>1 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>mọi thao tác</td>
+              <td>Tốc độ dao di chuyển khi cắt (mm/min hoặc in/min).</td>
+            </tr>
+            <tr>
+              <td><strong>Tốc độ ăn xuống</strong></td>
+              <td>1 - 2000 mm/min</td>
+              <td>&mdash;</td>
+              <td>mọi thao tác</td>
+              <td>Tốc độ dao đi xuống vật liệu (mm/min hoặc in/min). Thường chậm hơn tốc độ tiến dao.</td>
+            </tr>
+            <tr>
+              <td><strong>Tốc độ trục chính</strong></td>
+              <td>100 - 30000 RPM</td>
+              <td>10000</td>
+              <td>mọi thao tác</td>
+              <td>Tốc độ quay của trục chính (RPM). Tốc độ cao hơn cho dao nhỏ hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Thời gian chờ trục chính</strong></td>
+              <td>0 - 60 s</td>
+              <td>1</td>
+              <td>mọi thao tác</td>
+              <td>Thời gian chờ tính bằng giây. Cần thiết cho trục chính có quán tính lớn cần thêm thời gian để đạt tốc độ.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Tùy chọn đường chạy dao</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Thông số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tối ưu đường chạy dao</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>mọi thao tác</td>
+              <td>Sắp xếp lại và đơn giản hóa đường chạy dao hoàn chỉnh để giảm thời gian di chuyển. Tắt để giữ các đường đúng thứ tự khi được tạo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Chân trang">
+      <p>
+        <a href="#doc-content" draggable="false">Về đầu trang</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Ủng hộ phát triển</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Giấy phép AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">bởi ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="parameters" hreflang="en" data-doc-lang="en">English</a> · <a href="parameters.vi.html" hreflang="vi" data-doc-lang="vi" aria-current="true" style="font-weight:700">Tiếng Việt</a> · <a href="parameters.zh.html" hreflang="zh" data-doc-lang="zh">中文</a></nav>
+<script>
+(function () {
+  var here = "vi", map = {"en":"parameters","vi":"parameters.vi.html","zh":"parameters.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

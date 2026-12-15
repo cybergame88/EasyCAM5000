@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/laser.html
+    @description Laser Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 文档 - PCB 激光加工指南</title>
+  
+  <meta name="description" content="激光 PCB 制作指南：带切缝补偿的 SVG 和高 DPI PNG 输出，用于铜层烧蚀、锡膏钢网和阻焊清除。">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/laser">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/laser">
+  <meta property="og:title" content="EasyTrace5000 文档 - PCB 激光加工指南">
+  <meta property="og:description" content="激光 PCB 制作指南：带切缝补偿的 SVG 和高 DPI PNG 输出，用于铜层烧蚀、锡膏钢网和阻焊清除。">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="en_US">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser",
+        "name": "EasyTrace5000 Doc - PCB Laser Processing Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article",
+        "headline": "EasyTrace5000 Laser Processing Guide",
+        "description": "Laser PCB fabrication with EasyTrace5000: the UV and Fiber + CNC pipelines, kerf-compensated SVG and high-DPI PNG output, laser software profiles and stencils.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Laser Guide", "item": "https://cam.eltryus.design/easytrace5000/doc/laser" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">跳转到主要内容</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 首页">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.zh.html" draggable="false">文档</a></li>
+        <li><span aria-current="page">激光指南</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="切换导航菜单" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="主导航">
+      <a href="cnc.zh.html" draggable="false">CNC 指南</a>
+      <a href="laser.zh.html" class="active" aria-current="page" draggable="false">激光指南</a>
+      <a href="operations.zh.html" draggable="false">操作</a>
+      <a href="parameters.zh.html" draggable="false">参数</a>
+      <a href="accessibility.zh.html" draggable="false">无障碍</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">启动应用</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 仓库（在新标签页中打开）">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="切换主题" aria-label="切换主题">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="目录">
+      <p class="doc-sidebar-title">内容</p>
+      <ol>
+        <li><a href="#safety" draggable="false">烟雾危害</a></li>
+        <li><a href="#overview" draggable="false">激光流程的工作方式</a></li>
+        <li>
+          <a href="#workflow" draggable="false">工作流程</a>
+          <ol>
+            <li><a href="#workflow-machine" draggable="false">1. 设置机器</a></li>
+            <li><a href="#workflow-load" draggable="false">2. 加载 &amp; 放置</a></li>
+            <li><a href="#workflow-settings" draggable="false">3. 激光设置</a></li>
+            <li><a href="#workflow-generate" draggable="false">4. 生成</a></li>
+            <li><a href="#workflow-export" draggable="false">5. 导出</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#strategies" draggable="false">清除策略</a>
+          <ol>
+            <li><a href="#strategy-offset" draggable="false">偏移路径</a></li>
+            <li><a href="#strategy-filled" draggable="false">填充多边形</a></li>
+            <li><a href="#strategy-hatch" draggable="false">网纹填充</a></li>
+            <li><a href="#spacing" draggable="false">线间距</a></li>
+          </ol>
+        </li>
+        <li><a href="#cut-ops" draggable="false">钻孔 &amp; 外形切割</a></li>
+        <li><a href="#stencil" draggable="false">钢网</a></li>
+        <li><a href="#export-formats" draggable="false">导出格式</a></li>
+        <li><a href="#controllers" draggable="false">控制器说明</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>开发进展很快，文档可能已过时，请谨慎使用。</p>
+      </div>
+
+      <section class="hero">
+        <h1>EasyTrace5000 激光加工指南</h1>
+        <p class="tagline">带切缝补偿的矢量与高 DPI 光栅图，用于铜层烧蚀和钢网</p>
+      </section>
+
+      <section id="safety">
+        <h2>烟雾危害</h2>
+        <div class="callout callout--warning">
+          <h3>必须进行主动通风</h3>
+          <p>激光加工会使 PCB 中的环氧树脂、酚醛树脂和玻璃纤维汽化，释放出剧毒烟雾，包括一氧化碳、甲醛和多种致癌物。</p>
+          <ul>
+            <li><strong>光纤激光和半导体激光</strong>必须排放到室外，或经过工业级 HEPA 和活性炭过滤。</li>
+            <li><strong>UV 激光</strong>同样需要小心。烧蚀仍会产生微观颗粒物和化学烟雾，比半导体激光的烟柱更安静、更不易察觉。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="overview">
+        <h2>激光流程的工作方式</h2>
+        <p>机器在欢迎界面选择一次，并会保留到您下次访问：</p>
+        <ul>
+          <li><strong>UV 激光</strong> - 所有操作都在激光上运行：隔离、清铜、钻孔、外形切割和钢网。</li>
+          <li><strong>光纤激光 + CNC</strong> - 激光烧蚀铜层（隔离和清铜），雕刻机负责钻孔并切割外形。</li>
+          <li><strong>CNC</strong> - 一切都在雕刻机上完成；参见 <a href="cnc.zh.html" draggable="false">CNC 指南</a>。</li>
+        </ul>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-steps.svg"></div>
+          <figcaption>激光操作分两个阶段运行。使用光纤激光 + CNC 时，一个作业可同时混用激光和雕刻机。</figcaption>
+        </figure>
+
+        <p>激光操作只有两个<strong>阶段</strong>而不是四个：无需设置深度，也无需规划刀具路径，因此生成什么就导出什么。这就是本页比 CNC 页面更短的原因。</p>
+        <p>混合流程才是最有用的部分。电路板的铜层隔离可以由光纤激光烧蚀，而其孔和外形则在雕刻机上铣削 - 同一个项目、同样的源文件、同一个原点，一次导出得到两种输出格式。</p>
+        <p>应用程序不会驱动您的激光器。它负责几何处理 - 切缝补偿、真实边界、填充生成和路径排序 - 并交给您一个文件，由 LightBurn、EZCAD、RDWorks 或 xTool Studio 来运行。</p>
+      </section>
+
+      <section id="workflow">
+        <h2>工作流程</h2>
+
+        <h3 id="workflow-machine">1. 设置机器</h3>
+        <p>在加载任何内容之前，请先在欢迎界面选择 <em>UV 激光</em>或<em>光纤激光 + CNC</em>。该流程决定哪些操作在激光上运行、显示哪些参数以及有多少个阶段；每个操作都保留其创建时所用的机器。</p>
+        <p>激光操作显示隔离宽度、清除策略、光斑大小和切割侧。它不显示层数、深度或进给，因为这些对激光束都没有意义。</p>
+
+        <h3 id="workflow-load">2. 加载 &amp; 放置</h3>
+        <p>与 CNC 流程相同。隔离和清铜使用 Gerber，钻孔使用 Excellon，外形切割使用 Gerber 或 SVG，钢网使用锡膏层或阻焊层。设置原点、旋转和镜像的方式与铣削完全一致 - 参见<a href="cnc.zh.html#workflow-coords" draggable="false">放置电路板</a>。</p>
+        <p>旋转或镜像后的电路板按其真实尺寸和位置导出，因此不会被裁切，也不会落在空白画布上。</p>
+
+        <h3 id="workflow-settings">3. 激光设置</h3>
+        <p>这些都在机床设置的激光部分中，适用于每个激光操作。</p>
+        <dl>
+          <dt>激光软件</dt>
+          <dd>将运行该文件的程序：LightBurn、LaserGRBL、xTool Studio、RDWorks / Ruida 或 Generic。每个都在其下带有各自的选项 - <em>SVG Grouping</em>、<em>Reverse Cut Order</em>、热管理、每个隔离和清铜层使用唯一颜色，以及图层颜色 - 设置为该程序读取效果最佳的值。</dd>
+          <dt>激光光斑大小</dt>
+          <dd>激光束的有效焦点直径，单位毫米。它的作用与雕刻机上的刀具直径相同，因此每个偏移都据此进行切缝补偿。请在机床设置中设置；操作中仅以只读方式显示。</dd>
+          <dt>导出格式</dt>
+          <dd>SVG 用于矢量，PNG 用于高 DPI 光栅图。选择 PNG 会隐藏填充策略选项，因为填充将由您的激光软件完成。</dd>
+          <dt>导出 DPI</dt>
+          <dd>仅限 PNG，最高 4000 DPI。图像尺寸精确，因此导入时即为正确的物理尺寸。</dd>
+        </dl>
+        <p>请实际测量光斑大小，而不是相信规格表。它是其他一切数据的推导来源，数值错误会表现为走线系统性地过细或过粗。</p>
+
+        <h3 id="workflow-generate">4. 生成</h3>
+        <p>设置操作的参数并点击其生成按钮 - 隔离和清铜为 <em>Generate Laser Paths</em>。完成后，该操作即可导出 - 无需经过预览或刀具路径阶段。之后更改光斑大小或任何其他机床设置，会使其从导出管理器中消失，直到您重新生成。</p>
+
+        <h3 id="workflow-export">5. 导出</h3>
+        <p>打开导出管理器（Actions &rarr; Export Files…）。激光操作是打包而非编译：导出管理器会显示所用的激光软件名称，并接受导出边距，以及每次导出都有的文件选项 - <em>Base Name</em>、<em>Export as single file</em> 和 <em>Bundle files into one .zip</em>。</p>
+        <dl>
+          <dt>导出边距</dt>
+          <dd>图稿周围以毫米为单位的缓冲区，使激光头有过扫空间，且没有内容紧贴边缘。</dd>
+        </dl>
+        <p>您的软件如何读取文件，在机床设置的 <em>Laser Software</em> 下设定：</p>
+        <dl>
+          <dt>图层颜色</dt>
+          <dd>每个操作一种颜色 - 隔离用红色，钻孔用蓝色，或按您的工作流程而定。激光软件会将功率、速度和频率映射到这些颜色上。</dd>
+          <dt>每个隔离/清铜层使用唯一颜色</dt>
+          <dd>为每一层赋予独立的颜色，而不是每个图层一种颜色，适用于按颜色而非按组分配设置的软件。</dd>
+          <dt>SVG 分组</dt>
+          <dd>SVG 的分组方式 - 按图层、按组、按颜色或平铺 - 以匹配您的软件将文件拆分为作业的方式。</dd>
+          <dt>反转切割顺序</dt>
+          <dd>反转几何数据的写入顺序，适用于从错误一端处理文件的软件。</dd>
+          <dt>热管理</dt>
+          <dd>对各层排序，使激光头远离刚切割过的位置（参见<a href="#controllers" draggable="false">控制器说明</a>）。</dd>
+        </dl>
+      </section>
+
+      <section id="strategies">
+        <h2>清除策略</h2>
+        <p>一切都从需要烧蚀的区域开始。对于清铜操作，该区域就是铜本身。对于隔离操作，它是环绕每条走线和焊盘的一个带状区域，宽度等于您设置的隔离宽度。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-laser-halo.svg"></div>
+          <figcaption>隔离宽度定义了铜周围的一个带状区域，该区域就是被烧蚀的部分</figcaption>
+        </figure>
+
+        <p>区域确定之后，由策略决定激光束如何覆盖它。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-laser-strategies.svg"></div>
+          <figcaption>覆盖一个区域的三种方式</figcaption>
+        </figure>
+
+        <h3 id="strategy-offset">偏移路径（同心）</h3>
+        <p>从边界向内逐渐缩小的同心线。层数由隔离宽度、光斑大小和您的间距设置得出 - 无需直接设置。</p>
+        <p><strong>推荐。</strong>同心路径沿区域形状走线，因此不会像直线网纹在曲线处终止时那样留下拐角条纹。</p>
+
+        <h3 id="strategy-filled">填充多边形</h3>
+        <p>将区域作为单个实心形状导出，由您的激光软件自行生成填充。当您更信任 LightBurn 或 EZCAD 的原生网纹，而不是满是单独线条的文件时，或文件否则会过大难以处理时，请使用它。</p>
+
+        <h3 id="strategy-hatch">网纹填充</h3>
+        <p>以您选择的角度在区域上排布密集的方向线。45° 能均匀穿过水平和垂直走线，这就是它成为默认值的原因。额外的<strong>网纹遍数</strong>会从该基准角度旋转，使覆盖趋于均匀，而不是朝一个方向出现条纹。</p>
+        <p>共线笔画会在整个作业范围内融合，即使它们来自不同的操作。在密集的电路板上，这能去掉很大比例的线条数量，以及相应比例的激光头行程时间。</p>
+
+        <h3 id="spacing">线间距</h3>
+        <p>偏移和网纹共用一个间距控件，用三种方式表达同一件事。请选择您的激光软件所用的单位，这样就无需在脑子里换算：</p>
+        <dl>
+          <dt>步距（%）</dt>
+          <dd>相邻线之间的重叠量，以光斑大小的百分比表示。50% 是合理的默认值；如果在线条之间看到未烧蚀的铜条纹，可降到约 30%。</dd>
+          <dt>每厘米线数</dt>
+          <dd>公制的绝对线密度。大多数欧洲光纤激光软件所期望的单位。</dd>
+          <dt>每英寸线数</dt>
+          <dd>英制的同一概念。大多数振镜软件所期望的单位。</dd>
+        </dl>
+        <p>清铜操作还有一个<strong>清除余量</strong>值 - 在铜自身轮廓之外额外烧蚀的边距，为激光束在铺铜边缘留出空间。</p>
+      </section>
+
+      <section id="cut-ops">
+        <h2>钻孔 &amp; 外形切割</h2>
+        <p>孔和轮廓是单线切割，而不是需要烧蚀的区域，因此没有填充策略。它们有的是<strong>切割侧</strong>，决定切缝落在哪里：</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+          <figcaption>切割侧决定激光束的哪一边落在您的线上</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>外侧</strong> - 路径位于线外半个光斑处，因此电路板按设计尺寸切出。</li>
+          <li><strong>内侧</strong> - 位于线内半个光斑处，用于需要保持尺寸的开口。</li>
+          <li><strong>线上</strong> - 沿线直走不做补偿，两侧各去掉半个切缝。</li>
+        </ul>
+        <p>与雕刻机相同的三个选项，用光斑大小代替刀具直径。</p>
+      </section>
+
+      <section id="stencil">
+        <h2>钢网</h2>
+        <p>锡膏钢网是常规的激光作业。开孔直接从您的钢网毛坯上切出，其几何形状与刻字机/拖刀所走的相同。</p>
+        <p>在激光流程中，钢网起初是一个普通的矢量切割 - 与拖刀使用的是同一文件 - 您的激光软件像切任何其他轮廓一样切割它。如果您更想铣削，<em>Stencil Output</em> 仍可将其切换到雕刻机。</p>
+        <dl>
+          <dt>Aperture offset</dt>
+          <dd>缩小或扩大每个开孔。常用的起点是一个小的负值，如 -0.05 mm；它可防止锡膏在相邻焊盘之间桥连。使用激光时请记住，光束本身有宽度 - 光斑大小已经计入，所以这是您的锡膏余量，而不是切缝。</dd>
+          <dt>Corner radius</dt>
+          <dd>将开孔拐角倒圆。激光束没有需要拖动的刀片，因此激光不像刀式绘图机那样需要它 - 除非您出于自身考虑想要圆角开孔，否则请保持为 0；圆角开孔确实能让细间距元件的锡膏释放得稍微干净一些。</dd>
+          <dt>Exclude pads over drill holes</dt>
+          <dd>去除位于孔上的开孔，这样就不会往过孔里印锡膏。</dd>
+          <dt>Registration holes</dt>
+          <dd>板外的可选对位孔，用于将钢网固定在 PCB 上。它们忽略开孔偏移和拐角半径 - 它们必须匹配您的定位销，而不是锡膏。</dd>
+        </dl>
+        <p>聚酰亚胺薄膜和薄钢片是常用的毛坯。两者都能切得干净，并且和电路板一样需要通风 - 参见上方的<a href="#safety" draggable="false">烟雾警告</a>。</p>
+      </section>
+
+      <section id="export-formats">
+        <h2>导出格式</h2>
+
+        <h3>SVG（矢量）</h3>
+        <p>导出的笔画是发丝线：在浏览器中显示为可见线条，导入 CAM 软件时则是零宽度的切割矢量。同一个文件，既能让您直接查看，也能让机器实际跟随。</p>
+        <p>曲线导出为真正的圆弧指令，而不是许多短线段，这样文件更小，也让激光头有平滑的曲线可跟随。</p>
+
+        <h3>PNG（光栅）</h3>
+        <p>栅格化是直接图像雕刻模式和光刻胶曝光的正确选择。但孔和轮廓是单线切割，变成像素后会失去意义，因此导出 PNG 会得到<strong>两个文件</strong>：用于铜层的高 DPI PNG，以及一个配套的 <code>-vectors.svg</code>，其中存放钻孔和外形切割路径。将两者都加载到控制软件中，它们会精确对齐。</p>
+      </section>
+
+      <section id="controllers">
+        <h2>控制器说明</h2>
+        <div class="callout callout--warning">
+          <h4>您的激光软件可能会打乱路径顺序</h4>
+          <p>导出的文件经过刻意排序以管理热量积聚：每一遍完成后才开始下一遍，激光头远离刚切割的位置，而不是在一个区域停留。大多数控制软件 - LightBurn、RDWorks、EZCAD、xTool Studio - 导入时会重新排序路径，从而丢弃这个顺序。</p>
+          <p>若要保留顺序，请在激光软件中关闭路径优化或排序，使其遵循文件顺序。截至撰写时，xTool Studio 无法禁用该功能，只能按图层、颜色或遍数拆分 - 如果您使用 xTool，向他们提出提供直通选项的请求会有所帮助。</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="页脚">
+      <p>
+        <a href="#doc-content" draggable="false">返回顶部</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">支持开发</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">AGPLv3 许可</a> |
+        <a href="https://www.eltryus.design/" draggable="false">by ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="laser" hreflang="en" data-doc-lang="en">English</a> · <a href="laser.vi.html" hreflang="vi" data-doc-lang="vi">Tiếng Việt</a> · <a href="laser.zh.html" hreflang="zh" data-doc-lang="zh" aria-current="true" style="font-weight:700">中文</a></nav>
+<script>
+(function () {
+  var here = "zh", map = {"en":"laser","vi":"laser.vi.html","zh":"laser.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

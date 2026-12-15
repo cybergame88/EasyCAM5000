@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/accessibility.html
+    @description EasyTrace5000 Accessibility Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+    
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tài liệu EasyTrace5000 - Hướng dẫn trợ năng</title>
+
+  <meta name="description" content="Thông tin trợ năng của EasyTrace5000. Chi tiết về điều hướng bằng bàn phím, quản lý tiêu điểm, hỗ trợ trình đọc màn hình và tuân thủ WCAG 2.1.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/accessibility">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/accessibility">
+  <meta property="og:title" content="Tài liệu EasyTrace5000 - Hướng dẫn trợ năng">
+  <meta property="og:description" content="Điều khiển bằng bàn phím và mức tuân thủ trợ năng của EasyTrace5000.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="vi_VN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/accessibility",
+        "name": "EasyTrace5000 Doc - Accessibility Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article",
+        "headline": "EasyTrace5000 Accessibility Guide",
+        "description": "Accessibility information for EasyTrace5000. Details on keyboard navigation, focus management, screen reader support, and WCAG 2.1 compliance.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/accessibility",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-09-04",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Accessibility", "item": "https://cam.eltryus.design/easytrace5000/doc/accessibility" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#doc-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Header -->
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Trang chủ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Đường dẫn">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.vi.html" draggable="false">Tài liệu</a></li>
+        <li><span aria-current="page">Trợ năng</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Bật/tắt menu điều hướng" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Điều hướng chính">
+      <a href="cnc.vi.html" draggable="false">Hướng dẫn CNC</a>
+      <a href="laser.vi.html" draggable="false">Hướng dẫn laser</a>
+      <a href="operations.vi.html" draggable="false">Thao tác</a>
+      <a href="parameters.vi.html" draggable="false">Thông số</a>
+      <a href="accessibility.vi.html" class="active" aria-current="page" draggable="false">Trợ năng</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Mở ứng dụng</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Kho GitHub (mở trong tab mới)">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="Đổi giao diện" aria-label="Đổi giao diện">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <!-- Sidebar TOC -->
+    <nav class="doc-sidebar" id="toc" aria-label="Mục lục">
+      <p class="doc-sidebar-title">Mục lục</p>
+      <ol>
+        <li>
+          <a href="#keyboard-navigation-overview" draggable="false">Tổng quan điều hướng bằng bàn phím</a>
+        </li>
+        <li>
+          <a href="#zone-specific-controls" draggable="false">Điều khiển theo từng vùng</a>
+        </li>
+        <li>
+          <a href="#modals-dialogs" draggable="false">Hộp thoại & Cửa sổ modal</a>
+        </li>
+        <li>
+          <a href="#screen-reader-support" draggable="false">Hỗ trợ trình đọc màn hình</a>
+        </li>
+        <li>
+          <a href="#wcag-21-compliance" draggable="false">Tuân thủ WCAG 2.1</a>
+        </li>
+        <li>
+          <a href="#known-limitations" draggable="false">Hạn chế đã biết</a>
+        </li>
+        <li>
+          <a href="#reporting-issues" draggable="false">Báo cáo sự cố</a>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="doc-content" class="doc-main">
+      <section class="hero">
+        <h1>Hướng dẫn trợ năng EasyTrace5000</h1>
+        <p class="tagline">Điều hướng bằng bàn phím, hỗ trợ trình đọc màn hình và tuân thủ WCAG</p>
+      </section>
+
+      <p>
+        EasyTrace5000 được thiết kế để có thể dùng chỉ bằng bàn phím và tương thích với các công nghệ hỗ trợ. Tài liệu này trình bày chi tiết các thao tác bàn phím, quản lý tiêu điểm và nỗ lực tuân thủ WCAG 2.1.
+      </p>
+      <h2 id="keyboard-navigation-overview">
+        Tổng quan điều hướng bằng bàn phím
+      </h2>
+      <p>
+        Giao diện được thiết kế để thao tác hoàn toàn bằng bàn phím theo chiến lược <strong>Vùng tiêu điểm (Focus Zone)</strong>. Cách này giảm việc nhấn Tab lặp đi lặp lại bằng cách cho phép người dùng nhảy giữa các khu vực làm việc chính.
+      </p>
+      <h3 id="global-navigation">
+        Điều hướng chung
+      </h3>
+      <p>
+        Các phím tắt này hoạt động trên toàn ứng dụng để điều hướng cấu trúc của nó.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Phím
+            </th>
+            <th align="left">
+              Hành động
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>F6</code>
+            </td>
+            <td align="left">
+              Chuyển tiêu điểm tiến qua các vùng: <strong>Thanh công cụ</strong> → <strong>Cây thao tác</strong> → <strong>Vùng vẽ</strong> → <strong>Bảng thuộc tính</strong>
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>F6</code>
+            </td>
+            <td align="left">
+              Chuyển tiêu điểm lùi qua các vùng
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Tab</code>
+            </td>
+            <td align="left">
+              Chuyển tiêu điểm đến phần tử tương tác tiếp theo trong vùng hiện tại
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Chuyển tiêu điểm đến phần tử tương tác trước đó
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F1</code>
+            </td>
+            <td align="left">
+              Mở hộp thoại Trợ giúp &amp; Phím tắt
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              Chuyển đổi giữa vùng vẽ 2D và chế độ xem đường chạy dao 3D
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>1</code> - <code>5</code>
+            </td>
+            <td align="left">
+              Chuyển vòng vùng chọn qua các tệp và sản phẩm tạo ra của một danh mục (1: Cách ly, 2: Khoan, 3: Phay bỏ đồng, 4: Stencil, 5: Cắt viền bo), kèm thông báo tên danh mục
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              Xóa mục đang chọn (ngoài cây thao tác)
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>I</code>
+            </td>
+            <td align="left">
+              Mở hộp thoại Thêm tệp
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>B</code> / <code>C</code>
+            </td>
+            <td align="left">
+              Đặt gốc tại góc dưới bên trái hoặc tâm của vùng chọn, hoặc của toàn bộ khi chưa chọn gì
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>Alt</code> + <code>D</code>
+            </td>
+            <td align="left">
+              Bật/tắt ghi nhật ký gỡ lỗi chi tiết
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Lưu ý:</strong> Một <strong>liên kết bỏ qua (Skip Link)</strong> xuất hiện ở lần nhấn <code>Tab</code> đầu tiên sau khi tải trang để nhảy thẳng đến vùng vẽ. Mỗi lần nhấn <code>F6</code> sẽ thông báo vùng vừa chuyển đến qua vùng trạng thái.
+        </p>
+      </blockquote>
+      <h2 id="zone-specific-controls">
+        Điều khiển theo từng vùng
+      </h2>
+      <p>
+        Mỗi vùng có các thao tác riêng khi nhận được tiêu điểm.
+      </p>
+      <h3 id="toolbar-sidebar-headers">
+        Thanh công cụ &amp; Tiêu đề thanh bên
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Phím
+            </th>
+            <th align="left">
+              Hành động
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code> / <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Di chuyển giữa các nút trên thanh công cụ
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Kích hoạt nút đang có tiêu điểm, hoặc mở danh sách thả xuống của nút đó tại mục đầu tiên
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Di chuyển giữa các mục trong danh sách thả xuống đang mở (quay vòng)
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              Nhảy đến mục đầu hoặc mục cuối trong danh sách thả xuống
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              Đóng danh sách thả xuống và trả tiêu điểm về nút của nó
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Tab</code> <em>(trong danh sách thả xuống)</em>
+            </td>
+            <td align="left">
+              Đóng nó và chuyển tiếp
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> <em>(trên tiêu đề mục của thanh bên)</em>
+            </td>
+            <td align="left">
+              Di chuyển giữa các tiêu đề mục và vào các trường của mục đó
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Văn bản trợ giúp được gắn vào từng trường làm phần mô tả (<code>aria-describedby</code>), nên trình đọc màn hình sẽ đọc nó khi trường nhận tiêu điểm. Biểu tượng <code>?</code> cạnh nhãn chỉ mang tính trang trí và không phải điểm dừng của Tab.
+      </p>
+      <h3 id="operations-tree-left-sidebar">
+        Cây thao tác (thanh bên trái)
+      </h3>
+      <p>
+        Cây dùng mẫu <strong>roving tabindex</strong>. Nhấn <code>Tab</code> để vào danh sách cây, sau đó dùng các phím mũi tên để di chuyển.
+      </p>
+      <p>
+        Mỗi danh mục thao tác chứa một tệp nguồn, và mỗi sản phẩm được tạo ra - Offset, Xem trước, Đường chạy dao - xuất hiện thành một nút con riêng với nút bật/tắt hiển thị riêng.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Phím
+            </th>
+            <th align="left">
+              Hành động
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Chuyển tiêu điểm đến mục hiển thị trước hoặc sau
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>→</code>
+            </td>
+            <td align="left">
+              Mở rộng một danh mục/tệp, hoặc chuyển tiêu điểm đến mục con đầu tiên
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>←</code>
+            </td>
+            <td align="left">
+              Thu gọn một danh mục/tệp, hoặc chuyển tiêu điểm đến mục cha
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              Nhảy đến mục đầu hoặc mục cuối trong cây
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              Chọn mục (mở thuộc tính) hoặc mở rộng/thu gọn danh mục
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              Xóa nút tệp hoặc sản phẩm đang có tiêu điểm
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>V</code>
+            </td>
+            <td align="left">
+              Bật/tắt hiển thị của lớp đang chọn
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="canvas-controls">
+        Điều khiển vùng vẽ
+      </h3>
+      <p>
+        Các điều khiển này có hiệu lực khi vùng <strong>Vùng vẽ</strong> đang có tiêu điểm.
+      </p>
+      <p>
+        <strong>Thao tác khung nhìn</strong>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Phím
+            </th>
+            <th align="left">
+              Hành động
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> / <code>←</code> / <code>→</code>
+            </td>
+            <td align="left">
+              Kéo (pan) khung nhìn
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Arrow</code>
+            </td>
+            <td align="left">
+              Kéo nhanh hơn
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>+</code> / <code>-</code>
+            </td>
+            <td align="left">
+              Phóng to / Thu nhỏ
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>F</code> / <code>=</code>
+            </td>
+            <td align="left">
+              Thu phóng vừa toàn bộ hình học vào khung nhìn
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              Chuyển giữa vùng vẽ 2D và chế độ xem đường chạy dao 3D
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Hiển thị &amp; Công cụ</strong>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Phím
+            </th>
+            <th align="left">
+              Hành động
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>W</code>
+            </td>
+            <td align="left">
+              Bật/tắt chế độ khung dây
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>G</code>
+            </td>
+            <td align="left">
+              Bật/tắt hiển thị lưới
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>B</code>
+            </td>
+            <td align="left">
+              Đặt gốc về góc dưới bên trái (xem trước)
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>C</code>
+            </td>
+            <td align="left">
+              Đặt gốc về tâm (xem trước)
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>O</code>
+            </td>
+            <td align="left">
+              Lưu/xác nhận vị trí gốc hiện tại
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Chế độ xem 3D</strong>
+      </p>
+      <p>
+        Các phím này áp dụng khi khung nhìn 3D có tiêu điểm. Nhấn <code>F2</code> để vào 3D, rồi nhấn <code>F6</code> cho đến khi tiêu điểm tới khung nhìn.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Phím
+            </th>
+            <th align="left">
+              Hành động
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> / <code>←</code> / <code>→</code>
+            </td>
+            <td align="left">
+              Xoay quỹ đạo camera
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Arrow</code>
+            </td>
+            <td align="left">
+              Kéo (pan) mục tiêu của camera
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>+</code> / <code>-</code>
+            </td>
+            <td align="left">
+              Phóng to / Thu nhỏ
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Page Up</code> / <code>Page Down</code>
+            </td>
+            <td align="left">
+              Phóng to / Thu nhỏ
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>F</code>
+            </td>
+            <td align="left">
+              Thu phóng vừa mô hình vào khung nhìn
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              Quay lại vùng vẽ 2D
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="property-panel-right-sidebar">
+        Bảng thuộc tính (thanh bên phải)
+      </h3>
+      <p>
+        Bảng này xử lý việc nhập thông số cho nút bước đang chọn. Các trường hiển thị thay đổi theo bước, nên cùng một bộ phím áp dụng xuyên suốt.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Phím
+            </th>
+            <th align="left">
+              Hành động
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code> / <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Chuyển đến trường kế tiếp hoặc trước đó
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↓</code> / <code>↑</code>
+            </td>
+            <td align="left">
+              Di chuyển giữa các hàng thuộc tính
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              Chỉnh sửa điều khiển của hàng đang có tiêu điểm
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↓</code> / <code>↑</code> <em>(trong trường số hoặc danh sách thả xuống)</em>
+            </td>
+            <td align="left">
+              Tăng/giảm giá trị theo từng bước, như điều khiển đó vẫn làm
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> <em>(khi đang chỉnh sửa)</em>
+            </td>
+            <td align="left">
+              Xác nhận giá trị và chuyển sang hàng tiếp theo
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code> <em>(khi đang chỉnh sửa)</em>
+            </td>
+            <td align="left">
+              Trả tiêu điểm về hàng; giá trị đã nhập vẫn được áp dụng
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="modals-dialogs">
+        Hộp thoại &amp; Cửa sổ modal
+      </h2>
+      <p>
+        Khi một hộp thoại modal đang mở, tiêu điểm bị giữ trong đó cho đến khi đóng, và các phím điều hướng chung (<code>F6</code>) bị vô hiệu. Đóng modal sẽ trả tiêu điểm về phần tử đã mở nó. Với modal có phần thân cuộn được, tiêu điểm rơi vào phần thân cuộn để các phím mũi tên và <code>Page Up</code> / <code>Page Down</code> hoạt động ngay.
+      </p>
+      <h3 id="general-navigation">
+        Điều hướng chung
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Phím
+            </th>
+            <th align="left">
+              Hành động
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code>
+            </td>
+            <td align="left">
+              Chuyển tiến qua các ô nhập và nút
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Chuyển lùi qua các ô nhập và nút
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              Đóng modal hoặc hủy thao tác hiện tại
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Cuộn phần thân của modal dài
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="confirmations">
+        Xác nhận
+      </h3>
+      <p>
+        EasyTrace5000 không có hoàn tác (undo). Vì vậy việc xóa một thao tác hoặc một sản phẩm đã tạo sẽ hỏi xác nhận trước. Hộp xác nhận là một hộp thoại cảnh báo (alert dialog), các nút của nó dùng <code>Tab</code> để tới, <code>Escape</code> để hủy, và dù chọn gì, tiêu điểm cũng trở về nút cây bạn đang đứng.
+      </p>
+      <h3 id="sortable-lists-export-manager">
+        Danh sách sắp xếp được (Trình quản lý xuất)
+      </h3>
+      <p>
+        Danh sách thao tác của Trình quản lý xuất hỗ trợ kéo thả, kèm bộ thao tác bàn phím tương đương đầy đủ:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Phím
+            </th>
+            <th align="left">
+              Hành động
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Space</code>
+            </td>
+            <td align="left">
+              <strong>Nhấc</strong> mục đang có tiêu điểm để sắp xếp lại
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Di chuyển mục đang nhấc lên hoặc xuống trong danh sách
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Space</code>
+            </td>
+            <td align="left">
+              <strong>Thả</strong> mục vào vị trí mới
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              Hủy thao tác nhấc và khôi phục vị trí
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="drill-tooling-table">
+        Bảng dao khoan
+      </h3>
+      <p>
+        Bảng khoan theo từng đường kính là một lưới trong modal. <code>Tab</code> di chuyển giữa các ô và <code>Escape</code> đóng modal. Mỗi ô nhập và danh sách thả xuống đều có tên truy cập nêu cả đường kính lỗ lẫn cột của nó, nên một ô không bao giờ bị đọc lên như một con số trơ trọi.
+      </p>
+      <h2 id="screen-reader-support">
+        Hỗ trợ trình đọc màn hình
+      </h2>
+      <h3 id="live-regions">
+        Vùng trực tiếp (Live Regions)
+      </h3>
+      <ul>
+        <li>
+          <strong>Vùng trạng thái</strong>: một vùng polite truyền các thông báo tiến độ và hoàn tất thông thường; một vùng assertive riêng truyền lỗi, để tính khẩn cấp không bị mất.
+        </li>
+        <li>
+          Bản thân văn bản trạng thái hiển thị không phải là vùng trực tiếp. Do đó trạng thái nghỉ của nó, được khôi phục vài giây sau mỗi thông báo, sẽ im lặng thay vì bị đọc lại.
+        </li>
+        <li>
+          Thông báo trạng thái cho biết việc tải tệp, tiến độ tạo, hoàn tất bước và lỗi.
+        </li>
+        <li>
+          Trong khi một tác vụ dài chạy, một lớp phủ tiến độ giữ trang lại: không thể chỉnh sửa, thả hay bắt đầu gì khác, <code>Escape</code> hoặc nút Hủy của nó sẽ dừng tác vụ, tiến độ được thông báo qua vùng trạng thái polite, và khi kết thúc tiêu điểm trở về vị trí trước đó.
+        </li>
+        <li>
+          Nhật ký trạng thái lưu toàn bộ lịch sử và có thể truy cập bằng bàn phím: nhấn <code>Tab</code> đến mũi tên chevron ở bên trái thanh trạng thái rồi nhấn <code>Enter</code>.
+        </li>
+      </ul>
+      <h3 id="semantic-structure">
+        Cấu trúc ngữ nghĩa
+      </h3>
+      <ul>
+        <li>
+          Các mốc chính (landmark): <code>&lt;header&gt;</code> (thanh công cụ), <code>&lt;main&gt;</code> (vùng vẽ), <code>&lt;aside&gt;</code> (các thanh bên), <code>&lt;footer&gt;</code> (thanh trạng thái)
+        </li>
+        <li>
+          Duy trì phân cấp tiêu đề trong các mục
+        </li>
+        <li>
+          Nhãn biểu mẫu được liên kết với ô nhập qua <code>for</code>/<code>id</code>
+        </li>
+      </ul>
+      <h3 id="button-labels">
+        Nhãn nút
+      </h3>
+      <p>
+        Mọi nút chỉ có biểu tượng đều có thuộc tính <code>aria-label</code> mô tả chức năng của nút:
+      </p>
+      <ul>
+        <li>
+          &quot;Vừa khung nhìn&quot;, &quot;Phóng to&quot;, &quot;Thu nhỏ&quot;
+        </li>
+        <li>
+          &quot;Bật/tắt hiển thị&quot;, &quot;Xóa&quot;, v.v.
+        </li>
+      </ul>
+      <h3 id="svg-icons">
+        Biểu tượng SVG
+      </h3>
+      <p>
+        Các biểu tượng trang trí được đánh dấu <code>aria-hidden=&quot;true&quot;</code> khi chúng vào trang, kể cả các biểu tượng được chèn vào nút cây và nút bước sau khi tải. Những biểu tượng tự mang ý nghĩa thì được gán tên truy cập thay thế.
+      </p>
+      <h2 id="wcag-21-compliance">
+        Tuân thủ WCAG 2.1
+      </h2>
+      <p>
+        EasyTrace5000 hướng tới tuân thủ <strong>WCAG 2.1 mức AA</strong>. Dù ứng dụng hoạt động đầy đủ với người dùng bàn phím, một số khía cạnh trực quan (như hình học phức tạp trên vùng vẽ) có những hạn chế vốn có.
+      </p>
+      <h3 id="implemented-guidelines">
+        Các tiêu chí đã triển khai
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              Tiêu chí
+            </th>
+            <th>
+              Mô tả
+            </th>
+            <th>
+              Trạng thái
+            </th>
+            <th>
+              Ghi chú triển khai
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>1.1.1</strong>
+            </td>
+            <td>
+              Nội dung phi văn bản
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Các nút chỉ có biểu tượng có thuộc tính <code>aria-label</code>; biểu tượng trang trí dùng <code>aria-hidden=&quot;true&quot;</code>. Hình minh họa trong tài liệu có <code>&lt;title&gt;</code> và chú thích.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.3.1</strong>
+            </td>
+            <td>
+              Thông tin và quan hệ
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Các landmark HTML5 ngữ nghĩa (<code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;nav&gt;</code>) và vai trò ARIA tree phù hợp cho bảng Thao tác.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.3.2</strong>
+            </td>
+            <td>
+              Trình tự có ý nghĩa
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Thứ tự DOM khớp với bố cục hiển thị; thứ tự tiêu điểm đi hợp lý qua các thanh bên và vùng vẽ.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.1</strong>
+            </td>
+            <td>
+              Sử dụng màu sắc
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Các thông báo trạng thái (Thành công/Lỗi) dùng cả nhãn văn bản lẫn chỉ báo màu.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.13</strong>
+            </td>
+            <td>
+              Nội dung khi di chuột/có tiêu điểm
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              <code>TooltipManager</code> tùy biến đảm bảo tooltip được giữ nguyên khi có tiêu điểm, di chuột vào được và không che nội dung đang dùng.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.1</strong>
+            </td>
+            <td>
+              Bàn phím
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Mọi phần tử tương tác (nút, ô nhập, nút cây, vùng vẽ) đều truy cập được bằng bàn phím.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.2</strong>
+            </td>
+            <td>
+              Không có bẫy bàn phím
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Hộp thoại modal chủ ý giữ tiêu điểm khi đang mở nhưng giải phóng đúng cách khi đóng.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.4</strong>
+            </td>
+            <td>
+              Phím tắt bằng ký tự
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Phím tắt một phím chỉ có hiệu lực trong vùng sở hữu chúng và bị vô hiệu hoàn toàn bên trong biểu mẫu và khi nhập văn bản.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.1</strong>
+            </td>
+            <td>
+              Bỏ qua khối nội dung
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Liên kết &quot;Chuyển đến vùng vẽ&quot; xuất hiện ở lần nhấn Tab đầu tiên.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.3</strong>
+            </td>
+            <td>
+              Thứ tự tiêu điểm
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Modal và bảng điều khiển quản lý tiêu điểm hợp lý; đóng modal sẽ trả tiêu điểm về phần tử đã kích hoạt nó.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.6</strong>
+            </td>
+            <td>
+              Tiêu đề và nhãn
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Các tiêu đề mô tả xác định mọi khu vực làm việc chính; các ô nhập có phần tử <code>&lt;label&gt;</code> đi kèm.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.7</strong>
+            </td>
+            <td>
+              Tiêu điểm hiển thị rõ
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Vòng tiêu điểm CSS tương phản cao (<code>:focus-visible</code>) xuất hiện trên mọi phần tử tương tác.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.5.3</strong>
+            </td>
+            <td>
+              Nhãn trong tên
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Tên truy cập khớp với văn bản hiển thị. Các liên kết điều hướng dựa vào văn bản hiển thị của chúng; <code>aria-label</code> chỉ dùng cho các điều khiển chỉ có biểu tượng, và khớp với tooltip hiển thị.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.2.1</strong>
+            </td>
+            <td>
+              Khi nhận tiêu điểm
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Đưa tiêu điểm vào ô nhập hoặc mục cây không bao giờ gây thay đổi ngữ cảnh (gửi/điều hướng).
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.2.2</strong>
+            </td>
+            <td>
+              Khi nhập liệu
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Thay đổi thông số sẽ cập nhật bản xem trước hoặc yêu cầu xác nhận rõ ràng; không có việc tải lại trang bất ngờ.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>4.1.2</strong>
+            </td>
+            <td>
+              Tên, vai trò, giá trị
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Các điều khiển tùy biến (Tree View, nút bật/tắt) dùng đúng vai trò ARIA (<code>tree</code>, <code>treeitem</code>, <code>button</code>).
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>4.1.3</strong>
+            </td>
+            <td>
+              Thông báo trạng thái
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Các cập nhật động (tải tệp, tiến độ tạo, thông báo thành công) được thông báo qua các vùng <code>aria-live</code>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="partial-or-planned-support">
+        Hỗ trợ một phần hoặc dự kiến
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              Tiêu chí
+            </th>
+            <th>
+              Mô tả
+            </th>
+            <th>
+              Trạng thái
+            </th>
+            <th>
+              Ghi chú
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>1.4.3</strong>
+            </td>
+            <td>
+              Độ tương phản (tối thiểu)
+            </td>
+            <td>
+              Một phần
+            </td>
+            <td>
+              Phần lớn văn bản mặc định đạt 4.5:1, nhưng một số văn bản phụ và gợi ý trong giao diện sáng và tối mặc định thì không. Có kèm giao diện sáng và tối tương phản cao, được chọn ở màn hình chào.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.10</strong>
+            </td>
+            <td>
+              Dàn lại nội dung (Reflow)
+            </td>
+            <td>
+              Một phần
+            </td>
+            <td>
+              Không gian làm việc được bố trí cho khung nhìn ngang và không dàn lại thành một cột; dưới khoảng 768 CSS pixel, một thanh cảnh báo sẽ xuất hiện thay vào đó. Vì phóng to trình duyệt làm hẹp khung nhìn khi phóng đại, ngưỡng này đạt được khi phóng to nhiều trên màn hình rộng. Các bảng bên có thể thu gọn đang được lên kế hoạch. Trong lúc chờ, phóng to chỉ văn bản hoặc thang hiển thị của hệ điều hành sẽ phóng đại mà không làm hẹp khung nhìn.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.11</strong>
+            </td>
+            <td>
+              Độ tương phản phi văn bản
+            </td>
+            <td>
+              Một phần
+            </td>
+            <td>
+              Một số đường viền giao diện và trạng thái vô hiệu trong các giao diện mặc định có thể thấp hơn 3:1; các giao diện tương phản cao là phương án thay thế.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.1.1</strong>
+            </td>
+            <td>
+              Nội dung phi văn bản (chế độ xem 3D)
+            </td>
+            <td>
+              Một phần
+            </td>
+            <td>
+              Chế độ xem đường chạy dao 3D là một canvas WebGPU không có phương án thay thế phi thị giác. Thống kê đường chạy dao - số lượt, thời gian ước tính, quãng đường di chuyển - xuất hiện dưới dạng văn bản trên nút Đường chạy dao trong cây thao tác và trong Trình quản lý xuất. Không bước nào trong quy trình bắt buộc phải dùng chế độ xem 3D.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.2.x</strong>
+            </td>
+            <td>
+              Phương tiện theo thời gian
+            </td>
+            <td>
+              Không áp dụng
+            </td>
+            <td>
+              Ứng dụng không chứa nội dung âm thanh hoặc video.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="known-limitations">
+        Hạn chế đã biết
+      </h2>
+      <ol>
+        <li>
+          <p>
+            <strong>Tương tác trên vùng vẽ</strong>: Bản xem trước 2D chỉ mang tính trực quan. Dữ liệu hình học có thể xem qua cây thao tác, nhưng quan hệ không gian cần kiểm tra bằng mắt.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Chế độ xem 3D</strong>: Chế độ xem đường chạy dao 3D chỉ mang tính trực quan, dù camera có thể điều khiển hoàn toàn bằng bàn phím. Quy trình không đòi hỏi nó: một thao tác có thể được tạo, xuất và cắt mà không cần mở nó.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Phản hồi về hình học phức tạp</strong>: Khi tạo offset hoặc đường chạy dao, kết quả hình học chi tiết được hiển thị trực quan nhưng không được thông báo đầy đủ cho trình đọc màn hình ngoài tiến độ và trạng thái thành công/thất bại.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Tải tệp bằng kéo thả</strong>: Cần thiết bị trỏ. Cách thay thế: nhấp vào các vùng thả, hoặc dùng các nút chọn tệp trong cây thao tác.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Thiết bị cảm ứng</strong>: Thu phóng/kéo bằng cảm ứng hoạt động được nhưng điều hướng bằng bàn phím là con đường trợ năng chính.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Cảnh báo mã hóa bằng màu</strong>: Cảnh báo của thao tác khoan dùng mã màu (xanh lá/vàng/đỏ). Các thông báo trạng thái cung cấp mô tả bằng văn bản cho cùng thông tin đó.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Khung nhìn hẹp và phóng to cao</strong>: Xem tiêu chí 1.4.10 ở trên. Xoay máy tính bảng sang chiều ngang, hoặc mở rộng cửa sổ, sẽ khôi phục toàn bộ không gian làm việc.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Âm thanh</strong>: EasyTrace5000 không phát âm thanh. Mọi thay đổi trạng thái đều được báo bằng văn bản, nên không có thông tin nào chỉ truyền đạt qua âm thanh.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>EasyShape5000</strong>: Hướng dẫn này chỉ áp dụng cho EasyTrace5000.
+          </p>
+        </li>
+      </ol>
+      <h2 id="reporting-issues">
+        Báo cáo sự cố
+      </h2>
+      <p>
+        Nếu bạn gặp rào cản về trợ năng, vui lòng báo cáo qua <strong>GitHub Issues</strong>.
+      </p>
+      <p>
+        Có sẵn một mẫu riêng cho các báo cáo này để đảm bảo bao gồm đủ các chi tiết kỹ thuật cần thiết.
+      </p>
+      <ol>
+        <li>
+          Truy cập <a href="https://github.com/RicardoJCMarques/EasyCAM5000/issues/new/choose">trang New Issue</a>
+        </li>
+        <li>
+          Chọn mẫu <strong>Accessibility Report</strong>
+        </li>
+        <li>
+          Điền các chi tiết bắt buộc (Trình duyệt, Hệ điều hành, Công nghệ hỗ trợ)
+        </li>
+      </ol>
+      <h2 id="resources">
+        Tài nguyên
+      </h2>
+      <ul>
+        <li>
+          <a href="https://www.w3.org/WAI/WCAG21/quickref/">Hướng dẫn WCAG 2.1</a>
+        </li>
+        <li>
+          <a href="https://www.w3.org/WAI/ARIA/apg/">Thực hành biên soạn WAI-ARIA</a>
+        </li>
+        <li>
+          <a href="https://webaim.org/techniques/keyboard/">Kiểm thử bàn phím WebAIM</a>
+        </li>
+      </ul>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Chân trang">
+      <p>
+        <a href="#doc-content" draggable="false" aria-label="Cuộn về đầu trang">Về đầu trang</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Kho GitHub (mở trong tab mới)">GitHub</a> |
+        <a href="/#support" draggable="false" aria-label="Ủng hộ phát triển qua tài trợ">Ủng hộ phát triển</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false" aria-label="Giấy phép AGPLv3 (mở trong tab mới)">Giấy phép AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false" aria-label="Eltryus, nhà phát triển EasyCAM5000">bởi ELTRYUS</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile Menu Logic
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="accessibility" hreflang="en" data-doc-lang="en">English</a> · <a href="accessibility.vi.html" hreflang="vi" data-doc-lang="vi" aria-current="true" style="font-weight:700">Tiếng Việt</a> · <a href="accessibility.zh.html" hreflang="zh" data-doc-lang="zh">中文</a></nav>
+<script>
+(function () {
+  var here = "vi", map = {"en":"accessibility","vi":"accessibility.vi.html","zh":"accessibility.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

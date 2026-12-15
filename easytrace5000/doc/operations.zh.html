@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/operations.html
+    @description EasyTrace5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 文档 - 操作指南</title>
+
+  <meta name="description" content="EasyTrace5000 各项操作的作用及使用时机：隔离铣削、钻孔、清铜、外形切割和锡膏钢网。">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/operations">
+  <meta property="og:title" content="EasyTrace5000 文档 - 操作指南">
+  <meta property="og:description" content="EasyTrace5000 各项操作的作用：隔离、钻孔、清铜、外形切割和锡膏钢网。">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="zh_CN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "name": "EasyTrace5000 Doc - Operation Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article",
+        "headline": "EasyTrace5000 Operation Guide",
+        "description": "What each EasyTrace5000 operation does and when to use it: isolation routing, drilling, copper clearing, board cutout, and solder stencil.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Operations", "item": "https://cam.eltryus.design/easytrace5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">跳到主要内容</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 主页">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.zh.html" draggable="false">文档</a></li>
+        <li><span aria-current="page">操作</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="切换导航菜单" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="主导航">
+      <a href="cnc.zh.html" draggable="false">CNC 指南</a>
+      <a href="laser.zh.html" draggable="false">激光指南</a>
+      <a href="operations.zh.html" class="active" aria-current="page" draggable="false">Operations</a>
+      <a href="parameters.zh.html" draggable="false">参数</a>
+      <a href="accessibility.zh.html" draggable="false">无障碍</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">启动应用</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 仓库（在新标签页中打开）">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="切换主题" aria-label="切换主题">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="目录">
+      <p class="doc-sidebar-title">目录</p>
+      <ol>
+        <li><a href="#overview" draggable="false">概述</a></li>
+        <li><a href="#op-isolation" draggable="false">铜隔离</a></li>
+        <li><a href="#op-drill" draggable="false">钻孔</a></li>
+        <li><a href="#op-clearing" draggable="false">清铜</a></li>
+        <li><a href="#op-cutout" draggable="false">外形切割</a></li>
+        <li><a href="#op-stencil" draggable="false">钢网</a></li>
+        <li><a href="#ordering" draggable="false">运行顺序</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+        <div class="callout callout--warning">
+            <p>开发进展很快，文档可能已过时，请谨慎操作。</p>
+        </div>
+
+        <section class="hero">
+            <h1>EasyTrace5000 操作指南</h1>
+            <p class="tagline">各项操作的作用及使用时机</p>
+        </section>
+
+        <section id="overview">
+          <h2>概述</h2>
+          <p>每项操作在树中都是独立的条目。指定源文件、设置参数，然后生成即可。各操作相互独立，生成其中一个不会影响其他操作。下文提到的所有参数都在<a href="parameters.zh.html" draggable="false">参数指南</a>中有完整说明。</p>
+
+          <p>五项操作即可覆盖一块电路板。每项操作支持若干种机床，所选机床不同，需要填写的内容也不同：雕刻机作业需要深度、进给速度和刀具路径，而激光或割刀作业则都不需要。</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">操作</th>
+                <th scope="col">源文件</th>
+                <th scope="col">机床</th>
+                <th scope="col">推荐刀具</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>铜隔离</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>雕刻机、激光</td>
+                <td>45° V型刀，刀尖 0.2 mm</td>
+              </tr>
+              <tr>
+                <td>钻孔</td>
+                <td><code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code> <code>.svg</code></td>
+                <td>雕刻机、激光</td>
+                <td>1.0 mm 立铣刀</td>
+              </tr>
+              <tr>
+                <td>清铜</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>雕刻机、激光</td>
+                <td>0.8 mm 立铣刀</td>
+              </tr>
+              <tr>
+                <td>外形切割</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code> <code>.svg</code></td>
+                <td>雕刻机、激光</td>
+                <td>1.0 mm 立铣刀</td>
+              </tr>
+              <tr>
+                <td>钢网</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtp</code> <code>.gbp</code> <code>.gts</code> <code>.gbs</code> <code>.svg</code></td>
+                <td>雕刻机、激光、刻字机/拖刀</td>
+                <td>0.5 mm 立铣刀</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>曲线几何一直保持为曲线直至输出文件，因此偏移后的焊盘会导出为真正的圆弧，而不是一串细小的线段——程序更小，机床也不会因为要走多边形近似而出现卡顿。</p>
+        </section>
+
+        <section id="op-isolation">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-isolation"></use></svg> 铜隔离</h2>
+          <p>在铜箔周围切出一道间隙，使走线和焊盘在电气上相互隔离。刀次从铜箔边缘向外依次展开，每增加一刀，清除的区域就变宽一圈。</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+            <figcaption>刀次逐步向外推进；第一刀距铜箔边缘一个刀具半径</figcaption>
+          </figure>
+
+          <p><strong>适用于：</strong>任何单面板的主要铜箔分离工序。</p>
+          <p><strong>关键参数：</strong>刀具直径、刀次数、步距、合并刀次。刀次越多，走线之间清除的铜越多，但切削耗时也越长。</p>
+          <p>这里通常使用 V型刀，其切出的宽度取决于下刀深度——因此偏移量是按你的切削深度下刀具实际切出的宽度来计算的，而不是包装上标注的数值。改变深度，隔离宽度也会随之改变。</p>
+          <p><strong>使用激光时</strong>，同样的隔离宽度会在铜箔周围划定一条待烧蚀的区带，并按你选择的填充策略进行填充。参见<a href="laser.zh.html#strategies" draggable="false">激光指南</a>。</p>
+        </section>
+
+        <section id="op-drill">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> 钻孔</h2>
+          <p>处理来自 Excellon 文件以及 SVG 圆形和长圆形的孔。每个孔都会与你的刀具比对并自动分配加工策略：刀具尺寸吻合时直接钻下，孔更大时则铣圆。</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+            <figcaption>应用中的绿色、黄色和红色对应同样的三种情况</figcaption>
+          </figure>
+
+          <p>对于小于刀具的孔仍会加以标记，因此不会有任何孔被悄悄丢弃——它会以偏大的尺寸加工出来，你也清楚它的位置。长圆形槽孔会沿其中心线铣成槽。文件中的其他内容会被跳过并给出警告，而不会随意猜测。</p>
+          <p><strong>SVG 源文件</strong>多一个选项：导入时可将圆形和长圆形路径视为孔，这样手绘的电路板无需 Excellon 文件也能钻孔。</p>
+
+          <h3>多刀具钻孔</h3>
+          <p>启用 <em>多刀具钻孔</em>后会出现一张表，每种孔径占一行。每行都有各自的策略（啄钻、铣削或跳过）、刀具直径和刀号。启用期间单刀具字段会隐藏，因为这些设置改由表格决定。</p>
+          <ul>
+            <li><strong>自动匹配刀具库</strong>会根据你的刀具库填入策略和刀具。</li>
+            <li><strong>复制 Excellon T 编号</strong>会从文件头中提取编号。这些是文件自身的索引，而不是你机床上的刀位——切削前请先核对。</li>
+            <li>每一个未被跳过的行都需要各自的刀具和刀号：在每行都填全之前，表格将拒绝生成。</li>
+          </ul>
+          <p>导出时，如果启用了 <em>插入换刀指令</em>且后处理器支持，单个文件会内嵌换刀指令。否则 <em>按钻头拆分钻孔文件</em>会为每个钻头各输出一个程序——在没有换刀器的机床上就是这样完成多刀具钻孔作业的。</p>
+          <p><strong>适用于：</strong>通孔、过孔和槽形安装孔。</p>
+          <p><strong>关键参数：</strong>铣孔及铣孔步距；钻孔循环（G81/G82/G83/G73）、啄钻深度、暂停时间、退刀高度；铣孔的下刀方式和多层深度。</p>
+        </section>
+
+        <section id="op-clearing">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-clearing"></use></svg> 清铜</h2>
+          <p>清除大面积铜箔——接地铺铜、填充区——而不只是将其隔离。刀次由外向内推进直到该区域被清除完毕，铺铜内部的孤岛会被识别并保留。</p>
+          <p>材料被清除殆尽正是预期的结束状态，因此提示几何图形在某一刀次塌缩，就表示这项操作已正常完成。</p>
+          <p><strong>适用于：</strong>仅做隔离会残留过多导电铜箔的电路板——射频地、裸露的铺铜、以及任何计划在附近焊接的区域。</p>
+          <p><strong>关键参数：</strong>刀具直径和步距。较大的刀具清除速度快得多，除非区域含有精细细节，否则选大刀是正确的。</p>
+          <p><strong>使用激光时</strong>，铜箔本身就是待烧蚀的区域，并按你选择的策略进行填充。</p>
+        </section>
+
+        <section id="op-cutout">
+            <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-cutout"></use></svg> 外形切割</h2>
+            <p>沿轮廓将电路板从毛坯上切下，并切出内部的开口。</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+              <figcaption>切削侧决定刀具的哪一侧落在你的轮廓线上</figcaption>
+            </figure>
+
+            <p><strong>连接桥</strong>会留下少量未切断的小桥，使电路板在最后一刀时不会移位。连接桥高度从切削底面向上测量：在 1.8 mm 的切深上设置 0.5 mm 的连接桥，会留下 0.5 mm 的材料固定电路板。</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+              <figcaption>连接桥在等间距位置打断切削</figcaption>
+            </figure>
+
+            <p>如果轮廓中存在线段未能完全衔接的小缺口，系统会弹出提示，询问是否将其闭合，而不是留下会生成无意义刀具路径的开放路径。同一文件中的多块电路板（包括嵌套的开口）会作为各自独立的轮廓处理。</p>
+            <p><strong>适用于：</strong>最终的外轮廓切割以及任何内部镂空——窗口、大型槽孔、拼板分离。</p>
+            <p><strong>关键参数：</strong>切削侧；连接桥数量、连接桥宽度、连接桥高度。</p>
+        </section>
+
+        <section id="op-stencil">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-stencil"></use></svg> 钢网</h2>
+          <p>根据你的焊盘几何生成锡膏开孔。它会把源文件过滤为仅保留焊盘，按所用锡膏缩小或扩大每个开孔，并生成可直接在钢网材料上切割的图层。</p>
+          <p>每种机床都能制作，同一份几何数据适用于这三种方式：</p>
+          <dl>
+            <dt>激光</dt>
+            <dd>直接切割开孔，无需额外配置——参见<a href="laser.zh.html#stencil" draggable="false">激光指南</a>。</dd>
+            <dt>刻字机/拖刀</dt>
+            <dd>生成已应用刀片偏移的矢量文件，供割刀绘图机或刻字机使用。</dd>
+            <dt>雕刻机</dt>
+            <dd>在薄板材料上铣出开孔，深度和进给速度的设置与其他铣削操作相同。</dd>
+          </dl>
+          <p>使用 CNC 时，可通过 <strong>钢网输出</strong>设置在雕刻机和割刀之间选择，表单其余部分会随之变化。使用激光则无需选择。</p>
+
+          <h3>开孔偏移</h3>
+          <p>一次性缩小或扩大所有开孔。通常从 -0.05 mm 这样的小负值开始——开孔略小，沉积的锡膏就略少，这样可以避免细间距器件上相邻焊盘之间桥连。</p>
+
+          <h3>圆角半径</h3>
+          <p>将每个开孔的角倒圆。刻字机或拖刀需要此设置，因为刀片在物理上无法转出尖锐的直角——没有圆角时刀片可能会被拖拽而使材料变形。若设置的半径小于刀片所能做到的最小值，角仍会切成直角。</p>
+          <p>使用激光或雕刻机时，圆角半径是可选的。圆角开孔的脱膏效果略好，因此在细间距作业中值得一试，但直角也完全可用。</p>
+
+          <h3>定位孔</h3>
+          <p>位于电路板之外的可选对位孔，用于将钢网销定在 PCB 上。它们不受开孔偏移和圆角半径影响——它们必须与你的定位销匹配，而不是与锡膏匹配。</p>
+
+          <p><strong>适用于：</strong>SMD 贴装用的锡膏钢网，可用激光、割刀绘图机切割，或在雕刻机上铣削。</p>
+          <p><strong>关键参数：</strong>钢网输出（仅限 CNC）；开孔偏移；忽略实心区域；排除位于钻孔上的焊盘；圆角半径；定位孔的直径和边距。</p>
+        </section>
+
+        <section id="ordering">
+          <h2>运行顺序</h2>
+          <p>各项操作彼此独立，但导出顺序并非无关紧要。一个合理的默认顺序：</p>
+          <ol>
+            <li><strong>铜隔离</strong>——在电路板仍被完整支撑时划定走线边界。</li>
+            <li><strong>清铜</strong>——在边界形成之后清除大块铜箔。</li>
+            <li><strong>钻孔</strong>——常与外形切割共用一把刀，在没有换刀器的机床上值得提前规划。</li>
+            <li><strong>外形切割</strong>——最后进行，这样此前的所有工序中电路板都仍与毛坯相连。</li>
+          </ol>
+          <p>钢网使用单独的一块材料，可以随时切割。在 导出管理器中设置顺序；树中的顺序不会影响输出。</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="页脚">
+      <p>
+        <a href="#doc-content" draggable="false">返回顶部</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">支持开发</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">AGPLv3 许可</a> |
+        <a href="https://www.eltryus.design/" draggable="false">由 ELTRYUS 出品</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);  
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="operations" hreflang="en" data-doc-lang="en">English</a> · <a href="operations.vi.html" hreflang="vi" data-doc-lang="vi">Tiếng Việt</a> · <a href="operations.zh.html" hreflang="zh" data-doc-lang="zh" aria-current="true" style="font-weight:700">中文</a></nav>
+<script>
+(function () {
+  var here = "zh", map = {"en":"operations","vi":"operations.vi.html","zh":"operations.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/guide.html
+    @description EasyShape5000 Workflow Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 文档 - CNC 雕刻工作流程指南</title>
+
+  <meta name="description" content="CNC 雕刻机分步工作流程：导入 SVG 或 STL，摆放位置，分配操作，生成 2D 和 3D 刀具路径，设置刀号，并导出带换刀的 G-code。">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/guide">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/guide">
+  <meta property="og:title" content="EasyShape5000 文档 - CNC 雕刻工作流程指南">
+  <meta property="og:description" content="CNC 雕刻机分步工作流程：导入 SVG 或 STL，摆放位置，分配操作，生成 2D 和 3D 刀具路径，设置刀号，并导出带换刀的 G-code。">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="zh_CN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Documentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide",
+        "name": "EasyShape5000 Doc - CNC Routing Workflow Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article",
+        "headline": "EasyShape5000 Routing Workflow Guide",
+        "description": "Step-by-step CNC router workflow: import SVG or STL, place it, assign operations, generate 2D and 3D toolpaths, set tool numbers, and export G-code with tool changes.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Workflow Guide", "item": "https://cam.eltryus.design/easyshape5000/doc/guide" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">跳到主要内容</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 首页">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.zh.html" draggable="false">文档</a></li>
+        <li><span aria-current="page">工作流程指南</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="切换导航菜单" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="主导航">
+      <a href="guide.zh.html" class="active" aria-current="page" draggable="false">工作流程指南</a>
+      <a href="operations.zh.html" draggable="false">操作</a>
+      <a href="parameters.zh.html" draggable="false">参数</a>
+      <a href="accessibility.zh.html" draggable="false">无障碍</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">启动应用</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 仓库（在新标签页打开）">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="切换主题" aria-label="切换主题">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="目录">
+      <p class="doc-sidebar-title">内容</p>
+      <ol>
+        <li><a href="#interface" draggable="false">界面概览</a></li>
+        <li><a href="#how-a-job-works" draggable="false">操作组与阶段</a></li>
+        <li>
+          <a href="#workflow" draggable="false">工作流程</a>
+          <ol>
+            <li><a href="#workflow-import" draggable="false">1. 导入文件</a></li>
+            <li><a href="#workflow-scene" draggable="false">2. 场景树</a></li>
+            <li><a href="#workflow-assign" draggable="false">3. 分配操作</a></li>
+            <li><a href="#workflow-geometry" draggable="false">4. 几何</a></li>
+            <li><a href="#workflow-strategy" draggable="false">5. 深度 &amp; 预览</a></li>
+            <li><a href="#workflow-toolpaths" draggable="false">6. 刀具路径</a></li>
+            <li><a href="#workflow-export" draggable="false">7. 导出</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#op-3d" draggable="false">3D 加工</a>
+          <ol>
+            <li><a href="#coordinates" draggable="false">毛坯、Z 零点 &amp; 坐标</a></li>
+            <li><a href="#rotary-frame" draggable="false">旋转坐标系</a></li>
+          </ol>
+        </li>
+        <li><a href="#scene-management" draggable="false">场景管理</a></li>
+        <li><a href="#transforms" draggable="false">形状变换</a></li>
+        <li><a href="#machine-settings" draggable="false">毛坯 &amp; 机床设置</a></li>
+        <li><a href="#export-manager" draggable="false">导出管理器</a></li>
+        <li><a href="#tips" draggable="false">技巧 &amp; 故障排除</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+      <div class="callout callout--warning">
+        <p>开发进展很快，文档可能已过时。请谨慎使用。</p>
+      </div>
+
+      <section class="hero">
+        <h1>EasyShape5000 雕刻工作流程指南</h1>
+        <p class="tagline">从 SVG 或 STL 到 CNC 雕刻机的 G-code</p>
+      </section>
+
+      <section id="interface">
+        <h2>界面概览</h2>
+        <p>中央是画布，两侧各有一个侧边栏。左侧， <strong>操作</strong> 面板位于 <strong>已导入对象</strong>（即场景树）上方。右侧依次是 <strong>毛坯设置</strong>，然后是 <strong>机床设置</strong>，然后是 <strong>操作设置</strong> ，对应您当前选中的内容。页脚显示状态、日志和显示选项。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-interface.svg"></div>
+          <figcaption>(1) 工具栏，(2) 操作，(3) 场景树，(4) 画布，(5) 毛坯设置，(6) 机床设置，(7) 操作设置，(8) 状态栏</figcaption>
+        </figure>
+
+        <p>操作设置会随选择而变化。选中一个形状会显示其变换字段和操作选项卡。选中操作内的某个阶段则显示该阶段的参数，其按钮位于下方。</p>
+
+        <h3>2D 和 3D</h3>
+        <p>画布默认以 2D 启动。选中 <strong>刀具路径</strong> 阶段会切换到 3D 视图，因为刀具路径在 3D 中才值得查看。3D 操作切换得更早：V刻、浮雕和旋转从第一个阶段起就以 3D 绘制，因为没有平面内容可显示。在旋转选项卡下选中的网格会绘制在旋转轴上，即它被切削的位置。</p>
+        <p>工具栏右侧的视图按钮——或 <kbd>F2</kbd> ——在 2D 和 3D 之间切换。没有 2D 几何图形的场景会保持在 3D。</p>
+      </section>
+
+      <section id="how-a-job-works">
+        <h2>操作组与阶段</h2>
+        <p>您按形状分配操作 <strong>按形状</strong>。选择形状并将其拖入 <strong>操作组</strong> ——操作组拥有这些形状及其参数，数量不限。</p>
+        <p>随后每个操作组按 <strong>阶段</strong>生成。阶段是大按钮所作用的对象：设置该阶段的参数并运行，就会得到一个可单独显示、隐藏和重做的图层。重新运行某个阶段会替换其自身的图层并清除其后的图层，绝不影响其前的图层。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-steps.svg"></div>
+          <figcaption>平面操作运行四个阶段。3D 操作在生成时设定深度，因此运行三个阶段。</figcaption>
+        </figure>
+
+        <p>更改前一阶段所依赖的内容——刀具直径、形状位置、旋转轴——操作组就会失效：其后的阶段被清除，提示信息会指明应返回哪一阶段。更改进给速度绝不会让您丢失几何图形。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-bucket.svg"></div>
+          <figcaption>完整运行后的操作组。每个阶段生成一个图层，各有自己的眼睛开关。</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <h4>刀具路径阶段是程序的预览</h4>
+          <p>它绘制的就是将被导出的内容：相同的运动、相同的顺序、相同的深度。只有前导部分、结尾部分以及操作之间的移动，会在导出管理器组装任务时稍后添加。未经 <em>计算刀具路径</em> 的操作组不会出现在那里。</p>
+        </div>
+
+        <p>阶段运行时，页面其余部分会在进度遮罩下等待。 <em>取消</em>，或 <kbd data-i18n="keys.escape">Esc</kbd>，可停止生成。</p>
+      </section>
+
+      <section id="workflow">
+        <h2>工作流程</h2>
+        <p>导入设计，选择形状，分配操作，让每个操作组经历各个阶段，然后导出。</p>
+
+        <h3 id="workflow-import">1. 导入文件</h3>
+        <p>将 SVG 或 STL 拖放到画布上，或使用 Actions &rarr; Import Files…。SVG 保留其分组结构：分组成为场景树中的分组，路径和形状成为可选择项。STL 以一个分组的形式导入，文件中每个实体对应一个网格。</p>
+        <p>导入时不会修改任何内容。随意移动、旋转和缩放——原始几何图形会保留，您的变换叠加其上，因此总能回到起点。网格与任何形状一样是场景对象，带有 Z 偏移和另外两个自有旋转（参见 <a href="#transforms" draggable="false">形状变换</a>）。</p>
+
+        <h3 id="workflow-scene">2. 场景树</h3>
+        <p><strong>已导入对象</strong> （左侧边栏，下方面板）列出工作区中的每个形状和分组。每一行有三个控件：</p>
+        <dl>
+          <dt>可见性（眼睛图标）</dt>
+          <dd>在画布上隐藏该形状。隐藏的形状会被框选跳过，并且不会导出。</dd>
+          <dt>锁定（挂锁图标）</dt>
+          <dd>防止形状被移动、旋转或删除。您仍可选中它，因此可以再次解锁。</dd>
+          <dt>删除（垃圾桶图标）</dt>
+          <dd>将其从场景中移除。使用以下方式撤销： <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Z</kbd>。</dd>
+        </dl>
+        <p>分组可以折叠，锁定分组会锁定其中的所有内容。编组和取消编组位于树的工具栏中（<kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd> 和 <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd>）。取消编组不会移动任何东西——子项保持原有位置。</p>
+
+        <h3 id="workflow-assign">3. 分配操作</h3>
+        <p>选择一个或多个形状，然后从右侧选项卡中选择一种操作。形状会落入新的操作组，并出现该操作所建议刀具的合理默认参数。</p>
+        <p>操作组拥有自己的形状和参数。同一个形状可以属于多个操作组——同一轮廓上的挖槽和轮廓切割是常见情况——且各自独立生成。浮雕和旋转每个操作组只接受一个网格；包含更多网格的选择会被拒绝。</p>
+
+        <h3 id="workflow-geometry">4. 生成几何</h3>
+        <p>运行操作组的第一个阶段。对于平面操作，这是 <strong>XY Geometry</strong>：刀具、切削侧、步距，以及该操作所需的其他内容。</p>
+        <p>结果显示为 <strong>Offsets</strong> 图层——画布上的细中心线，显示刀具将经过的位置。曲线保持为曲线，因此偏移后的圆会导出为真正的圆弧，而不是上百条短线段。</p>
+        <p>之后若更改几何参数，操作组将失效，直到您重新生成。</p>
+
+        <h3 id="workflow-strategy">5. 深度与预览</h3>
+        <p>仅限平面操作。生成偏移后，选择 Offsets 图层并设置深度参数：切削深度、多层切削和每层深度、进刀方式、轮廓上的连接桥、挖槽上的精加工。</p>
+        <p>点击 <em>生成预览</em> 生成 <strong>Preview</strong> 图层——以实际刀具直径重绘的路径，让您看到真正会被去除的材料，而不是主轴中心所走的线。这是发现刀具对于设计细节而言过宽的最后机会。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-offset-vs-preview.svg"></div>
+          <figcaption>Offsets（中心线）与 Preview（完整刀具宽度）对比</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>切削深度按需分成若干层；最后一层取剩余部分</figcaption>
+        </figure>
+
+        <h3 id="workflow-toolpaths">6. 计算刀具路径</h3>
+        <p>选择 Preview 图层（3D 操作则为 3D Paths 图层），并设置机床参数：进给速度、下刀速度、主轴转速和暂停、刀号，以及是否优化。</p>
+        <p>点击 <em>计算刀具路径</em>。画布会切换到 3D 视图，便于您查看结果——分层切削、进刀、抬刀和快速移动。工具栏的视图按钮，或 <kbd>F2</kbd>，可返回 2D。</p>
+
+        <h3 id="workflow-export">7. 导出 G-code</h3>
+        <p>选择 Toolpaths 图层查看摘要，然后从其 Output 阶段或通过 Actions &rarr; Export Files… 打开 <a href="#export-manager" draggable="false">导出管理器</a> 。</p>
+      </section>
+
+      <section id="op-3d">
+        <h2>3D 加工</h2>
+        <p>V刻、浮雕和旋转在每个点上以不同的深度切削，而不是每层一个固定的平面深度。它们跳过深度阶段——高度是路径的一部分，在生成几何时决定。</p>
+        <p>浮雕和旋转从场景中取一个网格。分辨率、毛坯和深度是操作参数；模型的位置及其旋转方式属于其形状变换。更改任一项后重新生成——每次都会重新对模型切片，因此无需再次导入。</p>
+        <p>3D 视图绘制毛坯、模型和刀具路径，但目前还不会为它们生成动画。</p>
+
+        <h3 id="coordinates">毛坯、Z 零点和坐标</h3>
+        <p>在生成任何内容之前，这一部分值得先弄对。几何图形放置在文件和变换所指定的位置，并在毛坯所处的位置被加工——没有任何东西会替您重新对齐。</p>
+        <p>毛坯设置中有两项决定刀具认为材料在哪里：</p>
+        <dl>
+          <dt>毛坯厚度</dt>
+          <dd>毛坯有多厚。深度以它为基准，最大深度检查用它来防止操作切入工作台。</dd>
+          <dt>Z零点基准</dt>
+          <dd>Z0 是 <em>材料表面</em> 还是 <em>机床台面</em>。无论选择哪个，都必须是您实际对机床设零点的那个，因为程序中的所有深度都从它测量。</dd>
+        </dl>
+        <p>平面操作随后按常规方式工作：X 和 Y 来自形状在场景中的位置，Z 来自您相对该基准设置的深度。</p>
+        <p>平面浮雕将模型顶部放在毛坯表面上。 <strong>Z 偏移</strong> 会从该位置移动它：负值使其沉入毛坯以获得更深的雕刻，正值使其抬升，高出表面的部分在表面处保持平整。 <em>Start Depth</em> 以同样方式降低整个雕刻。</p>
+        <p>更改毛坯厚度或 Z 零点基准不会影响已生成的几何，但会使已计算的刀具路径过期：导出前请重新计算。毛坯的宽度和长度只会改变视图的绘制。</p>
+
+        <h3 id="rotary-frame">旋转坐标系</h3>
+        <p>旋转和分度操作完全不使用平面图景。X 沿旋转轴延伸（B 轴旋转时为 Y），默认 Z0 是 <strong>旋转中心线</strong> ——因此中心线以下的负 Z 是正确的输出，不是错误。有两项设置可以移动该零点：</p>
+        <dl>
+          <dt>Absolute Z0</dt>
+          <dd>在支持的后处理器上，Z0 是机床台面：每个第四轴程序按您输入的 <em>Rotary Axis Height</em> 抬升，任何操作都不得低于 Z0，混合了平面与第四轴加工或使用轴替换的程序会被拒绝。</dd>
+          <dt>第四轴路线</dt>
+          <dd>轴替换路线（Y 承载弧长）从毛坯顶部开始测量。</dd>
+        </dl>
+        <p>工作区旋转、镜像和原点对旋转操作没有影响，最大深度检查也不适用，因为它假定毛坯为平面，而旋转作业合理地会切削超过该深度。</p>
+        <p>网格在垂直于轴的方向上居中于轴。沿轴方向，形状变换的 <em>Chuck</em> 将卡盘夹持的一端置于原点， <em>Center</em> 将其中点置于原点， <em>Reset</em> 恢复其文件自身的位置；X、Y 和 Z 随后从该处移动它。 <em>Chuck Side</em> （在机床设置中）指明卡盘夹持哪一端：每个操作的卡盘端设置应用于该端，尾端设置应用于另一端。</p>
+        <p>3D 视图绘制旋转轴、位于程序 Z0 处的地面网格，以及卡盘——在两顶尖之间装夹时还有尾座——立于切削两端之外。两者都可以在机床设置的 4th Axis 下关闭。 <a href="operations.zh.html#op-rotary-radial" draggable="false">操作指南</a> 介绍了装夹方式和端部设置。</p>
+        <p>请让毛坯与零件实际安装方式相符，然后在运行前在控制器上检查 A 轴设置和行程限位。更改旋转轴或卡盘侧会使旋转操作失效；更改后处理器会使分度操作失效。</p>
+      </section>
+
+      <section id="scene-management">
+        <h2>场景管理</h2>
+        <p>场景是由分组和形状组成的树，具有完整的撤销和重做。每一次结构更改都可以撤销。</p>
+        <dl>
+          <dt>编组</dt>
+          <dd>选择两个或更多项，然后使用 Group（或 <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd>）。新分组出现在第一个被选中项所在的位置，且不会移动任何东西。</dd>
+          <dt>取消编组</dt>
+          <dd>选择一个分组并使用 Ungroup（或 <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd>）。子项上移到该分组的父级，并保持其准确位置。</dd>
+          <dt>拖动移动</dt>
+          <dd>在画布上点击并拖动以移动所选内容。形状沿着您在屏幕上拖动的方向移动，即使在旋转或缩放过的分组内也是如此。松开后提交移动。</dd>
+          <dt>多选</dt>
+          <dd>Shift 点击切换，Ctrl 点击添加，或拖出选框。Alt 点击会选中分组内的单个形状，而不是整个分组。</dd>
+        </dl>
+      </section>
+
+      <section id="transforms">
+        <h2>形状变换</h2>
+        <p><strong>Shape Transform</strong>位于操作设置顶部，用于编辑所选内容。其网格是绝对值：显示所选内容所在位置，而 <em>Apply</em> ——或在字段中按 <kbd>Enter</kbd> ——会写入您输入的内容。 <em>Reset</em> 恢复到文件自身的位置。这里的任何操作都不会改动您的原始文件。</p>
+        <dl>
+          <dt>Offset X / Y</dt>
+          <dd>所选内容相对其文件放置位置的偏移距离，单位为毫米。</dd>
+          <dt>Offset Z</dt>
+          <dd>仅限网格：平面浮雕模型相对其在毛坯表面上的位置被抬升多少（负值使其下沉）。在旋转坐标系中，X、Y 和 Z 从网格在轴上的位置移动它。</dd>
+          <dt>Rotation X / Y</dt>
+          <dd>仅限网格：先绕模型自身的 X 轴，再绕其 Y 轴倾斜，单位为度。</dd>
+          <dt>Rotation Z</dt>
+          <dd>绝对值，单位为度，绕形状中心，与缩放无关。</dd>
+          <dt>Bot-Left / Chuck / Center</dt>
+          <dd>在平面场景中， <em>Bot-Left</em> 和 <em>Center</em> 移动所选内容，使其左下角或中心落在原点上。在旋转坐标系中， <em>Chuck</em> 和 <em>Center</em> 沿轴放置网格（见上文）。</dd>
+          <dt>Scale 和 Mirror</dt>
+          <dd>Scale 是绝对系数——1.0 为原始尺寸——有各自的 Apply 和 Reset。镜像复选框独立翻转 X 或 Y，并立即生效。</dd>
+        </dl>
+        <p>不适用于所选内容的字段——2D 几何上的 Z 和 X/Y 旋转、旋转坐标系中的 Bot-Left、平面坐标系中的 Chuck——保持原位，但被禁用。打开 3D 视图时，聚焦偏移或旋转字段会在模型上绘制箭头，显示正值的作用。</p>
+        <p>画布上看到的、3D 视图中显示的和实际切削的，都是同一组数字。</p>
+      </section>
+
+      <section id="machine-settings">
+        <h2>毛坯设置与机床设置</h2>
+        <p><strong>毛坯设置</strong> 保存毛坯信息：厚度、宽度和长度、材料、Z 零点基准以及原点。可通过偏移设置原点，或使用 <em>Center</em> 和 <em>Bottom-Left</em>，它们会把原点放在所选内容上——未选择任何内容时放在全部内容上。 <em>Fit to Object</em> 围绕所选内容调整毛坯尺寸；网格还会同时设置厚度。在画布上， <kbd>B</kbd> 和 <kbd>C</kbd> 与两个原点按钮的作用相同。</p>
+        <p><strong>机床设置</strong> 适用于每个操作：后处理器、单位和行号、刀具长度补偿、Absolute Z0、安全高度和移动高度、快速进给、冷却液和真空，以及第四轴——旋转轴绕哪条机床轴转动、卡盘夹持哪一端、路线、分度暂停，以及 3D 视图的绘制内容。每个字段及其取值和默认值都列在 <a href="parameters.zh.html#machine-settings" draggable="false">参数指南</a>。</p>
+        <dl>
+          <dt>后处理器</dt>
+          <dd>您的控制器所期望的 G-code 方言。请先设置它：其设置决定出现哪些其他设置及其初始值，选中时还可能锁定其中一些。</dd>
+          <dt>刀具长度补偿</dt>
+          <dd>当后处理器提供多种模式时显示。 <em>控制器刀具表</em> 告诉控制器每次换刀后使用哪个补偿； <em>H from T</em> 让控制器从刀号本身获取补偿； <em>换刀时测量</em> 交给后处理器的宏处理，因为机床在换刀期间测量刀具。请选择您的控制器所采用的方式。</dd>
+          <dt>行号</dt>
+          <dd>任何程序都可以带有 <code>N</code> 行号，步长由您选择。每个后处理器有各自的默认值——有些控制器和文件发送程序需要行号，多数则不在意。</dd>
+        </dl>
+
+        <div class="callout callout--warning">
+          <h4>某些设置会使操作失效</h4>
+          <p>分度 3+1 需要能驱动 A 轴或 B 轴的后处理器，因此更改后处理器会使已生成的分度操作失效。更改旋转轴或卡盘侧会使所有旋转操作失效。任何其他机床设置都会使已计算的刀具路径过期，直到您重新计算。</p>
+        </div>
+
+        <h3>首先需要理解的参数</h3>
+        <p>每个字段的完整范围和默认值请参阅 <a href="parameters.zh.html" draggable="false">参数指南</a>。以下四项在每个作业中都会用到：</p>
+        <dl>
+          <dt>刀具</dt>
+          <dd>从刀具库中选择刀具；其直径决定所有偏移。对于 V型刀，刀具直径是 <strong>刀尖处的平面</strong>，而不是它在表面切削的宽度。</dd>
+          <dt>刀号</dt>
+          <dd>控制器接收的编号。不做任何猜测——刀具放在哪个刀位只有您知道，错误的编号就是撞机。没有刀号的操作不会生成。如果您的机床没有换刀装置，每个操作都用 1 就是正确的。</dd>
+          <dt>切削深度和每层深度</dt>
+          <dd>进入毛坯的总深度，以及一层最多去除的量。所需层数会自动为您生成。</dd>
+          <dt>进给、下刀和主轴</dt>
+          <dd>切削速度、下降速度和主轴 RPM。下刀速度通常为进给速度的 30-50%。主轴暂停会让程序等待，直到主轴达到转速。</dd>
+        </dl>
+      </section>
+
+      <section id="export-manager">
+        <h2>导出管理器</h2>
+        <p>导出管理器是整个作业汇集的地方：操作的运行顺序、它们之间的换刀、拆分文件，以及从一个操作到下一个操作的移动。可从任一操作的 Output 阶段打开，或通过 Actions &rarr; Export Files… 打开。</p>
+
+        <ol>
+          <li><strong>检查操作组。</strong> 所有经过 <em>计算刀具路径</em> 的操作组都会列出其类型、刀具和层数。勾选您需要的。</li>
+          <li><strong>排序。</strong> 将它们拖到您希望运行的顺序——您设定的顺序会被视为有意为之。（列表也可用键盘重新排序： <kbd>Space</kbd> 抓取，方向键移动， <kbd>Space</kbd> 放下。）</li>
+          <li><strong>设置输出选项</strong> （见下文）。</li>
+          <li><strong>计算刀具路径</strong> 以生成程序并查看 G-code，包含行数、操作数、预计时间和距离。</li>
+          <li><strong>Export Files</strong> 以下载。</li>
+        </ol>
+
+        <h3>输出选项</h3>
+        <p>不适用于当前作业的选项会变灰，旁边附有原因。</p>
+        <dl>
+          <dt>基础名称</dt>
+          <dd>每个文件都以它开头，后面跟着其所含的操作。留空时，它是第一个操作的名称。扩展名由后处理器决定。</dd>
+          <dt>导出为单个文件</dt>
+          <dd>将各操作合并为一个程序，按列表顺序切削。</dd>
+          <dt>按钻头拆分钻孔文件</dt>
+          <dd>多文件模式，适用于使用多个钻头的钻孔作业：每个钻头一个程序，因此每个文件只装载一把刀具。</dd>
+          <dt>将文件打包为一个 .zip</dt>
+          <dd>默认开启：多于一个文件时，会下载为以基础名称命名的一个压缩包。</dd>
+          <dt>包含操作注释</dt>
+          <dd>在程序顶部加入一个命名每个操作的注释块。G-code 注释始终为英文，并转换为纯 ASCII，以便任何控制器都能读取。</dd>
+          <dt>详细注释</dt>
+          <dd>将每个操作的刀具、进给、深度、步距和最深 Z 添加到该注释块，这样旧文件无需项目文件也能读懂。</dd>
+          <dt>插入换刀命令</dt>
+          <dd>在文件切换刀具的位置输出 T 和 M6 以及刀具长度补偿——合并文件或多刀具钻孔。需要支持换刀的后处理器。</dd>
+          <dt>按刀具对操作分组</dt>
+          <dd>重新排列合并后的文件，使使用同一刀具的操作连续运行。这会覆盖您拖动的顺序，因此除非您要求，否则绝不会应用。</dd>
+          <dt>优化路径顺序（整个作业）</dt>
+          <dd>重新排列路径以缩短切削之间的移动。默认开启；追查意外移动时可将其关闭，以保留生成的顺序。</dd>
+        </dl>
+
+        <h3>多刀具作业</h3>
+        <p>当 <em>插入换刀命令</em> 开启且后处理器支持时，多刀具作业会导出为一个程序，换刀指令内嵌其中。否则，请关闭 <em>导出为单个文件</em> ，您将得到每个操作一个程序，按顺序依次加载。</p>
+
+        <div class="callout callout--warning">
+          <h4>刀号由您自己管理</h4>
+          <p>这里无法知道刀具实际放在哪个刀位，也不会假装知道。请分配刀号，使其与机床保持一致，并在运行前检查。当同一个刀号对应两种不同尺寸时，导出管理器会提示。</p>
+        </div>
+      </section>
+
+      <section id="tips">
+        <h2>技巧 &amp; 故障排除</h2>
+
+        <h3>SVG 准备</h3>
+        <ul>
+          <li>导出前将文字转换为路径。</li>
+          <li>闭合所有打算做轮廓切割、挖槽或V刻的路径。雕刻和钻孔不要求闭合。</li>
+          <li>钻孔和槽请使用圆和长圆——不要用椭圆。</li>
+          <li>将文档单位设置为毫米。</li>
+          <li>避免使用剪切蒙版和 SVG 克隆；两者都不会被导入。</li>
+          <li>如果形状导入后位置异常，请在 Inkscape 中展平变换。</li>
+        </ul>
+
+        <h3>最佳实践</h3>
+        <h4>从内置示例开始</h4>
+        <p>从欢迎界面加载一个示例，并完整走完流程，然后再处理自己的文件。平板组装咖啡桌涵盖 2.5D 流程；V刻标牌、平面浮雕瓷砖和旋转兵棋则涵盖 3D 流程。</p>
+
+        <h4>对照形状尺寸检查刀具直径</h4>
+        <p>如果挖槽或轮廓切割没有任何输出，说明刀具相对形状太大。请选择更小的刀具或放大设计。对于挖槽，这是预期情况而不是错误——挖槽本来就是要一直做到没有可去除的材料。</p>
+
+        <h4>按作业而不是按列表排序操作</h4>
+        <p>毛坯还牢固时先做挖槽和内部特征，然后钻孔，最后做轮廓切割，这样零件被切开后不会移位。在导出管理器中设置该顺序；操作组所处的顺序不影响输出。</p>
+
+        <h3>常见问题</h3>
+        <h4>画布空白或全黑</h4>
+        <p><strong>原因：</strong> 浏览器图形合成问题，常见于配有双 GPU 的笔记本电脑。 <strong>解决方法：</strong> 重启浏览器；重新加载后即可正常渲染。</p>
+
+        <h4>“Open paths detected”（检测到开放路径）警告</h4>
+        <p><strong>原因：</strong> 轮廓切割、挖槽和V刻需要封闭形状，而您的 SVG 中有未闭合的路径。 <strong>解决方法：</strong> 在矢量编辑器中闭合它们并重新导入，或使用雕刻——它在设计上接受开放路径。</p>
+
+        <h4>形状导入位置错误</h4>
+        <p><strong>原因：</strong> SVG 中父元素上的变换。 <strong>解决方法：</strong> 导出前在编辑器中展平变换，或者直接在场景中移动形状——所有操作都不具破坏性。</p>
+
+        <h4>生成速度慢</h4>
+        <p><strong>原因：</strong> 几何图形复杂，或大型网格上的分辨率过细。 <strong>解决方法（平面）：</strong> 减少层数、增大步距，或使用更简单的 SVG。 <strong>解决方法（3D）：</strong> 先用较粗的分辨率，确认结果无误后，再为最终运行提高精度。对于旋转作业，明确指定雕刻深度可避免轴附近缓慢的自动深度。</p>
+
+        <h4>操作组失效</h4>
+        <p><strong>原因：</strong> 前一阶段所依赖的参数被更改、其中的形状被移动，或其读取的设置发生变化（分度作业的后处理器，任何旋转作业的旋转轴或卡盘侧）。 <strong>解决方法：</strong> 从提示信息中指明的阶段重新生成。只有您所做更改之后的图层会被清除。</p>
+      </section>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="页脚">
+      <p>
+        <a href="#doc-content" draggable="false">返回顶部</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">支持开发</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">AGPLv3 许可</a> |
+        <a href="https://www.eltryus.design/" draggable="false">由 ELTRYUS 出品</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="guide" hreflang="en" data-doc-lang="en">English</a> · <a href="guide.vi.html" hreflang="vi" data-doc-lang="vi">Tiếng Việt</a> · <a href="guide.zh.html" hreflang="zh" data-doc-lang="zh" aria-current="true" style="font-weight:700">中文</a></nav>
+<script>
+(function () {
+  var here = "zh", map = {"en":"guide","vi":"guide.vi.html","zh":"guide.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

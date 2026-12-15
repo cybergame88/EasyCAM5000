@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/cnc.html
+    @description CNC Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tài liệu EasyTrace5000 - Hướng dẫn phay CNC cho PCB</title>
+
+  <meta name="description" content="Hướng dẫn phay cách ly PCB đầy đủ: từ Gerber đến G-code, chiến lược khoan, dao theo từng đường kính, tự động thay dao và cả mười bộ hậu xử lý.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/cnc">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/cnc">
+  <meta property="og:title" content="Tài liệu EasyTrace5000 - Hướng dẫn phay CNC cho PCB">
+  <meta property="og:description" content="Hướng dẫn phay cách ly PCB đầy đủ: từ Gerber đến G-code, chiến lược khoan, dao theo từng đường kính, tự động thay dao và cả mười bộ hậu xử lý.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="en_US">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc",
+        "name": "EasyTrace5000 Doc - PCB CNC Milling Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article",
+        "headline": "EasyTrace5000 CNC Milling Guide",
+        "description": "Learn how to generate G-code for multi-pass isolation routing, peck and helical milling, copper clearing, and board cutouts.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "CNC Guide", "item": "https://cam.eltryus.design/easytrace5000/doc/cnc" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Trang chủ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Đường dẫn điều hướng">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.vi.html" draggable="false">Tài liệu</a></li>
+        <li><span aria-current="page">Hướng dẫn CNC</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Bật/tắt menu điều hướng" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Điều hướng chính">
+      <a href="cnc.vi.html" class="active" aria-current="page" draggable="false">Hướng dẫn CNC</a>
+      <a href="laser.vi.html" draggable="false">Hướng dẫn laser</a>
+      <a href="operations.vi.html" draggable="false">Thao tác (operation)</a>
+      <a href="parameters.vi.html" draggable="false">Tham số</a>
+      <a href="accessibility.vi.html" draggable="false">Trợ năng</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Mở ứng dụng</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Kho GitHub (mở trong tab mới)">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Mục lục">
+      <p class="doc-sidebar-title">Nội dung</p>
+      <ol>
+        <li><a href="#safety" draggable="false">An toàn &amp; vật liệu</a></li>
+        <li><a href="#interface" draggable="false">Tổng quan giao diện</a></li>
+        <li><a href="#how-a-job-works" draggable="false">Các giai đoạn</a></li>
+        <li>
+          <a href="#workflow" draggable="false">Quy trình làm việc</a>
+          <ol>
+            <li><a href="#workflow-load" draggable="false">1. Nạp tệp</a></li>
+            <li><a href="#workflow-coords" draggable="false">2. Đặt bo mạch</a></li>
+            <li><a href="#workflow-machine" draggable="false">3. Cài đặt máy</a></li>
+            <li><a href="#workflow-offsets" draggable="false">4. Offset</a></li>
+            <li><a href="#workflow-preview" draggable="false">5. Xem trước</a></li>
+            <li><a href="#workflow-toolpaths" draggable="false">6. Đường chạy dao</a></li>
+            <li><a href="#workflow-export" draggable="false">7. Xuất</a></li>
+          </ol>
+        </li>
+        <li><a href="#double-sided" draggable="false">PCB hai mặt</a></li>
+        <li>
+          <a href="#operations" draggable="false">Cài đặt thao tác</a>
+          <ol>
+            <li><a href="#op-isolation" draggable="false">Phay cách ly đồng</a></li>
+            <li><a href="#op-drill" draggable="false">Khoan</a></li>
+            <li><a href="#op-clearing" draggable="false">Phay bỏ đồng</a></li>
+            <li><a href="#op-cutout" draggable="false">Cắt viền bo</a></li>
+            <li><a href="#op-stencil" draggable="false">Khuôn in kem hàn (stencil)</a></li>
+          </ol>
+        </li>
+        <li><a href="#machine-reference" draggable="false">Tham chiếu cài đặt máy</a></li>
+        <li><a href="#posts" draggable="false">Bộ hậu xử lý</a></li>
+        <li><a href="#visualization" draggable="false">Tùy chọn hiển thị</a></li>
+        <li><a href="#tips" draggable="false">Mẹo &amp; xử lý sự cố</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>Dự án phát triển nhanh nên tài liệu có thể đã lỗi thời. Hãy thận trọng khi sử dụng.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Hướng dẫn phay CNC EasyTrace5000</h1>
+        <p class="tagline">Từ Gerber và Excellon đến G-code, trọn quy trình</p>
+      </section>
+
+      <section id="safety">
+        <h2>An toàn &amp; vật liệu</h2>
+        <div class="callout callout--warning">
+          <h3>Hãy đọc phần này trước khi gia công bo mạch đầu tiên</h3>
+          <p><strong>Tránh dùng FR4 khi phay tại nhà.</strong> Phôi FR4 tiêu chuẩn là epoxy gia cường sợi thủy tinh. Phay vật liệu này tạo ra bụi thủy tinh mịn, nguy hiểm khi hít phải và đủ mài mòn để phá hỏng cả dao lẫn bộ truyền động tuyến tính của máy.</p>
+          <p><strong>Nên dùng FR1 (giấy phenolic).</strong> Không có sợi thủy tinh, gia công an toàn hơn và kéo dài tuổi thọ dao đáng kể.</p>
+          <p><strong>Luôn hút bụi.</strong> Dùng máy hút hoặc buồng kín, lần nào cũng vậy. Ngay cả bụi FR1 cũng không nên hít vào. Tốc độ tiến dao và tốc độ trục chính hợp lý cũng giúp ích - chúng tạo ra phoi thay vì bột.</p>
+        </div>
+      </section>
+
+      <section id="interface">
+        <h2>Tổng quan giao diện</h2>
+        <p>Khung vẽ ở giữa với một thanh bên mỗi phía. Bên trái chứa các tệp của bạn, bên phải chứa vị trí bo mạch, cài đặt máy và tham số cho mục bạn đang chọn. Chân trang hiển thị trạng thái, nhật ký và các tùy chọn hiển thị.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-interface.svg"></div>
+          <figcaption>(1) Thanh công cụ, (2) Cây thao tác, (3) Khung vẽ, (4) Bảng thuộc tính, (5) Thanh trạng thái</figcaption>
+        </figure>
+
+        <h3>Thanh công cụ phía trên</h3>
+        <p>Bên trái là menu Actions: <em>Import Files…</em>, <em>Export Files…</em> (Trình quản lý xuất) và <em>Export Canvas SVG</em>. Bên phải là các nút thu phóng, nút chuyển 2D/3D (<kbd>F2</kbd>) và công tắc giao diện.</p>
+
+        <h3>Thanh bên trái: Cây thao tác</h3>
+        <p>Năm nhóm thao tác, mỗi nhóm chứa các tệp nguồn bạn gán cho nó:</p>
+        <dl>
+          <dt>Phay cách ly đồng</dt><dd>Gerber lớp đồng, để tách đường mạch và pad.</dd>
+          <dt>Khoan</dt><dd>Tệp Excellon, hoặc SVG có hình tròn và obround bạn muốn coi là lỗ.</dd>
+          <dt>Phay bỏ đồng</dt><dd>Gerber để loại bỏ vùng đổ đồng hoặc vùng cấm.</dd>
+          <dt>Cắt viền bo</dt><dd>Tệp đường viền cho hình dạng bo mạch cuối cùng.</dd>
+          <dt>Khuôn in kem hàn (stencil)</dt><dd>Gerber lớp phủ hàn hoặc lớp kem hàn, để tạo lỗ hở kem hàn.</dd>
+        </dl>
+        <p>Nhấn vào tiêu đề nhóm để mở trình duyệt tệp đã lọc theo các loại mà thao tác đó chấp nhận. Nhấn vào tệp đã nạp để chọn; tham số của nó hiện ở bên phải. Mọi thứ bạn tạo ra hiển thị bên dưới tệp, mỗi mục có công tắc hiển thị riêng.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-tree.svg"></div>
+          <figcaption>Cây thao tác với một tệp cách ly được mở rộng, cho thấy những gì nó đã tạo ra</figcaption>
+        </figure>
+
+        <h3>Khung vẽ giữa</h3>
+        <p>Kéo để di chuyển, cuộn để thu phóng, và dùng các nút thu phóng trên thanh công cụ để vừa khung nhìn. Ô hiển thị ở góc dưới trái cho biết vị trí con trỏ theo milimét và mức thu phóng hiện tại.</p>
+
+        <h3>2D và 3D</h3>
+        <p>Khung vẽ bắt đầu ở chế độ 2D. Khi bạn đến giai đoạn <strong>Đường chạy dao</strong>, nó tự chuyển sang chế độ xem 3D, vì đó là lúc đường chạy dao đáng để xem.</p>
+        <p>Bạn không bị kẹt ở đó. Nút xem ở bên phải thanh công cụ - hoặc <kbd>F2</kbd> - chuyển qua lại giữa 2D và 3D bất cứ lúc nào, trước hay sau khi tạo bất cứ thứ gì.</p>
+
+        <h3>Thanh bên phải</h3>
+        <p>Ba phần có thể thu gọn. <strong>Đặt bo mạch</strong> đặt gốc máy và xoay hoặc lật gương bo. <strong>Cài đặt máy</strong> chứa mọi thứ ảnh hưởng đến mọi tệp xuất. <strong>Cài đặt thao tác</strong> thay đổi theo mục bạn chọn và hiển thị các tham số của bước bạn đang làm.</p>
+
+        <h3>Chân trang</h3>
+        <p>Nhấn biểu tượng con mắt để mở cài đặt Hiển thị - những gì được vẽ, lớp nào hiện, và các tùy chọn nhật ký. Nhấn thanh trạng thái để mở rộng nhật ký, đây là nơi đầu tiên cần xem khi có gì đó không chạy như mong đợi.</p>
+      </section>
+
+      <section id="how-a-job-works">
+        <h2>Các giai đoạn</h2>
+        <p>Mỗi thao tác được tạo qua nhiều <strong>giai đoạn</strong>. Giai đoạn là thứ mà nút tạo lớn tác động lên: bạn đặt tham số của giai đoạn đó, tạo, và nhận được một lớp bạn có thể hiện, ẩn và làm lại độc lập. Chạy lại một giai đoạn sẽ thay thế lớp của chính nó và xóa các lớp phía sau, không bao giờ xóa các lớp phía trước - nên đổi ý về chiều sâu không bao giờ làm mất các offset bạn đã tạo.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-steps.svg"></div>
+          <figcaption>Một thao tác trên máy phay chạy bốn giai đoạn. Laser và dao kéo chạy hai - hướng dẫn này nói về máy phay.</figcaption>
+        </figure>
+
+        <p>Nếu bạn đổi thứ mà giai đoạn trước phụ thuộc - đường kính dao, vị trí bo mạch - thì những gì tạo ra từ đó sẽ bị gạch ngang cho đến khi bạn tạo lại. Thông báo cho biết giai đoạn cần quay lại.</p>
+        <p>Cài đặt máy không thay đổi hình học. Thay vào đó nó làm đường chạy dao đã tính bị lỗi thời: thao tác sẽ rời khỏi Trình quản lý xuất cho đến khi bạn tính lại đường chạy dao.</p>
+
+        <div class="callout callout--info">
+          <h4>Giai đoạn Đường chạy dao là bản xem trước của chương trình</h4>
+          <p>Những gì nó vẽ chính là những gì được xuất: cùng chuyển động, cùng thứ tự, cùng chiều sâu. Chỉ có phần mở đầu, phần kết thúc và các chuyển động giữa các thao tác được thêm vào sau, khi Trình quản lý xuất ghép công việc lại.</p>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <h2>Quy trình làm việc</h2>
+        <p>Bảy bước. Các bước 4 đến 7 là bốn giai đoạn của thao tác - phần còn lại là thiết lập chỉ làm một lần.</p>
+
+        <h3 id="workflow-load">1. Nạp tệp</h3>
+        <p>Bốn cách nạp, tất cả đều tương đương:</p>
+        <ul>
+          <li><strong>Hộp thoại chào mừng</strong> - nạp ví dụ có sẵn, mở hộp thoại tệp, hoặc bắt đầu trống.</li>
+          <li><strong>Hộp thoại tải tệp lên</strong> - Actions &rarr; Import Files… (hoặc <kbd>I</kbd>). Có vùng thả cho cách ly, khoan, phay bỏ đồng và cắt viền. Khuôn kem hàn được thêm từ cây thao tác.</li>
+          <li><strong>Kéo và thả</strong> vào bất kỳ đâu trên cửa sổ. Tệp được ghép với thao tác theo phần mở rộng, nên Gerber xuất với phần mở rộng Protel tự vào đúng nhóm.</li>
+          <li><strong>Tiêu đề nhóm</strong> trong cây thao tác, mở trình duyệt tệp đã lọc theo các loại của thao tác đó.</li>
+        </ul>
+        <p>Mỗi thao tác chứa một tệp. Nạp tệp thứ hai vào cùng nhóm sẽ tạo thao tác thứ hai cùng loại.</p>
+
+        <h3 id="workflow-coords">2. Đặt bo mạch</h3>
+        <p>Gốc bạn đặt ở đây sẽ trở thành (0,0) trong G-code. Nó phải khớp với chỗ bạn đặt điểm 0 của máy trên phôi thật, nên hãy chọn thứ bạn tìm lại được: một góc bo hoặc tâm bo.</p>
+        <dl>
+          <dt>Offset gốc</dt>
+          <dd>Dịch vị trí (0,0) so với hình học. Mặc định là góc dưới trái của mọi thứ đã nạp, và các nút <em>Center</em> và <em>Bottom-Left</em> nhảy đến hai vị trí đó. (Từ khung vẽ, <kbd>C</kbd> và <kbd>B</kbd> xem trước cùng hai vị trí đó và <kbd>O</kbd> xác nhận một vị trí.)</dd>
+          <dt>Xoay bo mạch</dt>
+          <dd>Xoay toàn bộ hình học quanh tâm của nó, tính bằng độ - hữu ích khi phôi của bạn có hướng khác với bo mạch.</dd>
+          <dt>Lật gương</dt>
+          <dd>Lật ngang hoặc dọc, độc lập với nhau. Dùng cho gia công đồng mặt dưới. Chiều cắt được tự động hiệu chỉnh, nên bo đã lật gương vẫn phay thuận hoặc phay nghịch như cũ.</dd>
+        </dl>
+        <figure>
+          <div class="doc-figure" data-figure="fig-origin-placement.svg"></div>
+          <figcaption>Gốc là nơi bạn sẽ đặt điểm 0 cho máy. Phép xoay quay hình học quanh gốc đó.</figcaption>
+        </figure>
+
+        <div class="callout callout--warning">
+          <h4>Thay đổi vị trí làm mất hiệu lực phần đã tạo</h4>
+          <p>Gốc, phép xoay và lật gương được ghi thẳng vào đường chạy dao, nên thay đổi bất kỳ thứ gì trong số đó sau này sẽ làm mất hiệu lực các thao tác đã dùng chúng. Hãy đặt bo mạch trước khi tạo, và tạo lại nếu bạn đổi ý.</p>
+        </div>
+
+        <h3 id="workflow-machine">3. Cài đặt máy</h3>
+        <p>Các cài đặt chung ảnh hưởng đến mọi tệp xuất - được giải thích từng trường trong <a href="#machine-reference" draggable="false">Tham chiếu cài đặt máy</a> bên dưới. Hãy đặt bộ hậu xử lý trước, vì nó quyết định những tùy chọn nào còn lại có xuất hiện.</p>
+
+        <h3 id="workflow-offsets">4. Tạo offset</h3>
+        <p>Chọn một tệp nguồn và đặt các tham số hình học: dao và số dao, sau đó là số lượt cho cách ly và phay bỏ đồng, mặt cắt cho cắt viền, cách xử lý lỗ cho khoan, thiết lập lỗ hở cho khuôn kem hàn.</p>
+        <p>Nhấn <em>Tạo offset</em>. Kết quả hiện ra là một lớp <strong>Offset</strong> - các đường tâm mảnh cho thấy dao sẽ đi đâu theo X và Y. Hình học cong vẫn giữ nguyên dạng cong, nên pad đã offset được xuất thành cung tròn thật thay vì chuỗi đoạn thẳng nhỏ xíu.</p>
+        <p>Lúc này chưa có gì về chiều sâu. Giai đoạn này thuần túy là hình dạng của đường đi.</p>
+
+        <h3 id="workflow-preview">5. Tạo bản xem trước</h3>
+        <p>Chọn lớp Offset và đặt các tham số chiều sâu: chiều sâu cắt, nhiều lượt sâu và chiều sâu mỗi lượt, kiểu vào dao, cộng với cầu giữ (tab) khi cắt viền hoặc cài đặt chu trình khoan khi khoan.</p>
+        <p>Nhấn <em>Tạo bản xem trước</em>. Các đường offset được vẽ lại bằng đường kính dao thật, nên bạn thấy phần đồng thực sự sẽ bị loại bỏ thay vì đường mà tâm trục chính đi theo.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-offset-vs-preview.svg"></div>
+          <figcaption>Offset (đường tâm) so với Xem trước (toàn bộ bề rộng dao)</figcaption>
+        </figure>
+
+        <p>Bản xem trước là bước kiểm tra bằng mắt - đây là cơ hội cuối cùng để phát hiện dao quá rộng so với khe hở trên bo mạch.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>Chiều sâu cắt được chia thành số lượt cần thiết; lượt cuối lấy phần còn lại</figcaption>
+        </figure>
+
+        <h3 id="workflow-toolpaths">6. Tạo đường chạy dao</h3>
+        <p>Chọn lớp Xem trước và đặt các tham số máy: tốc độ tiến dao, tốc độ ăn xuống, tốc độ trục chính và thời gian dừng, và có tối ưu hay không.</p>
+        <p>Nhấn <em>Tính đường chạy dao</em>. Khung vẽ chuyển sang chế độ xem 3D để bạn xem lại kết quả - các lượt chiều sâu, chuyển động vào dao, lùi dao và chạy nhanh. Nút xem trên thanh công cụ, hoặc <kbd>F2</kbd>, đưa bạn về 2D.</p>
+
+        <h3 id="workflow-export">7. Xuất G-code</h3>
+        <p>Mở Trình quản lý xuất từ nút Output của bất kỳ thao tác nào, hoặc từ Actions &rarr; Export Files…. Chỉ những thao tác đã tính đường chạy dao và còn hiện hành mới xuất hiện.</p>
+        <ol>
+          <li><strong>Chọn và sắp thứ tự.</strong> Đánh dấu các thao tác bạn muốn và kéo chúng theo thứ tự muốn chạy - thường là cách ly, phay bỏ đồng, khoan, và cắt viền sau cùng để bo vẫn dính vào phôi. (Danh sách cũng sắp xếp lại được bằng bàn phím: <kbd>Space</kbd> để nhấc, phím mũi tên để di chuyển, <kbd>Space</kbd> để thả.)</li>
+          <li><strong>Đặt các tùy chọn đầu ra</strong> (bên dưới).</li>
+          <li><strong>Xem lại</strong>: <em>Tính đường chạy dao</em> điền bản xem trước G-code, với số dòng, số thao tác, thời gian ước tính và tổng quãng di chuyển.</li>
+          <li><strong>Xuất tệp</strong> để tải xuống. Phần mở rộng tệp do bộ hậu xử lý quyết định.</li>
+        </ol>
+
+        <h4>Tùy chọn đầu ra</h4>
+        <p>Tùy chọn không áp dụng được cho công việc này sẽ bị làm mờ và có nêu lý do.</p>
+        <dl>
+          <dt>Tên gốc</dt>
+          <dd>Tên mà mọi tệp đều bắt đầu bằng. Nếu để trống, đó là tên tệp của thao tác đầu tiên. Phần mở rộng theo bộ hậu xử lý.</dd>
+          <dt>Xuất thành một tệp</dt>
+          <dd>Gộp mọi thao tác đã chọn thành một chương trình. Bắt buộc nếu bạn muốn xử lý thay dao xuyên suốt các thao tác. Khuôn kem hàn luôn là tệp riêng: nó được cắt từ phôi khác.</dd>
+          <dt>Tách tệp khoan theo mũi</dt>
+          <dd>Chỉ ở chế độ nhiều tệp. Ghi một chương trình cho mỗi mũi khoan, để mỗi tệp chỉ nạp đúng một dao.</dd>
+          <dt>Gói các tệp vào một tệp .zip</dt>
+          <dd>Một lần tải xuống thay vì một lần cho mỗi tệp.</dd>
+          <dt>Thêm chú thích thao tác</dt>
+          <dd>Thêm chú thích nhận diện từng thao tác trong đầu ra. Chú thích G-code luôn được viết bằng tiếng Anh.</dd>
+          <dt>Chú thích chi tiết</dt>
+          <dd>Thêm dao, tốc độ tiến dao, chiều sâu và Z sâu nhất của mỗi thao tác vào phần đầu chương trình, để tệp cũ vẫn đọc được mà không cần dự án.</dd>
+          <dt>Chèn lệnh thay dao</dt>
+          <dd>Phát lệnh thay dao mỗi khi số dao thay đổi, kèm lùi dao và dừng trục chính xung quanh. Bị làm mờ với các bộ hậu xử lý không hỗ trợ thay dao.</dd>
+          <dt>Nhóm thao tác theo dao</dt>
+          <dd>Chỉ ở chế độ một tệp. Sắp xếp lại các thao tác để mỗi dao chỉ dùng một lần. Tùy chọn này ghi đè thứ tự bạn đã kéo, nên không bao giờ được áp dụng trừ khi bạn yêu cầu.</dd>
+          <dt>Tối ưu thứ tự đường đi</dt>
+          <dd>Sắp xếp lại các đường đi của toàn bộ công việc để giảm thời gian di chuyển. Bật theo mặc định.</dd>
+        </dl>
+
+        <div class="callout callout--warning">
+          <h4>Số dao do bạn tự quản lý</h4>
+          <p>Ở đây không thể biết dao nào đang nằm ở vị trí nào, và nó sẽ không giả vờ biết. Hãy gán số, giữ cho khớp với máy, và kiểm tra trước khi chạy. Thao tác cần số dao mà chưa có sẽ từ chối tạo thay vì chọn giúp bạn.</p>
+        </div>
+      </section>
+
+      <section id="double-sided">
+        <h2>Phay PCB hai mặt</h2>
+        <p>Khi phay đồng cả hai mặt của bo mạch, cả hai mặt phải dùng chung đúng một điểm tham chiếu vật lý trên bàn máy. EasyTrace5000 tự động hóa việc này bằng lật gương chọn lọc theo từng mặt, chốt định vị nằm trên trục, và xuất G-code hai giai đoạn tách biệt.</p>
+        <ol>
+          <li><strong>Bật PCB hai mặt</strong> trong <em>Đặt bo mạch</em> và chọn <strong>Ngang (lật gương X)</strong> hoặc <strong>Dọc (lật gương Y)</strong> làm trục lật.</li>
+          <li><strong>Kiểm tra các huy hiệu <code>TOP</code> / <code>BOT</code></strong> trong cây thao tác. Đồng mặt trên chạy ở Mặt 1; đồng mặt dưới, khoan lỗ xuyên và cắt viền bo mặc định ở Mặt 2 (<code>BOT</code>).</li>
+          <li><strong>Chọn phương pháp căn chỉnh:</strong>
+            <ul>
+              <li><em>Chốt định vị (lỗ khoan):</em> Nhấn <em>Tạo chốt định vị</em> để đặt hai lỗ chốt ngay trên trục lật, bên ngoài ranh giới bo. Vì nằm trên trục đối xứng, khi lật bo mỗi lỗ trùng với chính nó. Bật <em>Bất đối xứng (+5mm chống xoay)</em> để bo không thể lắp ngược.</li>
+              <li><em>Đồ gá cố định / chốt chặn:</em> Dùng thước vuông hoặc thanh chặn cố định trên bàn máy mà không cần khoan lỗ định vị. Đặt <em>Góc Mặt 1</em> (ví dụ <code>(0, 0)</code>) cho mặt đầu tiên, rồi lật PCB tì vào chốt chặn đối diện tại <em>Góc Mặt 2</em> (ví dụ <code>(200, 0)</code>).</li>
+            </ul>
+          </li>
+          <li><strong>Chạy Mặt 1 (<code>side1-top</code>):</strong> Khoan các lỗ chốt định vị vào cả PCB lẫn bàn hy sinh (spoilboard) bên dưới, rồi phay đồng mặt trên.</li>
+          <li><strong>Lật PCB:</strong> Cắm chốt định vị chính xác vào các lỗ trên bàn hy sinh, lật PCB theo trục đã chọn lên các chốt và kẹp chặt. Không đặt lại 0 cho X hoặc Y.</li>
+          <li><strong>Chạy Mặt 2 (<code>side2-bottom-flipped</code>):</strong> Phay đồng mặt dưới đã lật gương, khoan lỗ linh kiện, và chạy cắt viền sau cùng.</li>
+        </ol>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
+          <figcaption>Chốt định vị trên trục đối xứng khi lật với offset bất đối xứng +5mm để tránh lỗi xoay 180&deg;.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-jig.svg"></div>
+          <figcaption>Chốt chặn của đồ gá cố định: Mặt 1 tì tại (0, 0), Mặt 2 lật cùng góc vật lý đó đến (200, 0).</figcaption>
+        </figure>
+      </section>
+
+      <section id="operations">
+        <h2>Cài đặt thao tác</h2>
+        <p>Nên đặt gì cho từng thao tác và vì sao. Dải giá trị và mặc định đầy đủ nằm trong <a href="parameters.vi.html" draggable="false">Hướng dẫn tham số</a>; mục đích của từng thao tác nằm trong <a href="operations.vi.html" draggable="false">Hướng dẫn thao tác</a>.</p>
+
+        <h3 id="op-isolation">Phay cách ly đồng</h3>
+        <p>Cắt một rãnh khe hở quanh đồng để đường mạch và pad được cách ly về điện. Các lượt chạy ra ngoài từ mép đồng; mỗi lượt thêm làm rộng dải được dọn.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+          <figcaption>Các lượt cách ly mở rộng dần ra ngoài từ mép đồng</figcaption>
+        </figure>
+
+        <p><strong>Hình học:</strong> dao và đường kính dao - dao nhỏ hơn (0.1-0.2 mm) cho phép khoảng cách đường mạch sát hơn nhưng dễ gãy; số lượt; bước ngang; gộp các lượt.</p>
+        <p><strong>Chiều sâu:</strong> 0.1 đến 0.15 mm là điển hình cho đồng 35 µm, cộng với nhiều lượt sâu và chiều sâu mỗi lượt cho đồng dày hơn.</p>
+        <p><strong>Máy:</strong> tốc độ tiến dao 100-400 mm/min, tốc độ ăn xuống 25-50% tốc độ tiến dao, trục chính 10,000-24,000 RPM.</p>
+        <p>Với mũi V (V-bit), bề rộng nó cắt phụ thuộc vào độ sâu, nên các offset được tính theo bề rộng thực sự tạo ra ở chiều sâu cắt của bạn thay vì con số ghi trên bao bì.</p>
+
+        <h3 id="op-drill">Khoan</h3>
+        <p>Xử lý lỗ từ tệp Excellon và từ hình tròn, obround trong SVG. Mỗi lỗ được so với dao và tự động gán một chiến lược.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+          <figcaption>Chiến lược được chọn cho từng lỗ dựa trên đường kính của lỗ so với dao</figcaption>
+        </figure>
+
+        <h4>Phay lỗ và rãnh</h4>
+        <p>Bật <em>Mill Holes</em> và mọi lỗ rộng hơn dao sẽ được phay ra thay vì khoan: dao hạ xuống trong lỗ và đi theo vòng tròn thu vào bằng bán kính của chính nó, thực hiện đủ số lượt theo bước ngang để dọn hết phần giữa. Đây là cách lấy lỗ 3 mm từ mũi 1 mm, và nó chậm hơn khoan - vì vậy đó là một lựa chọn chứ không phải mặc định.</p>
+        <p>Rãnh obround hoạt động tương tự, dọc theo một đường thay vì vòng tròn. Dao chạy theo đường tâm của rãnh và dừng cách mỗi đầu một bán kính, nên rãnh hoàn thiện khớp với chiều rộng và chiều dài bạn đã vẽ.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-mill-holes.svg"></div>
+          <figcaption>Phay lỗ quá cỡ, và phay rãnh obround</figcaption>
+        </figure>
+
+        <p><strong>Khoan nhiều dao.</strong> Bật <em>Multi-Tool Drilling</em> để mở bảng với một hàng cho mỗi cỡ lỗ. Mỗi hàng có chiến lược riêng (khoan nhấp, phay hoặc bỏ qua), đường kính dao riêng và số dao riêng. <em>Auto-match Tool Library</em> tự điền chiến lược và dao cho bạn. <em>Copy Excellon T numbers</em> lấy số từ phần đầu tệp - đó là chỉ số của chính tệp, không phải vị trí dao trên máy của bạn, nên hãy kiểm tra trước khi cắt. Mọi hàng không bị bỏ qua đều cần dao và số dao riêng: bảng từ chối tạo cho đến khi mỗi hàng có đủ cả hai.</p>
+        <p>Khi xuất, một tệp duy nhất mang các lệnh thay dao ngay trong đó nếu <em>Insert tool change commands</em> được bật và bộ hậu xử lý hỗ trợ. Nếu không, <em>Split drill files by bit</em> ghi một chương trình cho mỗi mũi, đó là cách chạy công việc khoan nhiều dao trên máy không có bộ thay dao.</p>
+        <p><strong>Tham số chính:</strong> phay lỗ và bước ngang khi phay lỗ; chu trình khoan (G81/G82/G83/G73), chiều sâu mỗi lần nhấp, thời gian dừng, độ cao lùi dao; kiểu vào dao và nhiều lượt sâu cho lỗ phay.</p>
+
+        <h3 id="op-clearing">Phay bỏ đồng</h3>
+        <p>Loại bỏ các vùng đồng lớn - vùng đổ đất, vùng tô - thay vì chỉ cách ly. Các lượt đi vào trong cho đến khi vùng đó hết. Các đảo bên trong vùng đổ được nhận diện và để nguyên.</p>
+        <p>Hết vật liệu để loại bỏ là trạng thái kết thúc mong muốn ở đây, nên thông báo hình học đã sụp đổ ở một lượt nào đó nghĩa là thao tác này hoàn tất bình thường, không phải thất bại.</p>
+        <p><strong>Tham số chính:</strong> đường kính dao và bước ngang, sau đó là các cài đặt chiều sâu giống cách ly. Dao lớn hơn dọn nhanh hơn nhiều và là lựa chọn đúng trừ khi vùng đó có chi tiết nhỏ.</p>
+
+        <h3 id="op-cutout">Cắt viền bo</h3>
+        <p>Cắt rời bo mạch khỏi phôi dọc theo đường viền của nó, có cầu giữ (tab) để bo không xê dịch ở lượt cuối.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+          <figcaption>Cầu giữ làm gián đoạn đường cắt; chiều cao cầu được đo từ đáy cắt</figcaption>
+        </figure>
+
+        <p>Nếu đường viền của bạn có khe hở nhỏ nơi các đoạn không gặp nhau, bạn sẽ nhận lời nhắc đề nghị đóng chúng thay vì một đường hở tạo ra đường chạy dao vô nghĩa. Nhiều bo trong một tệp được xử lý như các đường viền riêng biệt.</p>
+        <p><strong>Tham số chính:</strong> mặt cắt - bên ngoài cho bo khớp với đường viền, bên trong tạo một khung cửa sổ, trên đường thì đặt tâm dao lên đường; số cầu giữ (4-6 cho bo nhỏ), bề rộng cầu (chiều dài nhịp cầu dọc theo đường viền) và chiều cao cầu. Rộng 2-3 mm và cao 0.3-0.5 mm là điểm khởi đầu tốt.</p>
+        <p><strong>Chiều sâu:</strong> toàn bộ độ dày phôi, với nhiều lượt sâu được bật. Hãy cắt viền bo sau cùng.</p>
+
+        <h3 id="op-stencil">Khuôn in kem hàn (stencil)</h3>
+        <p>Tạo lỗ hở kem hàn từ hình học pad của bạn, sẵn sàng để cắt. Trên quy trình CNC, bạn chọn thứ dùng để cắt.</p>
+        <p><strong>Stencil Output</strong> chọn giữa <em>Router</em>, phay các lỗ hở từ phôi khuôn mỏng và xuất G-code, và <em>Knife</em>, tạo tệp vector đã áp dụng offset dao, cho dao kéo hoặc máy cắt decal. Việc chọn một trong hai làm thay đổi phần còn lại của biểu mẫu, vì khuôn phay cần chiều sâu và tốc độ tiến dao còn khuôn cắt thì không.</p>
+        <p><strong>Corner radius</strong> tồn tại vì dao tròn không thể quay góc nhỏ hơn chính nó. Với dao kéo/máy cắt decal, góc vuông của lỗ hở nghĩa là lưỡi dao có thể vượt quá hoặc làm méo lỗ; bo tròn giúp lưỡi dao bám theo dễ hơn.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-stencil-corners.svg"></div>
+          <figcaption>Đặt bán kính nhỏ hơn dao thì góc vẫn vuông - bạn nhận được cảnh báo thay vì một bất ngờ âm thầm</figcaption>
+        </figure>
+        <p><strong>Aperture offset</strong> thu nhỏ hoặc nới rộng mọi lỗ hở. Giá trị âm nhỏ như -0.05 mm là điểm khởi đầu thường dùng; nó ngăn kem hàn bắc cầu giữa các pad gần nhau.</p>
+        <p><strong>Registration holes</strong> là các lỗ căn chỉnh tùy chọn nằm ngoài bo, để ghim khuôn lên PCB. Chúng bỏ qua aperture offset và corner radius - chúng phải khớp với chốt của bạn, không phải kem hàn.</p>
+        <p>Muốn dùng laser cắt khuôn? Phần đó nằm trong <a href="laser.vi.html#stencil" draggable="false">Hướng dẫn laser</a>.</p>
+      </section>
+
+      <section id="machine-reference">
+        <h2>Tham chiếu cài đặt máy</h2>
+        <p>Các cài đặt này áp dụng cho mọi thao tác trong công việc. Mọi trường, giá trị và mặc định của nó được liệt kê trong <a href="parameters.vi.html#machine-settings" draggable="false">Hướng dẫn tham số</a>; đây là phần giải thích chúng dùng để làm gì.</p>
+        <dl>
+          <dt>Bộ hậu xử lý</dt>
+          <dd>Phương ngữ G-code mà bộ điều khiển của bạn mong đợi. Hãy đặt trước tiên: nó quyết định những cài đặt khác nào xuất hiện, gồm thay dao, bù chiều dài dao, đường chạy trục xoay và mọi trường bổ sung mà bộ hậu xử lý cần.</dd>
+          <dt>G-code bắt đầu / kết thúc</dt>
+          <dd>Các khối văn bản tự do được phát ở ngay đầu và cuối chương trình. Dùng cho hút bụi, dung dịch làm mát, chuỗi về home, bất cứ thứ gì máy của bạn cần xung quanh công việc.</dd>
+          <dt>Đơn vị</dt>
+          <dd>Milimét hoặc inch. Chọn inch sẽ co giãn đầu ra; nó không thay đổi cách bạn nhập tham số.</dd>
+          <dt>Độ dày PCB</dt>
+          <dd>Dùng để kiểm tra chiều sâu và hướng dẫn chiều sâu đầy đủ khi cắt viền.</dd>
+          <dt>Z an toàn (thường 5-15 mm)</dt>
+          <dd>Độ cao thông thoáng tối đa, dùng ở đầu và cuối chương trình. Phải vượt qua mọi kẹp, đồ gá và điểm cao.</dd>
+          <dt>Z di chuyển (thường 2-5 mm)</dt>
+          <dd>Độ lùi thấp hơn cho các chuyển động giữa các đường cắt gần nhau. Nhanh hơn việc lên Z an toàn mỗi lần, nhưng vẫn phải vượt qua phôi và mọi mảnh vụn.</dd>
+          <dt>Tốc độ chạy nhanh (thường 1000-3000 mm/min)</dt>
+          <dd>Tốc độ cho các chuyển động định vị. Một số bộ điều khiển bỏ qua nó và chạy tối đa; số khác tuân theo.</dd>
+          <dt>Dung dịch làm mát và hút chân không</dt>
+          <dd>Chỉ hiển thị với các bộ hậu xử lý hỗ trợ. Bật ở đầu chương trình và tắt ở cuối, bằng mã riêng của bộ hậu xử lý. Khối bắt đầu hoặc kết thúc đã bật/tắt chúng thì được để nguyên.</dd>
+          <dt>Số dòng</dt>
+          <dd>Bất kỳ chương trình nào cũng có thể mang số dòng <code>N</code>, với bước nhảy do bạn chọn. Mỗi bộ hậu xử lý có mặc định riêng, nhưng lựa chọn là của bạn - một số bộ điều khiển và phần mềm gửi tệp cần chúng, đa số thì không quan tâm.</dd>
+          <dt>Bù chiều dài dao</dt>
+          <dd>Chỉ hiển thị với các bộ hậu xử lý hỗ trợ. <em>Table</em> báo cho bộ điều khiển biết dùng offset nào sau mỗi lần đổi dao. <em>Table (implicit)</em> để bộ điều khiển lấy offset từ chính số dao. <em>Probe</em> không đụng đến, vì máy đo dao trong lúc thay. Chọn cách mà bộ điều khiển của bạn được thiết lập.</dd>
+          <dt>Trục thứ 4</dt>
+          <dd>Cài đặt trục xoay dùng chung với EasyShape5000. EasyTrace5000 không có thao tác trục xoay và bỏ qua chúng.</dd>
+          <dt>Trường bổ sung của bộ hậu xử lý</dt>
+          <dd>Một số bộ hậu xử lý cần các cài đặt mà bộ khác không cần - các profile Roland là ví dụ lớn nhất. Chúng xuất hiện ở đây khi chọn bộ hậu xử lý đó.</dd>
+        </dl>
+        <div class="callout callout--warning">
+          <h4>Cài đặt máy làm đường chạy dao lỗi thời</h4>
+          <p>Độ cao, đơn vị, độ dày và bộ hậu xử lý đi thẳng vào đường chạy dao, nên thay đổi bất kỳ thứ gì sau đó sẽ đưa các thao tác ra khỏi Trình quản lý xuất cho đến khi bạn tính lại đường chạy dao. Offset và bản xem trước đã tạo vẫn được giữ.</p>
+        </div>
+      </section>
+
+      <section id="posts">
+        <h2>Bộ hậu xử lý</h2>
+        <p>Mười phương ngữ đi kèm bộ công cụ, dùng chung với EasyShape5000:</p>
+        <p>GRBL &middot; grblHAL &middot; UCCNC &middot; Mach3 &middot; LinuxCNC &middot; Fanuc &middot; WinPC-NC &middot; Makera (Carvera) &middot; Marlin &middot; Roland RML</p>
+        <p>Mỗi bộ đặt phần mở rộng tệp, định dạng cung và phương ngữ thay dao riêng.</p>
+
+        <div class="callout callout--warning">
+          <h4>Hãy kiểm tra bộ hậu xử lý mới trước khi tin cậy</h4>
+          <p>Chúng đang được sử dụng và hoạt động, nhưng "bộ điều khiển X, firmware Y" bao hàm rất nhiều trường hợp và không ai có thể thử hết. Hãy đọc chương trình đầu tiên mà bộ hậu xử lý mới tạo ra, hoặc chạy thử trên không, rồi <a href="https://github.com/RicardoJCMarques/EasyCAM5000/discussions" target="_blank" draggable="false">chia sẻ kết quả</a> - nghe điều gì chạy được cũng hữu ích như điều không chạy được.</p>
+          <p>Ngoại lệ là <strong>Fanuc</strong> và <strong>WinPC-NC</strong>, được đánh dấu <em>Radioactive</em> trong trình chọn: chưa được thử nghiệm hoặc rất ít, nên hãy coi như chưa hoàn thiện. Trình chọn gắn nhãn mọi bộ hậu xử lý còn đang được xác minh và cho biết đã đến đâu.</p>
+        </div>
+      </section>
+
+      <section id="visualization">
+        <h2>Tùy chọn hiển thị</h2>
+        <p>Mở bằng biểu tượng con mắt ở chân trang. Một số mục dùng để gỡ lỗi, nhưng vài công tắc hữu ích hằng ngày.</p>
+
+        <h3>Hiển thị</h3>
+        <dl>
+          <dt>Lưới</dt><dd>Lưới tham chiếu, khoảng cách thích ứng theo mức thu phóng.</dd>
+          <dt>Khung dây</dt><dd>Chỉ có đường, không tô. Cách nhanh nhất để thấy một tệp thực sự chứa gì.</dd>
+          <dt>Ranh giới bo</dt><dd>Hình chữ nhật quanh toàn bộ hình học đã nạp.</dd>
+          <dt>Thước</dt><dd>Thước milimét dọc theo các cạnh khung vẽ.</dd>
+        </dl>
+
+        <h3>Hiển thị lớp</h3>
+        <p>Hình học nguồn được chia thành vùng, đường mạch, pad, lỗ khoan và cắt viền; những gì bạn tạo ra thành offset và bản xem trước. Mỗi thứ bật/tắt độc lập. Con mắt bên cạnh mỗi nút trong cây thao tác ẩn đúng lớp đó, và được giữ theo từng thao tác thay vì đặt lại khi bạn tạo lại.</p>
+
+        <h3>Nâng cao</h3>
+        <p>Phần còn lại là các lớp phủ chẩn đoán - chế độ fusion, hình học tiền xử lý, dựng lại cung, điểm và cung gỡ lỗi, kết xuất đen trắng. Chúng dùng để tìm hiểu vì sao tệp trông sai, và có thể yên tâm để tắt.</p>
+
+        <h3>Nhật ký</h3>
+        <p><strong>Verbose Debug</strong> (hoặc <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd>) ghi nhật ký chi tiết vào bảng điều khiển trình duyệt và nhật ký trạng thái. Đính kèm đầu ra đó vào báo cáo lỗi giúp lỗi dễ được sửa hơn nhiều.</p>
+      </section>
+
+      <section id="tips">
+        <h2>Mẹo &amp; xử lý sự cố</h2>
+
+        <h3>Thực hành tốt nhất</h3>
+        <h4>Bắt đầu với một ví dụ</h4>
+        <p>Nạp một ví dụ có sẵn và chạy hết từ đầu đến cuối trước khi xử lý bo mạch của bạn. Đó là cách nhanh nhất để biết mỗi bước trông như thế nào.</p>
+
+        <h4>Kiểm tra gốc trước khi xuất</h4>
+        <p>Gốc của bạn phải khớp với chỗ bạn đặt điểm 0 của máy trên phôi. Hãy kiểm tra lại lần nữa trước khi xuất lần cuối - đây là nguyên nhân phổ biến nhất khiến bo mạch bị hỏng.</p>
+
+        <h4>Sắp xếp thao tác theo công việc</h4>
+        <p>Cách ly, rồi phay bỏ đồng, rồi khoan, và cắt viền sau cùng để bo vẫn dính vào phôi trong khi mọi thứ khác diễn ra. Khoan và cắt viền thường dùng chung một dao, điều đáng lên kế hoạch nếu bộ hậu xử lý của bạn không có thay dao.</p>
+
+        <h3>Sự cố thường gặp</h3>
+        <h4>Khung vẽ trống hoặc đen</h4>
+        <p><strong>Nguyên nhân:</strong> ghép đồ họa của trình duyệt, thường gặp trên laptop có hai GPU. <strong>Cách khắc phục:</strong> khởi động lại trình duyệt; nó hiển thị đúng khi tải lại.</p>
+
+        <h4>Tệp không nạp được</h4>
+        <p><strong>Nguyên nhân:</strong> phần mở rộng mà thao tác không chấp nhận, hoặc biến thể tệp không phân tích được. <strong>Cách khắc phục:</strong> kiểm tra nhật ký trên thanh trạng thái - lỗi được báo ở đó kèm số dòng. Xuất lại từ công cụ EDA với phần mở rộng Protel nếu kéo thả đưa tệp vào sai nhóm.</p>
+
+        <h4>Hình học bị xoay hoặc lật gương</h4>
+        <p><strong>Nguyên nhân:</strong> phép xoay hoặc lật gương bo mạch còn lại từ trước. <strong>Cách khắc phục:</strong> đặt lại cả hai trong Đặt bo mạch, rồi tạo lại mọi thứ bạn đã tạo.</p>
+
+        <h4>Lỗ khoan ra sai kích thước</h4>
+        <p><strong>Nguyên nhân:</strong> dao lớn hơn lỗ, nên nó khoan nhấp ở tâm và lỗ nở ra bằng dao. <strong>Cách khắc phục:</strong> dùng mũi nhỏ hơn, hoặc bật Mill Holes để phay lỗ đúng kích thước.</p>
+
+        <h4>Tạo offset mất nhiều thời gian</h4>
+        <p><strong>Nguyên nhân:</strong> có nhiều hình học. Cách ly trên bo mạch dày đặc thường là thủ phạm. <strong>Cách khắc phục:</strong> ít lượt hơn, bước ngang lớn hơn, hoặc dọn vùng đổ bằng thao tác Phay bỏ đồng thay vì mở rộng cách ly.</p>
+
+        <h4>Một thao tác bị mất hiệu lực</h4>
+        <p><strong>Nguyên nhân:</strong> một phép biến đổi bo mạch, hoặc một tham số mà giai đoạn trước phụ thuộc, đã bị thay đổi. <strong>Cách khắc phục:</strong> tạo lại từ giai đoạn được nêu trong thông báo. Chỉ các lớp sau thay đổi của bạn bị xóa.</p>
+
+        <h4>Một thao tác không có trong Trình quản lý xuất</h4>
+        <p><strong>Nguyên nhân:</strong> đường chạy dao của nó chưa được tính, hoặc một cài đặt máy đã đổi sau khi tính. <strong>Cách khắc phục:</strong> chọn nút Xem trước của nó và chạy lại <em>Tính đường chạy dao</em>.</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Chân trang">
+      <p>
+        <a href="#doc-content" draggable="false">Về đầu trang</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Hỗ trợ phát triển</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Giấy phép AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">bởi ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="cnc" hreflang="en" data-doc-lang="en">English</a> · <a href="cnc.vi.html" hreflang="vi" data-doc-lang="vi" aria-current="true" style="font-weight:700">Tiếng Việt</a> · <a href="cnc.zh.html" hreflang="zh" data-doc-lang="zh">中文</a></nav>
+<script>
+(function () {
+  var here = "vi", map = {"en":"cnc","vi":"cnc.vi.html","zh":"cnc.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

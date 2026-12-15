@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/cnc.html
+    @description CNC Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 文档 - PCB CNC 铣削指南</title>
+
+  <meta name="description" content="完整的 PCB 隔离铣削指南：从 Gerber 到 G-code、钻孔策略、按直径分配刀具、自动换刀，以及全部十种后处理器。">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/cnc">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/cnc">
+  <meta property="og:title" content="EasyTrace5000 文档 - PCB CNC 铣削指南">
+  <meta property="og:description" content="完整的 PCB 隔离铣削指南：从 Gerber 到 G-code、钻孔策略、按直径分配刀具、自动换刀，以及全部十种后处理器。">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="en_US">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc",
+        "name": "EasyTrace5000 Doc - PCB CNC Milling Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article",
+        "headline": "EasyTrace5000 CNC Milling Guide",
+        "description": "Learn how to generate G-code for multi-pass isolation routing, peck and helical milling, copper clearing, and board cutouts.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "CNC Guide", "item": "https://cam.eltryus.design/easytrace5000/doc/cnc" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">跳转到主要内容</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 首页">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.zh.html" draggable="false">文档</a></li>
+        <li><span aria-current="page">CNC 指南</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="切换导航菜单" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="主导航">
+      <a href="cnc.zh.html" class="active" aria-current="page" draggable="false">CNC 指南</a>
+      <a href="laser.zh.html" draggable="false">激光指南</a>
+      <a href="operations.zh.html" draggable="false">操作</a>
+      <a href="parameters.zh.html" draggable="false">参数</a>
+      <a href="accessibility.zh.html" draggable="false">无障碍</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">启动应用</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 仓库（在新标签页中打开）">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="切换主题" aria-label="切换主题">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="目录">
+      <p class="doc-sidebar-title">内容</p>
+      <ol>
+        <li><a href="#safety" draggable="false">安全 &amp; 材料</a></li>
+        <li><a href="#interface" draggable="false">界面概览</a></li>
+        <li><a href="#how-a-job-works" draggable="false">阶段</a></li>
+        <li>
+          <a href="#workflow" draggable="false">工作流程</a>
+          <ol>
+            <li><a href="#workflow-load" draggable="false">1. 加载文件</a></li>
+            <li><a href="#workflow-coords" draggable="false">2. 放置电路板</a></li>
+            <li><a href="#workflow-machine" draggable="false">3. 机床设置</a></li>
+            <li><a href="#workflow-offsets" draggable="false">4. 偏移</a></li>
+            <li><a href="#workflow-preview" draggable="false">5. 预览</a></li>
+            <li><a href="#workflow-toolpaths" draggable="false">6. 刀具路径</a></li>
+            <li><a href="#workflow-export" draggable="false">7. 导出</a></li>
+          </ol>
+        </li>
+        <li><a href="#double-sided" draggable="false">双面 PCB</a></li>
+        <li>
+          <a href="#operations" draggable="false">操作设置</a>
+          <ol>
+            <li><a href="#op-isolation" draggable="false">铜层隔离</a></li>
+            <li><a href="#op-drill" draggable="false">钻孔</a></li>
+            <li><a href="#op-clearing" draggable="false">清铜</a></li>
+            <li><a href="#op-cutout" draggable="false">外形切割</a></li>
+            <li><a href="#op-stencil" draggable="false">钢网</a></li>
+          </ol>
+        </li>
+        <li><a href="#machine-reference" draggable="false">机床设置参考</a></li>
+        <li><a href="#posts" draggable="false">后处理器</a></li>
+        <li><a href="#visualization" draggable="false">可视化选项</a></li>
+        <li><a href="#tips" draggable="false">技巧 &amp; 故障排除</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>开发进展很快，文档可能已过时，请谨慎使用。</p>
+      </div>
+
+      <section class="hero">
+        <h1>EasyTrace5000 CNC 铣削指南</h1>
+        <p class="tagline">从 Gerber 和 Excellon 到 G-code，全流程详解</p>
+      </section>
+
+      <section id="safety">
+        <h2>安全 &amp; 材料</h2>
+        <div class="callout callout--warning">
+          <h3>在加工第一块电路板之前请先阅读</h3>
+          <p><strong>家用铣削请避免使用 FR4。</strong>标准 FR4 板材是玻璃纤维增强的环氧树脂。铣削它会产生细小的玻璃粉尘，吸入有害，且磨蚀性强，会损耗刀具和机床的直线运动部件。</p>
+          <p><strong>强烈推荐 FR1（酚醛纸板）。</strong>不含玻璃纤维，加工更安全，并能显著延长刀具寿命。</p>
+          <p><strong>务必抽尘。</strong>每次都要使用吸尘器或封闭罩。即使是 FR1 粉尘也不应吸入。合理的进给和转速也有帮助 - 它们产生的是切屑而不是粉末。</p>
+        </div>
+      </section>
+
+      <section id="interface">
+        <h2>界面概览</h2>
+        <p>中央是画布，两侧各有一个侧边栏。左侧放置您的文件，右侧放置板件放置、机床设置以及所选内容的参数。页脚显示状态、日志和显示选项。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-interface.svg"></div>
+          <figcaption>(1) 工具栏，(2) 操作树，(3) 画布，(4) 属性面板，(5) 状态栏</figcaption>
+        </figure>
+
+        <h3>顶部工具栏</h3>
+        <p>左侧是 Actions 菜单：<em>Import Files…</em>、<em>Export Files…</em>（导出管理器）和 <em>Export Canvas SVG</em>。右侧是缩放控件、2D/3D 切换（<kbd>F2</kbd>）和主题切换。</p>
+
+        <h3>左侧边栏：操作树</h3>
+        <p>五个操作类别，每个类别包含您分配给它的源文件：</p>
+        <dl>
+          <dt>铜层隔离</dt><dd>铜层 Gerber，用于分离走线和焊盘。</dd>
+          <dt>钻孔</dt><dd>Excellon 文件，或其中的圆形和长圆形需视为孔的 SVG。</dd>
+          <dt>清铜</dt><dd>用于去除铺铜或禁布区的 Gerber。</dd>
+          <dt>外形切割</dt><dd>用于最终板形的轮廓文件。</dd>
+          <dt>钢网</dt><dd>阻焊层或锡膏层 Gerber，用于锡膏开孔。</dd>
+        </dl>
+        <p>点击类别标题可打开按该操作可接受的类型过滤的文件浏览器。点击已加载的文件可选中它；其参数显示在右侧。您生成的所有内容都显示在该文件下方，每项都有各自的可见性开关。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-tree.svg"></div>
+          <figcaption>操作树，展开的隔离文件显示其已生成的内容</figcaption>
+        </figure>
+
+        <h3>中央画布</h3>
+        <p>拖动平移，滚动缩放，并使用工具栏中的缩放控件适应视图。左下角的读数显示光标位置（毫米）和当前缩放比例。</p>
+
+        <h3>2D 和 3D</h3>
+        <p>画布初始为 2D。进入<strong>刀具路径</strong>阶段时，它会自动切换到 3D 视图，因为刀具路径在 3D 中才值得细看。</p>
+        <p>您不会被困在其中。工具栏右侧的视图按钮 - 或 <kbd>F2</kbd> - 可随时在 2D 和 3D 之间切换，无论是在生成任何内容之前还是之后。</p>
+
+        <h3>右侧边栏</h3>
+        <p>三个可折叠的部分。<strong>板件放置</strong>用于放置机床原点并旋转或镜像电路板。<strong>机床设置</strong>包含影响所有输出文件的全部内容。<strong>操作设置</strong>随您的选择而变化，并显示当前步骤的参数。</p>
+
+        <h3>页脚</h3>
+        <p>点击眼睛图标打开可视化设置 - 绘制什么、哪些图层可见以及日志选项。点击状态栏可展开日志，当结果不符合预期时，这里是首先要查看的地方。</p>
+      </section>
+
+      <section id="how-a-job-works">
+        <h2>阶段</h2>
+        <p>每个操作都分<strong>阶段</strong>生成。阶段就是那个大的生成按钮所作用的对象：您设置该阶段的参数，生成，然后得到一个可以单独显示、隐藏和重做的图层。重新运行某个阶段会替换其自身图层并清除之后的图层，但绝不会清除之前的图层 - 因此改变深度的想法绝不会让您已生成的偏移白费。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-steps.svg"></div>
+          <figcaption>雕刻机操作分四个阶段。激光和刀切为两个阶段 - 本指南介绍雕刻机。</figcaption>
+        </figure>
+
+        <p>如果更改了较早阶段所依赖的内容 - 刀具直径、板件放置 - 由其生成的内容会被划掉，直到重新生成。提示信息会指出应回到哪个阶段。</p>
+        <p>机床设置不会改变任何几何形状。它会让已计算的刀具路径过期：该操作将从导出管理器中消失，直到您重新计算其刀具路径。</p>
+
+        <div class="callout callout--info">
+          <h4>刀具路径阶段是程序的预览</h4>
+          <p>它绘制的就是将被导出的内容：相同的运动、相同的顺序、相同的深度。只有前导部分、结尾部分以及操作之间的移动会在导出管理器组装作业时稍后添加。</p>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <h2>工作流程</h2>
+        <p>共七步。第 4 到 7 步是该操作的四个阶段 - 其余是只需做一次的准备工作。</p>
+
+        <h3 id="workflow-load">1. 加载文件</h3>
+        <p>四种方式，效果等同：</p>
+        <ul>
+          <li><strong>欢迎对话框</strong> - 加载内置示例、打开文件对话框，或从空白开始。</li>
+          <li><strong>文件上传对话框</strong> - Actions &rarr; Import Files…（或 <kbd>I</kbd>）。提供隔离、钻孔、清铜和外形切割的拖放区。钢网则从操作树中添加。</li>
+          <li>在窗口任意位置<strong>拖放</strong>。文件按扩展名匹配到对应操作，因此使用 Protel 扩展名导出的 Gerber 会自动归入正确的类别。</li>
+          <li>操作树中的<strong>类别标题</strong>，会打开按该操作类型过滤的浏览器。</li>
+        </ul>
+        <p>每个操作包含一个文件。将第二个文件加载到同一类别会创建同类型的第二个操作。</p>
+
+        <h3 id="workflow-coords">2. 放置电路板</h3>
+        <p>您在此设置的原点将成为 G-code 中的 (0,0)。它必须与您在实际毛坯上设置机床零点的位置一致，因此请选择可以再次找到的位置：板角或板中心。</p>
+        <dl>
+          <dt>原点偏移</dt>
+          <dd>移动 (0,0) 相对于几何形状的位置。默认是所有已加载内容的左下角，<em>Center</em> 和 <em>Bottom-Left</em> 按钮可跳转到这两个位置。（在画布上，<kbd>C</kbd> 和 <kbd>B</kbd> 预览同样的两个位置，<kbd>O</kbd> 用于确定其中一个。）</dd>
+          <dt>电路板旋转</dt>
+          <dd>以度为单位，绕中心旋转所有几何形状 - 当毛坯方向与电路板不同时很有用。</dd>
+          <dt>镜像</dt>
+          <dd>水平或垂直翻转，两者相互独立。用于底层铜加工。切削方向会自动修正，因此镜像后的电路板仍保持相同的顺铣或逆铣。</dd>
+        </dl>
+        <figure>
+          <div class="doc-figure" data-figure="fig-origin-placement.svg"></div>
+          <figcaption>原点是您将设置机床零点的位置。旋转围绕原点转动几何形状。</figcaption>
+        </figure>
+
+        <div class="callout callout--warning">
+          <h4>放置的更改会使已生成的内容失效</h4>
+          <p>原点、旋转和镜像都已烘焙进刀具路径，因此之后更改其中任何一项都会使用到它们的操作失效。请在生成之前放置好电路板，如果改变主意则重新生成。</p>
+        </div>
+
+        <h3 id="workflow-machine">3. 机床设置</h3>
+        <p>影响所有输出文件的全局设置 - 各字段的说明见下方的<a href="#machine-reference" draggable="false">机床设置参考</a>。请先设置后处理器，因为它决定了其他哪些选项存在。</p>
+
+        <h3 id="workflow-offsets">4. 生成偏移</h3>
+        <p>选择源文件并设置几何参数：刀具及其刀号，然后是隔离和清铜的层数、外形切割的切割侧、钻孔的孔处理方式、钢网的开孔设置。</p>
+        <p>点击<em>生成偏移</em>。结果显示为<strong>偏移</strong>图层 - 细的中心线，显示刀具在 X 和 Y 上的行进位置。曲线几何保持为曲线，因此偏移后的焊盘导出为真正的圆弧，而不是一串细小的线段。</p>
+        <p>此时还不存在任何深度信息。这个阶段纯粹是路径的形状。</p>
+
+        <h3 id="workflow-preview">5. 生成预览</h3>
+        <p>选择偏移图层并设置深度参数：切削深度、多层切削和每层深度、进刀类型，以及外形切割上的连接桥或钻孔上的钻孔循环设置。</p>
+        <p>点击<em>生成预览</em>。偏移路径会按真实刀具直径重新绘制，因此您看到的是实际将被去除的铜，而不是主轴中心所走的线。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-offset-vs-preview.svg"></div>
+          <figcaption>偏移（中心线）与预览（刀具完整宽度）</figcaption>
+        </figure>
+
+        <p>预览是一种目视检查 - 它是发现刀具对电路板间隙而言过宽的最后机会。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>切削深度会被分成所需的层数；最后一层取剩余的部分</figcaption>
+        </figure>
+
+        <h3 id="workflow-toolpaths">6. 生成刀具路径</h3>
+        <p>选择预览图层并设置机床参数：进给速度、下刀速度、主轴转速和暂停时间，以及是否优化。</p>
+        <p>点击<em>计算刀具路径</em>。画布切换到 3D 视图，便于您检查结果 - 分层切削、进刀动作、抬刀和快速移动。工具栏视图按钮或 <kbd>F2</kbd> 可返回 2D。</p>
+
+        <h3 id="workflow-export">7. 导出 G-code</h3>
+        <p>从任一操作的 Output 节点，或从 Actions &rarr; Export Files… 打开导出管理器。只有刀具路径已计算且为最新的操作才会出现。</p>
+        <ol>
+          <li><strong>选择并排序。</strong>勾选您想要的操作，并拖动到您想运行的顺序 - 通常是隔离、清铜、钻孔，最后是外形切割，这样电路板在此之前一直保持连接。（列表也可用键盘重新排序：<kbd>Space</kbd> 抓取，方向键移动，<kbd>Space</kbd> 放下。）</li>
+          <li><strong>设置输出选项</strong>（见下文）。</li>
+          <li><strong>检查</strong>：<em>计算刀具路径</em>会填充 G-code 预览，并显示行数、操作数、预计时间和总行程。</li>
+          <li><strong>导出文件</strong>即可下载。文件扩展名由后处理器决定。</li>
+        </ol>
+
+        <h4>输出选项</h4>
+        <p>不适用于此作业的选项会变灰，并说明原因。</p>
+        <dl>
+          <dt>基础名称</dt>
+          <dd>所有文件名的开头部分。留空时，使用第一个操作的文件名。扩展名由后处理器决定。</dd>
+          <dt>导出为单个文件</dt>
+          <dd>将所有选中的操作合并为一个程序。若要跨操作处理换刀则必须启用。钢网始终是单独的文件：它是从不同的毛坯上切割的。</dd>
+          <dt>按钻头拆分钻孔文件</dt>
+          <dd>仅限多文件模式。每个钻头写入一个程序，使每个文件只加载一把刀。</dd>
+          <dt>将文件打包为一个 .zip</dt>
+          <dd>一次下载，而不是每个文件下载一次。</dd>
+          <dt>包含操作注释</dt>
+          <dd>在输出中添加标识各操作的注释。G-code 注释始终以英文书写。</dd>
+          <dt>详细注释</dt>
+          <dd>将每个操作的刀具、进给速度、深度和最深 Z 添加到程序头部，使旧文件无需项目也能读懂。</dd>
+          <dt>插入换刀指令</dt>
+          <dd>每当刀号改变时输出换刀指令，并在前后加入抬刀和主轴停止。在不支持换刀的后处理器上会变灰。</dd>
+          <dt>按刀具分组操作</dt>
+          <dd>仅限单文件模式。重新排序操作，使每把刀只使用一次。这会覆盖您拖动的顺序，因此除非您要求，否则绝不会应用。</dd>
+          <dt>优化路径顺序</dt>
+          <dd>重新排序整个作业的路径以缩短空行程时间。默认开启。</dd>
+        </dl>
+
+        <div class="callout callout--warning">
+          <h4>刀号由您自己管理</h4>
+          <p>这里无法得知刀具实际放在哪个刀位，也不会假装知道。请分配刀号，使其与机床保持一致，并在运行前检查。需要刀号却没有刀号的操作会拒绝生成，而不是替您选一个。</p>
+        </div>
+      </section>
+
+      <section id="double-sided">
+        <h2>双面 PCB 铣削</h2>
+        <p>铣削电路板两面的铜层时，两面必须在机床台面上共享完全相同的物理基准。EasyTrace5000 通过按面选择性镜像、位于轴线上的定位销以及分两阶段导出的 G-code 来自动完成这一点。</p>
+        <ol>
+          <li>在<em>板件放置</em>中<strong>启用双面 PCB</strong>，并选择<strong>水平（X 镜像）</strong>或<strong>垂直（Y 镜像）</strong>作为翻转轴。</li>
+          <li><strong>检查操作树中的 <code>TOP</code> / <code>BOT</code> 标记。</strong>顶层铜在第 1 面加工；底层铜、通孔钻孔和外形切割默认在第 2 面（<code>BOT</code>）。</li>
+          <li><strong>选择对位方式：</strong>
+            <ul>
+              <li><em>定位销（钻孔）：</em>点击<em>创建定位销</em>，在板边界之外沿翻转轴直接放置两个销孔。由于它们位于对称轴上，翻转电路板时每个孔都会映射到自身。启用<em>非对称（+5mm 防旋转）</em>，使电路板无法反向装入。</li>
+              <li><em>固定夹具 / 挡块：</em>在台面上使用固定的直角尺或挡板，无需钻定位孔。为第一面设置<em>第 1 面角点</em>（例如 <code>(0, 0)</code>），然后将 PCB 翻转后靠在位于<em>第 2 面角点</em>（例如 <code>(200, 0)</code>）的对侧挡块上。</li>
+            </ul>
+          </li>
+          <li><strong>运行第 1 面（<code>side1-top</code>）：</strong>在 PCB 及其下方的牺牲板上钻出定位销孔，然后铣削顶层铜。</li>
+          <li><strong>翻转 PCB：</strong>将精密定位销插入牺牲板的孔中，沿所选轴将 PCB 翻转到销上并夹紧。不要重新设置 X 或 Y 零点。</li>
+          <li><strong>运行第 2 面（<code>side2-bottom-flipped</code>）：</strong>铣削镜像后的底层铜，钻元件孔，最后运行外形切割。</li>
+        </ol>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
+          <figcaption>位于翻转对称轴上的定位销，带有 +5mm 非对称偏移，以防止 180&deg; 旋转错误。</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-jig.svg"></div>
+          <figcaption>固定夹具挡块：第 1 面靠在 (0, 0)，第 2 面将同一个实体角点翻转到 (200, 0)。</figcaption>
+        </figure>
+      </section>
+
+      <section id="operations">
+        <h2>操作设置</h2>
+        <p>每个操作应设置什么及原因。完整的范围和默认值见<a href="parameters.zh.html" draggable="false">参数指南</a>；各操作的用途见<a href="operations.zh.html" draggable="false">操作指南</a>。</p>
+
+        <h3 id="op-isolation">铜层隔离</h3>
+        <p>在铜层周围切出间隙通道，使走线和焊盘在电气上相互隔离。各层从铜边向外运行；每增加一层，清除的区带就更宽。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+          <figcaption>隔离层从铜边向外逐层展开</figcaption>
+        </figure>
+
+        <p><strong>几何：</strong>刀具和刀具直径 - 更小的刀具（0.1-0.2 mm）允许更密的走线间距，但容易折断；层数；步距；合并各层。</p>
+        <p><strong>深度：</strong>对于 35 µm 的铜，典型值为 0.1 到 0.15 mm；铜更厚时再配合多层切削和每层深度。</p>
+        <p><strong>机床：</strong>进给 100-400 mm/min，下刀速度为进给的 25-50%，主轴 10,000-24,000 RPM。</p>
+        <p>对于 V型刀，其切出的宽度取决于下刀深度，因此偏移是根据在您的切削深度下实际产生的宽度计算的，而不是包装上标注的数字。</p>
+
+        <h3 id="op-drill">钻孔</h3>
+        <p>处理来自 Excellon 文件以及 SVG 圆形和长圆形的孔。每个孔都会与刀具比较，并自动指定策略。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+          <figcaption>策略根据每个孔的直径与刀具的比较结果来选择</figcaption>
+        </figure>
+
+        <h4>铣削孔和槽</h4>
+        <p>开启 <em>Mill Holes</em> 后，任何比刀具宽的孔都会被铣出而不是钻出：刀具下到孔内，沿着向内缩进自身半径的圆走刀，并根据步距需要多少层就走多少层以清除中间部分。这就是用 1 mm 的刀得到 3 mm 孔的方法，它比钻孔慢 - 所以它是一个选项而不是默认设置。</p>
+        <p>长圆形槽的原理相同，只是沿直线而不是圆。刀具沿槽的中心线运行，并在每端停在距端点一个半径处，因此完成的槽与您绘制的宽度和长度相符。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-mill-holes.svg"></div>
+          <figcaption>铣削超大孔，以及铣削长圆形槽</figcaption>
+        </figure>
+
+        <p><strong>多刀钻孔。</strong>开启 <em>Multi-Tool Drilling</em> 可打开一个表格，每种孔径一行。每一行有自己的策略（啄钻、铣削或跳过）、自己的刀具直径和自己的刀号。<em>Auto-match Tool Library</em> 会为您填入策略和刀具。<em>Copy Excellon T numbers</em> 从文件头中提取编号 - 这些是文件自己的索引，不是您机床的刀位，所以切削前请检查。每个未被跳过的行都需要自己的刀具和刀号：表格在每行都具备两者之前会拒绝生成。</p>
+        <p>导出时，如果开启了 <em>Insert tool change commands</em> 且后处理器支持，单个文件会内嵌换刀指令。否则，<em>Split drill files by bit</em> 会为每个钻头写一个程序，这是在没有换刀器的机床上运行多刀钻孔作业的方式。</p>
+        <p><strong>关键参数：</strong>铣孔和铣孔步距；钻孔循环（G81/G82/G83/G73）、啄钻深度、暂停时间、抬刀高度；铣孔的进刀类型和多层切削。</p>
+
+        <h3 id="op-clearing">清铜</h3>
+        <p>去除大面积的铜 - 接地铺铜、填充区 - 而不仅仅是隔离。各层向内推进，直到该区域被清除。铺铜内部的孤岛会被识别并保留。</p>
+        <p>在这里，没有更多材料可去除是预期的最终状态，因此提示几何在某一层坍缩的消息表示该操作正常完成，而不是失败。</p>
+        <p><strong>关键参数：</strong>刀具直径和步距，然后是与隔离相同的深度设置。更大的刀具清除速度快得多，除非该区域有精细细节，否则是正确的选择。</p>
+
+        <h3 id="op-cutout">外形切割</h3>
+        <p>沿轮廓将电路板从毛坯上切离，并保留连接桥，使其在最后一刀不会移位。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+          <figcaption>连接桥会中断切削；桥高从切削底面算起</figcaption>
+        </figure>
+
+        <p>如果您的轮廓存在线段未完全相接的小缺口，会弹出提示，提议将其闭合，而不是留下会产生无意义刀具路径的开放路径。同一文件中的多块电路板会作为独立轮廓处理。</p>
+        <p><strong>关键参数：</strong>切割侧 - 外侧得到与轮廓一致的电路板，内侧形成一个窗口，线上则使刀具中心位于线上；连接桥数量（小板 4-6 个）、桥宽（沿轮廓方向的桥长）和桥高。宽 2-3 mm、高 0.3-0.5 mm 是不错的起点。</p>
+        <p><strong>深度：</strong>完整的毛坯厚度，并开启多层切削。最后再切外形。</p>
+
+        <h3 id="op-stencil">钢网</h3>
+        <p>根据焊盘几何形状生成锡膏开孔，可直接切割。在 CNC 流程中，由您选择用什么来切割。</p>
+        <p><strong>Stencil Output</strong> 可在 <em>Router</em> 与 <em>Knife</em> 之间选择：前者在薄钢网毛坯上铣出开孔并导出 G-code，后者生成已应用刀具偏移的矢量文件，用于拖刀或刻字机。选择其一会改变表单的其余部分，因为铣削钢网需要深度和进给，而切割钢网不需要。</p>
+        <p><strong>Corner radius</strong> 的存在是因为圆形刀具无法转出比自身更小的拐角。在拖刀/刻字机上，方形开孔拐角意味着刀片可能越过或使开孔变形；将其倒圆可让刀片更容易跟踪。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-stencil-corners.svg"></div>
+          <figcaption>设置小于刀具的半径时，拐角仍保持方形 - 您会得到一条警告，而不是悄无声息的意外</figcaption>
+        </figure>
+        <p><strong>Aperture offset</strong> 会缩小或扩大每个开孔。常用的起点是一个小的负值，如 -0.05 mm；它可防止锡膏在相邻焊盘之间桥连。</p>
+        <p><strong>Registration holes</strong> 是板外的可选对位孔，用于将钢网固定在 PCB 上。它们忽略开孔偏移和拐角半径 - 它们必须匹配您的定位销，而不是锡膏。</p>
+        <p>想用激光切钢网？相关内容见<a href="laser.zh.html#stencil" draggable="false">激光指南</a>。</p>
+      </section>
+
+      <section id="machine-reference">
+        <h2>机床设置参考</h2>
+        <p>这些设置适用于作业中的每个操作。每个字段及其取值和默认值列在<a href="parameters.zh.html#machine-settings" draggable="false">参数指南</a>中；这里说明它们的用途。</p>
+        <dl>
+          <dt>后处理器</dt>
+          <dd>控制器所期望的 G-code 方言。请首先设置它：它决定其他哪些设置会出现，包括换刀、刀具长度补偿、旋转轴路径，以及该后处理器需要的任何额外字段。</dd>
+          <dt>起始 / 结束 G-code</dt>
+          <dd>在程序最开头和结尾输出的自由文本块。可用于吸尘、冷却液、回零序列，以及作业前后机床需要的任何内容。</dd>
+          <dt>单位</dt>
+          <dd>毫米或英寸。选择英寸会缩放输出；它不会改变您输入参数的方式。</dd>
+          <dt>PCB 厚度</dt>
+          <dd>用于深度检查和外形切割的全深度指引。</dd>
+          <dt>安全高度（典型 5-15 mm）</dt>
+          <dd>最大避让高度，用于程序开始和结束。必须高于所有夹具、治具和高点。</dd>
+          <dt>移动高度（典型 2-5 mm）</dt>
+          <dd>在相邻切削之间移动时使用的较低抬刀高度。比每次都抬到安全高度更快，但仍必须避开工件和任何碎屑。</dd>
+          <dt>快速进给（典型 1000-3000 mm/min）</dt>
+          <dd>定位移动的速度。一些控制器会忽略它而以最大速度移动；另一些则会遵守。</dd>
+          <dt>冷却液和真空</dt>
+          <dd>仅对支持它们的后处理器显示。在程序开始时打开，在结束时关闭，使用后处理器自己的代码。已经包含开关指令的起始或结束块不会被改动。</dd>
+          <dt>行号</dt>
+          <dd>任何程序都可以带有 <code>N</code> 行号，步长由您选择。每个后处理器有自己的默认值，但选择权在您 - 一些控制器和文件发送器需要它们，大多数则不在意。</dd>
+          <dt>刀具长度补偿</dt>
+          <dd>仅对支持它的后处理器显示。<em>Table</em> 告诉控制器每次换刀后使用哪个偏移。<em>Table (implicit)</em> 让控制器从刀号本身获取偏移。<em>Probe</em> 不做处理，因为机床在换刀期间测量刀具。请选择与您的控制器设置相符的方式。</dd>
+          <dt>第四轴</dt>
+          <dd>旋转轴设置与 EasyShape5000 共用。EasyTrace5000 没有旋转轴操作，会忽略这些设置。</dd>
+          <dt>额外的后处理器字段</dt>
+          <dd>一些后处理器需要其他后处理器不需要的设置 - Roland 配置文件是最大的例子。选择该后处理器时，它们会显示在这里。</dd>
+        </dl>
+        <div class="callout callout--warning">
+          <h4>机床设置会使刀具路径过期</h4>
+          <p>高度、单位、厚度和后处理器会直接进入刀具路径，因此之后更改其中任何一项都会使相关操作从导出管理器中消失，直到您重新计算其刀具路径。已生成的偏移和预览会保留。</p>
+        </div>
+      </section>
+
+      <section id="posts">
+        <h2>后处理器</h2>
+        <p>套件附带十种方言，与 EasyShape5000 共用：</p>
+        <p>GRBL &middot; grblHAL &middot; UCCNC &middot; Mach3 &middot; LinuxCNC &middot; Fanuc &middot; WinPC-NC &middot; Makera (Carvera) &middot; Marlin &middot; Roland RML</p>
+        <p>每种方言都设定自己的文件扩展名、圆弧格式和换刀方言。</p>
+
+        <div class="callout callout--warning">
+          <h4>在依赖新的后处理器之前请先检查</h4>
+          <p>它们已在使用且工作正常，但“控制器 X、固件 Y”涵盖的范围很广，没有人能测试所有组合。请阅读新后处理器生成的第一个程序，或空跑一遍，然后<a href="https://github.com/RicardoJCMarques/EasyCAM5000/discussions" target="_blank" draggable="false">告诉我们结果如何</a> - 哪些可用与哪些不可用同样有价值。</p>
+          <p>例外是 <strong>Fanuc</strong> 和 <strong>WinPC-NC</strong>，在后处理器选择器中标记为 <em>Radioactive</em>：目前几乎没有测试，请视为未完成。选择器会标出每个仍在验证中的后处理器，并说明进展程度。</p>
+        </div>
+      </section>
+
+      <section id="visualization">
+        <h2>可视化选项</h2>
+        <p>通过页脚中的眼睛图标打开。其中一些用于调试，但有几个开关在日常使用中也很有用。</p>
+
+        <h3>显示</h3>
+        <dl>
+          <dt>网格</dt><dd>参考网格，间距随缩放自适应。</dd>
+          <dt>线框</dt><dd>仅显示路径，不填充。这是查看文件实际包含内容的最快方式。</dd>
+          <dt>板框范围</dt><dd>围绕所有已加载几何形状的矩形。</dd>
+          <dt>标尺</dt><dd>沿画布边缘的毫米标尺。</dd>
+        </dl>
+
+        <h3>图层可见性</h3>
+        <p>源几何分为区域、走线、焊盘、钻孔和外形；您生成的内容则进入偏移和预览。每项可独立切换。操作树中每个节点旁的眼睛会隐藏该图层，并按操作保持状态，重新生成时不会重置。</p>
+
+        <h3>高级</h3>
+        <p>其余是诊断叠加层 - 融合模式、预处理几何、圆弧重建、调试点和圆弧、黑白渲染。它们用于排查文件为何看起来不对，保持关闭也很安全。</p>
+
+        <h3>日志</h3>
+        <p><strong>Verbose Debug</strong>（或 <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd>）会把详细日志写入浏览器控制台和状态日志。在错误报告中附上这些输出，会大大提高问题被修复的可能性。</p>
+      </section>
+
+      <section id="tips">
+        <h2>技巧 &amp; 故障排除</h2>
+
+        <h3>最佳实践</h3>
+        <h4>从示例开始</h4>
+        <p>在处理自己的电路板之前，先加载一个内置示例并完整运行一遍。这是了解每个步骤应该是什么样子的最快方式。</p>
+
+        <h4>导出前核对原点</h4>
+        <p>原点必须与您在毛坯上设置机床零点的位置一致。在最终导出前再检查一次 - 这是电路板报废最常见的原因。</p>
+
+        <h4>按作业安排操作顺序</h4>
+        <p>先隔离，然后清铜，然后钻孔，最后切外形，使电路板在其他一切进行期间保持连接。钻孔和外形切割经常共用一把刀，如果您的后处理器不支持换刀，值得提前规划。</p>
+
+        <h3>常见问题</h3>
+        <h4>画布空白或全黑</h4>
+        <p><strong>原因：</strong>浏览器图形合成问题，常见于配有双 GPU 的笔记本电脑。<strong>解决：</strong>重启浏览器；重新加载后即可正确渲染。</p>
+
+        <h4>文件无法加载</h4>
+        <p><strong>原因：</strong>操作不接受的扩展名，或无法解析的文件变体。<strong>解决：</strong>查看状态栏中的日志 - 错误会连同行号一起报告在那里。如果拖放把文件放入了错误的类别，请从 EDA 工具使用 Protel 扩展名重新导出。</p>
+
+        <h4>几何形状出现旋转或镜像</h4>
+        <p><strong>原因：</strong>之前设置的电路板旋转或镜像仍然保留。<strong>解决：</strong>在板件放置中重置两者，然后重新生成已经生成的所有内容。</p>
+
+        <h4>钻孔尺寸不对</h4>
+        <p><strong>原因：</strong>刀具比孔大，因此它在中心啄钻，孔被扩大到刀具大小。<strong>解决：</strong>使用更小的钻头，或开启 Mill Holes 让它把孔铣到规定尺寸。</p>
+
+        <h4>偏移生成耗时很长</h4>
+        <p><strong>原因：</strong>几何数据量很大。密集电路板上的隔离通常是罪魁祸首。<strong>解决：</strong>减少层数、增大步距，或用清铜操作清除铺铜，而不是加宽隔离。</p>
+
+        <h4>操作被判定失效</h4>
+        <p><strong>原因：</strong>更改了电路板变换，或更改了较早阶段所依赖的参数。<strong>解决：</strong>从消息中指出的阶段重新生成。只有您更改之后的图层会被清除。</p>
+
+        <h4>操作未出现在导出管理器中</h4>
+        <p><strong>原因：</strong>其刀具路径尚未计算，或在计算之后更改了机床设置。<strong>解决：</strong>选中其预览节点并再次运行<em>计算刀具路径</em>。</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="页脚">
+      <p>
+        <a href="#doc-content" draggable="false">返回顶部</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">支持开发</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">AGPLv3 许可</a> |
+        <a href="https://www.eltryus.design/" draggable="false">by ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="cnc" hreflang="en" data-doc-lang="en">English</a> · <a href="cnc.vi.html" hreflang="vi" data-doc-lang="vi">Tiếng Việt</a> · <a href="cnc.zh.html" hreflang="zh" data-doc-lang="zh" aria-current="true" style="font-weight:700">中文</a></nav>
+<script>
+(function () {
+  var here = "zh", map = {"en":"cnc","vi":"cnc.vi.html","zh":"cnc.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

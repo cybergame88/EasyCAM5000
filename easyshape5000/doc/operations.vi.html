@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/operations.html
+    @description EasyShape5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 Tài liệu - Hướng dẫn thao tác</title>
+  <meta name="description" content="Mỗi thao tác của EasyShape5000 làm gì: cắt biên dạng, phay hốc, khoan, khắc, khắc V (V-carve), phù điêu 3D và trục xoay thứ 4 theo động học xuyên tâm và chia độ 3+1.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/operations">
+  <meta property="og:title" content="EasyShape5000 Tài liệu - Hướng dẫn thao tác">
+  <meta property="og:description" content="Mỗi thao tác của EasyShape5000 làm gì: cắt biên dạng, phay hốc, khoan, khắc, khắc V (V-carve), phù điêu 3D và trục xoay thứ 4 theo động học xuyên tâm và chia độ 3+1.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="vi_VN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Documentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations",
+        "name": "EasyShape5000 Doc - Operation Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article",
+        "headline": "EasyShape5000 Operation Guide",
+        "description": "What each EasyShape5000 operation does and when to use it: profile, pocket, drill, engrave, V-carve, 3D relief and 4th-axis rotary in radial and indexed 3+1 kinematics.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Operations", "item": "https://cam.eltryus.design/easyshape5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Trang chủ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Đường dẫn điều hướng">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.vi.html" draggable="false">Tài liệu</a></li>
+        <li><span aria-current="page">Thao tác</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Bật/tắt menu điều hướng" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Điều hướng chính">
+      <a href="guide.vi.html" draggable="false">Hướng dẫn quy trình</a>
+      <a href="operations.vi.html" class="active" aria-current="page" draggable="false">Thao tác</a>
+      <a href="parameters.vi.html" draggable="false">Tham số</a>
+      <a href="accessibility.vi.html" draggable="false">Trợ năng</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">Mở ứng dụng</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Kho mã GitHub (mở trong tab mới)">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="Đổi giao diện" aria-label="Đổi giao diện">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Mục lục">
+      <p class="doc-sidebar-title">Nội dung</p>
+      <ol>
+        <li><a href="#overview" draggable="false">Tổng quan</a></li>
+        <li>
+          <a href="#ops-flat" draggable="false">Thao tác phẳng</a>
+          <ol>
+            <li><a href="#op-profile" draggable="false">Cắt biên dạng</a></li>
+            <li><a href="#op-pocket" draggable="false">Phay hốc</a></li>
+            <li><a href="#op-drill" draggable="false">Khoan lỗ</a></li>
+            <li><a href="#op-engrave" draggable="false">Khắc</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#ops-3d" draggable="false">Thao tác 3D</a>
+          <ol>
+            <li><a href="#op-vcarve" draggable="false">Khắc V (V-carve)</a></li>
+            <li><a href="#op-relief" draggable="false">Phù điêu / khắc 2.5D</a></li>
+            <li><a href="#op-rotary-radial" draggable="false">Trục xoay - Xuyên tâm</a></li>
+            <li><a href="#op-rotary-indexed" draggable="false">Trục xoay - Chia độ 3+1</a></li>
+          </ol>
+        </li>
+        <li><a href="#not-yet" draggable="false">Chưa có</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>Phát triển diễn ra nhanh, tài liệu có thể đã lỗi thời. Hãy thận trọng khi sử dụng.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Hướng dẫn thao tác EasyShape5000</h1>
+        <p class="tagline">Mỗi thao tác làm gì, khi nào nên dùng và cần gì</p>
+      </section>
+
+      <section id="overview">
+        <h2>Tổng quan</h2>
+        <p>EasyShape5000 gán thao tác <strong>theo từng hình</strong>. Chọn một hoặc nhiều hình trên canvas hoặc trong cây cảnh, thả chúng vào một <strong>bucket thao tác</strong>, đặt tham số rồi tạo. Các bucket độc lập với nhau, và mọi thay đổi đều có thể hoàn tác. Mọi tham số được nêu ở đây đều được ghi đầy đủ trong <a href="parameters.vi.html" draggable="false">Hướng dẫn tham số</a>.</p>
+
+        <p>Bảy thao tác tạo đường chạy dao. Bốn là thao tác phẳng cắt ở độ sâu đặt trước; ba còn lại cắt ở độ sâu khác nhau tại từng điểm và chạy nền với chế độ xem 3D của kết quả.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Thao tác</th>
+              <th scope="col">Nguồn</th>
+              <th scope="col">Dao gợi ý</th>
+              <th scope="col">Cần hình kín</th>
+              <th scope="col">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Cắt biên dạng</td><td>SVG</td><td>Dao phay ngón đầu bằng 3.175 mm</td><td>có</td><td>Ổn định</td></tr>
+            <tr><td>Phay hốc</td><td>SVG</td><td>Dao phay ngón đầu bằng 3.175 mm</td><td>có</td><td>Ổn định</td></tr>
+            <tr><td>Khoan lỗ</td><td>SVG</td><td>Mũi khoan 3.175 mm</td><td>hình tròn và obround</td><td>Ổn định</td></tr>
+            <tr><td>Khắc</td><td>SVG</td><td>Mũi V 10°, đầu mũi 0.1 mm</td><td>không</td><td>Ổn định</td></tr>
+            <tr><td>Khắc V (V-carve)</td><td>SVG</td><td>Mũi V 90°, đầu mũi 0.3 mm</td><td>có</td><td>Beta</td></tr>
+            <tr><td>Phù điêu / khắc 2.5D</td><td>STL</td><td>Dao đầu cầu 3.175 mm</td><td>không áp dụng</td><td>Beta</td></tr>
+            <tr><td>Trục xoay / trục thứ 4</td><td>STL</td><td>Dao đầu cầu 3.175 mm</td><td>không áp dụng</td><td>Beta</td></tr>
+          </tbody>
+        </table>
+
+        <p>Cả bảy thao tác đều xuất G-code cho router CNC. Công việc laser và dao kéo nằm trong <a href="/easytrace5000/doc/index.vi.html" draggable="false">EasyTrace5000</a>.</p>
+      </section>
+
+      <section id="ops-flat">
+        <h2>Thao tác phẳng</h2>
+        <p>Bốn thao tác này cắt ở độ sâu bạn đặt, trong số lượt cần thiết. Hình học cong vẫn là cong cho đến tận tệp, nên một cung offset được xuất thành một cung thật thay vì một chuỗi đoạn thẳng nhỏ.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>Chiều sâu cắt được chia thành các lượt; mọi thao tác phẳng đều hoạt động như vậy</figcaption>
+        </figure>
+
+        <h3 id="op-profile"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-profile"></use></svg> Cắt biên dạng <span class="doc-badge doc-badge--stable">Ổn định</span></h3>
+        <p>Cắt dọc theo đường viền của một hình. <strong>Phía cắt</strong> quyết định cạnh nào của dao nằm trên đường của bạn.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+          <figcaption>Phía ngoài giữ kích thước chi tiết, phía trong giữ kích thước lỗ mở, trên đường thì chia đôi chênh lệch</figcaption>
+        </figure>
+
+        <p><strong>Cầu giữ (tab)</strong> để lại những cầu nối nhỏ chưa cắt để chi tiết không rời ra ở lượt cuối. Chiều cao cầu được đo từ đáy cắt trở lên: cầu 2 mm trên lát cắt sâu 18 mm để lại 2 mm vật liệu giữ chi tiết.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+          <figcaption>Các cầu giữ ngắt đường cắt tại các vị trí cách đều quanh đường viền</figcaption>
+        </figure>
+
+        <p><strong>Phát hiện lỗ lồng nhau</strong> coi hình nằm hoàn toàn bên trong hình khác là lỗ, nên một hình chữ nhật có hình tròn bên trong sẽ cắt đúng đường biên ngoài và trong thay vì coi là hai đường viền không liên quan.</p>
+        <p><strong>Dùng cho:</strong> cắt chi tiết ra khỏi tấm, cửa sổ bên trong và vạch dấu đường tâm.</p>
+        <p><strong>Tham số chính:</strong> phía cắt, phát hiện lỗ lồng nhau, cầu giữ (số lượng, bề rộng, chiều cao), cùng các thiết lập chiều sâu.</p>
+
+        <h3 id="op-pocket"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-pocket"></use></svg> Phay hốc <span class="doc-badge doc-badge--stable">Ổn định</span></h3>
+        <p>Lấy sạch toàn bộ phần bên trong của hình kín, làm việc từ ngoài vào trong từng lượt theo bước ngang bạn đặt. Các hình lồng bên trong đường biên được coi là đảo và được để lại.</p>
+        <p>Hết vật liệu để lấy đi là trạng thái kết thúc dự kiến, nên thông báo cho biết hình học đã sụp đổ ở một lượt nào đó nghĩa là thao tác này kết thúc bình thường. Nếu phay hốc không tạo ra gì cả, dao rộng hơn hình.</p>
+        <p><strong>Dùng cho:</strong> các hốc lõm, hốc khảm và làm phẳng các vùng có biên.</p>
+        <p><strong>Tham số chính:</strong> bước ngang, phát hiện lồng nhau, lượt hoàn thiện tùy chọn và bước ngang hoàn thiện, cùng các thiết lập chiều sâu và kiểu vào dao. Các lượt offset hướng vào trong là chiến lược phay hốc duy nhất.</p>
+
+        <h3 id="op-drill"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> Khoan lỗ <span class="doc-badge doc-badge--stable">Ổn định</span></h3>
+        <p>Coi hình tròn và obround trong SVG là lỗ và chọn chiến lược cho từng lỗ bằng cách so sánh kích thước của nó với dao: khoan thẳng xuống khi dao khớp, phay theo vòng tròn khi lỗ lớn hơn. Lỗ quá nhỏ để phay vẫn được đánh dấu, nên không có gì bị bỏ sót âm thầm.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+          <figcaption>Mỗi lỗ được đối chiếu với dao của bạn và tô màu trên canvas</figcaption>
+        </figure>
+
+        <h4>Phay lỗ và rãnh</h4>
+        <p>Bật <em>Mill Holes</em> và mọi lỗ rộng hơn dao sẽ được cắt ra thay vì khoan: dao hạ vào bên trong và đi theo một vòng tròn thụt vào bằng bán kính của nó, thực hiện số lượt mà bước ngang cần để lấy sạch phần giữa. Đó là cách bạn tạo lỗ 12 mm bằng dao phay ngón 3 mm, và nó chậm hơn khoan - nên đó là một lựa chọn.</p>
+        <p>Rãnh obround làm việc theo cách tương tự dọc theo một đường. Dao chạy theo đường tâm của rãnh và dừng cách mỗi đầu một bán kính, nên rãnh hoàn thiện khớp với bề rộng và chiều dài bạn đã vẽ. Bất cứ thứ gì trong lựa chọn không phải hình tròn hay obround sẽ bị bỏ qua kèm cảnh báo thay vì đoán mò.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-mill-holes.svg"></div>
+          <figcaption>Phay lỗ quá khổ, và phay rãnh obround</figcaption>
+        </figure>
+        <p><strong>Khoan nhiều dao.</strong> Bật <em>Multi-Tool Drilling</em> để có bảng với mỗi cỡ lỗ một hàng - mỗi hàng có chiến lược, đường kính dao và số dao riêng. Auto-match điền chiến lược và dao từ thư viện dao. Mọi hàng không bị bỏ qua đều cần dao và số dao riêng: bảng từ chối tạo cho đến khi mỗi hàng có đủ cả hai. Trên máy không có bộ thay dao, hãy dùng <em>Tách tệp khoan theo mũi</em> trong Export Manager để mỗi tệp chỉ nạp đúng một mũi.</p>
+        <p><strong>Dùng cho:</strong> lỗ lắp, lỗ chốt và rãnh.</p>
+        <p><strong>Tham số chính:</strong> mill holes và mill step-over; chu trình khoan (G81/G82/G83/G73), chiều sâu peck, thời gian dừng, độ cao nhấc dao; mũi khoan định tâm tùy chọn; kiểu vào dao và thiết lập nhiều lượt chiều sâu.</p>
+
+        <h3 id="op-engrave"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-engrave"></use></svg> Khắc <span class="doc-badge doc-badge--stable">Ổn định</span></h3>
+        <p>Đi theo đường chính xác, không offset - tâm dao chạy dọc theo đường. Vì không có gì bị offset, <strong>đường hở cũng chạy được như đường kín</strong>, và không có gì sụp đổ khi dao rộng hơn hình.</p>
+        <p><strong>Dùng cho:</strong> chữ, đường viền, vạch dấu và mọi hình vẽ một nét.</p>
+        <p><strong>Tham số chính:</strong> chiều sâu cắt, nhiều lượt và chiều sâu mỗi lượt, tốc độ tiến dao và tốc độ trục chính.</p>
+        <div class="callout callout--info">
+          <h4>Không tô đầy</h4>
+          <p>Khắc chỉ đi theo đường - chưa có chế độ hatch hay tô đầy vùng. Nếu bạn cần, hãy cho tôi biết trên GitHub Issue Tracker.</p>
+        </div>
+      </section>
+
+      <section id="ops-3d">
+        <h2>Thao tác 3D <span class="doc-badge doc-badge--dev">Beta</span></h2>
+        <p>Ba thao tác này cắt ở độ sâu khác nhau tại từng điểm thay vì một độ sâu phẳng cho mỗi lượt, nên bỏ qua hoàn toàn bước chiều sâu - độ cao là một phần của đường chạy. Chúng tạo chạy nền và hiển thị trong chế độ xem 3D (<kbd>F2</kbd>).</p>
+        <p>Chúng là phần mới nhất của bộ ứng dụng. Hãy kiểm tra kết quả trong chế độ xem 3D và chạy thử khô trước khi cắt.</p>
+
+        <h3 id="op-vcarve"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-vcarve"></use></svg> Khắc V (V-carve) <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>Khắc có độ sâu thay đổi bằng mũi V. Mũi đi sâu hơn ở nơi hình rộng và nâng lên ở nơi hình hẹp, nên bề rộng cắt đi theo hình và các góc kết thúc ở một đỉnh nhọn gọn - vẻ ngoài bạn thấy ở chữ khắc và biển hiệu.</p>
+        <p>Ở nơi một vùng rộng hơn mức mũi dao với tới ở chiều sâu tối đa, đáy được làm phẳng ở chiều sâu đó và thêm một lượt quanh nó, nên các vùng rộng có đáy gia công đúng nghĩa thay vì một đáy bất khả thi.</p>
+        <p><strong>Dùng cho:</strong> chữ khắc, khảm trang trí và làm biển hiệu.</p>
+        <p><strong>Tham số chính:</strong> góc kẹp của mũi V và bán kính đầu mũi; chiều sâu bắt đầu; chiều sâu tối đa; và bốn thiết lập chất lượng - chiều dài chuỗi tối thiểu, góc góc, khoảng cách lấy mẫu và ngưỡng nhiễu - kiểm soát bao nhiêu chi tiết mịn được giữ lại. Hãy nới lỏng chúng nếu phần khắc ra bị nhiễu; siết chặt nếu mất chi tiết mịn.</p>
+        <div class="callout callout--warning">
+          <h4>Đường kính dao là bề rộng lớn nhất mà mũi cắt</h4>
+          <p>Với mũi V, <em>Tool Diameter</em> là đường kính cắt rộng nhất của nó, giới hạn mức rộng mà một đường khắc có thể với tới; <em>Tip Radius</em> là một nửa phần phẳng (hoặc cầu) ở đúng đầu mũi - 0 với mũi nhọn thật. Cả hai lấy từ thư viện dao khi bạn chọn mũi. Một <em>V-Bit Angle</em> hẹp hơn cắt cùng hình dạng sâu hơn.</p>
+        </div>
+
+        <h3 id="op-relief"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-relief"></use></svg> Phù điêu / khắc 2.5D <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>Khắc một STL đã nhập như một bề mặt, với các lượt phá thô để lấy phần lớn vật liệu và một lượt hoàn thiện để làm rõ chi tiết.</p>
+        <p><strong>Chọn đúng hình dạng đầu dao.</strong> Dao đầu cầu, dao phay đầu bằng và dao đầu bo góc mỗi loại với tới một độ sâu khác nhau trên cùng một độ dốc, và đường chạy được tính theo hình dạng bạn khai báo. Chọn sai sẽ làm xước mô hình hoặc để lại phôi - đây không phải thiết lập thẩm mỹ.</p>
+        <p><strong>Depth mapping</strong> chọn giữa <em>Scaled</em>, kéo giãn khoảng cao của mô hình để lấp đầy chiều sâu khắc của bạn - phù hợp cho tác phẩm nghệ thuật - và <em>Literal</em>, khắc mô hình theo milimét thật - phù hợp cho chi tiết có kích thước.</p>
+        <p><strong>Silhouette boundary</strong> quyết định điều gì xảy ra ở mép mô hình: <em>Stop</em> để yên phần phôi xung quanh, <em>Roll Over</em> tạo một thành xuống qua mép, và <em>Extend</em> tiếp tục cắt thêm một khoảng đặt trước vượt ra ngoài.</p>
+        <p><strong>Vị trí đặt.</strong> Mô hình nằm với đỉnh trên bề mặt phôi, ở nơi Shape Transform đặt nó theo X và Y. <em>Z</em> của nó dịch từ đó: âm thì chìm vào phôi để khắc sâu hơn, dương thì nâng lên, và mọi thứ trên bề mặt được để phẳng tại bề mặt. Rotation X và Y nghiêng lưới trước khi cắt lát. Xem <a href="guide.vi.html#coordinates" draggable="false">Phôi, Z zero và tọa độ</a>.</p>
+        <p><strong>Dùng cho:</strong> khuôn đúc, ô địa hình, huy chương và mọi bề mặt khắc từ lưới.</p>
+        <p><strong>Tham số chính:</strong> hình dạng đầu dao và bán kính góc; depth mapping, chiều sâu khắc và chiều sâu bắt đầu; silhouette boundary, phần mở rộng và giới hạn vùng chiếu; pass (phá thô, hoàn thiện hoặc cả hai); bước xuống phá thô, bước ngang và lượng dư hoàn thiện; bước ngang hoàn thiện, hướng raster, hoàn thiện chéo và bỏ qua đáy phẳng; kích thước ô lưới và độ phân giải.</p>
+        <div class="callout callout--info">
+          <h4>Chế độ khuôn (Mold) chưa dùng được</h4>
+          <p>Nút đảo chiều sâu chạy được nhưng chưa tạo ra kết quả đáng để cắt. Nó được nhắc ở đây để điều khiển trong biểu mẫu không còn là bí ẩn.</p>
+        </div>
+
+        <h3 id="op-rotary-radial"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-rotary"></use></svg> Trục xoay - Xuyên tâm <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>Gia công trục thứ 4 liên tục. Phôi quay dưới dao trong khi dao di chuyển dọc theo nó, nên toàn bộ bề mặt đều với tới được trong một thao tác - như cách máy tiện với tới mọi thứ, nhưng với biên dạng có hình thay vì tròn.</p>
+        <p>Trục xoay làm việc trong hệ quy chiếu riêng: zero là <strong>đường tâm quay</strong> thay vì một góc của bàn, nên Z âm dưới trục là kết quả đúng. Phép xoay không gian làm việc, đối xứng và gốc tọa độ không áp dụng, kiểm tra chiều sâu tối đa cũng vậy - kiểm tra đó giả định phôi phẳng. Xem <a href="guide.vi.html#rotary-frame" draggable="false">Hệ quy chiếu trục xoay</a> trước công việc trục xoay đầu tiên của bạn.</p>
+        <p>Cách gắn trục xoay là lựa chọn trong Machine Settings, dùng chung cho mọi thao tác trục xoay: <em>Machine Rotary Axis</em> (X cho từ A, Y cho từ B) và <em>Chuck Side</em> (mâm cặp giữ đầu nào của trục). Đổi một trong hai sẽ đánh dấu các thao tác trục xoay cần tạo lại.</p>
+        <p>Hướng và vị trí đến từ Shape Transform. Khi chế độ xem 3D hiển thị hệ quy chiếu trục xoay - giai đoạn của một thao tác trục xoay, hoặc một lưới được chọn dưới tab Trục xoay - các phép xoay của nó định hướng lưới trên trục; <em>Chuck</em> của Shape Transform đặt đầu mà mâm cặp giữ lên gốc, <em>Center</em> đặt phần giữa của nó, <em>Reset</em> đặt về vị trí riêng trong tệp của nó, và X, Y và Z sau đó dịch nó từ đó.</p>
+        <p>Thao tác đặt phôi bạn đang cắt và cách chi tiết được giữ. <strong>Workholding</strong> và hai thiết lập đầu quyết định dao được đi bao xa quá mỗi đầu của mô hình: thiết lập đầu mâm cặp áp dụng ở đầu mà mâm cặp giữ, thiết lập đầu đuôi ở đầu còn lại, và mỗi đầu có thể dừng tại mô hình, cuộn thành gờ, hoặc thu nhỏ dần về phần cán dẫn động.</p>
+        <p>Chế độ xem 3D vẽ phôi, trục, lưới nền tại Z0 của chương trình, và mâm cặp - cùng ụ động khi chi tiết được kẹp giữa hai mũi tâm - đứng cách ra khỏi mỗi đầu của đường cắt. Cả hai có thể tắt trong mục 4th Axis của Machine Settings.</p>
+        <p><strong>Minimum radius</strong> là phần cán dẫn động mà dao không bao giờ cắt vào - nơi mâm cặp kẹp và mũi tâm ụ động tựa vào. Hãy để lại đủ.</p>
+        <p><strong>Dùng cho:</strong> chân bàn, quân cờ, cột và mọi thứ được tiện hoặc tròn hoàn toàn.</p>
+        <p><strong>Tham số chính:</strong> động học; hình dạng đầu dao và bán kính góc; tiết diện phôi và đường kính phôi; chiều sâu khắc; bán kính tối thiểu; workholding và hai biên đầu cùng offset của chúng; pass, bước xuống phá thô, bước ngang, lượng dư hoàn thiện, hướng phá thô và mẫu hoàn thiện; kích thước ô lưới và độ phân giải.</p>
+        <div class="callout callout--warning">
+          <h4>Roll Over cần đầu phẳng, nằm trên trục</h4>
+          <p>Gờ ra không đều trên đầu nghiêng, vòm, lệch tâm hoặc lệch trục - đó là hệ quả của hình dạng, không phải thứ có thể tinh chỉnh bỏ đi. <em>Stop</em> là mặc định có lý do, và bạn nhận được cảnh báo khi đầu bạn có là ứng viên kém.</p>
+        </div>
+
+        <h3 id="op-rotary-indexed"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-rotary"></use></svg> Trục xoay - Chia độ 3+1 <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>Cùng thao tác với động học đặt là chia độ. Thay vì quay trong khi cắt, phôi xoay tới một góc cố định, khóa lại, và một mặt phẳng được gia công bằng chuyển động ba trục thông thường. Sau đó nó xoay tới mặt tiếp theo và lặp lại.</p>
+        <p>Cách này với tới các undercut và mặt phẳng mà kiểu quấn liên tục không thể, đổi lại phôi có dạng nhiều mặt. <strong>Face count</strong> là một tập cố định - 2, 3, 4, 6 hoặc 8 - vì phôi phải là một lăng trụ thật. <strong>Blank width</strong> là kích thước giữa các mặt đối nhau; để 0 để nó được tính từ lưới, hoặc nhập giá trị của riêng bạn. Nó đồng thời là mốc Z của bạn, nên nó chỉ tăng khi bạn tạo lại - một thay đổi nhỏ của mô hình không thể âm thầm dời zero của bạn.</p>
+        <p><strong>Axis overcut</strong> cắt sâu hơn một chút vào phần phế bên ngoài lõi dẫn động để các mặt đối diện chồng lên nhau thay vì gặp nhau đúng khít. Nó tách biệt với cán dẫn động, và một công việc có thể và thường nên có cả hai.</p>
+        <p><strong>Dùng cho:</strong> chi tiết nhiều mặt và có mặt, và các undercut mà kiểu quấn liên tục không với tới.</p>
+        <p><strong>Tham số chính:</strong> face count, góc bắt đầu, blank width, chiều sâu khắc, axis over-cut, bước xuống phá thô, hướng raster và hoàn thiện chéo - cùng mọi thứ dùng chung với xuyên tâm.</p>
+        <div class="callout callout--warning">
+          <h4>Công việc chia độ phụ thuộc vào bộ hậu xử lý</h4>
+          <p>Chia độ 3+1 cần một bộ hậu xử lý khai báo một từ trục xoay thật cho trục xoay của máy - A quanh X, B quanh Y - và một đường đi không phải thay trục; tùy chọn bị làm mờ, kèm lý do, ở bất kỳ bộ nào khác. Đổi bộ hậu xử lý làm vô hiệu mọi thao tác chia độ đã tạo, và bạn phải tạo lại trước khi xuất.</p>
+        </div>
+      </section>
+
+      <section id="not-yet">
+        <h2>Chưa có</h2>
+        <p>Được liệt kê ở đây để không có gì trên trang này mô tả thứ không tồn tại:</p>
+        <ul>
+          <li><strong>Bộ tạo mẫu (Pattern generator)</strong> - không hoạt động, và nhiều khả năng sẽ trở thành công cụ riêng thay vì một thao tác.</li>
+          <li><strong>Chiến lược raster cho phay hốc</strong> - chưa có; các lượt hướng vào trong là chiến lược phay hốc duy nhất.</li>
+          <li><strong>Bảo vệ va chạm khi chia độ</strong> - hiển thị trong biểu mẫu, chưa hoạt động.</li>
+          <li><strong>Tô đầy khi khắc</strong> - chỉ đường, không có hatch.</li>
+          <li><strong>Chế độ khuôn của phù điêu</strong> - đảo chiều chạy được nhưng chưa dùng được.</li>
+          <li><strong>Bản đồ độ cao từ ảnh xám</strong> - đang lên kế hoạch cùng với STL. STL là đầu vào lưới duy nhất hiện nay.</li>
+          <li><strong>Phát lại đường chạy dao</strong> - chế độ xem 3D vẽ đường và phôi nhưng không có hoạt ảnh.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Chân trang">
+      <p>
+        <a href="#doc-content" draggable="false">Về đầu trang</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Ủng hộ phát triển</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Giấy phép AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">bởi ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="operations" hreflang="en" data-doc-lang="en">English</a> · <a href="operations.vi.html" hreflang="vi" data-doc-lang="vi" aria-current="true" style="font-weight:700">Tiếng Việt</a> · <a href="operations.zh.html" hreflang="zh" data-doc-lang="zh">中文</a></nav>
+<script>
+(function () {
+  var here = "vi", map = {"en":"operations","vi":"operations.vi.html","zh":"operations.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

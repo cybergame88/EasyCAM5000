@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/parameters.html
+    @description EasyTrace5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 文档 - 参数指南</title>
+
+  <meta name="description" content="EasyTrace5000 的全部参数及其范围和默认值——刀号、多刀具钻孔、深度、进给速度和激光设置，按阶段分组。">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/parameters">
+  <meta property="og:title" content="EasyTrace5000 文档 - 参数指南">
+  <meta property="og:description" content="EasyTrace5000 的全部参数及其范围和默认值——刀号、多刀具钻孔、深度、进给速度和激光设置，按阶段分组。">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="zh_CN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "name": "EasyTrace5000 Doc - Parameter Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article",
+        "headline": "EasyTrace5000 Parameter Guide",
+        "description": "Every EasyTrace5000 parameter: ranges, defaults, and what it does, grouped by Geometry, Strategy, Machine, and Laser.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Parameters", "item": "https://cam.eltryus.design/easytrace5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">跳到主要内容</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 主页">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.zh.html" draggable="false">文档</a></li>
+        <li><span aria-current="page">参数</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="切换导航菜单" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="主导航">
+      <a href="cnc.zh.html" draggable="false">CNC 指南</a>
+      <a href="laser.zh.html" draggable="false">激光指南</a>
+      <a href="operations.zh.html" draggable="false">操作</a>
+      <a href="parameters.zh.html" class="active" aria-current="page" draggable="false">参数</a>
+      <a href="accessibility.zh.html" draggable="false">无障碍</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">启动应用</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 仓库（在新标签页中打开）">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="切换主题" aria-label="切换主题">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="目录">
+      <p class="doc-sidebar-title">目录</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">如何阅读本页</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">机床设置</a></li>
+        <li><a href="#stage-geometry" draggable="false">XY 几何</a></li>
+        <li><a href="#stage-strategy" draggable="false">Z 策略</a></li>
+        <li><a href="#stage-machine" draggable="false">进给与刀具路径</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>开发进展很快，文档可能已过时，请谨慎操作。</p>
+      </div>
+
+      <section class="hero">
+        <h1>EasyTrace5000 参数指南</h1>
+        <p class="tagline">每个字段的取值范围、默认值及其作用</p>
+      </section>
+
+      <section id="reading-this-page">
+        <h2>如何阅读本页</h2>
+        <p>参数先按其所在的<strong>步骤</strong>分组，再按面板中的小节标题分组。这也是你在应用中遇到它们的顺序：生成偏移之前是源几何，预览之前是 Z 策略，生成刀具路径之前是进给与刀具路径。</p>
+
+        <p>有四列值得说明：</p>
+        <dl>
+          <dt>取值</dt>
+          <dd>该字段接受的范围，或下拉列表中的选项。超出范围的输入会被表单拒绝，而不是被悄悄截断。</dd>
+          <dt>默认值</dt>
+          <dd>新建操作的初始值。由刀具派生的字段没有默认值——它们由你选择的刀具提供初始值。</dd>
+          <dt>适用于</dt>
+          <dd>哪些操作会显示该字段。找不到的字段通常属于其他类型的操作。</dd>
+          <dt>显示条件</dt>
+          <dd>有些字段是有条件的，只有当另一项设置开启或设为特定值时才会出现。如果某个参数在此有记录但你的面板中没有，原因就在这里。</dd>
+        </dl>
+
+        <div class="callout callout--info">
+          <h4>机床类型同样会过滤表单</h4>
+          <p>有些参数只存在于某一类机床上。标有机床类型的字段不会出现在其他机床上——激光填充设置不会出现在雕刻机操作中，深度和进给速度也不会出现在激光操作中。未作标记的字段属于雕刻机。</p>
+        </div>
+
+        <div class="callout callout--info">
+          <h4>应用中也有同样的文字</h4>
+          <p>下面的每条说明都是该字段的提示文字——将鼠标悬停在任意标签旁的 <strong>?</strong> 上即可就地查看。本页与应用读取同一份字符串包，因此不会出现不一致。</p>
+        </div>
+
+        <p>要了解每项操作<em>做什么</em>，请参阅<a href="operations.zh.html" draggable="false">操作指南</a>。要了解各阶段如何衔接，请参阅<a href="cnc.zh.html#how-a-job-works" draggable="false">作业如何运行</a>。</p>
+
+        <div class="callout callout--warning">
+          <h4>机床设置不在本页</h4>
+          <p>后处理器、安全高度和移动高度、快速进给、单位、PCB 厚度、行号、刀具长度补偿和激光光斑大小适用于整个作业，而不是单个操作。它们在<a href="cnc.zh.html#machine-reference" draggable="false">机床设置参考</a>中介绍。</p>
+        </div>
+      </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>机床设置</h2>
+        <p>这些设置适用于所有操作。默认值取自应用：后处理器的预设可以让某个字段以自己的值作为初始值，或在其被选中时将其锁定。后处理器自身的字段（例如起始块和结束块）显示在它下方。</p>
+        <h3>后处理器</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">设置</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>后处理器</strong><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>选择适用于您的 CNC 控制器的预设：它输出的 G-code，以及这些设置的初始值。预设还可以锁定其中一些设置。</td>
+            </tr>
+            <tr>
+              <td><strong>G-code 单位</strong><br><span class="param-condition">当后处理器支持时显示</span><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>毫米 (G21) / 英寸 (G20)</td>
+              <td>毫米 (G21)</td>
+              <td>设置导出 G-code 文件的单位（G21 为毫米，G20 为英寸）。</td>
+            </tr>
+            <tr>
+              <td><strong>行号 (N)</strong><br><span class="param-condition">当后处理器支持时显示</span><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>为 G-code 程序段添加行号前缀（N10、N20…）。仅当后处理器的控制器支持时才显示。</td>
+            </tr>
+            <tr>
+              <td><strong>行号步长</strong><br><span class="param-condition">在行号 (N)已开启时显示</span><br><span class="param-condition">当后处理器支持时显示</span><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>相邻行号（N 字）之间的增量。步长为 10 时输出 N10、N20、N30…，便于在机床控制器上手动插入程序段。</td>
+            </tr>
+            <tr>
+              <td><strong>刀具长度偏置</strong><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>无 / 控制器刀具表（G43 Hn） / 控制器刀具表，H 取自 T（Tn M06 G43） / 换刀时测量（控制器宏）（视后处理器提供而定）</td>
+              <td>由后处理器决定</td>
+              <td>控制器在换刀后从何处获取新刀具的 Z 向长度。“Controller tool table”（控制器刀具表）假定你已将每把刀的长度测量并录入控制器的偏移表。“H from T”：控制器从 T 字中取偏移寄存器。“Measured at change time”（换刀时测量）表示由控制器宏对刀并接管 Z，因此不会输出 G43。“None”（无）不输出任何内容，需要你自己在新刀具上重新设置 Z 零点。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>毛坯</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">设置</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>毛坯厚度</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>1.8</td>
+              <td>毛坯材料的总厚度。用于外形切割深度计算。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>高度与进给</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">设置</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>安全 Z</strong><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>&mdash;</td>
+              <td>5</td>
+              <td>快速移动和换刀（G0）的最大安全高度。必须避开所有夹具和压板。</td>
+            </tr>
+            <tr>
+              <td><strong>空行程 Z</strong><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>&mdash;</td>
+              <td>2</td>
+              <td>刀具在切削路径之间移动时，板面（Z=0）上方的高度。</td>
+            </tr>
+            <tr>
+              <td><strong>快速进给</strong><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>&mdash;</td>
+              <td>1000</td>
+              <td>G0 快速移动（空行程和安全 Z 移动）的进给速度（mm/min）。</td>
+            </tr>
+            <tr>
+              <td><strong>冷却液</strong><br><span class="param-condition">当后处理器支持时显示</span><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>无 / 喷雾 / 浇注</td>
+              <td>无</td>
+              <td>程序在开始时开启、结束时关闭的冷却液：喷雾或浇注，使用后处理器自身的代码（大多数后处理器为 M7/M8 和 M9）。选“无”则由操作员自行处理冷却液。</td>
+            </tr>
+            <tr>
+              <td><strong>吸尘</strong><br><span class="param-condition">当后处理器支持时显示</span><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>在程序开始时开启、结束时关闭吸尘或排屑装置，使用后处理器自身的代码（大多数后处理器为 M10/M11，Makera 为 M331/M332，WinPC-NC 为辅助输出）。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>第四轴</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">设置</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>机床旋转轴</strong><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>A - 沿工作区 X / B - 沿工作区 Y</td>
+              <td>A - 沿工作区 X</td>
+              <td>旋转台绕哪根机床轴旋转：X 对应 A 字，Y 对应 B 字。这取决于旋转台的安装方式，因此所有第四轴操作都会使用它，更改后会将这些操作标记为需重新生成。仅能导出后处理器声明的字。</td>
+            </tr>
+            <tr>
+              <td><strong>卡盘侧</strong><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>低端（朝向 -X / -Y） / 高端（朝向 +X / +Y）</td>
+              <td>低端（朝向 -X / -Y）</td>
+              <td>卡盘夹持旋转轴的哪一端。每个操作的卡盘端边界设置作用于该端，尾端设置作用于另一端。</td>
+            </tr>
+            <tr>
+              <td><strong>第四轴路径</strong><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>旋转字（A/B，单位为度） / 旋转字（A/B，单位为弧长 mm） / 轴替代（Y 承载弧长）（视后处理器提供而定）</td>
+              <td>由后处理器决定</td>
+              <td>第四轴如何连接到机床。“旋转字”发送 A 或 B 并去掉 Y（由 CAM 完成环绕），单位为度，或对于以线性单位标定的旋转台则为弧长毫米。“轴替换”让 Y 按参考半径承载弧长毫米，适用于接在 Y 驱动器上且已标定每毫米步数的旋转台。仅提供后处理器声明的路径。</td>
+            </tr>
+            <tr>
+              <td><strong>分度稳定暂停</strong><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>每次分度旋转之后、刀具重新进入材料之前的暂停，使皮带传动的旋转轴得以稳定。初始值取自后处理器；伺服或齿轮传动的旋转轴通常不需要。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>激光输出</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">设置</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>激光软件</strong><br><span class="param-condition">机床类型：激光</span></td>
+              <td>通用（Generic）、LaserGRBL、xTool Studio、LightBurn、RDWorks / Ruida</td>
+              <td>xTool Studio</td>
+              <td>您将用来打开导出文件的程序。它决定图层如何分组、颜色是否表示刀路，以及使用哪种调色板。</td>
+            </tr>
+            <tr>
+              <td><strong>激光光斑大小</strong><br><span class="param-condition">机床类型：激光</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>0.02</td>
+              <td>激光束的有效切割宽度。制造商应在规格表中列出。典型值：紫外激光 0.02-0.08mm，光纤激光 0.03-0.15mm。</td>
+            </tr>
+            <tr>
+              <td><strong>导出格式</strong><br><span class="param-condition">机床类型：激光</span></td>
+              <td>SVG - 矢量 / PNG - 光栅图像</td>
+              <td>SVG - 矢量</td>
+              <td>SVG 导出矢量路径，激光软件（LightBurn、RDWorks）会按每个颜色图层使用各自的功率/速度设置来解析。PNG 按指定 DPI 导出光栅图像，适用于直接图像雕刻模式。</td>
+            </tr>
+            <tr>
+              <td><strong>导出 DPI</strong><br><span class="param-condition">在导出格式为PNG - 光栅图像时显示</span><br><span class="param-condition">机床类型：激光</span></td>
+              <td>100 - 4000 DPI</td>
+              <td>1000</td>
+              <td>导出 PNG 图像的分辨率。DPI 越高细节越精细，但文件越大。1000 DPI 适用于大多数 PCB 工作。请使其与激光软件的雕刻分辨率设置保持一致。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-geometry">
+        <h2>XY 几何</h2>
+        <h3>钢网设置</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>钢网输出</strong><br><span class="param-condition">机床类型：雕刻机、割刀</span></td>
+              <td>CNC 铣削（G-code） / Vinyl（刻字） / CO2 激光（SVG）</td>
+              <td>CNC 铣削（G-code）</td>
+              <td>锡膏钢网</td>
+              <td>钢网的切割方式。“铣床”铣削开孔并导出 G-code；“刀切”沿线用刀具偏移切割并导出矢量文件。更改此项会改变该操作的参数和阶段。</td>
+            </tr>
+            <tr>
+              <td><strong>开孔偏移</strong><br><span class="param-condition">机床类型：雕刻机、激光、割刀</span></td>
+              <td>-1 - 1 mm</td>
+              <td>-0.05</td>
+              <td>锡膏钢网</td>
+              <td>缩小（负值）或扩大（正值）钢网开孔。-0.05mm 是防止锡桥的常用默认值。</td>
+            </tr>
+            <tr>
+              <td><strong>忽略区域</strong><br><span class="param-condition">机床类型：雕刻机、激光、割刀</span></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>锡膏钢网</td>
+              <td>勾选后，忽略大面积铜皮和走线，仅为实际元件焊盘（flash）生成开孔。</td>
+            </tr>
+            <tr>
+              <td><strong>排除钻孔焊盘</strong><br><span class="param-condition">机床类型：雕刻机、激光、割刀</span></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>锡膏钢网</td>
+              <td>自动移除正好位于通孔上方的钢网开孔，防止锡膏掉入孔中。</td>
+            </tr>
+            <tr>
+              <td><strong>对位孔</strong><br><span class="param-condition">机床类型：雕刻机、激光、割刀</span></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>锡膏钢网</td>
+              <td>在板子外侧生成 4 个圆形对位孔，便于手动贴合时固定钢网。</td>
+            </tr>
+            <tr>
+              <td><strong>对位孔直径</strong><br><span class="param-condition">在对位孔已开启时显示</span><br><span class="param-condition">机床类型：雕刻机、激光、割刀</span></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>锡膏钢网</td>
+              <td>您计划使用的对位销/定位销的实际直径。</td>
+            </tr>
+            <tr>
+              <td><strong>对位边距</strong><br><span class="param-condition">在对位孔已开启时显示</span><br><span class="param-condition">机床类型：雕刻机、激光、割刀</span></td>
+              <td>1 - 25 mm</td>
+              <td>5</td>
+              <td>锡膏钢网</td>
+              <td>对位孔放置在计算所得板边界之外的距离。</td>
+            </tr>
+            <tr>
+              <td><strong>开孔圆角半径</strong><br><span class="param-condition">机床类型：割刀</span></td>
+              <td>0 - 2 mm</td>
+              <td>0</td>
+              <td>锡膏钢网</td>
+              <td>将每个开孔的角倒圆，以便拖刀或乙烯基切割机能够跟随。小于刀具补偿的半径会保持直角，因为圆形刀具无法切出比自身更小的角。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>刀具选择</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>多刀具钻孔</strong></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>钻孔</td>
+              <td>为钻孔表的每一行分配策略、刀具和刀号。每种孔径和每种槽尺寸各占一行。</td>
+            </tr>
+            <tr>
+              <td><strong>刀具</strong><br><span class="param-condition">在多刀具钻孔已关闭时显示</span></td>
+              <td>刀具库</td>
+              <td>&mdash;</td>
+              <td>隔离铣削、清铜、外形切割、钻孔、锡膏钢网</td>
+              <td>从刀具库中选择刀具。其直径将用于计算。</td>
+            </tr>
+            <tr>
+              <td><strong>刀号</strong><br><span class="param-condition">在多刀具钻孔已关闭时显示</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>隔离铣削、清铜、外形切割、钻孔、锡膏钢网</td>
+              <td>此操作所用刀具所在的刀库位、刀盘位或夹头，即控制器将收到的 T 字。如果机床没有换刀装置，所有操作都保留为 1 即可。</td>
+            </tr>
+            <tr>
+              <td><strong>刀具直径</strong><br><span class="param-condition">在多刀具钻孔已关闭时显示</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>隔离铣削、清铜、外形切割、钻孔、锡膏钢网</td>
+              <td>刀具的切削直径，即其切出的最宽圆。在铜隔离和雕刻中，它以 V型刀在所需深度处的有效宽度为初始值，因为偏移必须采用该宽度。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>切削设置</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>刀路数</strong></td>
+              <td>1 - 30</td>
+              <td>3</td>
+              <td>隔离铣削</td>
+              <td>要创建的偏移刀路数量。刀路越多清除的铜越多，但耗时更长。</td>
+            </tr>
+            <tr>
+              <td><strong>步距</strong></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>隔离铣削、清铜</td>
+              <td>每道刀路的刀具直径重叠百分比。50% 是良好的默认值。</td>
+            </tr>
+            <tr>
+              <td><strong>合并偏移路径</strong></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>隔离铣削</td>
+              <td>将所有偏移层合并为单一几何图形。可降低 G-code 复杂度，但无法单独控制每一层。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>隔离</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>隔离宽度</strong><br><span class="param-condition">机床类型：激光</span></td>
+              <td>0.05 - 2.5 mm</td>
+              <td>0.3</td>
+              <td>隔离铣削</td>
+              <td>在走线周围需烧蚀的铜总宽度，从走线边缘向外测量。激光刀路数由该值、光斑大小和步距百分比自动计算。</td>
+            </tr>
+            <tr>
+              <td><strong>清除边距</strong><br><span class="param-condition">机床类型：激光</span></td>
+              <td>0 - 10 mm</td>
+              <td>1</td>
+              <td>清铜</td>
+              <td>在铜区域自身轮廓之外额外烧蚀的边距。为铺铜边缘处的光束留出余量。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>清除策略</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>清除策略</strong><br><span class="param-condition">机床类型：激光</span></td>
+              <td>填充多边形 - 由激光软件控制填充 / 偏移路径 - 同心，无条纹 / 线条填充 - 定向线条覆盖</td>
+              <td>填充多边形 - 由激光软件控制填充</td>
+              <td>隔离铣削、清铜</td>
+              <td>激光如何填充需要清除铜箔的区域。• Filled Polygon（填充多边形）：导出实心形状，填充图案由激光软件处理。仅限 SVG。• Offset Paths（偏移路径）：向内收缩的同心路径，防止条纹最为可靠。• Parallel Hatch（平行填充线）：固定角度的直线，速度快但方向单一。• Hatch（线条填充）：相互垂直的线组，刀次越多，各组之间的角度会依次错开。</td>
+            </tr>
+            <tr>
+              <td><strong>激光光斑大小</strong><br><span class="param-condition">在清除策略为偏移路径 - 同心，无条纹或线条填充 - 定向线条覆盖时显示</span><br><span class="param-condition">机床类型：激光</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>隔离铣削、清铜</td>
+              <td>机床设置中所设光斑大小的只读提示，需在机床设置中修改。偏移和填充线策略据此确定刀路间距。</td>
+            </tr>
+            <tr>
+              <td><strong>刀路间距模式</strong><br><span class="param-condition">在清除策略为偏移路径 - 同心，无条纹或线条填充 - 定向线条覆盖时显示</span><br><span class="param-condition">机床类型：激光</span></td>
+              <td>步距 % / 每厘米线数 / 每英寸线数</td>
+              <td>步距 %</td>
+              <td>隔离铣削、清铜</td>
+              <td>选择如何定义相邻激光刀路之间的距离。步距使用光斑大小的百分比。线数/厘米和 LPI 直接设置密度。</td>
+            </tr>
+            <tr>
+              <td><strong>步距</strong><br><span class="param-condition">在清除策略为偏移路径 - 同心，无条纹或线条填充 - 定向线条覆盖且刀路间距模式为步距 %时显示</span><br><span class="param-condition">机床类型：激光</span></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>隔离铣削、清铜</td>
+              <td>相邻路径重叠的光斑直径百分比。值越低（重叠越多），去铜效果越好，但处理时间增加。50% 是不错的起点；若出现条纹，可降至 30%。</td>
+            </tr>
+            <tr>
+              <td><strong>每厘米线数</strong><br><span class="param-condition">在清除策略为偏移路径 - 同心，无条纹或线条填充 - 定向线条覆盖且刀路间距模式为每厘米线数时显示</span><br><span class="param-condition">机床类型：激光</span></td>
+              <td>1 - 1000 lines/cm</td>
+              <td>200</td>
+              <td>隔离铣削、清铜</td>
+              <td>每厘米的激光刀路数。值越高，覆盖越密。</td>
+            </tr>
+            <tr>
+              <td><strong>每英寸线数</strong><br><span class="param-condition">在清除策略为偏移路径 - 同心，无条纹或线条填充 - 定向线条覆盖且刀路间距模式为每英寸线数时显示</span><br><span class="param-condition">机床类型：激光</span></td>
+              <td>5 - 2540 lines/inch</td>
+              <td>508</td>
+              <td>隔离铣削、清铜</td>
+              <td>每英寸的激光刀路数。值越高，覆盖越密。</td>
+            </tr>
+            <tr>
+              <td><strong>填充线层数</strong><br><span class="param-condition">在清除策略为线条填充 - 定向线条覆盖时显示</span><br><span class="param-condition">机床类型：激光</span></td>
+              <td>1 - 8</td>
+              <td>2</td>
+              <td>隔离铣削、清铜</td>
+              <td>运行的填充线层数。每增加一层都会相对基准角度旋转，使覆盖更均匀，而不是沿单一方向出现条纹。</td>
+            </tr>
+            <tr>
+              <td><strong>填充线角度</strong><br><span class="param-condition">在清除策略为线条填充 - 定向线条覆盖时显示</span><br><span class="param-condition">机床类型：激光</span></td>
+              <td>0 - 180 °</td>
+              <td>45</td>
+              <td>隔离铣削、清铜</td>
+              <td>填充线的角度（单位：度）。平行线填充时，线按此角度运行。交叉线填充时，第二组线垂直于此角度（角度 + 90°）。45° 是不错的默认值，可同时穿过水平和垂直走线。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>切削设置</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>切削侧</strong><br><span class="param-condition">机床类型：激光</span></td>
+              <td>外侧（切缝向外） / 内侧（切缝向内） / 线上（无补偿）</td>
+              <td>外侧（切缝向外）</td>
+              <td>外形切割、钻孔</td>
+              <td>激光切缝相对于电路板轮廓的位置。• Outside（外侧）：激光在线外切割（电路板保持原尺寸）。• Inside（内侧）：激光在线内切割（电路板缩小一个切缝宽度）。• On Line（线上）：激光沿准确的线走（电路板每侧缩小半个切缝宽度）。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>外形切割设置</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>切削侧</strong></td>
+              <td>外侧 / 内侧 / 路径上（中心线）</td>
+              <td>外侧</td>
+              <td>外形切割</td>
+              <td>刀具相对于多边形轮廓的位置。外侧：清除形状外围的材料。内侧：清除形状内部。路径上：刀具中心沿线运行。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>钻孔策略</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>铣孔</strong><br><span class="param-condition">在多刀具钻孔已关闭时显示</span></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>钻孔</td>
+              <td>勾选后，在大于刀具的钻孔内生成圆形铣削路径。未勾选时，在中心生成简单的啄钻/钻孔。</td>
+            </tr>
+            <tr>
+              <td><strong>步距</strong><br><span class="param-condition">在多刀具钻孔已关闭且铣孔已开启时显示</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>钻孔</td>
+              <td>在超大孔内，每个同心铣削环之间重叠的刀具直径百分比。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>Z 策略</h2>
+        <h3>切削策略</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>进刀类型</strong></td>
+              <td>直接下刀（垂直）</td>
+              <td>直接下刀（垂直）</td>
+              <td>隔离铣削、清铜、外形切割、锡膏钢网</td>
+              <td>刀具进入材料的方式。直接下刀：垂直向下。斜线下刀：沿斜线。螺旋：螺旋向下。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>深度与层数</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>切削深度</strong></td>
+              <td>-10 - 0 mm</td>
+              <td>-0.1</td>
+              <td>隔离铣削、清铜、外形切割、钻孔、锡膏钢网</td>
+              <td>所有切削的最终目标深度，相对于材料表面 (Z=0)。应为负值（例如 -0.05mm）。</td>
+            </tr>
+            <tr>
+              <td><strong>多层深度切削</strong></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>隔离铣削、清铜、外形切割、锡膏钢网</td>
+              <td>为深切削启用不同深度的多道刀路。减小刀具应力。</td>
+            </tr>
+            <tr>
+              <td><strong>每层深度</strong><br><span class="param-condition">在多层深度切削已开启时显示</span></td>
+              <td>0.001 - 5 mm</td>
+              <td>0.1</td>
+              <td>隔离铣削、清铜、外形切割、锡膏钢网</td>
+              <td>多层深度切削时每一层的增量深度。越小对刀具越温和。</td>
+            </tr>
+            <tr>
+              <td><strong>多层深度铣削</strong><br><span class="param-condition">在铣孔已开启时显示</span></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>钻孔</td>
+              <td>分多个 Z 层铣削超大孔，而不是一次全深度切削。对小直径刀具更友好。</td>
+            </tr>
+            <tr>
+              <td><strong>每层深度</strong><br><span class="param-condition">在铣孔已开启且多层深度铣削已开启时显示</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>0.5</td>
+              <td>钻孔</td>
+              <td>铣削超大孔时每个 Z 层去除的材料深度。</td>
+            </tr>
+            <tr>
+              <td><strong>进刀方式</strong><br><span class="param-condition">在铣孔已开启时显示</span></td>
+              <td>螺旋（螺旋进刀） / 直接下刀（垂直）</td>
+              <td>螺旋（螺旋进刀）</td>
+              <td>钻孔</td>
+              <td>刀具进入超大孔的方式。螺旋：螺旋下降，对刀具负载平缓；直接下刀：垂直切入，需要使用中心切削刀具。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>外形切割设置</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>桥接数量</strong></td>
+              <td>0 - 12</td>
+              <td>0</td>
+              <td>外形切割</td>
+              <td>留下不切断的小桥接数量，用于固定板子。</td>
+            </tr>
+            <tr>
+              <td><strong>连接桥宽度</strong></td>
+              <td>0.1 - 10 mm</td>
+              <td>0.5</td>
+              <td>外形切割</td>
+              <td>每个固定桥接的长度，单位 mm。</td>
+            </tr>
+            <tr>
+              <td><strong>连接桥高度</strong></td>
+              <td>0.1 - 5 mm</td>
+              <td>0.5</td>
+              <td>外形切割</td>
+              <td>连接桥的厚度。在 -1.8mm 的切削上设为 -0.5mm，将留下 0.5mm 厚的连接桥。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>钻孔策略</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>啄钻深度</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>钻孔</td>
+              <td>钻头退刀排屑之前每次啄钻的深度。使用固定循环时，它是 G83 和 G73 的 Q 字；对于没有固定循环的后处理器，EasyCAM 自行写出啄钻循环。0，或固定循环为“无”，则一次钻到底。钻孔刀具表的某一行可设置自己的值。</td>
+            </tr>
+            <tr>
+              <td><strong>暂停时间</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>钻孔</td>
+              <td>孔底的暂停时长（秒）。便于排屑并减少毛刺。</td>
+            </tr>
+            <tr>
+              <td><strong>退刀高度</strong></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>钻孔</td>
+              <td>孔与孔之间的退刀高度。应避开板子，同时尽量缩短空行程时间。</td>
+            </tr>
+            <tr>
+              <td><strong>固定循环</strong></td>
+              <td>无 (G0 + G1) / G81 - 简单钻孔 / G82 - 暂停 / G83 - 啄钻（完全退刀） / G73 - 啄钻（断屑）</td>
+              <td>无 (G0 + G1)</td>
+              <td>钻孔</td>
+              <td>预设的钻孔循环。G83（啄钻）会定期退刀以排屑。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>进给与刀具路径</h2>
+        <h3>进给与转速</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>进给速度</strong></td>
+              <td>1 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>所有操作</td>
+              <td>刀具切削时的移动速度（mm/min 或 in/min）。</td>
+            </tr>
+            <tr>
+              <td><strong>下刀速度</strong></td>
+              <td>1 - 2000 mm/min</td>
+              <td>&mdash;</td>
+              <td>所有操作</td>
+              <td>刀具下降进入材料的速度（mm/min 或 in/min）。通常低于进给速度。</td>
+            </tr>
+            <tr>
+              <td><strong>主轴转速</strong></td>
+              <td>100 - 30000 RPM</td>
+              <td>10000</td>
+              <td>所有操作</td>
+              <td>主轴的转速（RPM）。刀具越小，转速越高。</td>
+            </tr>
+            <tr>
+              <td><strong>主轴延时</strong></td>
+              <td>0 - 60 s</td>
+              <td>1</td>
+              <td>所有操作</td>
+              <td>等待时间，单位为秒。对于需要更长时间升速的高惯量主轴至关重要。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>刀具路径选项</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>优化刀具路径</strong><br><span class="param-condition">机床类型：雕刻机</span></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>所有操作</td>
+              <td>对完成的刀具路径重新排序并简化，以缩短空行程时间。关闭后，路径将严格按生成顺序保留。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="页脚">
+      <p>
+        <a href="#doc-content" draggable="false">返回顶部</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">支持开发</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">AGPLv3 许可</a> |
+        <a href="https://www.eltryus.design/" draggable="false">由 ELTRYUS 出品</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="parameters" hreflang="en" data-doc-lang="en">English</a> · <a href="parameters.vi.html" hreflang="vi" data-doc-lang="vi">Tiếng Việt</a> · <a href="parameters.zh.html" hreflang="zh" data-doc-lang="zh" aria-current="true" style="font-weight:700">中文</a></nav>
+<script>
+(function () {
+  var here = "zh", map = {"en":"parameters","vi":"parameters.vi.html","zh":"parameters.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

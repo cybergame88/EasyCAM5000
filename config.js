@@ -229,6 +229,8 @@
       es: 'Español',
       fr: 'Français',
       de: 'Deutsch',
+      vi: 'Tiếng Việt',
+      zh: '中文',
       ar: 'العربية' // REVIEW - Double check if this is the correct language name translation - No RTL yet
     },
     // ────────────────────────────────────────────────────────────────────

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/guide.html
+    @description EasyShape5000 Workflow Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 Tài liệu - Hướng dẫn quy trình router CNC</title>
+
+  <meta name="description" content="Quy trình router CNC từng bước: nhập SVG hoặc STL, đặt vị trí, gán thao tác, tạo đường chạy dao 2D và 3D, đặt số dao và xuất G-code kèm lệnh thay dao.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/guide">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/guide">
+  <meta property="og:title" content="EasyShape5000 Tài liệu - Hướng dẫn quy trình router CNC">
+  <meta property="og:description" content="Quy trình router CNC từng bước: nhập SVG hoặc STL, đặt vị trí, gán thao tác, tạo đường chạy dao 2D và 3D, đặt số dao và xuất G-code kèm lệnh thay dao.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="vi_VN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Documentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide",
+        "name": "EasyShape5000 Doc - CNC Routing Workflow Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article",
+        "headline": "EasyShape5000 Routing Workflow Guide",
+        "description": "Step-by-step CNC router workflow: import SVG or STL, place it, assign operations, generate 2D and 3D toolpaths, set tool numbers, and export G-code with tool changes.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Workflow Guide", "item": "https://cam.eltryus.design/easyshape5000/doc/guide" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Trang chủ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Đường dẫn điều hướng">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.vi.html" draggable="false">Tài liệu</a></li>
+        <li><span aria-current="page">Hướng dẫn quy trình</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Bật/tắt menu điều hướng" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Điều hướng chính">
+      <a href="guide.vi.html" class="active" aria-current="page" draggable="false">Hướng dẫn quy trình</a>
+      <a href="operations.vi.html" draggable="false">Thao tác</a>
+      <a href="parameters.vi.html" draggable="false">Tham số</a>
+      <a href="accessibility.vi.html" draggable="false">Trợ năng</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">Mở ứng dụng</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Kho mã GitHub (mở trong tab mới)">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="Đổi giao diện" aria-label="Đổi giao diện">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Mục lục">
+      <p class="doc-sidebar-title">Nội dung</p>
+      <ol>
+        <li><a href="#interface" draggable="false">Tổng quan giao diện</a></li>
+        <li><a href="#how-a-job-works" draggable="false">Bucket và các giai đoạn</a></li>
+        <li>
+          <a href="#workflow" draggable="false">Quy trình làm việc</a>
+          <ol>
+            <li><a href="#workflow-import" draggable="false">1. Nhập tệp</a></li>
+            <li><a href="#workflow-scene" draggable="false">2. Cây cảnh</a></li>
+            <li><a href="#workflow-assign" draggable="false">3. Gán thao tác</a></li>
+            <li><a href="#workflow-geometry" draggable="false">4. Hình học</a></li>
+            <li><a href="#workflow-strategy" draggable="false">5. Chiều sâu &amp; xem trước</a></li>
+            <li><a href="#workflow-toolpaths" draggable="false">6. Đường chạy dao</a></li>
+            <li><a href="#workflow-export" draggable="false">7. Xuất</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#op-3d" draggable="false">Làm việc với 3D</a>
+          <ol>
+            <li><a href="#coordinates" draggable="false">Phôi, Z zero &amp; tọa độ</a></li>
+            <li><a href="#rotary-frame" draggable="false">Hệ quy chiếu trục xoay</a></li>
+          </ol>
+        </li>
+        <li><a href="#scene-management" draggable="false">Quản lý cảnh</a></li>
+        <li><a href="#transforms" draggable="false">Shape Transform (biến đổi hình)</a></li>
+        <li><a href="#machine-settings" draggable="false">Phôi &amp; cài đặt máy</a></li>
+        <li><a href="#export-manager" draggable="false">Export Manager</a></li>
+        <li><a href="#tips" draggable="false">Mẹo &amp; xử lý sự cố</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+      <div class="callout callout--warning">
+        <p>Phát triển diễn ra nhanh, tài liệu có thể đã lỗi thời. Hãy thận trọng khi sử dụng.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Hướng dẫn quy trình router EasyShape5000</h1>
+        <p class="tagline">Từ SVG hoặc STL đến G-code cho máy router CNC của bạn</p>
+      </section>
+
+      <section id="interface">
+        <h2>Tổng quan giao diện</h2>
+        <p>Một canvas ở giữa với thanh bên hai phía. Bên trái, bảng <strong>Thao tác</strong> nằm phía trên <strong>Imported Objects (đối tượng đã nhập)</strong>, tức cây cảnh. Bên phải là <strong>Stock Setup (thiết lập phôi)</strong>, rồi đến <strong>Machine Settings (cài đặt máy)</strong>, rồi đến <strong>Operation Settings (cài đặt thao tác)</strong> cho mục bạn đang chọn. Chân trang hiển thị trạng thái, nhật ký và các tùy chọn hiển thị.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-interface.svg"></div>
+          <figcaption>(1) Thanh công cụ, (2) Thao tác, (3) Cây cảnh, (4) Canvas, (5) Stock Setup, (6) Machine Settings, (7) Operation Settings, (8) Thanh trạng thái</figcaption>
+        </figure>
+
+        <p>Operation Settings thay đổi theo lựa chọn của bạn. Chọn một hình sẽ hiện các trường biến đổi của nó cùng các tab thao tác. Chọn một giai đoạn trong thao tác sẽ hiện tham số của giai đoạn đó, với nút của nó ở bên dưới.</p>
+
+        <h3>2D và 3D</h3>
+        <p>Canvas khởi động ở chế độ 2D. Khi chọn giai đoạn <strong>Đường chạy dao</strong> , hiển thị sẽ chuyển sang 3D, vì đó là nơi đường chạy dao đáng để xem. Các thao tác 3D chuyển sớm hơn: khắc V (V-carve), phù điêu và trục xoay vẽ ở 3D ngay từ giai đoạn đầu, vì không có gì phẳng để hiển thị. Lưới được chọn dưới tab Trục xoay sẽ được vẽ trên trục xoay, đúng nơi nó sẽ được cắt.</p>
+        <p>Nút chế độ xem ở bên phải thanh công cụ - hoặc <kbd>F2</kbd> - chuyển qua lại giữa 2D và 3D. Cảnh không có hình học 2D sẽ ở lại 3D.</p>
+      </section>
+
+      <section id="how-a-job-works">
+        <h2>Bucket và các giai đoạn</h2>
+        <p>Bạn gán thao tác <strong>theo từng hình</strong>. Chọn các hình rồi thả vào một <strong>bucket thao tác</strong> - bucket sở hữu các hình đó cùng tham số của chúng, và bạn có thể có bao nhiêu bucket tùy ý.</p>
+        <p>Mỗi bucket sau đó được tạo qua nhiều <strong>giai đoạn</strong>. Giai đoạn là thứ mà nút lớn tác động lên: đặt tham số của giai đoạn đó, chạy nó, và bạn nhận được một lớp có thể hiện, ẩn và làm lại độc lập. Chạy lại một giai đoạn sẽ thay lớp của chính nó và xóa các lớp phía sau, không bao giờ xóa các lớp phía trước.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-steps.svg"></div>
+          <figcaption>Thao tác phẳng chạy bốn giai đoạn. Thao tác 3D đặt chiều sâu ngay khi tạo, nên chỉ chạy ba.</figcaption>
+        </figure>
+
+        <p>Thay đổi điều gì đó mà một giai đoạn trước phụ thuộc - đường kính dao, vị trí một hình, trục xoay - thì bucket bị vô hiệu: các giai đoạn phía sau bị xóa và thông báo cho biết giai đoạn cần quay lại. Đổi tốc độ tiến dao không bao giờ làm mất hình học của bạn.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-bucket.svg"></div>
+          <figcaption>Một bucket sau khi chạy đầy đủ. Mỗi giai đoạn tạo một lớp, với nút con mắt riêng.</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <h4>Giai đoạn Đường chạy dao là bản xem trước của chương trình</h4>
+          <p>Những gì nó vẽ chính là những gì được xuất: cùng chuyển động, cùng thứ tự, cùng chiều sâu. Chỉ có phần mở đầu, phần kết và các di chuyển giữa các thao tác được thêm sau, khi Export Manager ráp công việc lại. Bucket chưa qua <em>Tính đường chạy dao</em> sẽ không xuất hiện ở đó.</p>
+        </div>
+
+        <p>Khi một giai đoạn đang chạy, phần còn lại của trang chờ dưới lớp phủ tiến trình. <em>Hủy</em>, hoặc <kbd data-i18n="keys.escape">Esc</kbd>, sẽ dừng việc tạo.</p>
+      </section>
+
+      <section id="workflow">
+        <h2>Quy trình làm việc</h2>
+        <p>Nhập thiết kế, chọn các hình, gán thao tác, đưa từng bucket qua các giai đoạn của nó, rồi xuất.</p>
+
+        <h3 id="workflow-import">1. Nhập tệp</h3>
+        <p>Kéo và thả SVG hoặc STL vào canvas, hoặc dùng Actions &rarr; Import Files…. SVG giữ nguyên cấu trúc nhóm: các nhóm trở thành nhóm trong cây cảnh, đường dẫn và hình trở thành các mục chọn được. STL được đưa vào dưới dạng một nhóm chứa mỗi lưới cho mỗi khối đặc trong tệp.</p>
+        <p>Không có gì bị sửa khi nhập. Cứ thoải mái di chuyển, xoay và co giãn - hình học gốc được giữ lại và các phép biến đổi của bạn được áp lên trên, nên bạn luôn có thể quay về điểm ban đầu. Lưới là một đối tượng cảnh như mọi hình, có Z offset và thêm hai phép xoay riêng (xem <a href="#transforms" draggable="false">Shape Transform (biến đổi hình)</a>).</p>
+
+        <h3 id="workflow-scene">2. Cây cảnh</h3>
+        <p><strong>Imported Objects (đối tượng đã nhập)</strong> (thanh bên trái, bảng dưới) liệt kê mọi hình và nhóm trong không gian làm việc. Mỗi hàng có ba nút điều khiển:</p>
+        <dl>
+          <dt>Hiển thị (biểu tượng con mắt)</dt>
+          <dd>Ẩn hình khỏi canvas. Các hình bị ẩn bị bỏ qua khi chọn bằng khung và không được đưa vào khi xuất.</dd>
+          <dt>Khóa (biểu tượng ổ khóa)</dt>
+          <dd>Ngăn hình bị di chuyển, xoay hoặc xóa. Bạn vẫn chọn được nó, nên có thể mở khóa lại.</dd>
+          <dt>Xóa (biểu tượng thùng rác)</dt>
+          <dd>Gỡ nó khỏi cảnh. Hoàn tác bằng <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Z</kbd>.</dd>
+        </dl>
+        <p>Nhóm có thể thu gọn, và khóa một nhóm sẽ khóa mọi thứ trong đó. Gom nhóm và Rã nhóm nằm trên thanh công cụ của cây (<kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd> và <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd>). Rã nhóm không bao giờ làm di chuyển thứ gì - các phần tử con giữ nguyên vị trí cũ.</p>
+
+        <h3 id="workflow-assign">3. Gán thao tác</h3>
+        <p>Chọn một hoặc nhiều hình, rồi chọn một thao tác từ các tab bên phải. Các hình được thả vào một bucket mới, và các tham số xuất hiện với giá trị mặc định hợp lý cho loại dao mà thao tác đó gợi ý.</p>
+        <p>Một bucket sở hữu các hình và tham số riêng của nó. Cùng một hình có thể thuộc về nhiều bucket - phay hốc và cắt biên dạng trên cùng một đường viền là trường hợp bình thường - và mỗi bucket tạo độc lập. Phù điêu và Trục xoay nhận đúng một lưới cho mỗi bucket; lựa chọn chứa nhiều hơn sẽ bị từ chối.</p>
+
+        <h3 id="workflow-geometry">4. Tạo hình học</h3>
+        <p>Chạy giai đoạn đầu tiên của bucket. Với thao tác phẳng đó là <strong>XY Geometry</strong>: dao, phía cắt, bước ngang và những gì khác mà thao tác đó cần.</p>
+        <p>Kết quả xuất hiện dưới dạng lớp <strong>Offsets</strong> - các đường tâm mảnh trên canvas cho thấy dao sẽ đi đâu. Đường cong vẫn là đường cong, nên một vòng tròn offset được xuất thành một cung thật thay vì hàng trăm đoạn thẳng ngắn.</p>
+        <p>Thay đổi một tham số hình học sau đó thì bucket bị vô hiệu cho đến khi bạn tạo lại.</p>
+
+        <h3 id="workflow-strategy">5. Chiều sâu và bản xem trước</h3>
+        <p>Chỉ với thao tác phẳng. Khi đã tạo offset, chọn lớp Offsets và đặt các tham số chiều sâu: chiều sâu cắt, nhiều lượt và chiều sâu mỗi lượt, kiểu vào dao, cầu giữ (tab) trên cắt biên dạng, lượt hoàn thiện trên phay hốc.</p>
+        <p>Nhấp <em>Tạo xem trước</em> để tạo lớp <strong>Preview</strong> - các đường được vẽ lại ở đường kính dao thật, để bạn thấy phần vật liệu sẽ thực sự bị lấy đi thay vì đường mà tâm trục chính đi theo. Đây là cơ hội cuối để phát hiện dao quá rộng so với chi tiết trong thiết kế.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-offset-vs-preview.svg"></div>
+          <figcaption>Offsets (đường tâm) so với Preview (toàn bộ bề rộng dao)</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>Chiều sâu cắt được chia thành bao nhiêu lượt tùy cần; lượt cuối lấy phần còn lại</figcaption>
+        </figure>
+
+        <h3 id="workflow-toolpaths">6. Tính đường chạy dao</h3>
+        <p>Chọn lớp Preview (lớp 3D Paths với thao tác 3D) và đặt các tham số máy: tốc độ tiến dao, tốc độ ăn xuống, tốc độ trục chính và thời gian dừng, số dao, và có tối ưu hay không.</p>
+        <p>Nhấp <em>Tính đường chạy dao</em>. Canvas chuyển sang chế độ 3D để bạn xem kết quả - các lượt cắt theo chiều sâu, điểm vào dao, nhấc dao và chạy nhanh. Nút chế độ xem trên thanh công cụ, hoặc <kbd>F2</kbd>, đưa bạn về 2D.</p>
+
+        <h3 id="workflow-export">7. Xuất G-code</h3>
+        <p>Chọn lớp Toolpaths để xem tóm tắt, rồi mở <a href="#export-manager" draggable="false">Export Manager</a> từ giai đoạn Output của nó hoặc bằng Actions &rarr; Export Files….</p>
+      </section>
+
+      <section id="op-3d">
+        <h2>Làm việc với 3D</h2>
+        <p>Khắc V (V-carve), phù điêu và trục xoay cắt ở độ sâu khác nhau tại từng điểm thay vì một độ sâu phẳng cho mỗi lượt. Chúng bỏ qua giai đoạn chiều sâu - độ cao là một phần của đường chạy, được quyết định khi tạo hình học.</p>
+        <p>Phù điêu và Trục xoay lấy một lưới từ cảnh. Độ phân giải, phôi thô và chiều sâu là tham số của thao tác; vị trí đặt mô hình và cách xoay nó là Shape Transform của nó. Đổi một trong hai rồi tạo lại - mô hình được cắt lát lại mỗi lần, nên không cần nhập lại.</p>
+        <p>Chế độ xem 3D vẽ phôi, mô hình và các đường chạy dao. Hiện chưa có hoạt ảnh cho chúng.</p>
+
+        <h3 id="coordinates">Phôi, Z zero và tọa độ</h3>
+        <p>Đây là phần đáng làm đúng trước khi tạo bất cứ thứ gì. Hình học được đặt ở nơi tệp và các phép biến đổi của bạn đặt, và được gia công ở nơi phôi của bạn nói là có - không gì tự căn lại cho bạn.</p>
+        <p>Hai thiết lập trong Stock Setup quyết định dao tin rằng vật liệu nằm ở đâu:</p>
+        <dl>
+          <dt>Độ dày phôi</dt>
+          <dd>Phôi dày bao nhiêu. Chiều sâu được đo so với nó, và kiểm tra chiều sâu tối đa dùng nó để ngăn một thao tác cắt vào bàn máy.</dd>
+          <dt>Tham chiếu Z-zero</dt>
+          <dd>Z0 là <em>bề mặt vật liệu</em> hay <em>bàn máy</em>. Bạn chọn cái nào thì phải là cái bạn thực sự đặt zero trên máy, vì mọi chiều sâu trong chương trình đều được đo từ đó.</dd>
+        </dl>
+        <p>Các thao tác phẳng khi đó hoạt động theo cách quen thuộc: X và Y lấy từ vị trí hình trong cảnh, Z từ chiều sâu bạn đặt so với mốc đó.</p>
+        <p>Một phù điêu phẳng đặt đỉnh mô hình ngay trên bề mặt phôi. <strong>Z offset</strong> di chuyển nó từ đó: âm thì chìm vào phôi để khắc sâu hơn, dương thì nâng lên, và phần nào nhô lên trên bề mặt sẽ được để phẳng tại bề mặt. <em>Start Depth</em> hạ toàn bộ phần khắc theo cùng cách.</p>
+        <p>Thay đổi độ dày phôi hoặc tham chiếu Z-zero không động đến hình học đã tạo nhưng làm các đường chạy dao đã tính bị cũ: hãy tính lại trước khi xuất. Chiều rộng và chiều dài phôi chỉ thay đổi những gì chế độ xem vẽ.</p>
+
+        <h3 id="rotary-frame">Hệ quy chiếu trục xoay</h3>
+        <p>Thao tác trục xoay và chia độ hoàn toàn không dùng hệ quy chiếu phẳng. X chạy dọc theo trục xoay (Y với trục xoay kiểu B), và mặc định Z0 là <strong>đường tâm quay</strong> - nên Z âm dưới đường tâm là kết quả đúng, không phải lỗi. Hai thiết lập có thể dời điểm zero đó:</p>
+        <dl>
+          <dt>Absolute Z0</dt>
+          <dd>Với các bộ hậu xử lý hỗ trợ, Z0 là bàn máy: mọi chương trình trục thứ 4 được nâng lên bằng <em>Rotary Axis Height</em> bạn nhập, không gì được chạy dưới Z0, và chương trình trộn lẫn công việc phẳng và trục thứ 4, hoặc dùng thay trục, sẽ bị từ chối.</dd>
+          <dt>Đường đi trục thứ 4</dt>
+          <dd>Đường đi thay trục (Y mang chiều dài cung) được đo từ đỉnh của phôi.</dd>
+        </dl>
+        <p>Phép xoay không gian làm việc, đối xứng và gốc tọa độ không ảnh hưởng đến thao tác trục xoay, và kiểm tra chiều sâu tối đa cũng không áp dụng, vì nó giả định phôi phẳng còn công việc trục xoay hợp lệ cắt vượt qua mức đó.</p>
+        <p>Lưới được căn giữa trên trục theo chiều ngang. Dọc theo trục, <em>Chuck</em> của Shape Transform đặt đầu mà mâm cặp giữ lên gốc, <em>Center</em> đặt phần giữa của nó, và <em>Reset</em> đặt về vị trí riêng trong tệp của nó; X, Y và Z sau đó dịch nó từ đó. <em>Chuck Side</em> trong Machine Settings cho biết mâm cặp giữ đầu nào: các thiết lập đầu mâm cặp của mỗi thao tác áp dụng ở đó và các thiết lập đầu đuôi áp dụng ở đầu còn lại.</p>
+        <p>Chế độ xem 3D vẽ trục, lưới nền tại Z0 của chương trình, và mâm cặp - cùng ụ động khi kẹp giữa hai mũi tâm - đứng ngoài mỗi đầu của đường cắt. Cả hai có thể tắt trong mục 4th Axis của Machine Settings. <a href="operations.vi.html#op-rotary-radial" draggable="false">Hướng dẫn thao tác</a> trình bày về cách kẹp phôi và các thiết lập đầu.</p>
+        <p>Hãy đặt phôi cho khớp với cách chi tiết thực sự được gá, rồi kiểm tra thiết lập trục A và giới hạn hành trình trên bộ điều khiển trước khi chạy. Đổi trục xoay hoặc phía mâm cặp làm vô hiệu các thao tác trục xoay; đổi bộ hậu xử lý làm vô hiệu các thao tác chia độ.</p>
+      </section>
+
+      <section id="scene-management">
+        <h2>Quản lý cảnh</h2>
+        <p>Cảnh là một cây gồm các nhóm và hình với đầy đủ hoàn tác và làm lại. Mọi thay đổi cấu trúc đều có thể đảo ngược.</p>
+        <dl>
+          <dt>Gom nhóm</dt>
+          <dd>Chọn hai mục trở lên và dùng Group (hoặc <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd>). Nhóm mới xuất hiện tại vị trí của mục được chọn đầu tiên và không gì bị di chuyển.</dd>
+          <dt>Rã nhóm</dt>
+          <dd>Chọn một nhóm và dùng Ungroup (hoặc <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd>). Các phần tử con được chuyển lên cấp cha của nhóm và giữ nguyên vị trí.</dd>
+          <dt>Kéo để di chuyển</dt>
+          <dd>Nhấp và kéo trên canvas để di chuyển phần đã chọn. Các hình đi theo hướng bạn kéo trên màn hình, kể cả trong nhóm đã xoay hoặc co giãn. Việc di chuyển được chốt khi bạn thả chuột.</dd>
+          <dt>Chọn nhiều</dt>
+          <dd>Shift-click để bật/tắt, Ctrl-click để thêm, hoặc kéo khung chọn. Alt-click chọn từng hình riêng lẻ trong nhóm thay vì cả nhóm.</dd>
+        </dl>
+      </section>
+
+      <section id="transforms">
+        <h2>Shape Transform (biến đổi hình)</h2>
+        <p><strong>Shape Transform</strong>, ở đầu Operation Settings, chỉnh sửa phần đã chọn. Lưới của nó là tuyệt đối: nó cho thấy phần đã chọn đang ở đâu, và <em>Apply</em> - hoặc <kbd>Enter</kbd> trong một ô - ghi những gì bạn đã gõ. <em>Reset</em> đưa về vị trí gốc của tệp. Không gì ở đây làm thay đổi tệp gốc của bạn.</p>
+        <dl>
+          <dt>Offset X / Y</dt>
+          <dd>Phần đã chọn cách vị trí mà tệp đặt nó bao xa, tính bằng milimét.</dd>
+          <dt>Offset Z</dt>
+          <dd>Chỉ với lưới: mô hình phù điêu phẳng được nâng lên bao nhiêu so với vị trí đặt trên bề mặt phôi (âm thì chìm xuống). Trong hệ quy chiếu trục xoay, X, Y và Z dịch lưới khỏi vị trí của nó trên trục.</dd>
+          <dt>Rotation X / Y</dt>
+          <dd>Chỉ với lưới: nghiêng mô hình quanh trục X của chính nó, rồi quanh trục Y, tính bằng độ.</dd>
+          <dt>Rotation Z</dt>
+          <dd>Tuyệt đối, tính bằng độ, quanh tâm của hình, không phụ thuộc tỷ lệ.</dd>
+          <dt>Bot-Left / Chuck / Center</dt>
+          <dd>Trong cảnh phẳng, <em>Bot-Left</em> và <em>Center</em> di chuyển phần đã chọn sao cho góc dưới-trái hoặc tâm của nó nằm trên gốc. Trong hệ quy chiếu trục xoay, <em>Chuck</em> và <em>Center</em> đặt lưới dọc theo trục (ở trên).</dd>
+          <dt>Scale và Mirror</dt>
+          <dd>Scale là hệ số tuyệt đối - 1.0 là kích thước gốc - với Apply và Reset riêng. Các ô đối xứng lật X hoặc Y độc lập và có hiệu lực ngay.</dd>
+        </dl>
+        <p>Một trường không áp dụng cho phần đã chọn - Z và các phép xoay X/Y trên hình học 2D, Bot-Left trong hệ quy chiếu trục xoay, Chuck trong hệ phẳng - vẫn ở nguyên vị trí nhưng bị vô hiệu. Khi chế độ xem 3D đang mở, đặt tiêu điểm vào ô offset hoặc xoay sẽ vẽ một mũi tên trên mô hình cho thấy giá trị dương làm gì.</p>
+        <p>Những gì bạn thấy trên canvas, trong chế độ xem 3D và những gì được cắt đều là cùng một bộ số.</p>
+      </section>
+
+      <section id="machine-settings">
+        <h2>Stock Setup và Machine Settings</h2>
+        <p><strong>Stock Setup (thiết lập phôi)</strong> chứa phôi: độ dày, chiều rộng và chiều dài, vật liệu, tham chiếu Z-zero và gốc tọa độ. Đặt gốc bằng offset, hoặc bằng <em>Center</em> và <em>Bottom-Left</em>, đặt nó lên phần đã chọn - hoặc lên mọi thứ khi không chọn gì. <em>Fit to Object</em> định cỡ phôi quanh phần đã chọn; lưới còn đặt cả độ dày. Từ canvas, <kbd>B</kbd> và <kbd>C</kbd> làm điều tương tự như hai nút gốc.</p>
+        <p><strong>Machine Settings (cài đặt máy)</strong> áp dụng cho mọi thao tác: bộ hậu xử lý, đơn vị và số dòng, bù chiều dài dao, Absolute Z0, các độ cao an toàn và di chuyển, tốc độ chạy nhanh, dung dịch làm mát và hút chân không, và trục thứ 4 - trục máy nào mà trục xoay quay quanh, mâm cặp giữ đầu nào, đường đi, thời gian dừng khi chia độ và những gì chế độ xem 3D vẽ. Mọi trường, giá trị và mặc định của chúng được liệt kê trong <a href="parameters.vi.html#machine-settings" draggable="false">Hướng dẫn tham số</a>.</p>
+        <dl>
+          <dt>Bộ hậu xử lý</dt>
+          <dd>Dialect G-code mà bộ điều khiển của bạn mong đợi. Hãy đặt nó trước: thiết lập của nó quyết định những cài đặt nào khác xuất hiện và giá trị ban đầu, và nó có thể khóa một số trong chúng khi được chọn.</dd>
+          <dt>Bù chiều dài dao</dt>
+          <dd>Hiển thị khi bộ hậu xử lý có nhiều hơn một chế độ. <em>Bảng dao của bộ điều khiển</em> báo cho bộ điều khiển dùng offset nào sau mỗi lần thay dao; <em>H từ T</em> để bộ điều khiển lấy offset từ chính số dao; <em>Đo tại thời điểm thay dao</em> giao cho macro của bộ hậu xử lý, vì máy đo dao trong lúc thay. Chọn cái nào mà bộ điều khiển của bạn được thiết lập.</dd>
+          <dt>Số dòng</dt>
+          <dd>Bất kỳ chương trình nào cũng có thể mang số dòng <code>N</code> với bước do bạn chọn. Mỗi bộ hậu xử lý có mặc định riêng - một số bộ điều khiển và phần mềm gửi tệp cần chúng, đa số không quan tâm.</dd>
+        </dl>
+
+        <div class="callout callout--warning">
+          <h4>Một số cài đặt làm vô hiệu thao tác</h4>
+          <p>Chia độ 3+1 cần một bộ hậu xử lý điều khiển được trục A hoặc B, nên đổi bộ hậu xử lý sẽ làm vô hiệu các thao tác chia độ đã tạo. Đổi trục xoay hoặc phía mâm cặp làm vô hiệu mọi thao tác trục xoay. Bất kỳ cài đặt máy nào khác làm các đường chạy dao đã tính bị cũ cho đến khi bạn tính lại.</p>
+        </div>
+
+        <h3>Các tham số nên hiểu trước</h3>
+        <p>Phạm vi và mặc định đầy đủ của mọi trường nằm trong <a href="parameters.vi.html" draggable="false">Hướng dẫn tham số</a>. Bốn tham số này xuất hiện trong mọi công việc:</p>
+        <dl>
+          <dt>Dao</dt>
+          <dd>Chọn dao từ thư viện dao; đường kính của nó quyết định mọi offset. Với mũi V, đường kính dao là <strong>phần phẳng ở đầu mũi</strong>, không phải bề rộng nó cắt ở bề mặt.</dd>
+          <dt>Số dao</dt>
+          <dd>Số mà bộ điều khiển của bạn nhận. Không có gì được đoán - dao nằm ở khe nào chỉ bạn biết, và số sai là va chạm máy. Thao tác không có số sẽ không tạo. Nếu máy không có bộ thay dao, đặt 1 cho mọi thao tác là đúng.</dd>
+          <dt>Chiều sâu cắt và chiều sâu mỗi lượt</dt>
+          <dd>Tổng chiều sâu vào phôi, và lượng tối đa lấy đi trong một lượt. Số lượt cần thiết được tạo tự động cho bạn.</dd>
+          <dt>Tiến dao, ăn xuống và trục chính</dt>
+          <dd>Tốc độ cắt, tốc độ đi xuống và RPM trục chính. Tốc độ ăn xuống thường bằng 30-50% tốc độ tiến dao. Thời gian dừng trục chính giữ chương trình lại cho đến khi trục chính đạt tốc độ.</dd>
+        </dl>
+      </section>
+
+      <section id="export-manager">
+        <h2>Export Manager</h2>
+        <p>Export Manager là nơi cả công việc được ráp lại: thứ tự chạy các thao tác, thay dao giữa chúng, tách tệp, và các di chuyển từ thao tác này sang thao tác tiếp theo. Mở nó từ giai đoạn Output của bất kỳ thao tác nào, hoặc bằng Actions &rarr; Export Files….</p>
+
+        <ol>
+          <li><strong>Xem lại các bucket.</strong> Mọi thứ đã qua <em>Tính đường chạy dao</em> được liệt kê cùng loại, dao và số lượt. Hãy đánh dấu những cái bạn muốn.</li>
+          <li><strong>Sắp xếp thứ tự.</strong> Kéo chúng theo thứ tự bạn muốn chạy - thứ tự bạn đặt được coi là có chủ ý. (Danh sách cũng sắp xếp lại được bằng bàn phím: <kbd>Space</kbd> để nhấc, các phím mũi tên để di chuyển, <kbd>Space</kbd> để thả.)</li>
+          <li><strong>Đặt các tùy chọn xuất</strong> (bên dưới).</li>
+          <li><strong>Tính đường chạy dao</strong> để dựng chương trình và xem lại G-code, với số dòng, số thao tác, thời gian và quãng đường ước tính.</li>
+          <li><strong>Export Files</strong> để tải xuống.</li>
+        </ol>
+
+        <h3>Tùy chọn xuất</h3>
+        <p>Tùy chọn không áp dụng cho công việc hiện tại sẽ bị làm mờ, kèm lý do bên cạnh.</p>
+        <dl>
+          <dt>Tên cơ sở</dt>
+          <dd>Mọi tệp đều bắt đầu bằng nó, theo sau là thao tác mà tệp chứa. Nếu để trống, nó là tên của thao tác đầu tiên. Phần mở rộng lấy từ bộ hậu xử lý.</dd>
+          <dt>Xuất thành một tệp duy nhất</dt>
+          <dd>Gộp các thao tác thành một chương trình, cắt theo thứ tự trong danh sách.</dd>
+          <dt>Tách tệp khoan theo mũi</dt>
+          <dd>Chế độ nhiều tệp, cho công việc khoan dùng nhiều hơn một mũi: mỗi mũi một chương trình, để mỗi tệp chỉ nạp đúng một dao.</dd>
+          <dt>Gói các tệp vào một tệp .zip</dt>
+          <dd>Bật theo mặc định: khi có nhiều hơn một tệp, chúng được tải xuống dưới dạng một kho nén đặt theo tên cơ sở.</dd>
+          <dt>Kèm chú thích thao tác</dt>
+          <dd>Một khối chú thích nêu tên từng thao tác ở đầu chương trình. Chú thích G-code luôn bằng tiếng Anh, chuyển thành ASCII thuần, để bộ điều khiển nào cũng đọc được.</dd>
+          <dt>Chú thích chi tiết</dt>
+          <dd>Thêm dao, tốc độ tiến, chiều sâu, bước ngang và Z sâu nhất của mỗi thao tác vào khối đó, để một tệp cũ vẫn đọc được mà không cần dự án.</dd>
+          <dt>Chèn lệnh thay dao</dt>
+          <dd>Phát T và M6, cùng bù chiều dài dao, mỗi khi tệp đổi dao - tệp gộp, hoặc khoan nhiều dao. Cần bộ hậu xử lý có thay dao.</dd>
+          <dt>Nhóm thao tác theo dao</dt>
+          <dd>Sắp xếp lại tệp gộp để các thao tác dùng chung một dao chạy liền nhau. Điều này ghi đè thứ tự bạn đã kéo, nên nó không bao giờ được áp dụng nếu bạn không yêu cầu.</dd>
+          <dt>Tối ưu thứ tự đường (toàn bộ công việc)</dt>
+          <dd>Sắp xếp lại các đường để rút ngắn di chuyển giữa các lượt cắt. Bật theo mặc định; hãy tắt để giữ thứ tự đã tạo khi truy tìm một di chuyển bất ngờ.</dd>
+        </dl>
+
+        <h3>Công việc nhiều dao</h3>
+        <p>Với <em>Chèn lệnh thay dao</em> đang bật và bộ hậu xử lý hỗ trợ chúng, công việc nhiều dao được xuất thành một chương trình với các lần thay dao nằm trong đó. Nếu không, hãy tắt <em>Xuất thành một tệp duy nhất</em> và bạn sẽ có một chương trình cho mỗi thao tác để nạp lần lượt.</p>
+
+        <div class="callout callout--warning">
+          <h4>Số dao do bạn quản lý</h4>
+          <p>Ở đây không thể biết dao nằm ở khe nào, và nó sẽ không giả vờ biết. Hãy gán số, giữ chúng khớp với máy, và kiểm tra trước khi chạy. Khi một số mang hai kích thước khác nhau, Export Manager sẽ báo.</p>
+        </div>
+      </section>
+
+      <section id="tips">
+        <h2>Mẹo &amp; xử lý sự cố</h2>
+
+        <h3>Chuẩn bị SVG</h3>
+        <ul>
+          <li>Chuyển văn bản thành đường dẫn trước khi xuất.</li>
+          <li>Hãy đóng mọi đường dẫn bạn định cắt biên dạng, phay hốc hoặc khắc V. Khắc và khoan không cần điều này.</li>
+          <li>Dùng hình tròn và obround - không dùng ellipse - cho lỗ khoan và rãnh.</li>
+          <li>Đặt đơn vị tài liệu là milimét.</li>
+          <li>Tránh mặt nạ cắt (clipping mask) và clone SVG; cả hai đều không được nhập.</li>
+          <li>Làm phẳng các phép biến đổi trong Inkscape nếu các hình nhập vào ở vị trí bất ngờ.</li>
+        </ul>
+
+        <h3>Thực hành tốt nhất</h3>
+        <h4>Bắt đầu với một ví dụ có sẵn</h4>
+        <p>Nạp một ví dụ từ màn hình chào và làm trọn vẹn từ đầu đến cuối trước khi xử lý tệp của riêng bạn. Bàn cà phê flatpack bao gồm quy trình 2.5D; biển V-carve, viên gạch phù điêu phẳng và quân tốt trục xoay bao gồm các quy trình 3D.</p>
+
+        <h4>Kiểm tra đường kính dao so với kích thước hình</h4>
+        <p>Nếu phay hốc hoặc cắt biên dạng không tạo ra gì, dao quá lớn so với hình. Hãy chọn dao nhỏ hơn hoặc phóng to thiết kế. Với phay hốc, đây là điều dự kiến chứ không phải lỗi - phay hốc vốn được thiết kế để chạy hết vật liệu cần lấy đi.</p>
+
+        <h4>Sắp xếp thao tác theo công việc, không theo danh sách</h4>
+        <p>Phay hốc và các chi tiết bên trong trước khi phôi còn cứng, rồi khoan, rồi cắt biên dạng sau cùng để chi tiết không xê dịch khi đã được cắt rời. Đặt thứ tự đó trong Export Manager; thứ tự các bucket nằm không ảnh hưởng đến kết quả xuất.</p>
+
+        <h3>Sự cố thường gặp</h3>
+        <h4>Canvas trống hoặc đen</h4>
+        <p><strong>Nguyên nhân:</strong> ghép lớp đồ họa của trình duyệt, thường gặp trên laptop có hai GPU. <strong>Cách khắc phục:</strong> khởi động lại trình duyệt; nó hiển thị đúng khi tải lại.</p>
+
+        <h4>Cảnh báo "Open paths detected" (phát hiện đường hở)</h4>
+        <p><strong>Nguyên nhân:</strong> cắt biên dạng, phay hốc và khắc V cần hình kín, mà SVG của bạn có đường dẫn không khép kín. <strong>Cách khắc phục:</strong> hãy khép chúng lại trong trình chỉnh sửa vector rồi nhập lại, hoặc dùng Khắc, vốn chấp nhận đường hở theo thiết kế.</p>
+
+        <h4>Hình nhập vào sai vị trí</h4>
+        <p><strong>Nguyên nhân:</strong> các phép biến đổi trên phần tử cha trong SVG. <strong>Cách khắc phục:</strong> làm phẳng các phép biến đổi trong trình chỉnh sửa trước khi xuất, hoặc chỉ cần di chuyển các hình trong cảnh - không có gì mang tính phá hủy.</p>
+
+        <h4>Việc tạo chậm</h4>
+        <p><strong>Nguyên nhân:</strong> hình học phức tạp, hoặc độ phân giải rất mịn trên lưới lớn. <strong>Cách khắc phục (phẳng):</strong> ít lượt hơn, bước ngang lớn hơn, hoặc SVG đơn giản hơn. <strong>Cách khắc phục (3D):</strong> dùng độ phân giải thô hơn trước, xác nhận kết quả đúng, rồi tinh chỉnh cho lần chạy cuối. Với công việc trục xoay, chiều sâu khắc cụ thể giúp tránh chiều sâu tự động chậm gần trục.</p>
+
+        <h4>Một bucket bị vô hiệu</h4>
+        <p><strong>Nguyên nhân:</strong> một tham số mà giai đoạn trước phụ thuộc đã bị đổi, một hình trong đó đã di chuyển, hoặc một cài đặt mà nó đọc đã đổi (bộ hậu xử lý với công việc chia độ, trục xoay hoặc phía mâm cặp với mọi công việc trục xoay). <strong>Cách khắc phục:</strong> hãy tạo lại từ giai đoạn được nêu trong thông báo. Chỉ các lớp sau thay đổi của bạn bị xóa.</p>
+      </section>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Chân trang">
+      <p>
+        <a href="#doc-content" draggable="false">Về đầu trang</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Ủng hộ phát triển</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Giấy phép AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">bởi ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="guide" hreflang="en" data-doc-lang="en">English</a> · <a href="guide.vi.html" hreflang="vi" data-doc-lang="vi" aria-current="true" style="font-weight:700">Tiếng Việt</a> · <a href="guide.zh.html" hreflang="zh" data-doc-lang="zh">中文</a></nav>
+<script>
+(function () {
+  var here = "vi", map = {"en":"guide","vi":"guide.vi.html","zh":"guide.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

@@ -1,0 +1,3530 @@
+{
+  "_projectInfo": {
+    "file": "language/vi.json",
+    "description": "Vietnamese strings for the EasyCAM5000 Suite.",
+    "author": "Eltryus - Ricardo Marques",
+    "see": "https://github.com/RicardoJCMarques/EasyCAM5000",
+    "license": "AGPL-3.0-or-later",
+    "copyright": "Copyright (C) 2025-2026 Eltryus - Ricardo Marques"
+  },
+  "meta": {
+    "kind": "language",
+    "locale": "vi",
+    "name": "Tiếng Việt",
+    "dir": "ltr",
+    "fallback": null
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "delete": "Xóa",
+    "apply": "Áp dụng",
+    "reset": "Đặt lại",
+    "back": "Quay lại",
+    "done": "Xong",
+    "load": "Tải",
+    "loading": "Đang tải…",
+    "toggleVisibility": "Bật/tắt hiển thị",
+    "mirrorX": "Ngang",
+    "mirrorY": "Dọc",
+    "hide": "Ẩn",
+    "show": "Hiện",
+    "lock": "Khóa",
+    "unlock": "Mở khóa",
+    "holesOfSize": "⌀{diameter:mm} x {count}",
+    "slotsOfSize": "{width} x {length:mm} x {count}",
+    "millimeters": "{value:mm}",
+    "micrometers": "{value:μm}",
+    "meters": "{value}m"
+  },
+  "app": {
+    "skipToCanvas": "Chuyển đến vùng vẽ",
+    "viewportBar": {
+      "dismiss": "Bỏ qua cảnh báo",
+      "message": "Màn hình quá hẹp - hãy xoay thiết bị hoặc dùng màn hình lớn hơn."
+    },
+    "loading": {
+      "progress": "Tiến trình tải ứng dụng"
+    },
+    "toolbar": {
+      "toolManager": "Thư viện dao…",
+      "label": "Thanh công cụ chính",
+      "actions": "Thao tác",
+      "openFiles": "Nhập tệp…",
+      "saveProject": "Lưu dự án (.easytrace.json)",
+      "saveShapeProject": "Lưu dự án (.easyshape.json)",
+      "addText": "Thêm văn bản…",
+      "editText": "Sửa văn bản đã chọn…",
+      "loadProject": "Mở dự án…",
+      "clearUnusedCopper": "Xóa đồng không dùng",
+      "runDrc": "Chạy kiểm tra CAM DRC",
+      "exportVias": "Xuất danh sách via/đinh tán (CSV)",
+      "exportManager": "Xuất tệp…",
+      "exportCanvas": "Xuất SVG vùng vẽ",
+      "simulateStock": "Mô phỏng phôi và kiểm tra va chạm",
+      "nestParts": "Xếp chi tiết lên phôi",
+      "snap": "Bắt điểm",
+      "snapTip": "Bắt điểm khi kéo (giữ Alt để bỏ qua)",
+      "undo": "Hoàn tác",
+      "undoTip": "Hoàn tác (Ctrl+Z)",
+      "redo": "Làm lại",
+      "redoTip": "Làm lại (Ctrl+Shift+Z)",
+      "toggle3d": "Chuyển chế độ xem 2D/3D",
+      "toggle3dTip": "Chuyển chế độ xem 2D/3D (F2)",
+      "fit": "Vừa khung nhìn",
+      "fitTip": "Vừa khung nhìn (F)",
+      "zoomIn": "Phóng to",
+      "zoomInTip": "Phóng to (+)",
+      "zoomOut": "Thu nhỏ",
+      "zoomOutTip": "Thu nhỏ (-)",
+      "help": "Trợ giúp",
+      "helpTip": "Trợ giúp (F1)",
+      "theme": "Đổi giao diện",
+      "toggle3dLocked": "Chỉ 3D - cảnh này không có hình học 2D",
+      "undoAction": "Hoàn tác: {action}",
+      "redoAction": "Làm lại: {action}"
+    },
+    "canvas": {
+      "label": "Vùng vẽ",
+      "view2d": "Vùng kết xuất 2D",
+      "view3d": "Khung nhìn 3D. Phím mũi tên để xoay quanh, Shift và mũi tên để kéo, dấu cộng và trừ để thu phóng, Home để vừa khung."
+    },
+    "sidebars": {
+      "right": "Cài đặt"
+    },
+    "footer": {
+      "zoom": "Thu phóng: <value/>",
+      "versionTip": "Phiên bản",
+      "versionAria": "Nhật ký thay đổi (mở trong tab mới)",
+      "home": "Trang chủ",
+      "homeTip": "Về trang chủ",
+      "licenseTip": "Xem giấy phép",
+      "licenseAria": "Xem giấy phép AGPLv3 (mở trong tab mới)",
+      "doc": "Tài liệu",
+      "docTip": "Tài liệu hướng dẫn",
+      "docAria": "Tài liệu hướng dẫn (mở trong tab mới)",
+      "help": "Trợ giúp",
+      "helpAria": "Mở hộp thoại Trợ giúp",
+      "issues": "Báo lỗi",
+      "issuesTip": "GitHub Issues",
+      "issuesAria": "Báo lỗi trên GitHub Issues (mở trong tab mới)",
+      "repoTip": "Repo",
+      "repoAria": "Kho mã GitHub (mở trong tab mới)",
+      "support": "Ủng hộ phát triển",
+      "supportTip": "Ủng hộ dự án",
+      "supportAria": "Mở hộp thoại Ủng hộ dự án",
+      "developer": "bởi ELTRYUS",
+      "developerAria": "Eltryus, nhà phát triển EasyCAM5000"
+    }
+  },
+  "status": {
+    "ready": "Sẵn sàng - Thêm tệp để bắt đầu",
+    "readyStats": "Sẵn sàng: {operations}, {primitives}",
+    "operationCount": {
+      "other": "{count} thao tác"
+    },
+    "primitiveCount": {
+      "other": "{count} đối tượng cơ bản"
+    },
+    "withNotes": {
+      "other": "{message} - {count} cảnh báo, xem nhật ký"
+    },
+    "working": "Đang xử lý",
+    "initFailed": "Khởi tạo thất bại: {error}",
+    "wasmFailed": "Cảnh báo: WASM thất bại",
+    "expandLog": "Nhấp để mở rộng nhật ký",
+    "toggleLog": "Bật/tắt nhật ký trạng thái",
+    "progress": "Tiến trình thao tác",
+    "logHintViz": "Bật/tắt thông báo gỡ lỗi chi tiết trong bảng Hiển thị."
+  },
+  "progress": {
+    "overlay": "{label}…",
+    "overlayPercent": "{label}… {percent:%}",
+    "generating": "Đang tạo",
+    "preview": "Đang tạo bản xem trước",
+    "toolpaths": "Đang tính đường chạy dao",
+    "cancelling": "Đang hủy",
+    "loadingFile": "Đang tải {file}",
+    "exporting": "Đang xuất tệp",
+    "exportingPaced": "Đang xuất tệp - giãn cách tải xuống cho WebKit",
+    "slicingModel": "Đang cắt lớp mô hình",
+    "medialSkeleton": "Đang dựng xương trung tuyến",
+    "drillHoles": {
+      "other": "Khoan {done}/{count} lỗ"
+    },
+    "jobs": "Công việc {done}/{total} xong - {stage}",
+    "offsetPass": "{op} lượt {pass}",
+    "offsetPassOf": "{op} lượt {pass}/{total}",
+    "vcarveShapes": {
+      "other": "Khắc V {done}/{count} hình"
+    },
+    "vcarveFloors": "Đang chuẩn bị đáy {done}/{total}",
+    "slicingMesh": "Đang cắt lớp lưới",
+    "compensating": "Đang bù",
+    "upsampling": "Đang tăng mật độ điểm",
+    "emitRoughing": "Đang xuất đường phay thô",
+    "emitFinishing": "Đang xuất đường phay tinh",
+    "emitSpiral": "Đang xuất đường xoắn ốc",
+    "vcarveContours": "Khắc V: đường viền",
+    "vcarveMedial": "Khắc V: trục trung tuyến",
+    "vcarveChains": "Khắc V: đang xuất chuỗi đường"
+  },
+  "panels": {
+    "arrange": {
+      "title": "Sắp xếp",
+      "align": "Căn chỉnh",
+      "left": "Trái",
+      "hcenter": "Giữa",
+      "right": "Phải",
+      "top": "Trên",
+      "vcenter": "Giữa",
+      "bottom": "Dưới",
+      "relativeTo": "Tương đối theo",
+      "refSelection": "Vùng chọn",
+      "refStock": "Phôi",
+      "distributeH": "Phân bố ngang",
+      "distributeV": "Phân bố dọc",
+      "snap": "Bắt điểm khi kéo",
+      "snapOn": "Bắt điểm",
+      "snapObjects": "Đối tượng",
+      "grid": "Lưới (0 = tắt)",
+      "snapHint": "Giữ Alt khi kéo để đặt tự do.",
+      "array": "Mảng",
+      "arrayType": "Loại",
+      "rect": "Chữ nhật",
+      "circular": "Tròn",
+      "rows": "Hàng",
+      "cols": "Cột",
+      "pitchX": "Bước X (0 = tự động)",
+      "pitchY": "Bước Y (0 = tự động)",
+      "count": "Số lượng",
+      "angle": "Tổng góc",
+      "centerX": "Tâm X",
+      "centerY": "Tâm Y",
+      "rotateCopies": "Xoay các bản sao",
+      "createArray": "Tạo mảng",
+      "nest": "Xếp hình trên phôi",
+      "spacing": "Khoảng cách",
+      "auto": "tự động",
+      "rotations": "Góc xoay",
+      "rotNone": "Không",
+      "rotHalf": "0° / 180°",
+      "rotQuarter": "Bước 90°",
+      "rotFree15": "Bước 15°",
+      "rotFree5": "Bước 5°",
+      "useHoles": "Đặt chi tiết nhỏ vào trong lỗ",
+      "nestHint": "Sắp xếp các mục đã chọn (hoặc tất cả) vào trong phôi, trừ phần lề. Khoảng cách tự động bằng dao lớn nhất đang dùng cộng 1 mm.",
+      "nestRun": "Xếp chi tiết"
+    },
+    "operations": {
+      "title": "Thao tác",
+      "add": {
+        "isolation": "Nhấp để thêm tệp phay cách ly",
+        "drill": "Nhấp để thêm tệp khoan",
+        "clearing": "Nhấp để thêm tệp phay bỏ đồng",
+        "cutout": "Nhấp để thêm tệp cắt viền bo",
+        "stencil": "Nhấp để thêm tệp khuôn in kem hàn (stencil)",
+        "soldermask": "Nhấp để thêm tệp lớp phủ hàn (solder mask)",
+        "silkscreen": "Nhấp để thêm tệp lớp in lụa (silkscreen)"
+      },
+      "unsaved": "Thay đổi chưa lưu",
+      "deleteGeometry": "Xóa hình học",
+      "empty": "Chọn hình học và tạo offset để tạo đối tượng thao tác.",
+      "deleteAria": "Xóa {name}",
+      "visibilityAria": "Bật/tắt hiển thị {name}",
+      "nodes": {
+        "laserPaths": "Đường laser",
+        "offsets": {
+          "other": "Offset ({count} lượt)"
+        },
+        "pass": "Lượt {number}",
+        "invalid": "Không hợp lệ"
+      },
+      "treeAria": "Thao tác",
+      "invalidatedNote": "(đã mất hiệu lực, hãy tạo lại trước khi xuất)",
+      "stageVisibilityAria": "Bật/tắt hiển thị {stage}",
+      "shapeCount": {
+        "other": "{count} hình"
+      },
+      "hideGenerated": "Ẩn hình học đã tạo",
+      "showGenerated": "Hiện hình học đã tạo",
+      "generatedVisibilityAria": "Bật/tắt hiển thị hình học đã tạo"
+    },
+    "scene": {
+      "title": "Đối tượng đã nhập",
+      "add": "Thêm hình học",
+      "addTip": "Thêm hình học (SVG / STL)",
+      "group": "Nhóm (Ctrl+G)",
+      "ungroup": "Bỏ nhóm (Ctrl+Shift+G)",
+      "lock": "Bật/tắt khóa",
+      "delete": "Xóa vùng chọn",
+      "emptyTitle": "Chưa có đường nào",
+      "emptyText": "Nhập SVG hoặc STL để điền vào cây cảnh.",
+      "meshName": "{name} (lưới)",
+      "textName": "Văn bản {text}",
+      "lockedByParent": "Bị khóa bởi mục cha",
+      "containsLocked": "Chứa các mục bị khóa",
+      "treeAria": "Cây cảnh",
+      "unnamedGroup": "Nhóm",
+      "rowAction": "{action}: {name}",
+      "deleteGroup": "Xóa nhóm",
+      "deleteGroupAria": "Xóa nhóm: {name}",
+      "unnamedShape": "Hình",
+      "remove": "Gỡ bỏ",
+      "removeAria": "Gỡ bỏ {name}",
+      "untitled": "Chưa đặt tên",
+      "compoundShape": "Hình phức hợp",
+      "shapeName": "{type} {number}",
+      "groupedShape": "{group} · {type}",
+      "types": {
+        "path": "Đường",
+        "circle": "Hình tròn",
+        "rectangle": "Hình chữ nhật",
+        "obround": "Hình oval (obround)",
+        "arc": "Cung",
+        "elliptical_arc": "Cung elip",
+        "bezier": "Đường cong Bezier"
+      }
+    },
+    "placement": {
+      "title": "Vị trí bo mạch",
+      "notLoaded": "Chưa tải",
+      "xOffset": "Giá trị X tính bằng milimét",
+      "yOffset": "Giá trị Y tính bằng milimét",
+      "rotation": "Góc xoay bo mạch (độ)",
+      "doubleSided": {
+        "enable": "PCB hai mặt",
+        "flipAxis": "Trục lật",
+        "flipHorizontal": "Ngang (đối xứng X)",
+        "flipVertical": "Dọc (đối xứng Y)",
+        "viewSide": "Mặt xem",
+        "top": "Mặt trên",
+        "bottomFlipped": "Mặt dưới (đã lật)",
+        "alignmentMode": "Phương pháp căn chỉnh",
+        "modePins": "Chốt căn chỉnh (lỗ khoan)",
+        "modeJig": "Đồ gá cố định / chặn cạnh",
+        "alignmentPins": "Chốt căn chỉnh",
+        "asymmetricPins": "Bất đối xứng (chống xoay +5mm)",
+        "createPins": "Tạo chốt căn chỉnh",
+        "jigSide1": "Góc mặt 1 (mặt trên)",
+        "jigSide2": "Góc mặt 2 (đã lật)",
+        "jigHint": "Mặt 1 đặt góc bo vào vị trí mặt 1; sau khi lật, cùng góc đó được đặt vào vị trí mặt 2."
+      },
+      "panelize": {
+        "title": "Ghép bo (panel) (mảng bo mạch)",
+        "apply": "Áp dụng panel",
+        "reset": "Đặt lại 1x1",
+        "separation": "Tách bo",
+        "sepGap": "Khe phay (cắt rời từng bo)",
+        "sepMouseBites": "Mouse bites (cầu bẻ gãy)",
+        "sepVScore": "Đường V-score",
+        "tabWidth": "Bề rộng cầu giữ (tab) (mm)",
+        "tabsPerEdge": "Số cầu giữ (tab) mỗi cạnh",
+        "holeDia": "Đường kính lỗ đục (mm)",
+        "holePitch": "Bước lỗ đục (mm)",
+        "holeOffset": "Độ lệch hàng lỗ vào trong cạnh bo (mm)",
+        "bitesHint": "Khe được phay bởi thao tác cắt viền, trừ tại các cầu giữ (tab); các lỗ đục được đưa vào thao tác khoan \"Mouse Bites\". Đặt khe ít nhất bằng đường kính dao cắt viền.",
+        "vScoreDepth": "Chiều sâu V-score (mm)",
+        "vScoreHint": "Các đường rạch chạy từ cạnh này sang cạnh kia giữa các hàng và cột dưới dạng thao tác khắc \"V-Score\" (chọn mũi V); chỉ cạnh ngoài của panel được cắt. Dùng khe bằng 0. Để trống chiều sâu = một phần ba độ dày phôi."
+      },
+      "fiducial": {
+        "title": "Hiệu chỉnh điểm định vị (fiducial) (mặt 2)",
+        "hint": "Sau khi lật, hãy tìm 2-3 lỗ khoan bằng máy rồi nhập vị trí thực của chúng. Đầu ra mặt 2 sẽ được xoay và dịch để khớp.",
+        "feature": "Đặc điểm tham chiếu",
+        "pick": "Chọn",
+        "apply": "Tính và áp dụng",
+        "clear": "Xóa",
+        "none": "- đặc điểm -",
+        "nominal": "Dự kiến X {x} Y {y}",
+        "inactive": "Chưa áp dụng hiệu chỉnh.",
+        "summary": "Xoay {angle}°, offset ({dx}, {dy}) mm, RMS {rms} mm",
+        "residual": "Điểm {n}: sai số dư {d} mm"
+      }
+    },
+    "stock": {
+      "title": "Thiết lập phôi",
+      "originOffset": "Offset gốc phôi",
+      "xOffset": "Offset X của gốc phôi (mm)",
+      "yOffset": "Offset Y của gốc phôi (mm)",
+      "fit": "Vừa đối tượng",
+      "fitTip": "Khớp phôi theo kích thước hình. Đối tượng 3D cũng đặt độ dày."
+    },
+    "transform": {
+      "title": "Biến đổi hình",
+      "alignBottomLeft": "Dưới-Trái",
+      "alignChuck": "Mâm cặp",
+      "offset": "Offset",
+      "offsetOnAxis": "Offset theo trục",
+      "rotation": "Xoay",
+      "scale": "Tỷ lệ",
+      "mirror": "Đối xứng",
+      "size": "Kích thước: {width} x {height:mm}",
+      "size3d": "Kích thước: {width} x {depth} x {height:mm}"
+    },
+    "machine": {
+      "title": "Cài đặt máy"
+    },
+    "inspector": {
+      "title": "Cài đặt thao tác",
+      "empty": "← Chọn một hình học tệp từ danh sách THAO TÁC để xem thêm.",
+      "noDesignTitle": "Chưa tải thiết kế",
+      "noDesignText": "Nhập SVG để bắt đầu gán thao tác cắt.",
+      "noSelectionTitle": "Chưa chọn gì",
+      "noSelectionText": "Chọn một đường để tạo thao tác.",
+      "mixedSelection": "Không thể kết hợp hình vector 2D và mô hình lưới 3D",
+      "needsVector": "{operation} cần hình học vector 2D (SVG)",
+      "needsMesh": "{operation} cần hình học lưới 3D (STL)",
+      "incompatibleTitle": "Vùng chọn không tương thích",
+      "incompatibleText": "Không thể kết hợp hình vector 2D và mô hình lưới 3D trong một thao tác.",
+      "operationTitle": "{type} - {file}",
+      "operationTypeAria": "Loại thao tác"
+    },
+    "viz": {
+      "open": "Cài đặt hiển thị",
+      "title": "Hiển thị",
+      "display": "Hiển thị",
+      "layers": "Lớp",
+      "advanced": "Nâng cao",
+      "log": "Nhật ký",
+      "geometry": "Hình học",
+      "toolpaths": "Đường chạy dao",
+      "generatedPaths": "Đường đã tạo",
+      "toolPreviews": "Xem trước dao"
+    },
+    "invalidation": {
+      "title": "Hình học đã mất hiệu lực",
+      "redo": "Xóa hình học không hợp lệ và làm lại"
+    },
+    "warnings": {
+      "header": {
+        "other": "{count} cảnh báo"
+      }
+    },
+    "operation": {
+      "actions": {
+        "generate": "Tạo",
+        "laserPaths": "Tạo đường laser",
+        "offsets": "Tạo offset",
+        "preview": "Tạo bản xem trước",
+        "toolpaths": "Tính đường chạy dao",
+        "exportManager": "Trình quản lý xuất",
+        "withTools": {
+          "other": "{action} ({count} dao)"
+        },
+        "comingSoon": "Sắp ra mắt",
+        "regenerateOffsets": "Tạo lại offset",
+        "exportGcode": "Xuất G-code",
+        "generateArtifact": "Tạo {artifact}"
+      },
+      "output": {
+        "title": "Đầu ra",
+        "summary": {
+          "other": "<strong>{count} đường chạy dao</strong>, ~{time}, {distance:mm}"
+        },
+        "none": "Chưa tính đường chạy dao nào.",
+        "note": "Tệp, thứ tự và thay dao được đặt trong Trình quản lý xuất."
+      },
+      "feedCalc": {
+        "title": "Máy tính tốc độ tiến dao và trục chính",
+        "basis": "{material} · dao Ø {diameter} mm, {flutes} rãnh",
+        "calculate": "Tính tốc độ tiến dao và trục chính",
+        "tip": "Điền tốc độ tiến dao, tốc độ ăn xuống và tốc độ trục chính từ lượng ăn dao (chip load) của vật liệu phôi (chip load x số rãnh x RPM), trong phạm vi tốc độ trục chính và tốc độ tiến tối đa của máy.",
+        "noMaterial": "Vật liệu phôi chưa có dữ liệu tốc độ tiến. Hãy chọn vật liệu trong Cài đặt máy > Phôi.",
+        "noTool": "Hãy chọn dao có đường kính trước.",
+        "result": "Chip load {chipLoad} mm/răng · {rpm} RPM · tiến dao {feed} mm/min · ăn xuống {plunge} mm/min. Gợi ý: chiều sâu mỗi lượt {depth} mm, bước ngang {stepOver}%.",
+        "limited": "Bị giới hạn bởi {limits}.",
+        "limits": {
+          "spindleMax": "tốc độ trục chính tối đa",
+          "spindleMin": "tốc độ trục chính tối thiểu",
+          "maxFeed": "tốc độ tiến tối đa của máy"
+        },
+        "applied": "Đã tính tốc độ tiến dao và trục chính cho vật liệu phôi."
+      },
+      "drillCard": {
+        "peck": "{count} khoan nhấp",
+        "mill": "{count} phay",
+        "skip": "{count} bỏ qua",
+        "rows": {
+          "other": "<strong>{count} hàng:</strong> {parts}"
+        },
+        "noSizes": "Chưa phát hiện cỡ lỗ nào.",
+        "tools": "Dao: {tools}",
+        "noTools": "Chưa gán số dao nào.",
+        "configureTip": "Gán chiến lược, dao cắt và số T cho từng hàng. Lỗ và rãnh cùng một cỡ được tách thành mỗi loại một hàng.",
+        "configureDisabledTip": "Chưa phát hiện cỡ lỗ nào - hãy tạo một lần để dựng bảng."
+      },
+      "netCard": {
+        "title": "Net đã chọn",
+        "count": {
+          "other": "Đã chọn {count} net."
+        },
+        "hint": "Chỉ các net đồng được chọn mới được cách ly. Hãy chọn trên vùng vẽ 2D.",
+        "hintActive": "Nhấp vào đồng để chọn net của nó; Shift/Ctrl+nhấp để thêm hoặc bớt. Kéo để dịch chuyển. Esc để kết thúc.",
+        "pick": "Chọn net trên vùng vẽ",
+        "done": "Xong chọn",
+        "clear": "Xóa vùng chọn"
+      },
+      "vbitCard": {
+        "title": "Bề rộng cắt mũi V",
+        "width": "Ở độ sâu <strong>{depth} mm</strong> mũi này cắt rộng <strong>{width} mm</strong>. Offset dùng {planned} mm.",
+        "eroded": "Cắt rộng hơn dự kiến: mép đồng mất {erosion} mm mỗi bên, đường mạch hẹp đi {narrow} mm. Hãy giảm chiều sâu hoặc dùng bề rộng cắt cho offset.",
+        "narrower": "Cắt hẹp hơn dự kiến: khe cách ly sẽ hẹp hơn {gap} mm so với offset gợi ý.",
+        "apply": "Dùng {width} mm cho offset",
+        "applyTip": "Đặt Đường kính dao bằng bề rộng cắt ở độ sâu này. Cần tạo lại các offset đã tạo.",
+        "applied": "Đã đặt Đường kính dao là {width} mm - hãy tạo lại offset."
+      },
+      "noDrillOps": "Chưa tải thao tác khoan nào. Hãy thêm tệp khoan trước.",
+      "summary": {
+        "title": "Hình học nguồn",
+        "primitives": "<strong>Đối tượng cơ bản:</strong> {count}",
+        "types": {
+          "path": {
+            "other": "{count} đường"
+          },
+          "circle": {
+            "other": "{count} hình tròn"
+          },
+          "rectangle": {
+            "other": "{count} hình chữ nhật"
+          },
+          "obround": {
+            "other": "{count} hình oval (obround)"
+          },
+          "arc": {
+            "other": "{count} cung"
+          },
+          "elliptical_arc": {
+            "other": "{count} cung elip"
+          },
+          "bezier": {
+            "other": "{count} đường cong"
+          }
+        },
+        "holes": "<strong>Lỗ:</strong> {holes}",
+        "slots": "<strong>Rãnh:</strong> {slots}",
+        "rejected": {
+          "other": "<strong>Bị từ chối:</strong> {count} hình không được hỗ trợ"
+        },
+        "roles": {
+          "drill_hole": {
+            "other": "{count} lỗ"
+          },
+          "drill_slot": {
+            "other": "{count} rãnh"
+          },
+          "drill_milling_path": {
+            "other": "{count} đường phay"
+          },
+          "unclassified": {
+            "other": "{count} đặc điểm chưa phân loại"
+          }
+        },
+        "features": "<strong>Đặc điểm:</strong> {features}",
+        "output": "<strong>Đầu ra đã tạo:</strong>",
+        "apertures": "Aperture: {count}",
+        "skippedOverlapping": "Bỏ qua (chồng lấn): {count}",
+        "paths": "<strong>Số đường đã tạo:</strong> {count}",
+        "achievedWidth": "<strong>Bề rộng đạt được:</strong> {actual:mm} (mục tiêu: {target:mm})",
+        "clearingDepth": "<strong>Chiều sâu phay bỏ đồng:</strong> {actual:mm}",
+        "noPaths": "Đã tạo 0 đường. Đường kính dao hoặc offset có thể quá lớn."
+      },
+      "exportSummary": {
+        "stencilTitle": "Tóm tắt xuất khuôn in kem hàn (stencil)",
+        "laserTitle": "Tóm tắt xuất laser",
+        "operation": "<strong>Thao tác:</strong> {type}",
+        "strategy": "<strong>Chiến lược:</strong> {strategy}",
+        "passes": "<strong>Số lượt:</strong> {count}",
+        "paths": "<strong>Số đường:</strong> {count}",
+        "skippedPads": "<strong>Pad chồng lấn bị bỏ qua:</strong> {count}"
+      }
+    }
+  },
+  "modals": {
+    "narrow": {
+      "title": "Công cụ này khuyến nghị/yêu cầu màn hình rộng hơn.",
+      "text": "Nếu có thể, hãy xoay thiết bị hoặc chuyển sang màn hình lớn hơn."
+    },
+    "welcome": {
+      "title": "Chào mừng đến với {app}",
+      "subtitle": "Chọn quy trình làm việc",
+      "status": {
+        "ready": "Sẵn sàng",
+        "beta": "Beta"
+      },
+      "prefs": {
+        "label": "Tùy chọn"
+      },
+      "devices": {
+        "label": "Đầu ra cho máy"
+      },
+      "sponsors": {
+        "title": "Nhà tài trợ dự án",
+        "fabAcademyAria": "Truy cập trang Fab Academy của Fab Lab Benfica.",
+        "fabAcademyAlt": "Nhà tài trợ - Fab Academy @ Fab Lab Benfica",
+        "slotAria": "Còn vị trí tài trợ trống",
+        "yourLogo": "Logo của bạn",
+        "cta": "Tìm hiểu cách trở thành nhà tài trợ",
+        "ctaAria": "Mở cửa sổ Ủng hộ dự án"
+      }
+    },
+    "laserConfig": {
+      "title": "Chọn loại laser",
+      "intro": "Chọn loại laser của bạn. Vẫn dùng cùng các tệp PCB - chỉ định dạng đầu ra thay đổi.",
+      "types": {
+        "uv": {
+          "title": "Laser UV",
+          "badge": "Đã thử nghiệm",
+          "text": "Tất cả thao tác laser - cách ly đồng, bỏ đồng, khoan và cắt viền bo.",
+          "action": "Chọn UV"
+        },
+        "fiber": {
+          "title": "Laser fiber",
+          "badge": "Thử nghiệm sơ bộ",
+          "text": "Laser cho thao tác cách ly và bỏ đồng. G-code CNC cho khoan và cắt viền.",
+          "action": "Dùng Fiber+CNC"
+        }
+      },
+      "diodeNote": "<strong>Laser diode / laser dùng G-code:</strong> Nếu laser của bạn dùng G-code chuẩn (ví dụ GRBL-LPC, Marlin), hãy dùng quy trình CNC với post-processor tương thích laser. Quy trình laser xuất tệp vector/raster cho phần mềm laser độc lập (LightBurn, RDWorks, LaserGRBL)."
+    },
+    "quickstart": {
+      "title": "Bắt đầu dự án",
+      "example": "Tải ví dụ:",
+      "loadAria": "Tải dự án ví dụ đã chọn",
+      "zones": {
+        "isolation": "Tải lên tệp phay cách ly. Nhấp hoặc kéo tệp vào đây.",
+        "drill": "Tải lên tệp khoan. Nhấp hoặc kéo tệp vào đây.",
+        "clearing": "Tải lên tệp phay bỏ đồng. Nhấp hoặc kéo tệp vào đây.",
+        "cutout": "Tải lên tệp cắt viền bo. Nhấp hoặc kéo tệp vào đây.",
+        "unassigned": "Tải lên tệp vector hoặc mesh. Nhấp hoặc kéo tệp vào đây."
+      },
+      "designFile": "Tệp thiết kế",
+      "zoneHint": "Nhấp hoặc thả tệp",
+      "process": "Xử lý tệp",
+      "processAria": "Xử lý các tệp đã tải lên và mở không gian làm việc",
+      "backAria": "Quay lại cửa sổ chào mừng",
+      "dontShow": "Không hiện lại",
+      "startEmpty": "Bắt đầu trống",
+      "startEmptyAria": "Đóng cửa sổ và bắt đầu với không gian làm việc trống",
+      "loading": "Đang tải…"
+    },
+    "support": {
+      "title": "Ủng hộ {app}",
+      "intro": "Dự án này miễn phí và mã nguồn mở. Sự ủng hộ của bạn giúp chi trả thời gian phát triển, chi phí hosting và phần cứng thử nghiệm.",
+      "sponsor": {
+        "title": "Trở thành nhà tài trợ",
+        "text": "Tăng độ nhận diện với logo của bạn trên màn hình chào mừng, tài liệu và kho mã nguồn. Tôi cũng đang tích cực tìm kiếm đối tác phần cứng.",
+        "copyHint": "Nhấp để sao chép email",
+        "copyAria": "Sao chép địa chỉ email nhà tài trợ vào clipboard",
+        "copied": "Đã sao chép vào clipboard!"
+      },
+      "donate": {
+        "title": "Ủng hộ dự án",
+        "text": "Các khoản đóng góp cá nhân trực tiếp tài trợ hạ tầng và thời gian phát triển của dự án. Mọi mức đóng góp đều giúp dự án duy trì hoạt động.",
+        "kofi": "Ủng hộ trên Ko-fi",
+        "kofiAria": "Ủng hộ trên Ko-fi (mở trong tab mới)"
+      }
+    },
+    "help": {
+      "title": "Quy trình & phím tắt",
+      "workflow": {
+        "title": "Quy trình",
+        "loadSources": {
+          "title": "Tải tệp nguồn",
+          "text": "Thêm tệp Gerber, Excellon hoặc SVG vào các nhóm thao tác"
+        },
+        "placeBoard": {
+          "title": "Đặt vị trí bo mạch",
+          "text": "Cấu hình gốc, góc xoay và cài đặt máy"
+        },
+        "generate": {
+          "title": "Tạo hình học",
+          "text": "Chọn tệp, đặt thông số dao, nhấp \"Generate Offsets\""
+        },
+        "previewExport": {
+          "title": "Xem trước & xuất",
+          "text": "Tạo bản xem trước, rồi dùng Operations Manager để xuất G-code"
+        },
+        "importFiles": {
+          "title": "Nhập tệp",
+          "text": "Tải thiết kế của bạn từ Illustrator, Inkscape hoặc Affinity Designer"
+        },
+        "assignOperations": {
+          "title": "Gán thao tác",
+          "text": "Chọn các đường dẫn và gán Profile, Pocket, Drill hoặc Engrave"
+        },
+        "setParameters": {
+          "title": "Đặt thông số",
+          "text": "Cấu hình dao, chiều sâu, tốc độ tiến dao và chiến lược cho từng thao tác"
+        },
+        "exportGcode": {
+          "title": "Xuất G-code",
+          "text": "Tạo và tải xuống các tệp sẵn sàng cho máy"
+        }
+      },
+      "shortcuts": {
+        "title": "Phím tắt",
+        "general": "Chung",
+        "view": "Điều khiển chế độ xem",
+        "origin": "Điều khiển gốc",
+        "display": "Bật/tắt hiển thị",
+        "operations": "Chọn thao tác",
+        "global": "Phím tắt toàn cục",
+        "toggle3d": "Chuyển giữa hiển thị 2D và 3D",
+        "undo": "Hoàn tác",
+        "redo": "Làm lại",
+        "selectAll": "Chọn tất cả",
+        "group": "Nhóm vùng chọn",
+        "deleteSelection": "Xóa vùng chọn",
+        "deselect": "Bỏ chọn / Đóng cửa sổ",
+        "importSvg": "Nhập tệp",
+        "zoomIn": "Phóng to",
+        "zoomOut": "Thu nhỏ",
+        "zoomInOut": "Phóng to / thu nhỏ",
+        "fit": "Vừa khung nhìn",
+        "pan": "Kéo canvas",
+        "shiftArrows": "<kbd/> + Phím mũi tên",
+        "panFast": "Kéo nhanh hơn",
+        "originBottomLeft": "Gốc về góc dưới bên trái",
+        "originCenter": "Gốc về tâm",
+        "originSave": "Lưu gốc hiện tại",
+        "toggleGrid": "Bật/tắt lưới",
+        "toggleWireframe": "Bật/tắt khung dây",
+        "cycleOperations": "Chuyển vòng các thao tác đã tải của một loại: 1 Cách ly, 2 Khoan, 3 Bỏ đồng, 4 Stencil, 5 Cắt viền",
+        "focusZones": "Chuyển vòng các vùng tiêu điểm",
+        "removeOperation": "Xóa thao tác đã chọn",
+        "toggleVisibility": "Bật/tắt hiển thị lớp",
+        "showHelp": "Hiện trợ giúp này"
+      },
+      "a11y": {
+        "title": "Điều hướng hỗ trợ tiếp cận",
+        "zones": "Vùng tiêu điểm",
+        "zonesIntro": "Giao diện được chia thành các vùng. Nhấn <kbd/> để chuyển vòng tiêu điểm giữa chúng:",
+        "toolbar": "<strong>Thanh công cụ:</strong> Các thao tác phía trên và chế độ xem",
+        "tree": "<strong>Cây thao tác:</strong> Thanh bên trái (điều hướng tệp)",
+        "properties": "<strong>Thuộc tính:</strong> Thanh bên phải (cài đặt)",
+        "skipNote": "Lưu ý: Dùng <strong>Skip Link</strong> (Tab khi vừa tải) để nhảy tới Canvas."
+      },
+      "tips": {
+        "title": "Mẹo nhanh",
+        "firefox": "Firefox dường như thực thi mã JS/WASM nhanh nhất",
+        "dragDetect": "Kéo tệp trực tiếp vào canvas để tự động nhận diện loại thao tác",
+        "protel": "Phần mở rộng Protel giúp gán tệp được thả vào hiệu quả hơn",
+        "eyeIcon": "Dùng biểu tượng con mắt trong cây để bật/tắt hiển thị lớp",
+        "mouse": "Cuộn chuột để phóng to/thu nhỏ; nhấp chuột giữa hoặc chuột phải rồi kéo để di chuyển",
+        "vizPanel": "Xem bảng Visualization (phía dưới bên trái) để có các tùy chọn gỡ lỗi"
+      },
+      "feedback": {
+        "title": "Sự cố & phản hồi",
+        "text": "Gặp vấn đề? Hãy tìm trong các issue đang mở hoặc tạo issue mới trên <link>GitHub issue tracker</link>.",
+        "linkAria": "GitHub issue tracker (mở trong tab mới)"
+      },
+      "docs": "Tài liệu đầy đủ",
+      "docsAria": "Đọc tài liệu đầy đủ (mở trong tab mới)",
+      "gotIt": "Đã hiểu"
+    },
+    "exporter": {
+      "title": "Quản lý thao tác & xuất",
+      "operationsTitle": "Chọn thao tác cần xử lý",
+      "orderHint": "Đánh dấu để đưa vào. Kéo để đặt thứ tự trong các tệp gộp.",
+      "order": {
+        "label": "Thứ tự xử lý",
+        "help": "Đánh dấu một thao tác để xuất. Các thao tác gộp vào một tệp được cắt từ trên xuống dưới - kéo để sắp xếp lại."
+      },
+      "outputTitle": "Tệp đầu ra",
+      "filename": {
+        "label": "Tên gốc",
+        "help": "Mọi tệp xuất ra đều bắt đầu bằng tên này, theo sau là thao tác mà tệp chứa, và tệp ZIP cũng lấy tên này. Để trống thì dùng tên của thao tác đầu tiên trong danh sách."
+      },
+      "singleFile": {
+        "label": "Xuất thành một tệp",
+        "help": "Gộp các thao tác chạy trên cùng một máy vào một tệp, cắt theo thứ tự danh sách. Cần từ hai thao tác cùng loại trở lên; stencil luôn được xuất riêng."
+      },
+      "splitDrills": {
+        "label": "Tách tệp khoan theo mũi",
+        "help": "Ghi mỗi mũi khoan một tệp, dành cho máy không có bộ thay dao. Các cỡ lỗ cắt bằng cùng một mũi nằm trong một tệp, nên tùy chọn này chỉ xuất hiện với công việc khoan dùng nhiều hơn một mũi."
+      },
+      "zip": {
+        "label": "Gói các tệp vào một tệp .zip",
+        "help": "Gửi mọi tệp trong một gói nén đặt theo tên gốc. Tắt: mỗi tệp được tải xuống riêng."
+      },
+      "includeComments": {
+        "label": "Kèm chú thích thao tác",
+        "help": "Thêm ghi chú dễ đọc vào mỗi tệp: một chú thích cho mỗi thao tác trong G-code, một khối tiêu đề trong SVG. Không khả dụng khi post-processor không hỗ trợ chú thích."
+      },
+      "verboseComments": {
+        "label": "Chú thích chi tiết",
+        "help": "Thêm dao, tốc độ tiến dao, chiều sâu và Z sâu nhất của mỗi thao tác vào phần đầu G-code, để tệp cũ vẫn đọc được mà không cần dự án. Chú thích G-code luôn bằng tiếng Anh."
+      },
+      "cncTitle": "Tùy chọn xuất CNC",
+      "postProcessor": "Đang dùng post-processor: <post/>.",
+      "toolLibrary": "Dao từ thư viện tùy chỉnh <file/>.",
+      "toolChanges": {
+        "label": "Chèn lệnh thay dao",
+        "help": "Xuất T và M6, cùng các lệnh bù chiều dài dao, tại nơi tệp đổi dao. Cần tệp có nhiều hơn một số dao - bật xuất một tệp hoặc đặt cho các thao tác số T riêng - và post-processor hỗ trợ thay dao."
+      },
+      "groupByTool": {
+        "label": "Nhóm thao tác theo dao",
+        "help": "Sắp xếp lại tệp gộp để các thao tác dùng chung một dao chạy liền nhau, bỏ qua thứ tự danh sách. Cần xuất một tệp và có nhiều hơn một số dao trong tệp."
+      },
+      "optimize": {
+        "label": "Tối ưu thứ tự đường chạy (toàn bộ công việc)",
+        "help": "Sắp xếp lại các đường chạy để rút ngắn quãng di chuyển giữa các nhát cắt. Tắt đi để giữ thứ tự đã tạo khi tìm một chuyển động bất thường."
+      },
+      "laserTitle": "Tùy chọn xuất laser",
+      "laserPadding": "Phần đệm vật lý quanh biên bo mạch khi xuất, tính bằng mm",
+      "laserProfile": "Đang dùng profile: <profile/>.",
+      "settingsHint": "Thay đổi trong Cài đặt máy (thanh bên phải).",
+      "stencilTitle": "Tùy chọn xuất stencil",
+      "stencilPadding": "Phần đệm quanh biên stencil, tính bằng mm",
+      "previewTitle": "Xem trước G-code",
+      "previewing": "Đang xem trước:",
+      "stats": {
+        "lines": "Số dòng: <value/>",
+        "operations": "Thao tác: <value/>",
+        "time": "Thời gian ước tính: <value/>",
+        "distance": "Quãng đường: <value/>",
+        "opTime": "{op} — {time}",
+        "toolChangeTime": {
+          "other": "{count} lần thay dao: {time}"
+        },
+        "jobTime": {
+          "other": "Toàn bộ công việc ({count} chương trình): {time}"
+        }
+      },
+      "previewPlaceholder": "Nhấp \"Calculate Toolpaths\" để tạo G-code",
+      "previewAria": "Xem trước đầu ra G-code",
+      "copy": "Sao chép vào clipboard",
+      "cancelAria": "Hủy và đóng cửa sổ",
+      "calculate": {
+        "label": "Tính đường chạy dao",
+        "help": "Xử lý các thao tác đã chọn và tạo bản xem trước G-code dựa trên thứ tự và cài đặt hiện tại."
+      },
+      "calculateAria": "Tạo bản xem trước G-code",
+      "export": "Xuất tệp",
+      "exportAria": "Xuất các tệp đã chọn",
+      "reasons": {
+        "commentsOff": "Chú thích đang tắt",
+        "gcodeOnly": "Chỉ dùng cho G-code",
+        "nothingToCombine": "Không có gì để gộp",
+        "singleFileOn": "Đang bật xuất một tệp",
+        "noDrill": "Chưa chọn thao tác khoan",
+        "oneBit": "Chỉ có một mũi",
+        "oneFile": "Chỉ có một tệp",
+        "notOnPost": "Post này không hỗ trợ",
+        "oneToolPerFile": "Mỗi tệp một dao",
+        "singleFileOnly": "Chỉ khi xuất một tệp",
+        "oneToolInFile": "Tệp chỉ có một dao"
+      },
+      "summary": {
+        "none": "Chưa chọn thao tác nào",
+        "files": {
+          "other": "{count} tệp - {kinds}"
+        },
+        "kind": "{count} {format}",
+        "zip": "{name} - {kinds}"
+      },
+      "toolNotice": {
+        "shared": "T{number} được gọi một lần cho {sizes}",
+        "title": "Một số số dao được dùng chung cho các cỡ khác nhau",
+        "text": "Không sao nếu đó là cùng một dao thực tế - EasyCAM so sánh kích thước, không so sánh tên trong thư viện dao. Nếu là các dao khác nhau, hãy đặt cho mỗi dao một Tool Number riêng trong phần Tool của giai đoạn hình học.",
+        "size": "⌀{diameter:mm} ({label})"
+      },
+      "stencilSeparate": "Xuất thành tệp riêng - phôi stencil là một thiết lập khác."
+    },
+    "drillTooling": {
+      "title": "Dao khoan",
+      "configure": "Cấu hình dao khoan…",
+      "empty": "Không phát hiện đối tượng khoan nào. Hãy tải tệp khoan và tạo chiến lược khoan trước.",
+      "subtitle": {
+        "other": "{file} - {count} đường kính"
+      },
+      "holes": {
+        "other": "{count} lỗ"
+      },
+      "slots": {
+        "other": "{count} rãnh"
+      },
+      "columns": {
+        "size": "Kích thước",
+        "features": "Đối tượng",
+        "strategy": "Chiến lược",
+        "tool": "Dao ⌀ (mm)",
+        "toolNumber": "T#",
+        "peck": "Khoan nhấp",
+        "feed": "Tiến dao",
+        "plunge": "Ăn xuống",
+        "rpm": "RPM"
+      },
+      "help": {
+        "size": "Đường kính lỗ, hoặc độ rộng rãnh. Với tệp Excellon, di chuột lên kích thước để xem mã dao của nó.",
+        "features": "Số lỗ hoặc rãnh mà dòng này chứa. Lỗ và rãnh cùng kích thước mỗi loại một dòng, nên mỗi loại có thể có chiến lược và dao riêng.",
+        "strategy": "Peck (khoan nhấp) ăn xuống tại mỗi lỗ và tại hai đầu của rãnh. Mill phay vòng một đối tượng rộng hơn dao; đối tượng rộng xấp xỉ dao được cắt trong một lượt, rãnh theo đường tâm và lỗ bằng cách ăn xuống. Skip để dòng đó không cắt.",
+        "tool": "Đường kính dao cho dòng này. Để trống thì dùng kích thước của chính đối tượng. Thay đổi sẽ hủy các đường chạy đã tạo.",
+        "toolNumber": "Số T gọi dao của dòng này: ổ dao hoặc collet của nó. Mọi dòng trừ Skip đều cần một số; các dòng dùng chung dao có thể dùng chung số.",
+        "peck": "Chiều sâu mỗi nhát khoan nhấp ở dòng Peck. Với chu trình cố định, đây là từ Q của G83 và G73; với post không có chu trình đó, EasyCAM tự ghi vòng lặp khoan nhấp. Để trống thì dùng Peck Depth của thao tác. 0, hoặc Canned Cycle là None, khoan một lần xuống hết.",
+        "feed": "Tốc độ tiến dao cho các chuyển động phay của dòng này, tính bằng mm/min. Để trống thì dùng Feed Rate của thao tác.",
+        "plunge": "Tốc độ ăn xuống cho các nhát khoan nhấp và các lần vào Z của dòng này, tính bằng mm/min. Để trống thì dùng Plunge Rate của thao tác.",
+        "rpm": "Tốc độ trục chính cho dao của dòng này. Để trống thì dùng Spindle Speed của thao tác."
+      },
+      "excellonCode": "Mã Excellon: {codes}",
+      "holeSize": "Lỗ {size:mm}",
+      "slotSize": "Rãnh {size:mm}",
+      "viaSize": "Via {size:mm}",
+      "strategyAria": "Chiến lược cho {holes}",
+      "toolDiameterAria": "Đường kính dao (mm) cho {holes}",
+      "toolNumberAria": "Số dao cho {holes}",
+      "feedRateAria": "Tốc độ tiến dao cho {holes}",
+      "plungeRateAria": "Tốc độ ăn xuống cho {holes}",
+      "spindleSpeedAria": "RPM trục chính cho {holes}",
+      "peckDepthAria": "Chiều sâu khoan nhấp cho {holes}",
+      "strategies": {
+        "peck": "Peck",
+        "mill": "Mill",
+        "skip": "Skip"
+      },
+      "presets": {
+        "flatten": "Đặt lại mặc định",
+        "match": "Tự khớp thư viện dao"
+      },
+      "notice": {
+        "geometry": "Lỗ và rãnh cùng kích thước mỗi loại một dòng. Hãy đặt cho mỗi dòng một chiến lược, một dao và một số T; dòng bị bỏ qua thì không cần. Đổi chiến lược hoặc dao sẽ hủy các đường chạy đã tạo; đổi số T thì không.",
+        "strategy": "Chiều sâu khoan nhấp theo từng dòng. Để trống để dùng Peck Depth của thao tác. Chiến lược, dao và số T được đặt ở giai đoạn XY Geometry.",
+        "machine": "Tốc độ tiến dao và tốc độ trục chính theo từng dòng. Để trống một ô để dùng giá trị của thao tác. Chiến lược, dao và số T được đặt ở giai đoạn XY Geometry."
+      },
+      "inherit": "op"
+    },
+    "toolManager": {
+      "title": "Thư viện dao",
+      "builtInLibrary": "Thư viện tích hợp · {count} dao",
+      "customLibrary": "Thư viện của bạn · {count} dao",
+      "tools": "Dao",
+      "filter": "Hiện dao cho",
+      "allOperations": "Tất cả thao tác",
+      "search": "Tìm theo tên, id hoặc loại",
+      "add": "Thêm",
+      "duplicate": "Nhân bản",
+      "delete": "Xóa",
+      "opsShort": "thao tác",
+      "noMatch": "Không có dao nào khớp.",
+      "selectTool": "Chọn một dao để chỉnh sửa.",
+      "idLocked": "Các thao tác đã lưu tham chiếu dao theo id, nên dao hiện có giữ nguyên id. Hãy nhân bản để có id mới.",
+      "identity": "Dao",
+      "geometry": "Hình học",
+      "cutting": "Tốc độ tiến dao và trục chính",
+      "operations": "Thao tác",
+      "operationsHint": "Dao được đưa vào danh sách dao của từng thao tác được đánh dấu. ✓ phù hợp, ⚠ dùng được nhưng có lưu ý, ✗ không phù hợp (không thể thêm).",
+      "otherApp": "Cũng được liệt kê cho các thao tác của ứng dụng khác: {ops}",
+      "suits": "Phù hợp với thao tác này",
+      "autoAssign": "Đánh dấu tất cả phù hợp",
+      "autoAssignTip": "Liệt kê dao cho mọi thao tác của ứng dụng này mà nó hoàn toàn phù hợp, và không cho thao tác nào khác",
+      "audit": "Kiểm tra thư viện",
+      "auditClean": "Mọi dao được liệt kê đều phù hợp với các thao tác của nó.",
+      "auditCount": {
+        "other": "{count} mục cần xem xét"
+      },
+      "uncovered": "Chưa có dao nào được liệt kê cho {op}.",
+      "duplicateId": "Đã có dao khác dùng id này.",
+      "duplicateNumber": "Số dao {number} đã được {id} sử dụng.",
+      "confirmDelete": "Xóa {name}?",
+      "confirmDeleteInUse": {
+        "other": "Xóa {name}? {count} thao tác đang dùng dao này và sẽ cần dao khác."
+      },
+      "confirmReset": "Bỏ thư viện dao của bạn và quay về thư viện tích hợp?",
+      "reset": "Đặt lại về tích hợp",
+      "resetTip": "Quay về thư viện dao đi kèm ứng dụng",
+      "resetDone": "Đã khôi phục thư viện dao tích hợp.",
+      "export": "Xuất JSON",
+      "save": "Lưu thư viện",
+      "fixErrors": "Hãy sửa các dao được đánh dấu ✗ trước.",
+      "saved": {
+        "other": "Đã lưu thư viện dao: {count} dao."
+      },
+      "toolNumberTip": "Vị trí trong bộ thay dao (từ T) cho bộ thay dao tự động. Các thao tác dùng dao này sẽ lấy số này, và phần đầu G-code liệt kê nó trong bảng dao. Mỗi số chỉ thuộc về một dao.",
+      "numbersSynced": {
+        "other": "{count} thao tác nay dùng số của dao tương ứng."
+      },
+      "saveFailed": "Lưu thư viện dao thất bại: {error}",
+      "saveRefused": "Thư viện dao chưa được lưu:\n{reasons}",
+      "fields": {
+        "id": "Id",
+        "name": "Tên",
+        "type": "Loại",
+        "toolNumber": "Số dao",
+        "diameter": "Đường kính",
+        "cornerRadius": "Bán kính góc",
+        "tipDiameter": "Đường kính đầu mũi",
+        "angle": "Góc bao hàm",
+        "halfAngle": "Nửa góc",
+        "effectiveDiameter": "Độ rộng hiệu dụng",
+        "flutes": "Số me",
+        "cuttingLength": "Chiều dài cắt",
+        "shankDiameter": "Đường kính thân",
+        "feedRate": "Tốc độ tiến dao",
+        "plungeRate": "Tốc độ ăn xuống",
+        "spindleSpeed": "Tốc độ trục chính",
+        "maxDepthPerPass": "Chiều sâu tối đa mỗi lượt",
+        "stepOver": "Bước ngang"
+      },
+      "types": {
+        "flat": "Dao phay đầu bằng",
+        "ball": "Dao đầu cầu",
+        "bull": "Dao đầu bo góc",
+        "corn": "Dao phay ngô (corn, phay PCB)",
+        "drill": "Mũi khoan",
+        "vbit": "Mũi V (V-bit)",
+        "taperedBall": "Mũi côn đầu cầu"
+      }
+    },
+    "textTool": {
+      "title": "Thêm văn bản",
+      "editTitle": "Sửa văn bản",
+      "text": "Văn bản",
+      "font": "Phông chữ",
+      "singleLine": "Một nét (khắc)",
+      "outline": "Viền (phông đã tải)",
+      "loadFont": "Tải tệp phông chữ…",
+      "size": "Chiều cao chữ hoa (mm)",
+      "spacing": "Khoảng cách chữ (mm)",
+      "lineSpacing": "Khoảng cách dòng (× chiều cao chữ hoa)",
+      "align": "Căn lề",
+      "alignLeft": "Trái",
+      "alignCenter": "Giữa",
+      "alignRight": "Phải",
+      "hint": "Phông một nét tạo các nét hở để Khắc hoặc Khắc V (V-Carve) theo đường. Phông viền (.ttf, .otf, .woff - thả một tệp vào không gian làm việc hoặc chọn \"Tải tệp phông chữ…\") tạo các chữ kín để Phay biên dạng, Phay hốc và Khắc V.",
+      "apply": "Áp dụng"
+    },
+    "warning": {
+      "title": "Cảnh báo"
+    }
+  },
+  "dialogs": {
+    "deleteGeometry": {
+      "title": "Xóa hình học",
+      "items": {
+        "other": "{count} mục"
+      },
+      "message": "Xóa {items}? Có thể hoàn tác bằng Ctrl+Z.",
+      "messageWithOps": {
+        "other": "Xóa {items}? Thao tác này cũng xóa {count} thao tác. Có thể hoàn tác bằng Ctrl+Z."
+      }
+    },
+    "openCutout": {
+      "probeFailed": "Dò thất bại.",
+      "joined": {
+        "other": "Đã nối {joined} trên {count} đoạn"
+      },
+      "closed": "Đã đóng đường dẫn thành công với dung sai {tolerance:mm}.",
+      "remaining": {
+        "other": "{count} đoạn vẫn chưa được nối."
+      },
+      "increase": "Tăng dung sai để nối các khe hở lớn hơn.",
+      "intro": "Hình học cắt viền trong <strong>{file}</strong> có các đoạn rời nhau.",
+      "partial": {
+        "other": "Đã trích xuất thành công <strong>{count}</strong> vòng kín, nhưng không thể nối {segments}."
+      },
+      "segmentCount": {
+        "other": "{count} đoạn"
+      },
+      "gaps": "<strong>Khe hở phát hiện được:</strong> {gaps}",
+      "setTolerance": "Đặt dung sai đủ lớn để nối khe hở lớn nhất:",
+      "unknownGaps": "Không rõ",
+      "tolerance": "Dung sai:",
+      "test": "Thử",
+      "title": "Phát hiện đường cắt viền hở",
+      "confirm": "Đóng đường dẫn",
+      "cancel": "Giữ nguyên",
+      "positive": "Nhập giá trị dung sai dương."
+    },
+    "drillRecovery": {
+      "intro": {
+        "other": "Tệp SVG <strong>{file}</strong> chứa {count} đường dẫn phức hợp khớp với các hình dạng lỗ khoan đã biết."
+      },
+      "circles": "Ứng viên hình tròn ({count})",
+      "circlesHint": "Các đường dẫn phức hợp tạo thành hình tròn hoàn chỉnh.",
+      "obrounds": "Ứng viên hình oval dài ({count})",
+      "obroundsHint": "Các đường dẫn phức hợp tạo thành hình sân vận động/viên nang.",
+      "question": "Chuyển chúng thành hình học lỗ và rãnh hợp lệ cho thao tác khoan?",
+      "title": "Hình học khoan có thể khôi phục",
+      "confirm": "Chuyển đổi",
+      "cancel": "Bỏ qua"
+    },
+    "deleteOperation": {
+      "title": "Xóa thao tác",
+      "shape": "Xóa {name} và các đường chạy đã tạo của nó? Có thể hoàn tác bằng Ctrl+Z.",
+      "unnamed": "thao tác này",
+      "trace": "Xóa {name} và mọi thứ được tạo từ nó? Không thể hoàn tác."
+    }
+  },
+  "messages": {
+    "vias": {
+      "none": "Không tìm thấy via. Hãy nạp các lớp đồng, hoặc tăng Đường kính via tối đa trong thao tác khoan.",
+      "exported": {
+        "other": "Đã xuất {count} via vào danh sách đinh tán (rivet)."
+      },
+      "failed": "Xuất danh sách via thất bại: {error}"
+    },
+    "drc": {
+      "summary": "Via: {vias} · vòng đồng (annular ring) mỏng: {annular} · lỗ quá nhỏ để khoan: {undrillable} · đồng bị chia cắt: {split} · đồng bị mất: {vanished}",
+      "ringThin": "Vòng đồng (annular ring) {ring:mm} nhỏ hơn {min:mm} sau khi khoan Ø{drilled:mm} tại ({x}, {y}).",
+      "ringBroken": "Lỗ khoan Ø{drilled:mm} tại ({x}, {y}) vỡ ra ngoài pad (vòng đồng {ring:mm}).",
+      "holeTooSmall": {
+        "other": "{count} lỗ Ø{size:mm} nhỏ hơn mũi khoan nhỏ nhất trong thư viện (Ø{smallest:mm})."
+      },
+      "traceSplit": "Đồng bị cắt thành {pieces} mảnh bởi đường khắc V-bit rộng {width:mm} gần ({x}, {y}).",
+      "copperRemoved": "Một chi tiết đồng gần ({x}, {y}) bị cắt bỏ hoàn toàn bởi đường khắc V-bit rộng {width:mm}."
+    },
+    "layout": {
+      "selectSomething": "Hãy chọn một hoặc nhiều đối tượng trước",
+      "alignNeedsTwo": "Chọn từ 2 đối tượng trở lên để căn chỉnh với nhau, hoặc căn theo phôi",
+      "distributeNeedsThree": "Chọn từ 3 đối tượng trở lên để phân bố đều",
+      "noStock": "Hãy đặt kích thước phôi trước (Cài đặt phôi hoặc Vừa với đối tượng)",
+      "arrayNothing": "Cài đặt mảng không tạo ra bản sao nào",
+      "arrayTooMany": "Mảng này sẽ tạo hơn 2000 bản sao",
+      "arrayDone": {
+        "other": "Đã tạo {count} bản sao"
+      },
+      "nesting": "Đang xếp hình các chi tiết",
+      "nestDone": "Đã xếp {placed} chi tiết - dùng {percent}% diện tích tấm",
+      "nestPartial": "Đã xếp {placed} chi tiết, {unplaced} chi tiết không vừa và nằm chờ bên phải phôi - dùng {percent}% diện tích tấm",
+      "nestFailed": "Xếp hình thất bại: {error}",
+      "snapOn": "Bật bắt điểm",
+      "snapOff": "Tắt bắt điểm"
+    },
+    "theme": {
+      "loadFailed": "Không thể tải giao diện: {error}"
+    },
+    "language": {
+      "loadFailed": "Không thể tải ngôn ngữ: {error}"
+    },
+    "storage": {
+      "settingsNotSaved": "Không thể lưu cài đặt: bộ nhớ của trình duyệt đã đầy hoặc bị chặn. Các thay đổi chỉ giữ đến khi đóng trang này."
+    },
+    "drill": {
+      "toolingChanged": "Dao khoan đã thay đổi sau khi tạo - hãy tạo lại trước khi xuất.",
+      "recovered": {
+        "other": "Đã khôi phục {count} hình khoan"
+      },
+      "recoverySkipped": "Đã bỏ qua các hình phức hợp",
+      "multiToolOn": "Đã bật khoan nhiều dao - hãy gán dao cho từng hàng trong Dao khoan.",
+      "multiToolOff": "Khoan một dao - dao của thao tác sẽ khoan mọi lỗ.",
+      "modeMilling": "Đã chuyển sang chế độ phay",
+      "modePecking": "Đã chuyển sang chế độ khoan nhấp (pecking)",
+      "viasSeparated": "Via có hàng riêng trong Dao khoan - hãy gán mũi khoan cỡ đinh tán cho chúng.",
+      "viasMerged": "Via lại được khoan theo hàng đường kính tương ứng.",
+      "completeTooling": "Hãy hoàn tất thiết lập dao khoan nhiều dao trước khi tạo.",
+      "allSkipped": "Mọi hàng đều đặt là Bỏ qua - sẽ không cắt gì cả.",
+      "missingDiameter": "Thiếu đường kính dao hoặc bằng 0 cho {sizes}.",
+      "missingNumber": "Hãy nhập số dao (T#) cho {sizes}.",
+      "squareAsHole": "Hình chữ nhật vuông ({size:mm}) được xử lý như lỗ tròn",
+      "rectangleRejected": "Đã loại hình chữ nhật không vuông ({width} x {height:mm}) - hãy dùng hình tròn hoặc hình oval (obround) cho lỗ khoan",
+      "shapeRejected": "Đã loại hình {type} - thao tác khoan chỉ hỗ trợ hình tròn và hình oval (obround)",
+      "laserMarks": {
+        "other": "Đã tạo {count} dấu khoan laser"
+      },
+      "peckPositions": {
+        "other": "{count} vị trí khoan nhấp"
+      },
+      "millPaths": {
+        "other": "{count} đường phay"
+      },
+      "features": {
+        "other": "{count} chi tiết"
+      },
+      "generated": {
+        "other": "Đã tạo {detail} trên {count} nhóm dao"
+      },
+      "withWarnings": {
+        "other": "{message} - {count} cảnh báo"
+      },
+      "noToolSkipped": {
+        "other": "{feature}: bỏ qua {count} chi tiết - chưa gán dao dùng được"
+      }
+    },
+    "quickstart": {
+      "willShow": "Hướng dẫn nhanh sẽ hiện ở lần truy cập sau"
+    },
+    "examples": {
+      "loadFailed": "Không thể tải ví dụ đó: {error}",
+      "notFound": "Không tìm thấy ví dụ: {id}",
+      "loading": "Đang tải ví dụ: {name}…",
+      "loaded": "Đã tải ví dụ '{name}' thành công."
+    },
+    "export": {
+      "nothingToCopy": "Không có G-code đã tạo để sao chép.",
+      "copied": "Đã sao chép G-code vào clipboard!",
+      "copyFailed": "Sao chép vào clipboard thất bại. Hãy kiểm tra quyền của trình duyệt.",
+      "noneSelected": "Chưa chọn thao tác nào để xuất.",
+      "producedNothing": "Việc xuất không tạo ra kết quả nào.",
+      "failed": "Xuất thất bại: {error}",
+      "cancelled": "Đã hủy xuất.",
+      "notReady": "Chưa sẵn sàng: {files}. Hãy hoàn tất các giai đoạn của từng thao tác trước.",
+      "noCncOperations": "Chưa chọn thao tác CNC nào để tính toán",
+      "noGcode": "Phép tính không trả về G-code",
+      "calculationFailed": "Thất bại: {error}",
+      "noneReady": "Không có thao tác nào sẵn sàng để xuất. Hãy tạo từng thao tác đến giai đoạn đầu ra trước.",
+      "skippedFile": "{file} ({reason})",
+      "nothingExported": "Không xuất gì - {files}",
+      "noFiles": "Chưa tạo tệp nào.",
+      "archive": {
+        "other": "{name} ({count} tệp)"
+      },
+      "fileCount": {
+        "other": "{count} tệp"
+      },
+      "exportedSkipped": "Đã xuất {written}. Bỏ qua: {skipped}",
+      "exported": "Đã xuất {written}.",
+      "reasonNotReady": "chưa tính đường chạy dao",
+      "reasonNoGcode": "không tạo được G-code",
+      "operationLabel": "{type}: {name}",
+      "featureLabel": "{operation} - {feature}",
+      "noToolChange": "{post} không có lệnh thay dao, nhưng một tệp trong công việc này dùng nhiều hơn một dao. Hãy tắt xuất một tệp, tách các tệp khoan, hoặc gán cùng một số dao cho các thao tác đó.",
+      "routeIsReplacement": "Tuyến trục xoay của máy được đặt là thay thế trục (axis replacement), mang độ dài cung trên từ Y.",
+      "noRotaryWord": "{post} không có từ {word} cho trục xoay quanh {axis} - không thể ghi 3+1 theo chỉ số (indexed) cho nó.",
+      "noRotaryRoute": "{post} không khai báo tuyến trục thứ 4 - thiết kế quấn (wrap) cần từ A/B hoặc thay thế trục.",
+      "rotaryNeedsMetric": "Xuất trục xoay (trục thứ 4) yêu cầu đơn vị hệ mét. Hãy chuyển đơn vị G-code sang mm.",
+      "postNotFound": "Không tìm thấy bộ hậu xử lý '{post}'",
+      "noToolNumber": "Công việc này chưa xác định được số dao - chương trình không chứa từ T.",
+      "spindleCapped": "Tốc độ trục chính {rpm} RPM vượt mức tối đa {max} RPM của {post}; chương trình sẽ chạy trục chính ở {max} RPM.",
+      "validationFailed": "Kiểm tra hợp lệ thất bại: {errors}",
+      "faultLine": "dòng {line}: \"{text}\"",
+      "nonNumeric": "Từ chối xuất - có giá trị không phải số trong chương trình tại {faults}",
+      "droppedWords": {
+        "other": "Từ chối xuất - {count} tọa độ hoặc tốc độ tiến dao có giá trị không hữu hạn và đã bị loại. Hãy tạo lại các thao tác bị ảnh hưởng."
+      },
+      "nonFiniteWord": "Từ lệnh {word} là {value} - đường chạy dao chứa giá trị không hữu hạn.",
+      "zeroFeed": "Tốc độ tiến dao bằng 0 ở nét cắt.",
+      "belowFloor": "Z được lệnh {z:mm} thấp hơn Z0 của máy ({floor:mm}), mà Absolute Z0 không thể tới. Hãy đặt điểm 0 Z của phôi tại mặt bàn, hoặc kiểm tra chiều cao trục xoay.",
+      "absoluteZFrames": "Absolute Z0 chưa thể đặt thao tác phẳng và thao tác trục thứ 4 trong cùng một chương trình. Hãy xuất chúng thành các tệp riêng.",
+      "absoluteZWrapped": "Absolute Z0 chưa hỗ trợ tuyến trục thứ 4 kiểu thay thế trục. Hãy chọn tuyến từ trục xoay trong Cài đặt máy.",
+      "absoluteZHeight": "Hãy đặt chiều cao trục xoay trong Cài đặt máy: Absolute Z0 cần nó để đặt chương trình trục thứ 4.",
+      "feedOverMax": {
+        "other": "{count} nét chạy vượt tốc độ tiến dao tối đa của máy là F{max}, nét đầu tiên ở F{feed}."
+      },
+      "inverseTimeOverMax": {
+        "other": "{count} nét chạy theo thời gian nghịch đảo vượt mức tối đa của post là F{max}, nét đầu tiên ở F{feed}."
+      },
+      "depthOverMax": {
+        "other": "{count} nét chạy vượt quá độ sâu an toàn tối đa của máy ({max:mm}), nét đầu tiên ở Z {z:mm}. Hãy kiểm tra độ dày phôi và điểm 0 Z."
+      },
+      "winpcFeedUnit": "Đơn vị tốc độ tiến dao mm/s không thể dùng với đầu ra inch. Hãy đặt đơn vị tốc độ tiến dao là mm/min, hoặc chuyển đơn vị G-code sang mm.",
+      "laserProfileMissing": "Hồ sơ laser '{id}' chưa được đăng ký",
+      "reasonNoGeometry": "chưa tạo hình học",
+      "reasonNoData": "bộ kết xuất không trả về dữ liệu",
+      "pngUnavailable": "Xuất PNG cần OffscreenCanvas hoặc canvas DOM; trình duyệt này không có cái nào. Hãy xuất SVG thay thế.",
+      "pngTooLarge": "Không thể cấp phát canvas {width} x {height}. Hãy giảm DPI xuất.",
+      "pngEmpty": "Mã hóa PNG không trả về dữ liệu."
+    },
+    "view": {
+      "no3dContainer": "Trang thiếu vùng chứa khung nhìn 3D",
+      "view3dActive": "Đang ở chế độ xem 3D. Nhấn F2 để quay lại 2D.",
+      "view3dFailed": "Xem trước 3D thất bại: {error}",
+      "only3d": "Cảnh này chỉ chứa hình học 3D - không có gì để hiển thị ở 2D.",
+      "verboseOn": "Đã bật gỡ lỗi chi tiết",
+      "verboseOff": "Đã tắt gỡ lỗi chi tiết",
+      "zoneFocused": "Đã tập trung vào {zone}",
+      "canvasEmpty": "Không có gì trên canvas để xuất",
+      "canvasExported": "Đã xuất canvas thành công",
+      "canvasFailed": "Xuất canvas thất bại: {error}",
+      "gpuLost": "Chế độ xem 3D mất thiết bị GPU ({error}). Tải lại trang có thể khôi phục hoặc không.",
+      "enableFirst": "Hãy bật '{option}' trước",
+      "uiInitFailed": "Lỗi khởi tạo: {error}",
+      "fusionFailed": "Hợp nhất (fusion) thất bại: {error}"
+    },
+    "files": {
+      "loadFailed": "Không tải được {file}: {error}",
+      "unsupportedType": "Loại tệp không được hỗ trợ: .{ext}",
+      "readFailed": "Không đọc được {file}: {error}",
+      "stlParseError": "Lỗi phân tích STL: {errors}",
+      "parseError": "Lỗi phân tích: {errors}",
+      "stlLoaded": "Đã tải {file}: {triangles} tam giác, chiều cao mô hình {height:mm}",
+      "stlLoadedMeshes": "Đã tải {file}: {triangles} tam giác trong {count} lưới, chiều cao mô hình {height:mm}",
+      "plotterError": "Lỗi plotter: {error}",
+      "svgImported": {
+        "other": "Đã nhập {file}: {count} hình"
+      },
+      "dxfImported": {
+        "other": "Đã nhập {file}: {count} hình từ {layers} lớp"
+      },
+      "dxfError": "Không thể nhập {file}: {error}",
+      "readFailedShort": "Không đọc được tệp",
+      "readFailedNamed": "Không đọc được {file}",
+      "loadedPrimitives": {
+        "other": "Đã tải {file}: {count} primitive"
+      },
+      "processingError": "Lỗi khi xử lý {file}: {error}",
+      "dropSkipped": {
+        "other": "Đã bỏ qua {count} tệp mà ứng dụng này không thể tải."
+      },
+      "dropWithSkipped": "{message} {skipped}",
+      "warningCount": {
+        "other": "{count} cảnh báo"
+      },
+      "archiveIgnored": {
+        "other": "Zip: đã bỏ {count} tệp không dùng để phay: {files}"
+      },
+      "archiveFailed": "Không thể mở tệp zip hoặc tệp bo mạch - {errors}",
+      "boardConverted": "Bo mạch {files} đã được chuyển thành {count} tệp lớp.",
+      "boardConvertedNotes": "Bo mạch {files} đã được chuyển thành {count} tệp lớp. Chưa chuyển: {notes}",
+      "dropNothing": "Không có tệp nào tải được.",
+      "dropFailed": {
+        "other": "Đã tải {count} tệp - {failed} tệp không tải được, xem nhật ký."
+      },
+      "dropWarnings": {
+        "other": "Đã tải {count} tệp với {warnings}. Xem nhật ký."
+      },
+      "dropLoaded": {
+        "other": "Đã tải {count} tệp."
+      },
+      "dropSuccess": {
+        "other": "Đã tải thành công {count} tệp."
+      },
+      "fileWarning": "{file}: {warning}",
+      "drillsGuessed": {
+        "other": "Đã tải {file}: {count} lỗ khoan (định dạng đoán được!)"
+      },
+      "unknownOperationType": "Loại thao tác không xác định: {type}",
+      "invalidType": "Loại tệp không hợp lệ cho {type}. Cần: {extensions}"
+    },
+    "machine": {
+      "postSwitched": "Đã chuyển sang {post}. Hãy tính lại đường chạy dao để áp dụng thay đổi."
+    },
+    "origin": {
+      "saved": "Đã lưu gốc tại vị trí hiện tại",
+      "reset": "Đã đặt lại về gốc đã lưu"
+    },
+    "reorder": {
+      "placed": "Đã đặt mục",
+      "grabbed": "Đã nhấc mục. Dùng Up/Down để di chuyển, Space để đặt.",
+      "cancelled": "Đã hủy sắp xếp lại"
+    },
+    "text": {
+      "added": {
+        "other": "Đã thêm văn bản: {count} hình"
+      },
+      "updated": {
+        "other": "Đã cập nhật văn bản: {count} hình. Các thao tác dùng nó cần được tạo lại."
+      },
+      "empty": "Hãy nhập văn bản trước.",
+      "badSize": "Chiều cao chữ hoa phải lớn hơn 0.",
+      "noFont": "Phông chữ đó không có sẵn.",
+      "fontMissing": "Phông chữ {font} chưa được tải. Hãy tải lại tệp phông chữ.",
+      "fontLoaded": "Đã tải phông chữ {file} cho công cụ văn bản.",
+      "fontFailed": "Không thể tải phông chữ {file}: {error}",
+      "missingGlyphs": "Phông chữ này không có glyph cho: {chars}",
+      "noneSelected": "Hãy chọn một mục văn bản (hoặc một hình bên trong nó) để chỉnh sửa.",
+      "failed": "Không thể tạo văn bản."
+    },
+    "project": {
+      "invalid": "Không phải tệp dự án EasyShape5000.",
+      "newerVersion": "Dự án này được lưu bởi phiên bản mới hơn (định dạng {version}). Hãy cập nhật ứng dụng để mở.",
+      "nothingToSave": "Không có gì để lưu - hãy nhập một tệp trước.",
+      "saved": "Đã lưu dự án vào {file}",
+      "saveCancelled": "Đã hủy lưu dự án.",
+      "saveFailed": "Lưu dự án thất bại: {error}",
+      "opened": "Đã mở {file}: {shapes} mục, {operations} thao tác. Hãy tạo lại từng thao tác để dựng lại đường chạy dao.",
+      "openedWithWarnings": "Đã mở {file} nhưng có lỗi - không thể dựng lại: {files}",
+      "openFailed": "Không thể mở dự án: {error}",
+      "onlyOne": "Mỗi lần chỉ mở được một dự án; đã dùng dự án đầu tiên."
+    },
+    "history": {
+      "undone": "Hoàn tác: {action}",
+      "redone": "Làm lại: {action}"
+    },
+    "scene": {
+      "lockedByParent": "Bị khóa bởi mục cha - hãy mở khóa mục cha trước",
+      "skippedLocked": {
+        "other": "Đã bỏ qua {count} mục (bị khóa bởi mục cha)"
+      },
+      "groupNeedsTwo": "Chọn từ 2 mục trở lên để nhóm",
+      "grouped": {
+        "other": "Đã nhóm {count} mục"
+      },
+      "nothingToUngroup": "Không có nhóm nào trong vùng chọn để bỏ nhóm",
+      "ungrouped": {
+        "other": "Đã bỏ nhóm {count} nhóm"
+      },
+      "tooManyMeshes": "Đã chọn {count} lưới - mỗi mô hình cần một thao tác riêng.",
+      "locked": "Mục đang bị khóa"
+    },
+    "operations": {
+      "restToolTooLarge": "Đã bỏ qua gia công phần dư (rest machining): dao phần dư phải nhỏ hơn dao chính.",
+      "noNetsSelected": "Chưa chọn net nào. Hãy chọn các net đồng trên canvas, hoặc đổi Phạm vi cách ly.",
+      "noPadsToIsolate": "Không có pad để cách ly: lớp này không có pad nào ngoài vùng đổ đồng.",
+      "netPickActive": "Đang chọn net: bấm vào đồng trên canvas. Nhấn Esc để kết thúc.",
+      "netPickMiss": "Không có đồng dưới con trỏ.",
+      "netSelectionChanged": "Lựa chọn net đã thay đổi. Hãy tạo lại offset.",
+      "sourceChanged": "Hình học nguồn đã thay đổi. Hãy tạo lại offset.",
+      "toolChanged": "Dao '{tool}' đã thay đổi trong thư viện dao - hãy tạo lại trước khi xuất.",
+      "toolsChanged": {
+        "other": "{count} thao tác dùng dao đã bị thay đổi trong thư viện - hãy tạo lại trước khi xuất."
+      },
+      "categorySelected": "Nhóm {category}",
+      "generationFailed": "Tạo thất bại: {error}",
+      "removed": "Đã xóa thao tác",
+      "paramChanged": "'{param}' đã thay đổi sau khi tạo - hãy tạo lại trước khi xuất.",
+      "machineChanged": "Máy đã đổi sang {machine} - hãy tạo lại trước khi xuất.",
+      "notFound": "Không tìm thấy thao tác {id}",
+      "noHandler": "Không có trình xử lý cho '{type}': {error}",
+      "needToolNumber": "Hãy nhập số dao (từ T mà bộ điều khiển nhận được) trước khi tạo. Nếu máy không có bộ thay dao, dùng 1 là đúng.",
+      "generateFirst": "Hãy tạo hình học trước",
+      "previewFailed": "Tạo bản xem trước thất bại (kiểm tra đường kính dao)",
+      "previewGenerated": "Đã tạo bản xem trước",
+      "depthWarning": "Đường cắt xuống tới Z {z:mm}, vượt quá độ sâu an toàn tối đa của máy ({max:mm}). Hãy kiểm tra độ dày phôi và điểm 0 Z.",
+      "invalidCleared": "Đã xóa hình học không hợp lệ. Sẵn sàng tạo lại.",
+      "stageFailed": "{stage} thất bại: {error}",
+      "staleParams": "Thông số đã thay đổi sau khi tạo - hãy tạo lại trước khi xuất.",
+      "postChangedIndexed": "Bộ hậu xử lý đã đổi sang {post}. 3+1 theo chỉ số (indexed) cần từ trục xoay theo độ - hãy tạo lại để kiểm tra lại.",
+      "transformChanged": "Phép biến đổi không gian làm việc đã thay đổi - hãy tính lại đường chạy dao trước khi xuất.",
+      "superseded": "Việc tạo đã bị thay thế bởi yêu cầu mới hơn",
+      "cancelled": "Đã hủy tạo - thao tác được để ở trạng thái chưa tạo.",
+      "fieldGenerated": {
+        "other": "Đã tạo {count} đường {kind} [{passes}]"
+      },
+      "fieldKinds": {
+        "relief": "phù điêu",
+        "rotary": "trục xoay",
+        "indexed": "theo chỉ số (indexed)"
+      },
+      "passRoles": {
+        "roughing": "phay thô",
+        "finishing": "phay tinh"
+      },
+      "noPaths": "Chưa tạo đường chạy nào",
+      "noGeometry": "Chưa tạo hình học - dao có thể quá lớn so với chi tiết",
+      "laserPaths": {
+        "other": "Đã tạo {count} đường laser [{strategy}]"
+      },
+      "offsets": {
+        "other": "Đã tạo {count} offset"
+      },
+      "noEngrave": "Không tìm thấy hoặc không tạo được đường khắc",
+      "chamferNeedsVbit": "Vát mép cần mũi V (V-bit): hãy chọn dao V-bit cho thao tác này.",
+      "chamferNoWidth": "Chiều rộng vát mép phải lớn hơn 0 (và rộng hơn đầu phẳng của mũi dao nếu khắc rãnh ở giữa).",
+      "noChamfer": "Chưa tạo đường vát mép - hãy kiểm tra các hình đã chọn",
+      "chamferGenerated": {
+        "other": "Đã tạo đường vát mép ({count} đường, sâu {depth} mm)"
+      },
+      "chamferTooWide": "Đã tạo vát mép ở độ sâu {depth} mm, nhưng phần côn rộng hơn đường kính cắt của mũi dao tại đó - hãy chọn mũi lớn hơn hoặc chiều rộng nhỏ hơn.",
+      "threadMillNoCircles": "Phay ren chỉ dùng cho hình tròn - không có hình nào được chọn là hình tròn.",
+      "threadMillToolTooLarge": "Chưa tạo đường xoắn ốc - dao quá lớn so với các hình tròn, hoặc bước ren / chiều sâu ren bằng 0.",
+      "threadMillGenerated": {
+        "other": "Đã tạo đường xoắn ốc cho {count} hình tròn (bỏ qua {skipped})"
+      },
+      "threadMillSkipped": "Đã bỏ qua một đường xoắn ốc phay ren ({reason}).",
+      "engraveGenerated": {
+        "other": "Đã tạo đường khắc ({count} đường)"
+      },
+      "pocketOpenPaths": {
+        "other": "Phát hiện {count} đường hở. Phay hốc yêu cầu hình khép kín. Hãy khép đường trong trình chỉnh sửa SVG (công cụ tự động có thể chưa được triển khai)."
+      },
+      "noPocket": "Chưa tạo đường phay hốc - dao có thể quá lớn so với hình",
+      "pocketNoRest": "Không còn gì để gia công phần dư - dao Ø{diameter} mm đã phay sạch hốc này.",
+      "pocketGenerated": {
+        "other": "Đã phay hốc: {paths} qua {count} lượt"
+      },
+      "pathCount": {
+        "other": "{count} đường"
+      },
+      "profileOpenPaths": {
+        "other": "Phát hiện {count} đường hở. Phay biên dạng yêu cầu hình khép kín."
+      },
+      "noProfile": "Chưa tạo đường phay biên dạng - dao có thể quá lớn so với hình",
+      "profileGenerated": "Đã tạo đường phay biên dạng (cắt {side})",
+      "noRelief": "Chưa tạo đường phù điêu - mô hình có thể phẳng hoặc dưới độ phân giải",
+      "noReliefSource": "Không có nguồn phù điêu - hãy nhập mô hình STL cho thao tác này",
+      "noRotary": "Chưa tạo đường trục xoay - mô hình có thể đã là phôi tròn hoặc dưới độ phân giải",
+      "noRotarySource": "Không có nguồn trục xoay - hãy nhập mô hình STL cho thao tác này",
+      "noIndexed": "Chưa tạo đường theo chỉ số (indexed) - mô hình có thể phẳng, dưới độ phân giải, hoặc nằm hoàn toàn ngoài cửa sổ mặt",
+      "noIndexedSource": "Không có nguồn theo chỉ số (indexed) - hãy nhập mô hình STL cho thao tác này"
+    },
+    "stock": {
+      "noOriginTarget": "Không có gì để đặt gốc lên",
+      "nothingToFit": "Không có gì để vừa phôi theo"
+    },
+    "cutout": {
+      "closed": "Đã tự động khép kín các đường cắt viền.",
+      "cannotClose": "Không thể khép kín - hãy thử với dung sai cao hơn trước.",
+      "orphansDiscarded": "Đã loại các đoạn lẻ. Giữ nguyên viền bo.",
+      "leftOpen": "Đường cắt viền được để ở dạng hở.",
+      "openSegments": {
+        "other": "{count} đoạn không tạo thành vòng kín. Khoảng hở: {gaps}"
+      },
+      "generated": "Đã tạo đường cắt viền"
+    },
+    "board": {
+      "rotationSet": "Đã đặt góc xoay bo mạch là {angle:°}",
+      "rotationReset": "Đã đặt lại góc xoay bo mạch (giữ nguyên vị trí)",
+      "mirrorXOn": "Đã bật lật ngang",
+      "mirrorXOff": "Đã tắt lật ngang",
+      "mirrorYOn": "Đã bật lật dọc",
+      "mirrorYOff": "Đã tắt lật dọc",
+      "originCenter": "Xem trước: gốc ở tâm bo mạch (chưa lưu)",
+      "cannotCenter": "Không thể căn giữa - chưa có biên bo mạch",
+      "originBottomLeft": "Xem trước: gốc ở góc dưới trái bo mạch (chưa lưu)",
+      "cannotBottomLeft": "Không thể đặt góc dưới trái - chưa có biên bo mạch"
+    },
+    "toolpaths": {
+      "needFeeds": "Hãy đặt {feeds} lớn hơn 0 trước khi tính đường chạy dao. Tốc độ tiến dao lấy từ dao đã chọn - hãy chọn một dao, hoặc nhập giá trị.",
+      "noMotion": "Việc tính đường chạy dao không tạo ra chuyển động nào",
+      "calculated": {
+        "other": "{count} đường chạy dao - ~{time}, {distance:mm} (chỉ riêng thao tác này)"
+      },
+      "failed": "Tính đường chạy dao thất bại: {error}",
+      "noContext": "Không thể dựng ngữ cảnh đường chạy dao cho thao tác này",
+      "wrapOverlap": "{op} - thiết kế quấn (wrap) trải dài {span}mm quanh phôi, lớn hơn chu vi {circumference}mm của nó, nên sẽ cắt chồng lên chính nó. Hãy thu nhỏ thiết kế hoặc tăng Đường kính quấn.",
+      "droppedRotary": {
+        "other": "{op} - đã bỏ qua {count} kế hoạch trục xoay: bộ hậu xử lý đã chọn không thể xuất tuyến trục xoay của thao tác này."
+      },
+      "droppedIndexed": "{op} - đã bỏ qua các kế hoạch 3+1 theo chỉ số (indexed): bộ hậu xử lý đã chọn không khai báo từ trục xoay A/B, hoặc tuyến trục xoay của máy được đặt là thay thế trục (axis replacement), không thể định vị trục xoay. Hãy chọn bộ hậu xử lý tương thích và đặt {param} thành {route}.",
+      "operationNote": "{op} - {note}",
+      "slotDropped": "Đã bỏ rãnh theo đường tâm - hãy đặt {missing} cho thao tác rồi tạo lại.",
+      "slotTooShort": "Đã bỏ qua rãnh theo đường tâm - đường tạo ra có ít hơn hai điểm.",
+      "slotNoExit": "Đã bỏ qua rãnh theo đường tâm - không xác định được điểm thoát từ đường viền của nó.",
+      "tabsSkipped": "Đã bỏ qua cầu giữ (tab) trên các đường viền quá ngắn để chứa chúng."
+    },
+    "parser": {
+      "invalidDecimal": "Tọa độ thập phân không hợp lệ: {value}",
+      "invalidFormatted": "Tọa độ định dạng không hợp lệ: {value}",
+      "fatal": "Lỗi nghiêm trọng: {error}",
+      "excellon": {
+        "formatGuessed": "Không tìm thấy định dạng rõ ràng. Mặc định dùng {format} ({units}). Nếu lỗ/rãnh bị lệch, tệp có thể dùng định dạng khác.",
+        "metric": "Hệ mét",
+        "inch": "Inch",
+        "unknownFmat": "Dòng {line}: FMAT không xác định {code}",
+        "invalidTool": "Dòng {line}: Cú pháp dao không hợp lệ \"{text}\"",
+        "invalidDiameter": "Dòng {line}: Đường kính không hợp lệ \"{value}\"",
+        "toolUndefined": "Dòng {line}: Dao {tool} chưa được định nghĩa",
+        "m16Orphan": "Dòng {line}: Tìm thấy M16 nhưng không có rãnh hoặc dao đang hoạt động.",
+        "noToolSelected": "Dòng {line}: Lệnh tọa độ khi chưa chọn dao, bỏ qua.",
+        "slotCoordinates": "Dòng {line}: Lỗi phân tích tọa độ rãnh - {error}",
+        "malformedG85": "Dòng {line}: Lệnh rãnh G85 sai định dạng: \"{text}\"",
+        "slotNoTool": "Dòng {line}: Chưa chọn dao cho thao tác phay rãnh.",
+        "noTools": "Tìm thấy lỗ nhưng chưa định nghĩa dao nào"
+      },
+      "atLine": "Dòng {line}: {error}",
+      "largeBoard": "Bo mạch lớn: {width} x {height:mm}",
+      "nonFiniteBounds": "Biên hình học không hữu hạn - nguồn tạo ra tọa độ NaN/Infinite (kiểm tra phép biến đổi/đơn vị).",
+      "parseError": "Lỗi phân tích: {error}",
+      "gerber": {
+        "invalidAperture": "Dòng {line}: Định nghĩa aperture không hợp lệ: {block}",
+        "undefinedMacroIn": "Dòng {line}: Macro '{macro}' chưa được định nghĩa trong aperture {code}",
+        "unparsedAperture": "Dòng {line}: Không thể phân tích định nghĩa aperture: {block}",
+        "macroEmpty": "Macro {macro} không có primitive hợp lệ",
+        "unclosedRegion": "Tệp kết thúc với vùng (region) chưa đóng",
+        "regionTooSmall": {
+          "other": "Đã loại vùng (region) chỉ có {count} điểm"
+        },
+        "regionDeduped": "Vùng (region) thu gọn còn {count} điểm sau khi loại điểm trùng (từ {from})",
+        "regionDespiked": "Vùng (region) thu gọn còn {count} điểm sau khi loại gai nhọn (từ {from})",
+        "regionSimplified": "Vùng (region) thu gọn còn {count} điểm sau khi đơn giản hóa RDP",
+        "drawNoAperture": "Thao tác vẽ không có aperture tại ({x}, {y})",
+        "undefinedAperture": "Aperture {aperture} chưa được định nghĩa",
+        "flashNoAperture": "Thao tác flash không có aperture tại ({x}, {y})",
+        "undefinedMacro": "Macro chưa được định nghĩa: {macro}",
+        "macroNoGeometry": "Macro {macro} không tạo ra hình học",
+        "macroConvertFailed": "Không thể chuyển macro {macro} thành hình học",
+        "unsupportedFlash": "Hình flash không được hỗ trợ: {shape}"
+      },
+      "invalidData": "Định dạng dữ liệu của bộ phân tích không hợp lệ",
+      "stl": {
+        "noTriangles": "Không tìm thấy tam giác nào trong STL",
+        "trailingBytes": {
+          "other": "STL có {count} byte thừa ở cuối (bỏ qua)"
+        },
+        "partialFacet": "Số đỉnh của STL dạng ASCII không chia hết cho 3 - cắt bỏ mặt tam giác dở dang"
+      },
+      "dxf": {
+        "empty": "Tệp DXF trống.",
+        "binary": "Không hỗ trợ DXF nhị phân. Hãy lưu bản vẽ dưới dạng DXF ASCII.",
+        "invalid": "Không phải tệp DXF hợp lệ: {error}",
+        "noEntities": "Tệp DXF không có phần ENTITIES.",
+        "noGeometry": "Tệp DXF không có hình học được hỗ trợ (đường thẳng, cung, hình tròn, polyline, ellipse, spline).",
+        "unitless": "DXF không có đơn vị bản vẽ ($INSUNITS). Giả định là milimét.",
+        "skipped": "Đã bỏ qua các mục DXF không được hỗ trợ: {list}",
+        "splineFitPoints": "Một spline chỉ có điểm khớp (fit point); nó được vẽ qua các điểm đó bằng các đoạn thẳng.",
+        "insertDepth": "Đã bỏ qua các block lồng nhau quá sâu.",
+        "arrayTooLarge": "Đã bỏ qua một mảng block có hơn 10000 bản sao."
+      },
+      "svg": {
+        "invalid": "Tệp SVG không hợp lệ",
+        "invalidDetail": "Tệp SVG không hợp lệ: {detail}",
+        "parseError": "Lỗi phân tích SVG: {error}",
+        "nonUniformScale": "SVG có tỷ lệ viewBox không đồng đều. Hình học có thể bị méo.",
+        "viewBoxUnits": "SVG không có kích thước rõ ràng. Giả định đơn vị viewBox là mm.",
+        "assumed96dpi": "SVG không có kích thước hoặc viewBox. Giả định tỷ lệ 96 DPI tiêu chuẩn.",
+        "textElements": {
+          "other": "Tìm thấy {count} phần tử văn bản. Hãy chuyển văn bản thành đường (path) trong trình chỉnh sửa để hiển thị đúng."
+        },
+        "fillRule": {
+          "other": "Tìm thấy thuộc tính fill-rule trên {count} phần tử. Các hình chồng lên nhau có thể hiển thị khác với mong đợi."
+        },
+        "stylesheets": "SVG chứa stylesheet nhúng. Kiểu theo class chưa được hỗ trợ đầy đủ.",
+        "useElements": {
+          "other": "Tìm thấy {count} phần tử 'use'. Chưa hỗ trợ nhân bản symbol."
+        },
+        "clipPaths": "SVG chứa clip path hoặc mask, chưa được hỗ trợ."
+      },
+      "noParser": "Chưa đăng ký bộ phân tích cho {file}",
+      "errors": "{errors}",
+      "failed": "Phân tích thất bại"
+    },
+    "rotary": {
+      "radial": {
+        "depthPastModel": "Chiều sâu khắc {depth:mm} vượt quá bán kính nhỏ nhất của chính mô hình ({minRadius:mm}): mọi thứ dưới {floor:mm} sẽ thành thanh trụ có bán kính không đổi. Hãy đặt chiều sâu là 0 (tự động) để bám theo mô hình.",
+        "uncovered": "{percent:%} lưới trụ không được phủ - các vùng đó giữ bán kính xung quanh thay vì mô hình. Hãy kiểm tra trục quay, hướng mô hình, và lưới phải khép kín.",
+        "stubUnderTool": "Bán kính chốt dẫn động {stub:mm} nhỏ hơn tầm với của dao {tool:mm} - chốt được tạo thành offset của dao quanh lõi trụ (an toàn, nhưng rộng hơn đã đặt).",
+        "nearCenterline": "Chiều sâu khắc tự động chạm gần đường tâm (bán kính đáy {floor:mm} trên bán kính phôi {radius:mm}) - hãy đặt chiều sâu trục xoay cụ thể: việc tạo sẽ chậm hẳn gần trục, và lưới có thể không tròn quanh trục."
+      },
+      "indexed": {
+        "blankDerived": "{param} chưa được đặt - suy ra {width:mm} khoảng cách giữa hai mặt phẳng từ các pháp tuyến mặt của chính mô hình. Phôi thật phải rộng ít nhất bằng này, và Z0 là mặt trên của nó.",
+        "modelTruncated": "Mô hình vươn {reach:mm} từ trục ở mặt {angle:°}, vượt quá apothem của phôi ({apothem:mm}) - phần vật liệu đó bị CẮT CỤT về mặt phẳng. Hãy đặt {param} tối thiểu {width:mm}.",
+        "stubUnderTool": "Bán kính chốt dẫn động {stub:mm} nhỏ hơn bán kính dao {tool:mm} - chốt được tạo thành offset của dao quanh lõi trụ (an toàn, nhưng rộng hơn đã đặt).",
+        "depthClamped": "{param} bị giới hạn ở {depth:mm} dưới mặt phẳng.",
+        "depthWindowShort": "Cửa sổ chiều sâu {window:mm} dừng thiếu {short:mm} so với chiều sâu cắt đứt - mọi bề mặt quá Z máy {z} bị CẮT CỤT thành mặt phẳng. Hãy để {param} là 0 (tự động) trừ khi bạn cố ý giới hạn độ ăn.",
+        "noRoutes": "{post} không khai báo tuyến trục thứ 4 nào - xuất G-code sẽ bỏ thao tác này.",
+        "needsAWord": "3+1 theo chỉ số (indexed) cần tuyến {route} (độ tuyệt đối trên {word}); {post} chỉ khai báo {routes} - xuất sẽ bỏ thao tác này.",
+        "needsWord": "Trục xoay {axis} cần từ '{word}'; {post} khai báo [{words}] - xuất sẽ bỏ thao tác này.",
+        "fluteShort": "Chiều dài rãnh xoắn {flute:mm} không với tới trục quay ({depth:mm} dưới mặt phẳng). Hình bao của đầu kẹp (holder) giới hạn dao theo từng ô; sẽ còn vật liệu chưa cắt gần đường tâm.",
+        "axialMismatch": "Các mặt thấy phạm vi dọc trục của mô hình khác nhau (đầu thấp lệch {low:mm}, đầu cao {high:mm}) - các thành đầu sẽ không khớp nhau quanh chi tiết. Hãy kiểm tra trục quay và hướng mô hình."
+      }
+    },
+    "vcarve": {
+      "inlayPlugShallow": "Inlay: chiều sâu cắt của chốt (plug) nên tối thiểu {need} mm (chiều sâu hốc − khe keo + gờ cusp + 0.1 mm), nếu không các tấm sẽ chạm nhau trước khi các thành chạm.",
+      "inlayTooThin": "Inlay: thiết kế quá mảnh để thu vào {inset} mm cho thành chốt. Hãy dùng thiết kế rộng hơn, hốc nông hơn hoặc V-bit góc rộng hơn.",
+      "inlayBitReach": "Inlay: mũi này chỉ với tới {reach} mm, không tới đáy {depth} mm - các chi tiết sẽ không khớp. Hãy chọn mũi có rãnh xoắn dài hơn hoặc giảm chiều sâu.",
+      "openPaths": {
+        "other": "Khắc V (V-Carve) yêu cầu đường khép kín - có {count} đường hở trong vùng chọn"
+      },
+      "none": "Chưa tạo đường khắc V (V-Carve) - các hình có thể suy biến hoặc quá nhỏ",
+      "skippedShapes": {
+        "other": "{message} - {count} hình không thể khắc, xem nhật ký"
+      },
+      "failedShape": "{shape}: {error}",
+      "failedHint": "Tự giao cắt, mảnh sliver và điểm gần trùng nhau là nguyên nhân thường gặp và có thể sửa trong bản vẽ. Nếu hình trông sạch, hãy báo cáo thành issue kèm tệp.",
+      "generated": {
+        "other": "Đã tạo {count} đường khắc V (V-Carve)"
+      },
+      "floors": {
+        "depthLimit": {
+          "other": "{message} - {count} đường viền vùng phẳng chạm giới hạn chiều sâu"
+        },
+        "bitReach": {
+          "other": "{message} - {count} đường viền vùng phẳng chạm tầm với của mũi dao"
+        }
+      },
+      "floorsRidges": {
+        "depthLimit": {
+          "other": "{message} - {count} đường viền vùng phẳng chạm giới hạn chiều sâu (rộng hơn phạm vi phủ của mũi dao: sẽ còn gờ ở giữa cho đến khi có tính năng phay phẳng)"
+        },
+        "bitReach": {
+          "other": "{message} - {count} đường viền vùng phẳng chạm tầm với của mũi dao (rộng hơn phạm vi phủ của mũi dao: sẽ còn gờ ở giữa cho đến khi có tính năng phay phẳng)"
+        }
+      }
+    },
+    "stencil": {
+      "regHolesSkipped": "Đã bỏ qua lỗ định vị - không có biên bo mạch.",
+      "cornersSquare": {
+        "other": "{count} khe hở quá nhỏ cho bán kính góc {radius:mm} - để góc vuông."
+      },
+      "padsExcluded": {
+        "other": "Đã loại {count} pad khuôn vì chồng lên lỗ xuyên."
+      },
+      "cornerBelowCutter": "Bán kính góc {radius:mm} nhỏ hơn bán kính dao {cutter:mm} - các khe hở sẽ có góc {cutter:mm}.",
+      "needsTool": "Phay khuôn in kem hàn (stencil) CNC yêu cầu đường kính dao hợp lệ. Hãy chọn dao ở giai đoạn Hình học.",
+      "none": "Chưa tạo khe hở nào (tất cả đã bị lọc)",
+      "noneSkipped": "Chưa tạo khe hở nào (bỏ qua {skipped})",
+      "generated": {
+        "other": "Đã tạo {count} khe hở khuôn"
+      },
+      "generatedSkipped": {
+        "other": "Đã tạo {count} khe hở khuôn (bỏ qua {skipped})"
+      },
+      "skippedPads": {
+        "other": "{count} pad chồng nhau"
+      }
+    },
+    "mesh": {
+      "degenerateAxial": "Lưới có phạm vi dọc trục suy biến",
+      "degenerateAxis": "Lưới suy biến quanh trục quay",
+      "ambiguousWinding": "Chiều quấn của lưới không rõ ràng (thể tích có dấu gần bằng 0) - việc loại bỏ mặt khuất (hull culling) có thể không đáng tin trên mô hình này.",
+      "outsideBlank": "{percent:%} bề mặt mô hình nằm ngoài bán kính phôi ({radius:mm}) và đã bị làm phẳng về bề mặt phôi - phần vật liệu đó sẽ không được gia công. Hãy tăng {param} hoặc đặt là 0 (tự động).",
+      "degenerateXY": "Lưới có phạm vi XY suy biến",
+      "depthFlattened": "{percent:%} lưới sâu hơn cửa sổ chiều sâu {depth:mm} và đã bị làm phẳng thành mặt phẳng tại {z:mm}. Hãy tăng chiều sâu hoặc đặt là 0 (tự động).",
+      "noCoverage": "Không có phần mô hình nào trên lưới đã cắt lát - không có gì để gia công. Hãy kiểm tra trục quay, hướng mô hình, và lưới phải khép kín.",
+      "noLength": "Độ lệch đầu mâm cặp/đầu đối tâm không để lại chiều dài gia công nào (cửa sổ [{from}..{to}] trên {total} trạm). Độ lệch âm sẽ cắt vào trong từ đầu đó - hãy giảm nó, hoặc đặt là 0. Chưa tạo gì cả."
+    },
+    "fiducial": {
+      "pickHint": "Bấm gần một lỗ khoan trên canvas cho điểm {n}…",
+      "noFeatures": "Không có lỗ khoan để căn chỉnh. Hãy nạp tệp khoan hoặc tạo chốt căn chỉnh.",
+      "picked": "Đã đặt điểm {n} tại ({x}, {y}).",
+      "needDoubleSided": "Hãy bật PCB hai mặt trước.",
+      "needPoints": "Hãy chọn ít nhất hai chi tiết khác nhau và nhập X/Y máy đã đo của chúng.",
+      "applied": "Đã áp dụng hiệu chỉnh mặt 2: xoay {angle}°, offset ({dx}, {dy}) mm, RMS {rms} mm.",
+      "cleared": "Đã xóa hiệu chỉnh điểm định vị (fiducial) mặt 2."
+    },
+    "simulation": {
+      "title": "Mô phỏng phôi",
+      "running": "Đang mô phỏng quá trình bóc tách phôi",
+      "checking": "Đang kiểm tra va chạm của đường chạy dao...",
+      "nothing": "Không có gì để mô phỏng: hãy tính đường chạy dao và thiết lập phôi trước.",
+      "unsupported": "Đường chạy dao trục xoay và theo chỉ số (indexed) không nằm trong mô phỏng phôi.",
+      "clean": "Mô phỏng phôi: không phát hiện va chạm.",
+      "found": "Mô phỏng phôi: {count} va chạm có thể xảy ra - {rapid} lần chạy nhanh (rapid) xuyên qua phôi, {flute} lần cắt sâu hơn chiều dài rãnh xoắn, {below} lần cắt dưới đáy phôi.",
+      "more": "...và {count} mục nữa.",
+      "failed": "Mô phỏng phôi thất bại: {error}",
+      "kind": {
+        "rapid": "Chạy nhanh (rapid) xuyên qua phôi tại {at}",
+        "flute": "Cắt sâu hơn chiều dài cắt của dao tại {at}",
+        "belowStock": "Cắt dưới đáy phôi tại {at}"
+      }
+    }
+  },
+  "history": {
+    "deleteItems": "Xóa {items}",
+    "ungroupMany": {
+      "other": "Bỏ nhóm {count} nhóm"
+    },
+    "action": "Hành động",
+    "composite": "Tổng hợp",
+    "align": {
+      "other": "Căn chỉnh {count} mục"
+    },
+    "distribute": {
+      "other": "Phân bố {count} mục"
+    },
+    "array": {
+      "other": "Mảng ({count} bản sao)"
+    },
+    "nest": {
+      "other": "Xếp hình {count} chi tiết"
+    },
+    "move": {
+      "other": "Di chuyển {count} mục"
+    },
+    "deleteShapes": {
+      "other": "Xóa {count} hình"
+    },
+    "group": {
+      "other": "Nhóm {count} mục"
+    },
+    "ungroup": "Bỏ nhóm",
+    "removeOperations": {
+      "other": "Xóa {count} thao tác"
+    },
+    "show": {
+      "other": "Hiện {count} mục"
+    },
+    "hide": {
+      "other": "Ẩn {count} mục"
+    },
+    "lock": {
+      "other": "Khóa {count} mục"
+    },
+    "unlock": {
+      "other": "Mở khóa {count} mục"
+    },
+    "editTransform": "Sửa phép biến đổi"
+  },
+  "form": {
+    "noCompatibleTools": "Không có dao tương thích",
+    "toolOptionTapered": "{name} (đường kính cắt {diameter:mm})",
+    "valueInUnit": "{label} theo {unit}",
+    "notAvailable": "Chưa khả dụng",
+    "lockedBy": "Do {setup} đặt",
+    "incompatible": "{label} (không tương thích)"
+  },
+  "validation": {
+    "mustBeNumber": "{field} phải là một số",
+    "min": "{field} phải ít nhất là {min}",
+    "max": "{field} không được vượt quá {max}"
+  },
+  "ops": {
+    "isolation": {
+      "label": "Phay cách ly",
+      "short": "Cách ly"
+    },
+    "drill": {
+      "label": "Khoan",
+      "short": "Khoan",
+      "generate": "Tạo chiến lược khoan",
+      "generateLaser": "Tạo điểm đánh dấu khoan"
+    },
+    "clearing": {
+      "label": "Phay bỏ đồng",
+      "short": "Bỏ đồng"
+    },
+    "cutout": {
+      "label": "Cắt viền bo",
+      "short": "Cắt viền",
+      "generate": "Tạo đường cắt viền",
+      "generateLaser": "Tạo đường cắt laser"
+    },
+    "stencil": {
+      "label": "Khuôn in kem hàn (stencil)",
+      "short": "Stencil",
+      "generate": "Tạo stencil"
+    },
+    "soldermask": {
+      "label": "Lớp phủ hàn (solder mask)",
+      "short": "Solder mask",
+      "generate": "Tạo các ô mở lớp phủ"
+    },
+    "silkscreen": {
+      "label": "Lớp in lụa (silkscreen)",
+      "short": "Silkscreen",
+      "generate": "Tạo lớp in lụa"
+    },
+    "profile": {
+      "label": "Phay biên dạng",
+      "short": "Biên dạng",
+      "generate": "Tạo đường phay biên dạng"
+    },
+    "pocket": {
+      "label": "Phay hốc",
+      "short": "Hốc",
+      "generate": "Tạo đường phay hốc"
+    },
+    "vcarve": {
+      "label": "Khắc V (V-carve)",
+      "short": "Khắc V",
+      "generate": "Tạo đường khắc V"
+    },
+    "relief": {
+      "label": "Phù điêu / khắc 2.5D",
+      "short": "Phù điêu",
+      "generate": "Tạo đường phù điêu"
+    },
+    "rotary": {
+      "label": "Trục xoay / trục thứ 4",
+      "short": "Trục xoay",
+      "generate": "Tạo đường trục xoay"
+    },
+    "engrave": {
+      "label": "Khắc",
+      "short": "Khắc",
+      "generate": "Tạo đường khắc"
+    },
+    "chamfer": {
+      "label": "Vát mép",
+      "short": "Vát mép",
+      "generate": "Tạo đường vát mép"
+    },
+    "threadmill": {
+      "label": "Phay ren / khoét xoắn ốc",
+      "short": "Ren",
+      "generate": "Tạo đường xoắn ốc"
+    },
+    "pattern": {
+      "label": "Mẫu",
+      "short": "Mẫu"
+    },
+    "unassigned": {
+      "label": "Hình chưa gán",
+      "short": "Hình chưa gán"
+    }
+  },
+  "artifacts": {
+    "offsets": {
+      "label": "Offset",
+      "label3d": "Đường 3D"
+    },
+    "preview": {
+      "label": "Xem trước"
+    },
+    "toolpath": {
+      "label": "Đường chạy dao"
+    }
+  },
+  "stages": {
+    "geometry": {
+      "label": "Hình học XY"
+    },
+    "strategy": {
+      "label": "Chiến lược Z"
+    },
+    "machine": {
+      "label": "Tốc độ tiến và đường chạy dao"
+    },
+    "output": {
+      "label": "Đầu ra"
+    }
+  },
+  "categories": {
+    "post": "Bộ hậu xử lý",
+    "stock": "Phôi",
+    "heights": "Độ cao và tốc độ tiến",
+    "rotary": "Trục thứ 4",
+    "tool": "Chọn dao",
+    "blank": "Phôi và trục",
+    "bounds": "Biên mô hình",
+    "holding": "Kẹp phôi và đầu mút",
+    "offset": "Cài đặt cắt",
+    "depth": "Chiều sâu và lượt cắt",
+    "passes": "Lượt cắt và bước ngang",
+    "roughing": "Phay thô",
+    "finishing": "Phay tinh",
+    "tabs": "Cầu giữ (tab)",
+    "lead": "Vào dao / Ra dao",
+    "thread": "Ren và xoắn ốc",
+    "drill": "Chiến lược khoan",
+    "pattern": "Bố cục mẫu",
+    "quality": "Độ phân giải và bề mặt",
+    "feeds": "Tốc độ tiến dao và trục chính",
+    "toolpath": "Tùy chọn đường chạy dao",
+    "general": "Cài đặt chung",
+    "laser": "Đầu ra laser",
+    "stencil": "Cài đặt stencil",
+    "laser_geometry": "Cách ly",
+    "laser_strategy": "Chiến lược phay bỏ đồng",
+    "laser_cutout": "Cài đặt cắt",
+    "strategy": "Chiến lược cắt",
+    "cutout": "Cài đặt cắt viền",
+    "machine": "Cấu hình máy",
+    "laser_export": "Cài đặt xuất"
+  },
+  "params": {
+    "acceleration": {
+      "label": "Gia tốc",
+      "help": "Gia tốc của máy (mm/s²), chỉ dùng để ước tính thời gian: các chuyển động tăng và giảm tốc dần thay vì nhảy thẳng đến tốc độ tiến dao. 0 nghĩa là giả định tốc độ không đổi."
+    },
+    "applyOrigin": {
+      "label": "Áp dụng gốc",
+      "help": "Lưu độ dịch đang xem trước làm gốc (0,0) cố định mới của dự án."
+    },
+    "applyRotation": {
+      "label": "Áp dụng xoay",
+      "help": "Áp dụng góc xoay đã chọn cho toàn bộ hình học."
+    },
+    "arcReconstruction": {
+      "label": "Dựng lại cung tròn",
+      "help": "Thử dựng lại các cung tròn từ các đoạn thẳng trong hình học đã hợp nhất. Yêu cầu bật Chế độ hợp nhất."
+    },
+    "boardBounds": {
+      "label": "Khung bo mạch",
+      "help": "Hiển thị một khung thể hiện kích thước tổng của tất cả các tệp đã tải."
+    },
+    "boardRotation": {
+      "label": "Xoay bo mạch",
+      "help": "Xoay tất cả các tệp một góc (độ) quanh tâm của chính chúng."
+    },
+    "boardSize": {
+      "label": "Kích thước bo mạch",
+      "help": "Kích thước tổng được tính từ tất cả các tệp đã tải."
+    },
+    "bottomLeft": {
+      "label": "Góc dưới trái",
+      "help": "Xem trước gốc tại góc dưới trái của khung bao bo mạch."
+    },
+    "bwMode": {
+      "label": "Đen trắng",
+      "help": "Hiển thị canvas bằng đen trắng, bỏ qua màu của các lớp."
+    },
+    "cannedCycle": {
+      "label": "Chu trình khoan có sẵn",
+      "help": "Chu trình khoan lập trình sẵn. G83 (khoan từng nấc) rút dao lên định kỳ để thoát phoi.",
+      "options": {
+        "none": "Không (G0 + G1)",
+        "G81": "G81 - Khoan đơn giản",
+        "G82": "G82 - Dừng tại đáy",
+        "G83": "G83 - Khoan từng nấc (rút hết)",
+        "G73": "G73 - Khoan từng nấc (bẻ phoi)"
+      }
+    },
+    "center": {
+      "label": "Tâm",
+      "help": "Xem trước gốc tại tâm của khung bao bo mạch."
+    },
+    "combineOffsets": {
+      "label": "Gộp đường offset",
+      "help": "Hợp nhất tất cả các lượt offset thành một hình học duy nhất. Giảm độ phức tạp của G-code nhưng mất khả năng điều khiển từng lượt."
+    },
+    "cutDepth": {
+      "label": "Chiều sâu cắt",
+      "help": "Chiều sâu đích cuối cùng của mọi đường cắt, tính từ bề mặt vật liệu (Z=0). Nên là giá trị âm (ví dụ: -0.05mm)."
+    },
+    "cutSide": {
+      "label": "Phía cắt",
+      "help": "Vị trí của dao so với đường viền đa giác. Ngoài: lấy vật liệu xung quanh hình. Trong: lấy vật liệu bên trong. Trên đường: đặt tâm dao trên đường.",
+      "options": {
+        "outside": "Ngoài",
+        "inside": "Trong",
+        "on": "Trên đường (đường tâm)"
+      }
+    },
+    "leadType": {
+      "label": "Vào dao / Ra dao",
+      "help": "Cách dao vào và ra khỏi mỗi biên dạng kín ở độ sâu cắt. Cung: vào theo tiếp tuyến; Đường thẳng: vào theo góc vào dao; cả hai đều nằm ở phía ngoài chi tiết nên điểm vào không để lại vết dừng trên cạnh thành phẩm. Điểm vào được dời đến giữa cạnh thẳng dài nhất (không bao giờ rơi vào cầu giữ).",
+      "options": {
+        "none": "Không (ăn thẳng xuống đường chạy)",
+        "arc": "Cung",
+        "line": "Đường thẳng"
+      }
+    },
+    "leadRadius": {
+      "label": "Bán kính / Chiều dài vào dao",
+      "help": "Bán kính của cung vào dao, hoặc chiều dài của đường vào dao. 0 dùng bán kính dao."
+    },
+    "leadAngle": {
+      "label": "Góc vào dao",
+      "help": "Cung: phần vòng tròn mà đường vào dao quét qua (90° = một phần tư cung). Đường thẳng: góc giữa đường vào dao và đường chạy (90° = vào thẳng từ bên hông)."
+    },
+    "leadOvercut": {
+      "label": "Cắt lố",
+      "help": "Khoảng dao tiếp tục chạy qua điểm bắt đầu trước khi ra dao, để đầu và cuối vòng cắt chồng lên nhau và không để lại bậc."
+    },
+    "chamferWidth": {
+      "label": "Bề rộng vát mép",
+      "help": "Bề rộng mặt vát trên mặt trên. Chiều sâu suy ra từ góc mũi V: bề rộng ÷ tan(góc / 2)."
+    },
+    "chamferSide": {
+      "label": "Phía vát mép",
+      "help": "Ngoài: vát cạnh ngoài của hình, Trong: vát cạnh của lỗ hoặc hốc. Tâm: chạy mũi dao trên đường và cắt rãnh chữ V có bề rộng này.",
+      "options": {
+        "outside": "Cạnh ngoài",
+        "inside": "Cạnh trong",
+        "center": "Tâm (rãnh chữ V)"
+      }
+    },
+    "threadMode": {
+      "label": "Chế độ",
+      "help": "Khoét xoắn ốc: dao đi xoắn xuống theo vòng tròn để mở lỗ đến đường kính đã vẽ bằng dao phay ngón nhỏ hơn. Ren: phay ren một điểm trong lỗ đã khoét sẵn hoặc trên trụ.",
+      "options": {
+        "bore": "Khoét xoắn ốc",
+        "thread": "Ren"
+      }
+    },
+    "helixPitch": {
+      "label": "Bước xoắn",
+      "help": "Chiều sâu ăn thêm sau mỗi vòng khi khoét. Nên giữ dưới khoảng một nửa đường kính dao với vật liệu cứng."
+    },
+    "threadInternal": {
+      "label": "Loại ren",
+      "help": "Trong: lỗ ren, phay từ bên trong. Ngoài: trụ giống bu lông, phay từ bên ngoài.",
+      "options": {
+        "internal": "Ren trong (lỗ)",
+        "external": "Ren ngoài (trụ)"
+      }
+    },
+    "threadPitch": {
+      "label": "Bước ren",
+      "help": "Khoảng cách giữa các đỉnh ren, ví dụ 1.0 cho M6, 1.25 cho M8."
+    },
+    "threadMajorDiameter": {
+      "label": "Đường kính ngoài",
+      "help": "Đường kính danh nghĩa của ren (6 cho M6). 0 dùng đường kính của vòng tròn đã vẽ."
+    },
+    "threadDepth": {
+      "label": "Chiều sâu ren",
+      "help": "Chiều sâu hướng kính của ren, khoảng 0.61 × bước ren đối với ren trong hệ mét."
+    },
+    "threadPasses": {
+      "label": "Số lượt hướng kính",
+      "help": "Chia chiều sâu ren cho nhiều vòng xoắn để dao phay ren không phải chịu tải toàn bộ cùng lúc."
+    },
+    "threadHand": {
+      "label": "Chiều ren",
+      "help": "Ren phải siết theo chiều kim đồng hồ (loại thông dụng).",
+      "options": {
+        "right": "Ren phải",
+        "left": "Ren trái"
+      }
+    },
+    "threadClimb": {
+      "label": "Phay thuận",
+      "help": "Bật: cắt thuận (CCW trong lỗ, CW quanh trụ với trục chính M3). Kết hợp với chiều ren, tùy chọn này quyết định đường xoắn chạy từ dưới lên hay từ trên xuống."
+    },
+    "adaptiveMaxEngagement": {
+      "label": "Góc ăn dao tối đa",
+      "help": "Cung lớn nhất của dao được phép nằm trong vật liệu, tính bằng độ. Quyết định bước vòng của adaptive: 90° bước một bán kính dao, góc nhỏ hơn thì bước ít hơn. Không bao giờ vượt quá Bước ngang."
+    },
+    "adaptiveTrochoidStep": {
+      "label": "Bước trochoid",
+      "help": "Khoảng tiến của mỗi vòng trochoid khi cắt rãnh đầu tiên ở giữa hốc, tính theo phần trăm đường kính dao. Nhỏ hơn thì êm hơn nhưng chậm hơn."
+    },
+    "restFromDiameter": {
+      "label": "Phay phần còn lại từ dao Ø",
+      "help": "Phay phần còn lại: đường kính của dao lớn hơn đã làm sạch hốc này. Chỉ phần vật liệu mà dao đó không với tới (góc, khe hẹp) mới được cắt bằng dao này. 0 = tắt."
+    },
+    "reliefRestFromDiameter": {
+      "label": "Phay phần còn lại từ dao Ø",
+      "help": "Hoàn thiện phần còn lại: đường kính của dao lớn hơn (cùng hình dạng) đã hoàn thiện phù điêu này. Dao chỉ chạy ở nơi dao đó để lại vật liệu sâu hơn Dung sai phần còn lại. 0 = tắt."
+    },
+    "reliefRestTolerance": {
+      "label": "Dung sai phần còn lại",
+      "help": "Vật liệu dao trước để lại mà mỏng hơn mức này sẽ bị bỏ qua khi hoàn thiện phần còn lại."
+    },
+    "cornerRelief": {
+      "label": "Khoét góc",
+      "help": "Dao tròn không thể với tới các góc trong nhọn - nó để lại một góc bo bằng bán kính dao nên các chi tiết vuông sẽ không lắp khít. Dogbone: cắt lố mỗi góc dọc theo đường phân giác; T-Bone: cắt lố dọc theo cạnh dài hơn, giúp che vết khoét ở một phía. Áp dụng cho lượt chạy dọc theo thành. Không dùng cho đường cắt Trên đường.",
+      "options": {
+        "none": "Không",
+        "dogbone": "Dogbone",
+        "tbone": "T-Bone"
+      }
+    },
+    "cornerReliefMinAngle": {
+      "label": "Khoét khi góc nhỏ hơn",
+      "help": "Chỉ các góc có góc trong nhỏ hơn giá trị này mới được khoét. Góc 90° luôn được khoét; tăng lên đến 179° để gồm cả các góc gần phẳng, giảm xuống để bỏ qua các góc thoải."
+    },
+    "cutouts": {
+      "label": "Đường cắt viền"
+    },
+    "debugArcs": {
+      "label": "Gỡ lỗi cung tròn",
+      "help": "Hiển thị tất cả các cung/vòng tròn đã dựng lại thành công"
+    },
+    "debugPoints": {
+      "label": "Gỡ lỗi điểm",
+      "help": "Hiển thị từng điểm riêng lẻ trong toàn bộ hình học."
+    },
+    "depthPerPass": {
+      "label": "Chiều sâu mỗi lượt",
+      "help": "Chiều sâu tăng thêm của mỗi lượt khi cắt nhiều lớp. Nhỏ hơn = nhẹ dao hơn."
+    },
+    "detectNesting": {
+      "label": "Phát hiện hình lồng nhau",
+      "help": "Khi bật, các hình nằm hoàn toàn bên trong hình khác được coi là lỗ và bị trừ khỏi đường biên ngoài khi tạo offset."
+    },
+    "drillMultiTool": {
+      "label": "Khoan nhiều dao",
+      "help": "Gán chiến lược, dao và số dao cho từng hàng của bảng khoan. Mỗi cỡ lỗ và mỗi cỡ rãnh có một hàng riêng."
+    },
+    "drillStepOver": {
+      "label": "Bước ngang",
+      "help": "Phần trăm đường kính dao chồng lên nhau ở mỗi vòng phay đồng tâm bên trong các lỗ quá cỡ."
+    },
+    "drillMultiDepth": {
+      "label": "Phay nhiều lớp sâu",
+      "help": "Phay lỗ quá cỡ theo nhiều mức Z thay vì một lượt đủ sâu. Nhẹ hơn cho dao nhỏ."
+    },
+    "drillDepthPerPass": {
+      "label": "Chiều sâu mỗi lượt",
+      "help": "Lượng vật liệu lấy đi mỗi mức Z khi phay lỗ quá cỡ."
+    },
+    "drillEntryType": {
+      "label": "Cách vào dao",
+      "help": "Cách dao vào lỗ quá cỡ. Xoắn ốc: đi xoắn xuống, tải lên dao nhẹ nhàng; Ăn thẳng: đâm thẳng xuống và cần mũi cắt được tâm.",
+      "options": {
+        "helix": "Xoắn ốc (vào xoắn)",
+        "plunge": "Ăn thẳng (theo phương đứng)"
+      }
+    },
+    "drills": {
+      "label": "Lỗ khoan"
+    },
+    "dwellTime": {
+      "label": "Thời gian dừng",
+      "help": "Thời gian dừng ở đáy lỗ (giây). Giúp thoát phoi và giảm ba via."
+    },
+    "startCode": {
+      "label": "G-code bắt đầu",
+      "help": "Khối lệnh bắt đầu riêng của bạn cho bộ hậu xử lý này, được thêm vào nơi chương trình bắt đầu. Mỗi bộ hậu xử lý giữ bản riêng, khởi đầu từ bản của thiết lập của nó. {{toolNumber}} được thay bằng số của dao đầu tiên."
+    },
+    "endCode": {
+      "label": "G-code kết thúc",
+      "help": "Khối lệnh kết thúc riêng của bạn cho bộ hậu xử lý này, được thêm vào nơi chương trình kết thúc. Mỗi bộ hậu xử lý giữ bản riêng, khởi đầu từ bản của thiết lập của nó. {{safeZ}} và {{travelZ}} được thay bằng các độ cao đó, không bao giờ thấp hơn vị trí kết thúc chương trình."
+    },
+    "entryType": {
+      "label": "Kiểu vào dao",
+      "help": "Cách dao vào vật liệu. Ăn thẳng: đi thẳng xuống. Dốc: đi chéo. Xoắn ốc: đi xoắn xuống.",
+      "options": {
+        "plunge": "Ăn thẳng (theo phương đứng)"
+      }
+    },
+    "feedRate": {
+      "label": "Tốc độ tiến dao",
+      "help": "Tốc độ dao di chuyển khi cắt (mm/min hoặc in/min)."
+    },
+    "finishStepover": {
+      "help": "Phần trăm bước ngang cho lượt hoàn thiện. Giá trị thấp hơn cho bề mặt mịn hơn.",
+      "label": "Bước ngang hoàn thiện"
+    },
+    "finishingPass": {
+      "help": "Thêm một lượt nhẹ cuối cùng ở đủ chiều sâu với bước ngang giảm để đáy hốc mịn hơn.",
+      "label": "Lượt hoàn thiện"
+    },
+    "fusionMode": {
+      "label": "Chế độ hợp nhất",
+      "help": "Hợp nhất mọi hình học cách ly/bỏ đồng chồng lên nhau. Cần cho Dựng lại cung tròn."
+    },
+    "units": {
+      "label": "Đơn vị G-code",
+      "help": "Đặt đơn vị cho tệp G-code xuất ra (G21 cho mm, G20 cho inch).",
+      "options": {
+        "mm": "Milimét (G21)",
+        "inch": "Inch (G20)"
+      }
+    },
+    "grid": {
+      "label": "Lưới",
+      "help": "Bật/tắt hiển thị lưới trên canvas."
+    },
+    "indexDwell": {
+      "help": "Dừng sau mỗi lần xoay chia độ, trước khi dao vào lại vật liệu, để trục xoay truyền động bằng dây đai ổn định. Bắt đầu từ giá trị của bộ hậu xử lý; trục xoay servo hoặc bánh răng thường không cần.",
+      "label": "Dừng ổn định khi chia độ"
+    },
+    "rotaryAxisHeight": {
+      "label": "Độ cao trục xoay",
+      "help": "Khoảng cách từ đường tâm quay đến Z0 của máy. Mọi giá trị Z của chương trình trục thứ 4 được đo từ đường này, nên giá trị này nâng nó vào hệ tọa độ của máy. Xuất trục thứ 4 với Z0 tuyệt đối sẽ bị từ chối khi ô này còn trống.",
+      "placeholder": "Chưa đặt"
+    },
+    "indexedAxisOvercut": {
+      "label": "Cắt lố qua trục",
+      "help": "Khoảng mỗi mặt được phép cắt qua trục quay. Hai mặt đối diện dừng đúng tại trục chỉ tiếp xúc chứ không chồng lên nhau, nên độ rơ hoặc sai số chạm dao sẽ để lại một gờ ở đường tâm. Để trống sẽ dùng một bán kính dao; 0 dừng đúng tại trục. Giá trị này chỉ làm sâu thêm phần phế liệu - không bao giờ cắt vào phần trụ dẫn động có bán kính tối thiểu, nên có thể đặt cả hai.",
+      "placeholder": "Tự động"
+    },
+    "indexedBlankWidth": {
+      "label": "Bề rộng phôi (giữa hai mặt phẳng)",
+      "help": "Khoảng cách giữa hai mặt phẳng của phôi thô. Để trống để lấy từ mô hình. Phần nào của mô hình nhô ra ngoài phôi sẽ không thể cắt tới và bị làm phẳng, nên hãy tăng giá trị này nếu chi tiết lớn hơn bạn đã khai báo.",
+      "placeholder": "Tự động"
+    },
+    "indexedCollisionGuard": {
+      "label": "Chống va chạm",
+      "help": "Giới hạn chiều sâu đầu dao để thân dao và đầu kẹp không chạm vào bề mặt. Cần cuttingLength, shankDiameter, holderDiameter và holderStickout trong bản ghi dao; sẽ bỏ qua im lặng nếu thiếu."
+    },
+    "indexedCrossFinish": {
+      "label": "Lượt hoàn thiện chéo",
+      "help": "Thêm lượt hoàn thiện thứ hai vuông góc 90 độ với lượt đầu. Thời gian hoàn thiện tăng gần gấp đôi và bề mặt trên các mặt cong được cải thiện rõ rệt."
+    },
+    "indexedDepth": {
+      "label": "Chiều sâu khắc",
+      "help": "Độ sâu mỗi mặt được phép cắt dưới mặt phẳng của mặt phôi. Để trống để cắt vừa qua trục quay, là độ sâu tối đa hữu ích của một mặt - phần sâu hơn thuộc về mặt đối diện. Chỉ đặt giá trị để dừng nông hơn mức đó.",
+      "placeholder": "Tự động"
+    },
+    "indexedFaceCount": {
+      "label": "Số mặt",
+      "help": "Số mặt phẳng được phay quanh chi tiết. Nhiều mặt hơn xấp xỉ bề mặt tròn tốt hơn nhưng làm tăng thời gian gia công. Bốn mặt phù hợp phôi vuông, sáu hoặc tám mặt phù hợp phôi tròn đã tiện sẵn.",
+      "options": {
+        "2": "2 (trước / sau)",
+        "3": "3 (lăng trụ tam giác)",
+        "4": "4 (phôi vuông)",
+        "6": "6 (phôi lục giác)",
+        "8": "8 (phôi bát giác)"
+      }
+    },
+    "indexedRasterAxis": {
+      "label": "Hướng raster",
+      "help": "Hướng các đường hoàn thiện trên mỗi mặt. Dọc theo trục xoay cho các lượt dài không bị ngắt quãng. Ngang qua mặt phù hợp với chi tiết có họa tiết chạy vòng quanh chi tiết thay vì dọc theo nó.",
+      "options": {
+        "axial": "Dọc theo trục xoay",
+        "cross": "Ngang qua mặt"
+      }
+    },
+    "indexedRoughStepdown": {
+      "label": "Bước xuống phay thô",
+      "help": "Chiều sâu mỗi lớp phay thô lấy đi trên một mặt. Nhỏ hơn thì nhẹ dao hơn nhưng lâu hơn. Khoảng một phần ba đường kính dao là điểm khởi đầu an toàn."
+    },
+    "indexedStartAngle": {
+      "label": "Góc bắt đầu",
+      "help": "Xoay toàn bộ tập hợp các mặt. Dùng để căn mặt đầu tiên với một chi tiết trên mô hình, hoặc đặt đường phân cách ở nơi bạn không ngại nhìn thấy."
+    },
+    "laserClearStrategy": {
+      "label": "Chiến lược bỏ đồng",
+      "help": "Cách laser lấp đầy các vùng cần bỏ đồng.\n\n• Đa giác đặc: Xuất các hình đặc - phần mềm laser của bạn xử lý kiểu tô. Chỉ SVG.\n• Đường offset: Các đường đồng tâm thu nhỏ vào trong. Đáng tin cậy nhất để tránh vệt.\n• Gạch song song: Các đường thẳng ở một góc cố định. Nhanh nhưng chỉ một hướng.\n• Gạch chéo: Các bộ đường vuông góc nhau. Nhiều lượt hơn thì góc giữa các lượt dịch dần.",
+      "options": {
+        "filled": "Đa giác đặc - Phần mềm laser điều khiển kiểu tô",
+        "offset": "Đường offset - Đồng tâm, không vệt",
+        "hatch": "Tô gạch - Phủ bằng các đường theo hướng"
+      }
+    },
+    "laserClearingPadding": {
+      "label": "Lề bỏ đồng",
+      "help": "Phần lề thêm được đốt bỏ quanh vùng đồng, ngoài đường viền của chính nó. Cho chùm tia có chỗ ở mép của vùng đổ đồng."
+    },
+    "laserHatchPasses": {
+      "label": "Số lượt gạch",
+      "help": "Số lượt gạch cần chạy. Mỗi lượt thêm được xoay so với góc gốc, nên độ phủ đều hơn thay vì tạo vệt theo một hướng."
+    },
+    "colorPerPass": {
+      "help": "Tự động gán một màu khác nhau cho mỗi lượt cắt. Hữu ích cho phần mềm cho phép đặt thông số theo thứ tự màu.",
+      "label": "Màu riêng cho mỗi lượt cách ly/bỏ đồng"
+    },
+    "laserCutSide": {
+      "label": "Phía cắt",
+      "help": "Vị trí khe cắt của laser so với đường viền bo mạch.\n\n• Ngoài: Laser cắt phía ngoài đường (bo giữ nguyên kích thước).\n• Trong: Laser cắt phía trong đường (bo nhỏ đi bằng bề rộng khe cắt).\n• Trên đường: Laser đi đúng theo đường (bo nhỏ đi một nửa bề rộng khe cắt ở mỗi bên).",
+      "options": {
+        "outside": "Ngoài (khe cắt hướng ra)",
+        "inside": "Trong (khe cắt hướng vào)",
+        "on": "Trên đường (không bù)"
+      }
+    },
+    "laserExportPadding": {
+      "label": "Lề xuất",
+      "help": "Lề thực tế tính bằng mm thêm quanh hình học xuất ra. Cho phần mềm laser thêm khoảng trống để căn chỉnh."
+    },
+    "exportDPI": {
+      "label": "DPI xuất",
+      "help": "Độ phân giải của ảnh PNG xuất ra. DPI cao hơn cho chi tiết mịn hơn nhưng tệp lớn hơn. 1000 DPI phù hợp với hầu hết công việc PCB. Hãy đặt khớp với cài đặt độ phân giải khắc của phần mềm laser."
+    },
+    "exportFormat": {
+      "label": "Định dạng xuất",
+      "help": "SVG xuất các đường vector mà phần mềm laser (LightBurn, RDWorks) diễn giải bằng cài đặt công suất/tốc độ riêng cho từng lớp màu. PNG xuất ảnh raster ở DPI đã chọn - hữu ích cho chế độ khắc ảnh trực tiếp.",
+      "options": {
+        "svg": "SVG - Vector",
+        "png": "PNG - Ảnh raster"
+      }
+    },
+    "laserHatchAngle": {
+      "label": "Góc gạch",
+      "help": "Góc của các đường gạch, tính bằng độ. Với gạch song song, các đường chạy theo góc này. Với gạch chéo, bộ thứ hai chạy vuông góc (góc + 90°). 45° là mặc định tốt - nó cắt ngang cả đường mạch ngang lẫn dọc."
+    },
+    "heatManagement": {
+      "label": "Quản lý nhiệt",
+      "help": "Sắp xếp lại các lượt để các đường cắt liên tiếp không nằm kề nhau, cho vật liệu thời gian nguội. Tắt: xuất các đường theo thứ tự hình học.",
+      "options": {
+        "off": "Tắt",
+        "standard": "Chuẩn"
+      }
+    },
+    "laserIsolationWidth": {
+      "label": "Bề rộng cách ly",
+      "help": "Tổng bề rộng đồng cần đốt bỏ quanh các đường mạch, đo từ mép đường mạch ra ngoài. Số lượt laser được tự động tính từ giá trị này, kích thước điểm laser và phần trăm bước ngang."
+    },
+    "laserLinesPerCm": {
+      "help": "Số lượt laser trên mỗi centimet. Giá trị cao hơn cho độ phủ dày hơn.",
+      "label": "Số đường mỗi cm"
+    },
+    "laserLinesPerInch": {
+      "help": "Số lượt laser trên mỗi inch. Giá trị cao hơn cho độ phủ dày hơn.",
+      "label": "Số đường mỗi inch"
+    },
+    "language": {
+      "label": "Ngôn ngữ"
+    },
+    "theme": {
+      "label": "Giao diện",
+      "options": {
+        "dark": "Tối",
+        "light": "Sáng",
+        "hc-dark": "Tối (tương phản cao)",
+        "hc-light": "Sáng (tương phản cao)"
+      }
+    },
+    "activeProfile": {
+      "label": "Phần mềm laser",
+      "help": "Chương trình bạn sẽ mở tệp đã xuất. Nó quyết định cách nhóm các lớp, màu có mã hóa lượt hay không và bảng màu nào được dùng.",
+      "options": {
+        "generic": "Chung"
+      }
+    },
+    "reverseCutOrder": {
+      "label": "Đảo thứ tự cắt",
+      "help": "Xuất các lớp từ cuối lên đầu. Cần khi trình nhập xử lý tệp từ dưới lên, để đường cắt đầu tiên theo ý muốn nằm ở đầu."
+    },
+    "laserSpacingMode": {
+      "help": "Chọn cách xác định khoảng cách giữa các lượt laser liên tiếp. Bước ngang dùng phần trăm kích thước điểm. Số đường/cm và LPI đặt trực tiếp mật độ.",
+      "label": "Chế độ khoảng cách lượt",
+      "options": {
+        "stepover": "Bước ngang %",
+        "lpcm": "Số đường mỗi cm",
+        "lpi": "Số đường mỗi inch"
+      }
+    },
+    "laserSpotSize": {
+      "label": "Kích thước điểm laser",
+      "help": "Nhắc nhở chỉ đọc về kích thước điểm được đặt trong Cài đặt máy, nơi bạn thay đổi nó. Các chiến lược offset và gạch dùng nó để tính khoảng cách giữa các lượt."
+    },
+    "spotSize": {
+      "label": "Kích thước điểm laser",
+      "help": "Bề rộng cắt hiệu dụng của chùm laser. Nhà sản xuất thường ghi trong bảng thông số. Giá trị tiêu biểu: laser UV 0.02-0.08mm, laser fiber 0.03-0.15mm."
+    },
+    "layerColors": {
+      "label": "Màu lớp",
+      "help": "Màu gán cho từng loại thao tác trong tệp xuất. Hầu hết phần mềm laser ánh xạ màu sang một cài đặt cắt."
+    },
+    "lineNumbers": {
+      "label": "Số dòng (N)",
+      "help": "Thêm số dòng (N10, N20…) vào đầu các khối G-code. Chỉ hiển thị khi bộ điều khiển của bộ hậu xử lý chấp nhận."
+    },
+    "arcFitTolerance": {
+      "label": "Dung sai khớp cung",
+      "help": "Gộp các chuỗi chuyển động thẳng ngắn nằm trên một đường tròn thành các cung G2/G3, giữ mọi điểm gốc trong khoảng cách này. Thu nhỏ các chương trình 3D, v-carve và đường cong. 0 là tắt. Các chuyển động xoay (trục thứ 4) không bao giờ bị gộp."
+    },
+    "lineNumberStep": {
+      "label": "Bước số dòng",
+      "help": "Khoảng cách tăng giữa các số dòng liên tiếp (từ N). Bước 10 xuất N10, N20, N30… chừa chỗ để chèn các khối thủ công tại bộ điều khiển máy."
+    },
+    "laserStepOver": {
+      "label": "Bước ngang",
+      "help": "Phần trăm đường kính điểm mà các đường liền kề chồng lên nhau. Giá trị thấp hơn (chồng nhiều hơn) bỏ đồng tốt hơn nhưng tăng thời gian xử lý. 50% là điểm khởi đầu tốt; giảm xuống 30% nếu xuất hiện vệt."
+    },
+    "svgGrouping": {
+      "label": "Nhóm SVG",
+      "help": "Cách nhóm các đường trong tệp. Phần mềm laser của bạn quyết định nó đọc được gì: một số nhập lớp, một số nhập nhóm, một số chỉ nhập màu.",
+      "options": {
+        "none": "Không",
+        "layer": "Lớp",
+        "group": "Nhóm",
+        "color": "Màu"
+      }
+    },
+    "separateVias": {
+      "label": "Tách via",
+      "help": "Cho via các hàng riêng trong bảng dao khoan, để có thể dùng mũi cỡ đinh tán. Gán cho chúng dao khác và bật Tách tệp khoan khi xuất để có tệp via riêng."
+    },
+    "viaMaxDiameter": {
+      "label": "Đường kính via tối đa",
+      "help": "Các lỗ cỡ này trở xuống nằm trên đồng ở mọi lớp đồng đã tải được tính là via. Các thuộc tính X2 trong tệp (ViaDrill, ViaPad, ComponentPad) được ưu tiên."
+    },
+    "minAnnularRing": {
+      "label": "Vòng đồng tối thiểu",
+      "help": "CAM DRC đánh dấu các lỗ có vòng đồng còn lại sau khi khoan (từ mép pad đến mép lỗ khoan) hẹp hơn mức này."
+    },
+    "millHoles": {
+      "label": "Phay lỗ",
+      "help": "Nếu chọn, tạo đường phay tròn bên trong mọi lỗ khoan lớn hơn dao. Nếu bỏ chọn, tạo một lệnh khoan/khoan từng nấc đơn giản ở tâm."
+    },
+    "mirrorGeometry": {
+      "help": "Lật ngược hình học của tệp. Hữu ích khi cách ly lớp dưới.",
+      "label": "Lật gương hình học"
+    },
+    "multiDepth": {
+      "label": "Cắt nhiều lớp sâu",
+      "help": "Bật nhiều lượt ở các độ sâu khác nhau cho các đường cắt sâu. Giảm tải lên dao."
+    },
+    "offsets": {
+      "label": "Offset",
+      "help": "Hiện/ẩn hình học offset đã tính. Tự động ẩn khi tạo Xem trước."
+    },
+    "originOffset": {
+      "label": "Độ dịch gốc",
+      "help": "Đặt gốc X/Y mới. Nhấp 'Áp dụng gốc' để lưu vị trí này làm (0,0) mới."
+    },
+    "pads": {
+      "label": "Pad"
+    },
+    "passes": {
+      "label": "Số lượt",
+      "help": "Số lượt offset cần tạo. Nhiều lượt hơn bỏ được nhiều đồng hơn nhưng lâu hơn."
+    },
+    "thickness": {
+      "label": "Độ dày phôi",
+      "help": "Tổng độ dày của vật liệu phôi. Dùng để tính chiều sâu cắt viền."
+    },
+    "simResolution": {
+      "label": "Độ phân giải mô phỏng",
+      "help": "Kích thước ô của mô phỏng lấy phôi và kiểm tra va chạm. 0 chọn theo dao nhỏ nhất (0.1-0.5 mm). Nhỏ hơn thì chính xác hơn nhưng chậm hơn."
+    },
+    "thicknessCopper": {
+      "label": "Độ dày đồng",
+      "help": "Độ dày lá đồng, thường là 0.035mm cho 1oz. Dùng để gợi ý chiều sâu cách ly."
+    },
+    "width": {
+      "label": "Chiều rộng",
+      "help": "Chiều rộng phôi theo trục X."
+    },
+    "length": {
+      "label": "Chiều dài",
+      "help": "Chiều dài phôi theo trục Y."
+    },
+    "margin": {
+      "label": "Lề vừa khít",
+      "help": "Khoảng hở thêm quanh hình học khi dùng Vừa khít với đối tượng."
+    },
+    "material": {
+      "label": "Vật liệu",
+      "help": "Vật liệu phôi. Bộ tính tốc độ ở giai đoạn Tốc độ & Trục chính của mỗi thao tác đọc lượng phoi mỗi răng từ đây; nó không thay đổi bất kỳ tọa độ nào được tạo ra. Một thư viện vật liệu tùy chỉnh (meta.kind materialLibrary) sẽ thay thế danh sách.",
+      "options": {
+        "fr": "FR4 / PCB",
+        "plywood": "Ván ép",
+        "mdf": "MDF",
+        "hardwood": "Gỗ cứng",
+        "softwood": "Gỗ mềm",
+        "acrylic": "Acrylic",
+        "aluminum": "Nhôm (6061)",
+        "brass": "Đồng thau",
+        "hdpe": "HDPE",
+        "foam": "Xốp / Tấm làm mô hình",
+        "custom": "Tùy chỉnh"
+      }
+    },
+    "zeroReference": {
+      "label": "Mốc Z bằng 0",
+      "help": "Vị trí của Z0. 'Bề mặt vật liệu' nghĩa là bạn đặt zero trên mặt phôi; 'Bàn máy' nghĩa là bạn đặt zero trên bàn hy sinh và chiều sâu được đo từ đó.",
+      "options": {
+        "material": "Bề mặt vật liệu (mặt trên)",
+        "bed": "Bàn máy (bàn hy sinh)"
+      }
+    },
+    "coolant": {
+      "label": "Dung dịch làm mát",
+      "help": "Dung dịch làm mát mà chương trình bật ở đầu và tắt ở cuối: sương hoặc tưới tràn, theo mã riêng của post (M7/M8 và M9 ở hầu hết các post). Không: để người vận hành tự xử lý.",
+      "options": {
+        "none": "Không",
+        "mist": "Sương",
+        "flood": "Tưới tràn"
+      }
+    },
+    "vacuum": {
+      "label": "Hút chân không",
+      "help": "Bật hút chân không hoặc hút bụi ở đầu chương trình và tắt ở cuối, theo mã riêng của post (M10/M11 ở hầu hết các post, M331/M332 trên Makera, một ngõ ra phụ trên WinPC-NC)."
+    },
+    "peckDepth": {
+      "label": "Chiều sâu mỗi nấc khoan",
+      "help": "Chiều sâu của mỗi nấc trước khi mũi khoan rút lên để thoát phoi. Với chu trình khoan có sẵn, đó là từ Q của G83 và G73; với post không có chu trình đó, EasyCAM tự viết vòng khoan từng nấc. 0, hoặc Chu trình khoan có sẵn là Không, khoan một lần ăn xuống. Một hàng trong Bảng dao khoan có thể đặt giá trị riêng."
+    },
+    "plungeRate": {
+      "label": "Tốc độ ăn xuống",
+      "help": "Tốc độ dao đi xuống vật liệu (mm/min hoặc in/min). Thường chậm hơn tốc độ tiến dao."
+    },
+    "pocketStrategy": {
+      "help": "Cách làm sạch phần bên trong hốc. Offset đồng tâm: thu nhỏ dần vào trong theo từng lượt. Adaptive: bắt đầu ở giữa bằng rãnh trochoid và mở rộng ra ngoài theo các vòng tiến cùng một bước ở mọi nơi, kể cả góc, nên dao không bao giờ ăn trọn bề rộng. Raster: quét qua lại theo các đường thẳng.",
+      "label": "Chiến lược phay hốc",
+      "options": {
+        "offset": "Offset đồng tâm",
+        "adaptive": "Adaptive (giới hạn góc ăn dao)",
+        "raster": "Raster"
+      }
+    },
+    "postProcessor": {
+      "label": "Bộ hậu xử lý",
+      "help": "Chọn thiết lập cho bộ điều khiển CNC của bạn: G-code nó viết ra và các giá trị khởi đầu của những cài đặt này. Một thiết lập cũng có thể khóa một số cài đặt."
+    },
+    "preprocessed": {
+      "label": "Đã tiền xử lý",
+      "help": "Hiển thị hình học *sau* khi hợp nhất nhưng *trước* khi dựng lại cung tròn. Yêu cầu Chế độ hợp nhất."
+    },
+    "previews": {
+      "label": "Xem trước",
+      "help": "Hiện/ẩn bản xem trước đường chạy dao, thể hiện đường đi thực tế của dao."
+    },
+    "maxFeed": {
+      "label": "Tốc độ tiến dao tối đa",
+      "help": "Tốc độ tiến dao cắt nhanh nhất (mm/min) mà máy của bạn xử lý được. Khi xuất sẽ cảnh báo các tốc độ vượt mức này, và bộ tính tốc độ không bao giờ đề xuất cao hơn."
+    },
+    "spindleMin": {
+      "label": "Tốc độ trục chính tối thiểu",
+      "help": "Tốc độ trục chính chậm nhất (RPM) mà trục chính của bạn chạy ổn định. Bộ tính tốc độ không bao giờ đề xuất thấp hơn."
+    },
+    "spindleMax": {
+      "label": "Tốc độ trục chính tối đa",
+      "help": "Tốc độ trục chính nhanh nhất (RPM). Bộ tính tốc độ không bao giờ đề xuất cao hơn; bộ hậu xử lý có trần thấp hơn sẽ giới hạn thêm."
+    },
+    "rapidFeed": {
+      "label": "Tốc độ chạy nhanh",
+      "help": "Tốc độ tiến dao (mm/min) cho các chuyển động chạy nhanh G0 (di chuyển và đưa lên Z an toàn)."
+    },
+    "rasterAngle": {
+      "help": "Góc của các đường quét khi phay hốc raster. 0° là ngang, 90° là dọc, 45° là chéo.",
+      "label": "Góc raster"
+    },
+    "rasterBidirectional": {
+      "help": "Khi chọn, dao cắt cả hai chiều. Khi bỏ chọn, dao nhấc lên và quay về sau mỗi đường để chỉ cắt thuận.",
+      "label": "Raster hai chiều"
+    },
+    "optimizeToolpath": {
+      "label": "Tối ưu đường chạy dao",
+      "help": "Sắp xếp lại và đơn giản hóa đường chạy dao hoàn chỉnh để giảm thời gian di chuyển. Tắt để giữ các đường đúng thứ tự khi được tạo."
+    },
+    "regions": {
+      "label": "Vùng"
+    },
+    "reliefBoundaryMm": {
+      "label": "Độ mở rộng biên",
+      "help": "Khoảng cách biên được tạo ra bên ngoài đường bao hình chiếu. Dùng cho Cuốn mép và Kéo dài."
+    },
+    "reliefBoundaryMode": {
+      "label": "Biên đường bao",
+      "help": "Xử lý tại đường bao hình chiếu của mô hình. Dừng giữ nguyên phôi xung quanh. Cuốn mép tạo một thành vách đi xuống qua mép. Kéo dài tiếp tục cắt thêm một khoảng cố định vượt ra ngoài mép.",
+      "options": {
+        "stop": "Dừng tại mép mô hình",
+        "rollover": "Cuốn mép (tạo thành vách biên)",
+        "extend": "Kéo dài qua mép (+mm)"
+      }
+    },
+    "reliefCellSize": {
+      "label": "Kích thước ô lưới",
+      "help": "Bước lưới lấy mẫu tính bằng mm. Để trống để tự suy ra từ kích thước mô hình và giới hạn độ phân giải bên dưới.",
+      "placeholder": "Tự động"
+    },
+    "reliefCornerRadius": {
+      "label": "Bán kính góc",
+      "help": "Bán kính góc của dao đầu bo góc. Bỏ qua với đầu cầu và đầu bằng."
+    },
+    "reliefCrossFinish": {
+      "label": "Lượt tinh chéo",
+      "help": "Thêm lượt tinh thứ hai vuông góc 90 độ với lượt đầu. Thời gian tinh tăng gấp đôi và bề mặt cong đẹp hơn rõ rệt."
+    },
+    "reliefFinishStrategy": {
+      "label": "Chiến lược tinh",
+      "help": "Raster quét các đường song song. Waterline chạy theo bề mặt ở các mức Z không đổi, tinh các vách dốc tốt hơn nhiều. Cả hai chạy waterline ở phần dốc và raster ở phần thoải còn lại.",
+      "options": {
+        "raster": "Raster",
+        "waterline": "Waterline (mức Z)",
+        "both": "Waterline + Raster"
+      }
+    },
+    "reliefWaterlineStepdown": {
+      "label": "Bước xuống waterline",
+      "help": "Độ cao giữa các mức waterline. Nhỏ hơn thì bậc mịn hơn trên sườn thoải nhưng chạy lâu hơn."
+    },
+    "reliefSteepAngle": {
+      "label": "Góc vách dốc",
+      "help": "Sườn dốc hơn giá trị này dùng lượt waterline; thoải hơn dùng raster."
+    },
+    "reliefDepth": {
+      "label": "Chiều sâu khắc",
+      "help": "Tổng chiều sâu khắc dưới bề mặt. Để trống để dùng chiều cao của mô hình.",
+      "placeholder": "Tự động"
+    },
+    "reliefDepthMapping": {
+      "label": "Ánh xạ chiều sâu",
+      "help": "Co giãn kéo dải chiều cao của mô hình cho vừa chiều sâu khắc - dùng cho tác phẩm nghệ thuật. Nguyên gốc giữ nguyên số mm thực của mô hình - dùng cho chi tiết có kích thước.",
+      "options": {
+        "scaled": "Co giãn theo chiều sâu (phù điêu nghệ thuật)",
+        "literal": "Chiều cao mô hình nguyên gốc (chi tiết có kích thước)"
+      }
+    },
+    "reliefFinishStepoverPct": {
+      "label": "Bước ngang tinh",
+      "help": "Bước ngang giữa các lượt tinh, tính theo phần trăm đường kính dao. Thấp hơn thì mịn hơn và chậm hơn."
+    },
+    "reliefGridMaxDim": {
+      "label": "Độ phân giải lưới tự động",
+      "help": "Giới hạn cạnh dài nhất của lưới được suy ra. Cao hơn bắt được chi tiết mịn hơn nhưng tốn thời gian cắt lớp và bộ nhớ."
+    },
+    "reliefInvert": {
+      "label": "Đảo ngược (chế độ khuôn)",
+      "help": "Cắt phần âm bản của mô hình thành lòng khuôn, đo từ đáy mô hình. Mọi phần ngoài mô hình giữ nguyên ở mặt phôi như một mép bích."
+    },
+    "reliefMoldMirror": {
+      "label": "Lật gương khuôn",
+      "help": "Lật gương lòng khuôn theo trục X để chi tiết đúc ra đọc đúng chiều. Tắt với mô hình đối xứng hoặc khi khuôn dùng ghép mặt đối mặt."
+    },
+    "reliefMaskUncovered": {
+      "label": "Giới hạn trong vùng mô hình",
+      "help": "Chỉ cắt nơi mô hình thực sự nằm. Tắt để phay sạch toàn bộ lưới xuống tới đáy."
+    },
+    "reliefMinSegmentLength": {
+      "label": "Đoạn thô tối thiểu",
+      "help": "Bỏ các đoạn phay thô ngắn hơn giá trị này. Giảm giật cục mà không thay đổi đường cắt."
+    },
+    "reliefMode": {
+      "label": "Lượt",
+      "help": "Phay thô lấy phần lớn vật liệu theo từng lớp phẳng, phay tinh quét raster bề mặt. Cả hai chạy lần lượt bằng cùng một dao.",
+      "options": {
+        "roughing": "Phay thô",
+        "finishing": "Phay tinh",
+        "both": "Cả hai (một dao)"
+      }
+    },
+    "reliefRasterAxis": {
+      "label": "Hướng raster",
+      "help": "Hướng quét của các lượt. Nên chạy cắt ngang các chi tiết dài của mô hình thay vì dọc theo chúng.",
+      "options": {
+        "x": "Dọc theo X",
+        "y": "Dọc theo Y"
+      }
+    },
+    "reliefRoughStepdown": {
+      "label": "Bước xuống phay thô",
+      "help": "Chiều sâu Z lấy đi mỗi lớp phay thô."
+    },
+    "reliefRoughStepoverPct": {
+      "label": "Bước ngang phay thô",
+      "help": "Bước ngang giữa các lượt phay thô, tính theo phần trăm đường kính dao."
+    },
+    "reliefRoughStock": {
+      "label": "Lượng dư phay tinh",
+      "help": "Vật liệu để lại trên bề mặt cho lượt phay tinh lấy đi."
+    },
+    "reliefSimplifyTolerance": {
+      "label": "Đơn giản hóa đường chạy",
+      "help": "Độ lệch tối đa cho phép khi làm thẳng các đường phay tinh. Giá trị lớn hơn cho G-code nhỏ hơn."
+    },
+    "reliefSkipFloor": {
+      "label": "Bỏ qua đáy phẳng",
+      "help": "Bỏ lượt phay đáy phẳng. An toàn khi phay thô đã phay sạch đáy bằng cùng một dao."
+    },
+    "reliefStartDepth": {
+      "label": "Chiều sâu bắt đầu",
+      "help": "Chiều sâu của bề mặt mà phù điêu bắt đầu. Dùng để khắc bên trong đáy hốc có sẵn."
+    },
+    "reliefToolShape": {
+      "label": "Hình dạng đầu dao",
+      "help": "Hình học đầu dao mà bộ bù trừ mô phỏng. Đầu cầu bám đường cong tốt nhất, đầu bằng nhanh hơn với phù điêu thoải, đầu bo góc là dao đầu bằng có bán kính góc.",
+      "options": {
+        "ball": "Dao đầu cầu",
+        "flat": "Dao phay ngón đầu bằng",
+        "bull": "Dao đầu bo góc (bán kính góc)"
+      }
+    },
+    "resetRotation": {
+      "label": "Đặt lại góc xoay",
+      "help": "Đặt góc xoay của bo về 0 mà không thay đổi vị trí gốc."
+    },
+    "resetUnsaved": {
+      "label": "Đặt lại thay đổi chưa lưu",
+      "help": "Hủy mọi thay đổi độ dịch gốc chưa lưu và quay về gốc đã lưu gần nhất."
+    },
+    "retractHeight": {
+      "label": "Độ cao lùi dao",
+      "help": "Độ cao lùi dao giữa các lỗ. Cần vượt qua bo nhưng giảm thiểu thời gian di chuyển."
+    },
+    "rolandModel": {
+      "help": "Chọn máy Roland của bạn. Số bước trên mm, giới hạn tốc độ tiến dao, điều khiển trục chính và trình tự bắt đầu/kết thúc lấy từ bảng model của thiết lập; máy không có trong bảng cần một thiết lập tùy chỉnh với model riêng.",
+      "label": "Model máy",
+      "options": {
+        "custom": "Máy tùy chỉnh"
+      },
+      "notes": {
+        "mdx15": "Giao tiếp nối tiếp yêu cầu điều khiển luồng phần cứng (RTS/CTS). Dùng bộ chuyển USB sang nối tiếp dùng chip FTDI để bắt tay ổn định.",
+        "mdx20": "Giao tiếp nối tiếp yêu cầu điều khiển luồng phần cứng (RTS/CTS).",
+        "imodela": "Độ cứng vững thấp - dùng tốc độ tiến dao thận trọng khi làm PCB.",
+        "srm20": "VPanel từ chối RML do lỗi cú pháp. Chế độ RML có độ phân giải 0.01mm; chế độ NC Code cho 0.001mm cho công việc cực mịn.",
+        "egx350": "Tốc độ trục chính cao - rất phù hợp để phay cách ly PCB bằng mũi V.",
+        "custom": "Cấu hình tùy chỉnh - kiểm tra mọi thông số theo sách hướng dẫn của máy."
+      }
+    },
+    "rolandZMode": {
+      "help": "Chế độ 3D dùng lệnh Z để nội suy XYZ đồng thời (MDX-40A trở lên). Chế độ 2.5D dùng PU/PD, chỉ hỗ trợ cắt XY ở chiều sâu cố định đặt bởi !PZ.",
+      "label": "Chế độ lệnh Z",
+      "options": {
+        "3d": "3D - Z x,y,z (XYZ đồng thời)",
+        "2.5d": "2.5D - PU/PD (chỉ nhấc/hạ bút)"
+      }
+    },
+    "rotaryAxis": {
+      "label": "Trục xoay của máy",
+      "help": "Trục máy mà bàn xoay quay quanh: X dùng từ A, Y dùng từ B. Đây là cách gắn bàn xoay, nên mọi thao tác trục thứ 4 đều dùng nó, và thay đổi sẽ đánh dấu chúng cần tạo lại. Chỉ xuất được các từ mà bộ hậu xử lý khai báo.",
+      "options": {
+        "x": "A - dọc theo X không gian làm việc",
+        "y": "B - dọc theo Y không gian làm việc"
+      }
+    },
+    "rotaryChuckSide": {
+      "label": "Phía mâm cặp",
+      "help": "Đầu nào của trục xoay được mâm cặp giữ. Cài đặt biên phía mâm cặp của mỗi thao tác áp dụng ở đầu đó, còn cài đặt phía đuôi áp dụng ở đầu kia.",
+      "options": {
+        "low": "Đầu thấp (hướng -X / -Y)",
+        "high": "Đầu cao (hướng +X / +Y)"
+      }
+    },
+    "rotaryGrid": {
+      "label": "Lưới trong chế độ xem trục thứ 4",
+      "help": "Vẽ lưới nền trong cảnh trục thứ 4 của chế độ xem 3D tại Z0 của chương trình: đường tâm xoay, với Z0 tuyệt đối là mặt bàn (độ cao trục xoay dưới đường tâm), và với kiểu thay thế trục là mặt trên của phôi. Chỉ để hiển thị."
+    },
+    "rotaryWorkholding": {
+      "label": "Mâm cặp và ụ động",
+      "help": "Vẽ một mâm cặp đơn giản trong cảnh trục thứ 4 của chế độ xem 3D ở đầu chi tiết mà mâm cặp giữ, và một ụ động ở đầu kia khi thao tác giữ chi tiết giữa hai mũi tâm. Chỉ để hiển thị."
+    },
+    "rotaryBlankDiameter": {
+      "label": "Đường kính phôi",
+      "help": "Đường kính ngoài của phôi thô. Để trống để tự động khớp phôi với mô hình. Đặt nhỏ hơn mô hình sẽ làm phẳng mọi thứ nằm ngoài, nên chỉ giảm khi phôi thực sự nhỏ hơn.",
+      "placeholder": "Tự động"
+    },
+    "rotaryCellSize": {
+      "label": "Kích thước ô lưới",
+      "help": "Kích thước một ô lấy mẫu trên bề mặt mô hình. Để trống để suy ra từ cài đặt độ phân giải bên dưới. Đặt thủ công sẽ ghi đè và có thể làm quá trình tạo rất chậm với chi tiết lớn.",
+      "placeholder": "Tự động"
+    },
+    "rotaryChuckEndMm": {
+      "label": "Độ dịch đầu mâm cặp",
+      "help": "Dịch vị trí mà đầu mâm cặp của mô hình được coi là kết thúc, dọc theo trục. Giá trị âm dừng trước mép thực - dùng cho đế vát hoặc sườn tiếp tuyến mà dao không vào gọn được. Giá trị dương phay xa hơn qua mép, tiện phần phế xuống bán kính tối thiểu. Giá trị âm quá lớn sẽ không còn gì để phay và bạn sẽ nhận cảnh báo. Với Cuốn mép và Côn, đây là độ sâu mép gờ hoặc chiều dài côn, và luôn dương."
+    },
+    "rotaryChuckEndMode": {
+      "label": "Biên đầu mâm cặp",
+      "help": "Xử lý tại nơi mô hình kết thúc ở mâm cặp. Dừng theo hình học là mặc định và là lựa chọn đáng tin cậy: phần phế được tiện xuống bán kính tối thiểu và dao dừng tại chi tiết. Cuốn mép để lại một gờ nhỏ quanh mép, nhưng chỉ dùng được với đầu phẳng và gần vuông góc với trục - đầu nghiêng, vòm hoặc lệch tâm sẽ lộ vòng gợn sóng, và bạn sẽ nhận cảnh báo. Côn thu nhỏ dần về chuôi dẫn động thay vì chia bậc.",
+      "options": {
+        "stop": "Dừng theo hình học (tiện tới lõi)",
+        "rollover": "Cuốn mép - gờ (cần đầu phẳng)",
+        "taper": "Côn - thu dần về chuôi dẫn động"
+      }
+    },
+    "rotaryCornerRadius": {
+      "label": "Bán kính góc",
+      "help": "Bán kính góc của dao đầu bo góc. Chỉ dùng khi hình dạng đầu dao là Đầu bo góc. Phải nhỏ hơn một nửa đường kính dao."
+    },
+    "rotaryDepth": {
+      "label": "Chiều sâu khắc",
+      "help": "Độ sâu cắt dưới bề mặt phôi, đo theo bán kính. Để trống để đi theo mô hình xuống điểm mỏng nhất của nó. Chiều sâu tự động gần trục xoay làm quá trình tạo rất chậm, nên hãy đặt giá trị cụ thể với mô hình cao.",
+      "placeholder": "Tự động"
+    },
+    "rotaryFinishPattern": {
+      "label": "Kiểu phay tinh",
+      "help": "Xoắn ốc là một đường xoắn liên tục với một điểm vào duy nhất và không có vết nối, và là mặc định tốt nhất. Dọc trục phù hợp chi tiết có đặc điểm theo trục. Vòng quanh cắt các vòng kín và phù hợp chi tiết có họa tiết xoay.",
+      "options": {
+        "spiral": "Xoắn ốc (đường xoắn liên tục)",
+        "along": "Dọc trục",
+        "around": "Vòng quanh (vòng tròn)"
+      }
+    },
+    "rotaryFinishStepoverPct": {
+      "label": "Bước ngang tinh",
+      "help": "Khoảng cách giữa các lượt tinh, tính theo phần trăm đường kính dao. 10% cho bề mặt mịn. Giá trị lớn hơn nhanh hơn nhưng để lại gợn sóng thấy rõ."
+    },
+    "rotaryGridMaxDim": {
+      "label": "Độ phân giải lưới tự động",
+      "help": "Độ phân giải lấy mẫu theo chiều dài nhất của mô hình, dùng khi kích thước ô là tự động. Cao hơn bắt được chi tiết mịn hơn và chạy lâu hơn. 1024 phù hợp với hầu hết công việc."
+    },
+    "rotaryHoldingMode": {
+      "label": "Cách kẹp phôi",
+      "help": "Giữa hai mũi tâm giả định ụ động đỡ đầu xa, nên vật liệu quá đầu đó được bảo vệ. Chỉ mâm cặp giả định chi tiết nhô ra và đầu xa để trống.",
+      "options": {
+        "between_centers": "Giữa hai mũi tâm (có ụ động đỡ)",
+        "chuck_only": "Chỉ mâm cặp (nhô ra)"
+      }
+    },
+    "wrapRotary": {
+      "label": "Quấn quanh trục xoay",
+      "help": "Quấn thiết kế phẳng này quanh phôi tròn trên trục thứ 4. X của thiết kế chạy dọc theo trục xoay và Y của nó quấn quanh chu vi (với bàn xoay quanh Y thì hai trục đổi chỗ): một vòng đầy đủ là π × Đường kính quấn của thiết kế. Chiều sâu đo từ bề mặt phôi. Cung tròn được ghi dưới dạng các đoạn G1 ngắn vì G2/G3 không mang được từ trục xoay. Cần bộ hậu xử lý có kiểu trục thứ 4 (từ A/B hoặc thay thế trục); đặt Z bằng 0 ở mặt trên phôi với thay thế trục, còn lại đặt ở đường tâm xoay.",
+      "options": {
+        "off": "Tắt (phôi phẳng)",
+        "wrap": "Quấn quanh trục xoay"
+      }
+    },
+    "wrapDiameter": {
+      "label": "Đường kính quấn",
+      "help": "Đường kính của phôi tròn mà thiết kế được quấn lên. Nó đặt chu vi (π × đường kính) mà trục quấn của thiết kế ánh xạ tới 360°, và bán kính mà chiều sâu cắt được đo từ đó."
+    },
+    "rotaryKinematics": {
+      "label": "Động học trục xoay",
+      "help": "Hướng tâm xoay chi tiết liên tục dưới dao để có bề mặt tròn mịn. Chia độ 3+1 xoay đến một góc cố định, phay phẳng mặt đó, rồi xoay tiếp. Chia độ cần bộ hậu xử lý có từ A hoặc B; hướng tâm cũng có thể chạy trên máy có bàn xoay đấu vào driver Y.",
+      "options": {
+        "radial": "Hướng tâm (phay bề mặt liên tục)",
+        "indexed": "Chia độ 3+1 (mặt phẳng ở góc cố định)"
+      }
+    },
+    "rotaryMinRadius": {
+      "label": "Bán kính tối thiểu",
+      "help": "Bán kính của chuôi dẫn động mà dao không bao giờ cắt vào: phần mâm cặp kẹp và mũi tâm ụ động tì vào. Đây cũng là bán kính mà đầu Côn thu nhỏ về. Với Chia độ 3+1, nó áp dụng như một hình trụ quanh đường tâm, nên giá trị ở đây là mức sàn cứng cho độ sâu của mọi mặt gần trục - mặc định 2mm giữ lõi 2mm mà không mặt nào cắt xuyên qua. Đặt 0 cho đầu tự do mà bạn muốn cắt đứt hoàn toàn."
+    },
+    "rotaryMode": {
+      "label": "Lượt",
+      "help": "Các lượt cần tạo. Phay thô lấy phần lớn vật liệu theo các lớp bán kính không đổi. Phay tinh đi theo bề mặt. Cả hai chạy lần lượt bằng một dao.",
+      "options": {
+        "roughing": "Phay thô",
+        "finishing": "Phay tinh",
+        "both": "Cả hai (một dao)"
+      }
+    },
+    "rotaryRoughAxis": {
+      "label": "Hướng phay thô",
+      "help": "Hướng chạy của các đường quét phay thô. Dọc trục phù hợp chi tiết dài mảnh. Vòng quanh chu vi phù hợp chi tiết ngắn mập và giữ dao ăn đều hơn.",
+      "options": {
+        "x": "Dọc trục",
+        "y": "Vòng quanh chu vi"
+      }
+    },
+    "rotaryRoughStepdown": {
+      "label": "Bước xuống phay thô",
+      "help": "Bán kính mỗi lớp phay thô lấy đi. Nhỏ hơn thì nhẹ dao hơn nhưng chạy lâu hơn. Khoảng một phần ba đường kính dao là điểm khởi đầu an toàn."
+    },
+    "rotaryRoughStepoverPct": {
+      "label": "Bước ngang phay thô",
+      "help": "Khoảng cách giữa các đường quét phay thô, tính theo phần trăm đường kính dao. 45% là mặc định tốt cho phay thô."
+    },
+    "rotaryRoughStock": {
+      "label": "Lượng dư phay tinh",
+      "help": "Vật liệu để lại trên bề mặt sau phay thô cho lượt phay tinh lấy đi. 0.3mm là mặc định tốt. Quá ít thì vết phay thô lộ ra, quá nhiều thì phay tinh phải làm việc nặng."
+    },
+    "rotaryRoute": {
+      "help": "Cách trục thứ 4 đến máy. 'Từ trục xoay' gửi A hoặc B và bỏ Y - CAM tự xử lý việc quấn - theo độ, hoặc theo milimét cung cho bàn xoay hiệu chuẩn theo đơn vị tuyến tính. 'Thay thế trục' giữ Y mang milimét cung tại bán kính tham chiếu, cho bàn xoay đấu vào driver Y đã hiệu chuẩn bước/mm. Chỉ hiển thị các kiểu mà bộ hậu xử lý của bạn khai báo.",
+      "label": "Kiểu trục thứ 4",
+      "options": {
+        "a-word": "Từ trục xoay (A/B theo độ)",
+        "a-linear": "Từ trục xoay (A/B theo mm cung)",
+        "wrapped-linear": "Thay thế trục (Y mang chiều dài cung)"
+      }
+    },
+    "rotaryStockShape": {
+      "label": "Tiết diện phôi",
+      "help": "Tiết diện của phôi thô. Tròn bắt đầu cắt tại đường kính phôi. Vuông bắt đầu tại bán kính góc và tiện phôi thành tròn trong lúc đi xuống, làm tăng thời gian phay thô nhưng đỡ phải tiện sẵn.",
+      "options": {
+        "round": "Tròn (đường kính phôi)",
+        "square": "Vuông (cạnh = đường kính phôi)"
+      }
+    },
+    "rotaryTailEndMm": {
+      "label": "Độ dịch đầu đuôi",
+      "help": "Dịch vị trí mà đầu ụ động của mô hình được coi là kết thúc, dọc theo trục. Giá trị âm dừng trước mép thực - dùng cho đỉnh vát hoặc sườn tiếp tuyến mà dao không vào gọn được. Giá trị dương phay xa hơn qua mép, tiện phần phế xuống bán kính tối thiểu. Giá trị âm quá lớn sẽ không còn gì để phay và bạn sẽ nhận cảnh báo. Với Cuốn mép và Côn, đây là độ sâu mép gờ hoặc chiều dài côn, và luôn dương."
+    },
+    "rotaryTailEndMode": {
+      "label": "Biên đầu đuôi",
+      "help": "Xử lý tại nơi mô hình kết thúc ở ụ động. Dừng theo hình học là mặc định và là lựa chọn đáng tin cậy: phần phế được tiện xuống bán kính tối thiểu và dao dừng tại chi tiết. Cuốn mép để lại một gờ nhỏ quanh mép, nhưng chỉ dùng được với đầu phẳng và gần vuông góc với trục - đầu nghiêng, vòm hoặc lệch tâm sẽ lộ vòng gợn sóng, và bạn sẽ nhận cảnh báo. Côn thu nhỏ dần về chuôi dẫn động thay vì chia bậc.",
+      "options": {
+        "stop": "Dừng theo hình học (tiện tới lõi)",
+        "rollover": "Cuốn mép - gờ (cần đầu phẳng)",
+        "taper": "Côn - thu dần về chuôi dẫn động"
+      }
+    },
+    "rotaryToolShape": {
+      "label": "Hình dạng đầu dao",
+      "help": "Hình dạng đầu cắt. Dao đầu cầu cho bề mặt cong mịn nhất. Đầu bằng để lại gợn sóng trên mặt cong nhưng cắt mặt phẳng sạch. Đầu bo góc là dao phay ngón đầu bằng có góc bo tròn.",
+      "options": {
+        "ball": "Dao đầu cầu",
+        "flat": "Dao phay ngón đầu bằng",
+        "bull": "Dao đầu bo góc (bán kính góc)"
+      }
+    },
+    "rulers": {
+      "label": "Thước",
+      "help": "Hiện/ẩn thước quanh vùng vẽ."
+    },
+    "safeZ": {
+      "label": "Z an toàn",
+      "help": "Độ cao an toàn tối đa cho di chuyển nhanh và thay dao (G0). Phải vượt qua mọi kẹp và đồ gá."
+    },
+    "spindleDwell": {
+      "help": "Thời gian chờ tính bằng giây. Cần thiết cho trục chính có quán tính lớn cần thêm thời gian để đạt tốc độ.",
+      "label": "Thời gian chờ trục chính"
+    },
+    "spindleSpeed": {
+      "label": "Tốc độ trục chính",
+      "help": "Tốc độ quay của trục chính (RPM). Tốc độ cao hơn cho dao nhỏ hơn."
+    },
+    "spotDepth": {
+      "help": "Chiều sâu của lỗ dẫn khoan mồi.",
+      "label": "Chiều sâu khoan mồi"
+    },
+    "spotDrill": {
+      "help": "Ăn xuống một lỗ dẫn nông tại mỗi vị trí trước lượt khoan chính. Cải thiện độ chính xác trên bề mặt cong hoặc không bằng phẳng.",
+      "label": "Khoan mồi"
+    },
+    "stencilAddRegHoles": {
+      "help": "Tạo 4 lỗ định vị tròn bên ngoài biên bo để giúp ghim khuôn tại chỗ khi dán thủ công.",
+      "label": "Lỗ định vị"
+    },
+    "stencilExcludeDrillPads": {
+      "help": "Tự động loại bỏ các khe khuôn nằm ngay trên lỗ xuyên để kem hàn không rơi xuống lỗ.",
+      "label": "Loại trừ pad khoan"
+    },
+    "stencilExportPadding": {
+      "help": "Lề vật lý (tính bằng mm) thêm quanh hình học khuôn trong SVG xuất ra. Tạo khoảng trống để căn chỉnh trên máy cắt decal và máy plotter laser.",
+      "label": "Lề đệm khi xuất"
+    },
+    "stencilIgnoreRegions": {
+      "help": "Nếu chọn, bỏ qua các mảng đồng lớn và đường mạch, chỉ tạo khe cho pad linh kiện thực (flash).",
+      "label": "Bỏ qua vùng"
+    },
+    "stencilOffset": {
+      "help": "Thu nhỏ (âm) hoặc nới rộng (dương) các khe khuôn. -0.05mm là mặc định phổ biến để tránh cầu hàn.",
+      "label": "Độ dịch khe"
+    },
+    "stencilMachine": {
+      "label": "Đầu ra khuôn",
+      "help": "Khuôn được cắt bằng gì. Router phay các khe và xuất G-code; Dao cắt cắt theo đường với độ dịch dao và xuất tệp vector. Thay đổi mục này sẽ đổi các tham số và công đoạn của thao tác.",
+      "options": {
+        "router": "Phay CNC (G-code)",
+        "knife": "Decal (vinyl) / Laser CO2 (SVG)"
+      }
+    },
+    "stencilCornerRadius": {
+      "label": "Bán kính góc khe",
+      "help": "Bo tròn mỗi góc khe để dao kéo hoặc máy cắt decal có thể đi theo. Bán kính nhỏ hơn bù dao sẽ ra góc vuông, vì dao tròn không cắt được góc hẹp hơn chính nó."
+    },
+    "stencilRegDiameter": {
+      "help": "Đường kính thực của chốt/pin định vị bạn định dùng.",
+      "label": "Đường kính lỗ định vị"
+    },
+    "stencilRegMargin": {
+      "help": "Khoảng cách đặt lỗ định vị ra ngoài biên bo đã tính.",
+      "label": "Lề lỗ định vị"
+    },
+    "isolationScope": {
+      "label": "Phạm vi cách ly",
+      "help": "Cách ly phần đồng nào. Tất cả: mọi đối tượng. Chỉ pad: pad và flash ngoài mảng đồng - lưu ý cách này cắt qua các đường mạch nối với chúng. Net đã chọn: chỉ các net đồng bạn chọn trên vùng vẽ (đồng chồng nhau tính là một net).",
+      "options": {
+        "all": "Toàn bộ đồng",
+        "padsOnly": "Chỉ pad",
+        "selected": "Net đã chọn"
+      }
+    },
+    "restMachining": {
+      "label": "Phay dọn phần còn lại",
+      "help": "Sau dao chính, phay sạch các góc và khe hẹp mà nó không tới được bằng dao thứ hai nhỏ hơn. Thêm một lần thay dao."
+    },
+    "restTool": {
+      "label": "Dao dọn phần còn lại",
+      "help": "Dao nhỏ hơn cho các vùng còn sót. Tốc độ tiến dao theo thao tác."
+    },
+    "restToolDiameter": {
+      "label": "Đường kính dao dọn",
+      "help": "Đường kính dao dọn phần còn lại. Phải nhỏ hơn dao chính."
+    },
+    "restToolNumber": {
+      "label": "Số dao dọn",
+      "help": "Số T mà lượt dọn gọi, để bộ điều khiển đổi dao giữa hai lượt."
+    },
+    "stepOver": {
+      "label": "Bước ngang",
+      "help": "Phần trăm đường kính dao chồng lên nhau mỗi lượt. 50% là mặc định tốt."
+    },
+    "tabHeight": {
+      "label": "Chiều cao cầu giữ",
+      "help": "Độ dày của cầu giữ. Giá trị -0.5mm trên đường cắt -1.8mm sẽ để lại chốt dày 0.5mm."
+    },
+    "tabWidth": {
+      "label": "Chiều rộng cầu giữ",
+      "help": "Chiều dài của mỗi cầu giữ tính bằng mm."
+    },
+    "tabs": {
+      "label": "Số cầu giữ",
+      "help": "Số chốt nhỏ để lại không cắt, giữ bo tại chỗ."
+    },
+    "tool": {
+      "label": "Dao",
+      "help": "Chọn một dao từ thư viện của bạn. Đường kính của dao sẽ được dùng để tính toán."
+    },
+    "toolChangeTime": {
+      "label": "Thời gian thay dao",
+      "help": "Số giây mỗi lần thay dao cộng vào thời gian ước tính (đổi dao, dò, trục chính tăng tốc)."
+    },
+    "toolDiameter": {
+      "label": "Đường kính dao",
+      "help": "Đường kính cắt của dao - đường tròn rộng nhất mà nó cắt. Với phay cách ly đồng và khắc, giá trị này được lấy từ độ rộng hiệu dụng của mũi V tại chiều sâu yêu cầu, vì đó là giá trị mà độ dịch phải dùng."
+    },
+    "toolLengthCompMode": {
+      "help": "Nơi bộ điều khiển lấy chiều dài Z của dao mới sau khi thay. 'Bảng dao của bộ điều khiển' giả định bạn đã đo từng dao vào bảng offset của máy. 'H từ T': bộ điều khiển lấy thanh ghi offset từ từ T. 'Đo lúc thay dao' nghĩa là macro của bộ điều khiển dò dao và quản lý Z, nên không phát G43. 'Không' không phát gì và bạn tự đặt lại Z trên mũi mới.",
+      "label": "Độ dịch chiều dài dao",
+      "options": {
+        "none": "Không",
+        "table": "Bảng dao của bộ điều khiển (G43 Hn)",
+        "table-implicit": "Bảng dao của bộ điều khiển, H từ T (Tn M06 G43)",
+        "probe": "Đo lúc thay dao (macro bộ điều khiển)"
+      }
+    },
+    "absoluteZ": {
+      "label": "Z0 tuyệt đối",
+      "help": "Z0 cố định trên máy - mặt bàn - thay vì chạm dao trên phôi. Không gì được chạy xuống dưới nó, nên hãy đặt Z 0 của phôi tại mặt bàn. Chương trình trục thứ 4 được nâng lên theo độ cao trục xoay. Chương trình trộn thao tác phẳng và trục thứ 4, cũng như kiểu thay thế trục, hiện chưa được hỗ trợ."
+    },
+    "toolNumber": {
+      "label": "Số dao",
+      "help": "Ô kho dao, ngăn băng chuyền hoặc collet mà dao của thao tác này nằm - từ T mà bộ điều khiển sẽ nhận. Nếu máy không có bộ thay dao, để 1 cho mọi thao tác là an toàn."
+    },
+    "traces": {
+      "label": "Đường mạch"
+    },
+    "travelZ": {
+      "label": "Z di chuyển",
+      "help": "Độ cao phía trên bo (Z=0) nơi dao di chuyển giữa các đường cắt."
+    },
+    "vbitAngle": {
+      "label": "Góc mũi V",
+      "help": "Góc kẹp của mũi V. Giá trị thường gặp là 60, 90 và 120 độ. Quyết định độ rộng cắt tại một chiều sâu nhất định."
+    },
+    "vbitTipRadius": {
+      "label": "Bán kính đầu mũi",
+      "help": "Bán kính ở chính đỉnh mũi. 0 là mũi nhọn hoàn hảo; mũi thực thường có bán kính đỉnh nhỏ hoặc đầu phẳng."
+    },
+    "vcarveCornerAngle": {
+      "label": "Ngưỡng góc",
+      "help": "Góc tách dưới mức này thì nhánh trục giữa được coi là đường dựng và bị loại bỏ. Tăng để bỏ bớt chi tiết trên đường bao cong."
+    },
+    "vcarveSampleSpacing": {
+      "label": "Khoảng cách lấy mẫu biên",
+      "help": "Bước dùng để lấy mẫu lại đường bao trước khi dựng trục giữa. Giảm cho chữ rất nhỏ; phải nhỏ hơn độ rộng nét mảnh nhất."
+    },
+    "vcarveNoiseThreshold": {
+      "label": "Ngưỡng nhiễu",
+      "help": "Loại bỏ các nhánh trục giữa có khoảng hở thay đổi ít hơn giá trị này. 0 để tắt."
+    },
+    "vcarveMaxDepth": {
+      "help": "Chiều sâu tối đa cho đường khắc V. Đặt 0 để chiều sâu tự nhiên không giới hạn (không có đáy phẳng). Đặt > 0 để giới hạn chiều sâu và tạo các vòng đáy phẳng cho vùng rộng.",
+      "label": "Chiều sâu khắc tối đa"
+    },
+    "vcarveInlayMode": {
+      "label": "Khảm",
+      "help": "Âm khắc hốc với đáy phẳng ở chiều sâu hốc. Dương khắc phần chốt: thiết kế lật gương theo X, cắt viền quanh để nó lắp vào phần âm khi úp ngược. Chiều sâu bắt đầu và tối đa được thay bằng các chiều sâu khảm.",
+      "options": {
+        "none": "Tắt",
+        "female": "Âm (hốc)",
+        "male": "Dương (chốt)"
+      }
+    },
+    "vcarveInlayPocketDepth": {
+      "label": "Chiều sâu hốc",
+      "help": "Chiều sâu đáy phẳng của hốc âm. Dùng cùng một giá trị cho cả hai nửa."
+    },
+    "vcarveInlayGlueGap": {
+      "label": "Khe keo",
+      "help": "Khoảng trống để lại giữa mặt chốt và đáy hốc khi các thành ghép khít. Dùng cùng một giá trị cho cả hai nửa."
+    },
+    "vcarveInlayPlugDepth": {
+      "label": "Chiều sâu cắt chốt",
+      "help": "Chiều sâu cắt phần nền quanh chốt. Phải lớn hơn chiều sâu hốc trừ khe keo; phần dư là khoảng hở giữa hai tấm trước khi dán keo. Tấm dương phải được cắt tới vùng đã phay sạch, nếu không phần viền chưa cắt sẽ cản không cho khớp."
+    },
+    "vcarveInlayClearFloors": {
+      "label": "Phay sạch đáy phẳng",
+      "help": "Phay raster sạch các đáy phẳng bằng cùng mũi V, nên không cần dao thứ hai."
+    },
+    "vcarveInlayScallop": {
+      "label": "Chiều cao gờ đáy",
+      "help": "Chiều cao các gờ hình chữ V mà việc phay sạch đáy để lại. Giữ nhỏ hơn khe keo; nhỏ hơn nghĩa là bước ngang sát hơn và công việc lâu hơn."
+    },
+    "vcarveMinChainLength": {
+      "label": "Chiều dài đường tối thiểu",
+      "help": "Bỏ các chuỗi khắc ngắn hơn giá trị này. Loại bỏ các đốm còn sót do đường bao nhiễu."
+    },
+    "vcarveStartDepth": {
+      "help": "Độ dịch chiều sâu bắt đầu. Dùng để khắc dưới đáy hốc có sẵn.",
+      "label": "Chiều sâu bắt đầu"
+    },
+    "verboseDebug": {
+      "label": "Gỡ lỗi chi tiết",
+      "help": "Hiện các thông báo 'debug' mở rộng trong nhật ký trạng thái và console trình duyệt. Cần tải lại trang để thấy thông báo khởi động."
+    },
+    "wireframe": {
+      "label": "Khung dây",
+      "help": "Hiển thị mọi hình học dưới dạng đường viền mảnh thay vì hình đặc."
+    },
+    "makeraToolChangeMode": {
+      "label": "Chế độ thay dao",
+      "options": {
+        "atc": "Tự động (ATC)",
+        "manual": "Thủ công (MTC)"
+      }
+    },
+    "fanucProgramNumber": {
+      "label": "Số chương trình (O)"
+    },
+    "fanucProgramName": {
+      "label": "Tên chương trình (chú thích trên dòng O)"
+    },
+    "fanucWorkOffset": {
+      "label": "Độ dịch gốc phôi",
+      "options": {
+        "G54": "G54",
+        "G55": "G55",
+        "G56": "G56",
+        "G57": "G57",
+        "G58": "G58",
+        "G59": "G59"
+      }
+    },
+    "fanucRotaryUnwind": {
+      "label": "Vị trí trục xoay khi kết thúc chương trình",
+      "options": {
+        "none": "Để nguyên nơi dừng (không chuyển động)",
+        "g92": "Đặt 0 tại chỗ (G92) - không chuyển động",
+        "g28": "Về home trục xoay (G28) - tháo xoắn hoàn toàn"
+      }
+    },
+    "winpcProgramName": {
+      "label": "Tên chương trình (dòng %)"
+    },
+    "winpcFeedUnit": {
+      "label": "Đơn vị tốc độ tiến dao",
+      "options": {
+        "mmmin": "mm/min",
+        "mms": "mm/s"
+      }
+    },
+    "winpcAuxOutput": {
+      "label": "Hút bụi / đầu ra phụ",
+      "options": {
+        "70": "Đầu ra 100 (M70 / M-70)",
+        "71": "Đầu ra 101 (M71 / M-71)",
+        "72": "Đầu ra 102 (M72 / M-72)",
+        "73": "Đầu ra 103 (M73 / M-73)",
+        "none": "Không đấu nối"
+      }
+    },
+    "patternType": {
+      "label": "Kiểu mẫu",
+      "options": {
+        "grid": "Lưới chữ nhật",
+        "hex": "Lục giác",
+        "radial": "Mảng xuyên tâm",
+        "linear": "Mảng tuyến tính"
+      }
+    },
+    "patternRows": {
+      "label": "Hàng"
+    },
+    "patternCols": {
+      "label": "Cột"
+    },
+    "patternSpacingX": {
+      "label": "Khoảng cách X"
+    },
+    "patternSpacingY": {
+      "label": "Khoảng cách Y"
+    },
+    "patternCount": {
+      "label": "Số lượng"
+    },
+    "patternRadius": {
+      "label": "Bán kính"
+    },
+    "patternStartAngle": {
+      "label": "Góc bắt đầu"
+    },
+    "patternEndAngle": {
+      "label": "Góc kết thúc"
+    },
+    "patternRotateInstances": {
+      "label": "Xoay các bản sao hướng ra ngoài"
+    },
+    "patternLinearAngle": {
+      "label": "Góc mảng"
+    },
+    "patternMirror": {
+      "label": "Đối xứng gương",
+      "options": {
+        "none": "Không",
+        "horizontal": "Ngang",
+        "vertical": "Dọc",
+        "both": "Cả hai trục"
+      }
+    }
+  },
+  "units": {
+    "%": "%",
+    "°": "°",
+    "cells": "ô",
+    "DPI": "DPI",
+    "lines/cm": "đường/cm",
+    "lines/inch": "đường/inch",
+    "mm": "mm",
+    "mm/min": "mm/min",
+    "mm/s²": "mm/s²",
+    "mm/s": "mm/s",
+    "RPM": "RPM",
+    "s": "s",
+    "steps/mm": "bước/mm",
+    "x": "x"
+  },
+  "quantities": {
+    "%": "{value}%",
+    "°": "{value}°",
+    "mm": "{value}mm",
+    "μm": "{value}μm"
+  },
+  "keys": {
+    "ctrl": "Ctrl",
+    "shift": "Shift",
+    "delete": "Delete",
+    "escape": "Esc",
+    "home": "Home"
+  },
+  "materials": {
+    "validation": {
+      "notLibrary": "Không phải thư viện vật liệu: không có danh sách \"materials\"",
+      "notObject": "vật liệu phải là một đối tượng",
+      "id": "id phải gồm 2 đến 32 chữ cái thường, chữ số hoặc dấu gạch ngang, bắt đầu bằng chữ cái",
+      "label": "label phải là chuỗi không rỗng tối đa 60 ký tự khi có",
+      "chipLoadShape": "chipLoad cần danh sách diameters và values cùng độ dài, ít nhất hai điểm",
+      "chipLoadValues": "diameters và values của chipLoad phải là số dương",
+      "chipLoadOrder": "diameters của chipLoad phải theo thứ tự tăng dần",
+      "range": "{field} bị thiếu hoặc ngoài phạm vi (xem ghi chú _schema trong tools/materials.json)",
+      "duplicateId": "id đã được vật liệu khác dùng"
+    }
+  },
+  "tools": {
+    "compat": {
+      "typeNotSuited": "dao loại {type} không thể thực hiện {op}",
+      "roughCutter": "dao phay ngô (corn) để lại cạnh thô ở đây",
+      "narrowSlow": "mũi côn cắt đường hẹp: phay bỏ đồng cần nhiều lượt",
+      "roundFloor": "đầu tròn để lại đáy không đều",
+      "flatEngrave": "cắt rãnh đáy phẳng thay vì rãnh chữ V",
+      "tooWide": "cắt rộng {width} mm, lớn hơn {max} mm mà thao tác này hướng tới",
+      "tooNarrow": "chỉ rộng {width} mm, nhỏ hơn {min} mm mà thao tác này hướng tới"
+    },
+    "names": {
+      "flat": "Dao phay đầu bằng {diameter:mm}",
+      "ball": "Dao phay đầu cầu {diameter:mm}",
+      "bull": "Dao phay đầu bo góc {diameter:mm} (R{cornerRadius:mm})",
+      "corn": "Dao phay ngô (corn) {diameter:mm}",
+      "drill": "Mũi khoan {diameter:mm}",
+      "vbit": "Mũi V {angle:°}, đầu mũi {tipDiameter:mm}",
+      "taperedBall": "Mũi côn đầu cầu {tipDiameter:mm} ({halfAngle:°}/bên)",
+      "withHolder": "{name} + đầu kẹp {holderDiameter:mm}"
+    },
+    "validation": {
+      "notLibrary": "Không phải thư viện dao: không có danh sách \"tools\"",
+      "missingId": "thiếu id",
+      "duplicateId": "id đã được dao khác dùng",
+      "unknownType": "Loại không xác định '{type}' (mong đợi {types})",
+      "name": "name phải là chuỗi không rỗng khi có",
+      "missingGeometry": "thiếu geometry",
+      "positive": "{field} phải là số dương",
+      "cornerRadius": "geometry.cornerRadius lớn hơn bán kính dao",
+      "vbitAngle": "geometry.angle phải nhỏ hơn 180",
+      "halfAngle": "geometry.halfAngle phải nhỏ hơn 90",
+      "tipWider": "geometry.tipDiameter rộng hơn geometry.diameter",
+      "effectiveWider": "geometry.effectiveDiameter rộng hơn geometry.diameter",
+      "holderPair": "geometry.holderDiameter và geometry.holderStickout đi cùng nhau",
+      "holderNeeds": "Đầu kẹp cần geometry.shankDiameter và geometry.cuttingLength",
+      "missingCutting": "thiếu cutting",
+      "operations": "operations phải là một danh sách",
+      "toolNumber": "toolNumber phải là số nguyên dương",
+      "toolNumberTaken": "toolNumber {number} đã được '{id}' dùng"
+    }
+  },
+  "devices": {
+    "maturity": {
+      "less-experimental": {
+        "label": "{name} (Ít thử nghiệm hơn)",
+        "note": "Đã thử nghiệm nhưng chưa tin cậy 100%. Hãy kiểm tra đầu ra trước lần chạy đầu tiên."
+      },
+      "experimental": {
+        "label": "{name} (Thử nghiệm)",
+        "note": "Đã thử nghiệm phần nào trên một vài máy với phản hồi tốt. Hãy kiểm tra kỹ đầu ra trước khi chạy."
+      },
+      "very-experimental": {
+        "label": "{name} (Rất thử nghiệm)",
+        "note": "Hầu như chưa thử trên một số ít cấu hình. Có thể gặp lỗi, hãy kiểm tra đầu ra trước khi chạy."
+      },
+      "radioactive": {
+        "label": "{name} (Phóng xạ)",
+        "note": "Gần như chưa thử nghiệm. Hãy chạy thử không tải đầu ra trước và hết sức thận trọng."
+      },
+      "custom": {
+        "label": "{name} (Tùy chỉnh)",
+        "note": "Được tải từ tệp tùy chỉnh. Hãy kiểm tra đầu ra trước lần chạy đầu tiên."
+      }
+    },
+    "inUse": {
+      "device": "{kind}: {name}",
+      "customDevice": "{kind}: {name}, từ {file}",
+      "library": "{kind}: tích hợp sẵn",
+      "customLibrary": "{kind}: từ {file}"
+    }
+  },
+  "examples": {
+    "exampleSMD1": "Ví dụ 1 - SMD",
+    "exampleThroughHole1": "Ví dụ 2 - Linh kiện xuyên lỗ",
+    "line": "Kiểm tra đường thẳng",
+    "calibration": "Hình vuông hiệu chuẩn bước/mm 100mm",
+    "mesa": "Bàn cà phê Flatpack",
+    "vcarve-sign": "Khắc V - Trái tim chiếc lá",
+    "relief-tile": "Phù điêu phẳng - Bán đảo Setúbal",
+    "rotary-pawn": "Phù điêu tròn - Viking của Printical (bản sửa)"
+  },
+  "output": {
+    "svg": {
+      "header": "Xuất SVG {app}",
+      "date": "Ngày: {date}",
+      "operationCount": "Thao tác: {count}",
+      "operationEntry": "- {type}: {file}"
+    },
+    "canvas": {
+      "header": "Xuất vùng vẽ {app} | {date}",
+      "view": "Chế độ: {mode} | Hình học: {geometry}",
+      "wireframe": "Khung dây",
+      "solid": "Đặc",
+      "fused": "Hợp nhất",
+      "source": "Nguồn"
+    }
+  },
+  "customFiles": {
+    "kinds": {
+      "theme": "Giao diện",
+      "language": "Ngôn ngữ",
+      "setup": "Thiết lập bộ hậu xử lý",
+      "laserProfile": "Hồ sơ laser",
+      "toolLibrary": "Thư viện dao",
+      "materialLibrary": "Thư viện vật liệu"
+    },
+    "types": {
+      "string": "văn bản",
+      "number": "một số",
+      "integer": "một số nguyên",
+      "boolean": "true hoặc false",
+      "object": "một đối tượng",
+      "array": "một danh sách",
+      "null": "null"
+    },
+    "report": {
+      "title": "Tệp tùy chỉnh",
+      "summary": "Tệp tùy chỉnh: đã thêm {added}, bị từ chối {refused}.",
+      "added": "{file}: đã thêm {items}.",
+      "item": "{kind} {name}",
+      "itemReplacing": "{kind} {name} (thay thế {previous})",
+      "refused": "{file} không được thêm:",
+      "importFailed": "Không thể kiểm tra các tệp tùy chỉnh: {error}",
+      "where": {
+        "theme": "Đang dùng và được liệt kê trong bộ chọn giao diện ở màn hình chào. Được giữ lại khi còn được chọn: khi chọn giao diện khác, nó sẽ bị xóa ở lần tải trang kế tiếp.",
+        "language": "Đang dùng và được liệt kê trong bộ chọn ngôn ngữ ở màn hình chào. Được giữ lại khi còn được chọn: khi chọn ngôn ngữ khác, nó sẽ bị xóa ở lần tải trang kế tiếp.",
+        "setup": "Được liệt kê trong Cài đặt máy > Bộ hậu xử lý.",
+        "laserProfile": "Được liệt kê trong Cài đặt máy > Phần mềm laser.",
+        "toolLibrary": "Đang dùng thay cho các dao tích hợp sẵn. Được nêu tên trong Cài đặt máy > Bộ hậu xử lý.",
+        "materialLibrary": "Đang dùng thay cho các vật liệu tích hợp sẵn. Các vật liệu của nó được liệt kê trong Cài đặt máy > Phôi > Vật liệu."
+      }
+    },
+    "remove": {
+      "tip": "{device} - nhấp để gỡ tệp tùy chỉnh này",
+      "title": "Gỡ tệp tùy chỉnh",
+      "message": "Ngừng dùng {file}? Tệp sẽ bị gỡ khỏi trình duyệt này và thay bằng bản tích hợp sẵn. Tệp trên máy tính của bạn không bị ảnh hưởng.",
+      "done": "Đã gỡ {file} - hiện đang dùng bản tích hợp sẵn.",
+      "failed": "Không thể gỡ {file}: {error}"
+    },
+    "restore": {
+      "noRules": "Các tệp tùy chỉnh đã lưu chưa được tải: thiếu quy tắc tệp.",
+      "superseded": "{kind} {id}, lưu trong trình duyệt này, đã bị gỡ: một bản tích hợp sẵn hiện dùng id đó.",
+      "refused": {
+        "other": "{kind} {id}, lưu trong trình duyệt này, đã bị gỡ: {reason} ({count} vấn đề)"
+      },
+      "failed": "{kind} {id}, lưu trong trình duyệt này, chưa được tải và được giữ lại cho lần khởi động sau: {reason}",
+      "fallback": "{kind} {id} không khả dụng; dùng {fallback} cho phiên này."
+    },
+    "problems": {
+      "tooLarge": "Tệp có dung lượng {size} KiB; tệp tùy chỉnh tối đa {max} KiB.",
+      "json": "Không phải tệp JSON hợp lệ: {error}",
+      "kindMissing": "Tệp không nói rõ nó chứa gì: thiếu meta.kind (mong đợi một trong {kinds}).",
+      "kind": "meta.kind '{kind}' không phải loại tệp mà ứng dụng này đọc (mong đợi một trong {kinds}).",
+      "logic": "{path} ('{value}') không phải logic bộ hậu xử lý mà ứng dụng này có ({expected}).",
+      "builtIn": "{kind} '{id}' đã có sẵn trong ứng dụng; hãy đặt id khác cho bản tùy chỉnh.",
+      "labelTaken": "{path}: '{label}' đã là tên của thiết lập {id}. Hãy đặt tên riêng cho thiết lập này.",
+      "registerFailed": "Không thể đưa tệp vào sử dụng: {error}",
+      "checkFailed": "Không thể kiểm tra tệp: {error}",
+      "noTools": "Không có dao nào trong thư viện vượt qua kiểm tra.",
+      "tools": "Không phải thư viện dao mà ứng dụng này đọc: {reason}",
+      "noMaterials": "Không có vật liệu nào trong thư viện vượt qua kiểm tra.",
+      "materials": "Không phải thư viện vật liệu mà ứng dụng này đọc: {reason}",
+      "const": "{path} phải là {expected}.",
+      "enum": "{path} phải là một trong {expected}.",
+      "type": "{path} phải là {expected}.",
+      "minLength": "{path} quá ngắn: tối thiểu {limit} ký tự.",
+      "maxLength": "{path} quá dài: tối đa {limit} ký tự.",
+      "pattern": {
+        "default": "{path} ('{value}') không đúng dạng mong đợi.",
+        "id": "{path} ('{value}') phải gồm 2 đến 32 chữ cái thường, chữ số hoặc dấu gạch ngang, bắt đầu bằng chữ cái.",
+        "hex": "{path} ('{value}') phải là màu hex 6 chữ số, ví dụ #1a2b3c.",
+        "gcode": "{path} chỉ được chứa ASCII in được và ngắt dòng.",
+        "fileExtension": "{path} ('{value}') phải là dấu chấm và tối đa 5 chữ cái hoặc chữ số, ví dụ .nc.",
+        "mWord": "{path} ('{value}') phải là một từ M, ví dụ M3."
+      },
+      "placeholder": "{path} dùng {name}, mà không có gì điền vào ở đây (có thể dùng {expected}).",
+      "minimum": "{path} phải ít nhất là {limit}.",
+      "maximum": "{path} phải nhiều nhất là {limit}.",
+      "exclusiveMinimum": "{path} phải lớn hơn {limit}.",
+      "minItems": "{path} cần ít nhất {limit} mục.",
+      "maxItems": "{path} có thể có tối đa {limit} mục.",
+      "uniqueItems": "{path} liệt kê cùng một mục hai lần.",
+      "minProperties": "{path} cần ít nhất {limit} mục.",
+      "required": "{path} bị thiếu.",
+      "unknown": "{path} không phải khóa mà loại tệp này có.",
+      "unused": "{path}: thiết lập này không dùng cài đặt đó nên không thể đặt hoặc khóa nó.",
+      "byName": {
+        "unknown": "{path} không nằm trong các tham số {expected}.",
+        "duplicate": "{path} khai báo {name} lần thứ hai."
+      },
+      "format": {
+        "color": "{path} ('{value}') không phải màu CSS.",
+        "cssValue": "{path} không được tải bất cứ thứ gì: không dùng url(), image-set(), image(), element(), @import hoặc expression().",
+        "declaredProperty": "{path}: '{value}' không phải token mà css/base.css khai báo.",
+        "locale": "{path} ('{value}') không phải thẻ ngôn ngữ; hãy dùng dạng như pt-BR hoặc de-x-test.",
+        "localeForm": "{path} ('{value}') phải được viết là {canonical}.",
+        "shippedLocale": "{path}: gói '{value}' đã có sẵn trong ứng dụng. Để thử thay đổi, hãy dùng thẻ riêng như {value}-x-test.",
+        "listedLocale": "{path}: '{value}' không phải gói ngôn ngữ có sẵn trong ứng dụng."
+      },
+      "reference": {
+        "unavailable": "Không thể tải giao diện có sẵn để so sánh: {error}",
+        "missing": {
+          "other": "{path} thiếu {count} màu mà các giao diện có sẵn khai báo: {keys}"
+        },
+        "extra": {
+          "other": "{path} khai báo {count} màu mà các giao diện có sẵn không có: {keys}"
+        },
+        "hex": "{path} ('{value}') phải là màu hex 6 chữ số, như trong các giao diện có sẵn.",
+        "colorFunction": "{path} ('{value}') phải là màu rgb() hoặc hsl(), như trong các giao diện có sẵn."
+      },
+      "language": {
+        "plural": "{path} phải là văn bản, hoặc các dạng số nhiều (zero, one, two, few, many, other) trong đó có other.",
+        "notText": "{path} phải là văn bản.",
+        "pluralNoCount": "{path} không thể dùng dạng số nhiều: văn bản tiếng Anh không được truyền count.",
+        "tokens": "{path} phải giữ các placeholder tiếng Anh {expected} và không thêm cái nào.",
+        "slots": "{path} phải giữ các thẻ tiếng Anh {expected}.",
+        "empty": "{path} đang rỗng: hãy bỏ khóa này đi để hiện văn bản tiếng Anh."
+      }
+    },
+    "notes": {
+      "toolLeftOut": "Dao {id} bị bỏ qua: {reason}",
+      "materialLeftOut": "Vật liệu {id} bị bỏ qua: {reason}",
+      "notStored": "Trình duyệt không lưu tệp ({error}): tệp được dùng cho đến khi đóng trang này.",
+      "missingKeys": {
+        "other": "Thiếu {count} khóa của en.json và hiển thị bằng tiếng Anh: {keys}"
+      },
+      "extraKeys": {
+        "other": "{count} khóa không có trong en.json và bị bỏ qua: {keys}"
+      },
+      "pluralForms": {
+        "other": "{count} dạng số nhiều thiếu các dạng ngôn ngữ này dùng ({forms}) và hiển thị other ở đó: {keys}"
+      }
+    },
+    "rules": {
+      "toolChangeSwap": "{path}: supportsToolChange cần useM6 hoặc pauseAfterToolChange, nếu không việc thay dao sẽ không ghi lệnh đổi dao nào.",
+      "useM6NeedsToolChange": "{path}: useM6 chỉ có tác dụng với supportsToolChange. Để dùng M6 chỉ cho dao đầu tiên, hãy dùng initialToolUsesM6.",
+      "pauseNeedsToolChange": "{path}: pauseAfterToolChange chỉ có tác dụng với supportsToolChange.",
+      "lengthCompNeedsSwap": "{path}: các chế độ bù chiều dài dao khác none cần supportsToolChange và useM6. Dao đầu tiên nhận G43 qua lệnh đổi dao M6, và probe dựa vào macro M6 của bộ điều khiển.",
+      "rotaryWords": "{path}: các tuyến a-word và a-linear cần ít nhất một mục trong rotary.axisWords.",
+      "rotaryRouteDefault": "{path}: thiết lập khai báo các tuyến trục xoay cần defaults.rotaryRoute, là một trong số đó.",
+      "lineNumberRange": "{path}: defaults.lineNumberStep phải nhỏ hơn flags.lineNumberMax.",
+      "lumpingNeedsPalette": "{path}: paletteLumping cần một palette.",
+      "defaultInOptions": "{path}: default phải là một trong các tùy chọn."
+    }
+  },
+  "apps": {
+    "easytrace5000": {
+      "app": {
+        "title": "{app} - CAM trình duyệt cho phay PCB và laser",
+        "toolbar": {
+          "title": "{app} - Không gian làm việc CAM PCB"
+        },
+        "sidebars": {
+          "left": "Thao tác"
+        }
+      },
+      "modals": {
+        "welcome": {
+          "tagline": "CAM chế tạo PCB, bằng phay CNC hoặc laser.",
+          "sibling": "Cũng có trong bộ EasyCAM5000: <link/>, dành cho phay CNC tổng quát.",
+          "pipelines": {
+            "cnc": {
+              "title": "Phay CNC",
+              "text": "Phay cách ly, phay bỏ đồng, khoan và cắt viền bo.",
+              "action": "Bắt đầu với CNC"
+            },
+            "laser": {
+              "title": "Gia công laser",
+              "text": "Tệp vector hoặc raster để ăn mòn, làm khuôn in kem hàn (stencil) và cắt viền bo.",
+              "action": "Bắt đầu với laser"
+            }
+          }
+        },
+        "quickstart": {
+          "subtitle": "Tải tệp sản xuất PCB",
+          "dropIntro": "Hoặc thả tệp vào từng loại thao tác:",
+          "hint": "Lưu ý: Bạn cũng có thể kéo tệp vào vùng vẽ hoặc dùng các nút + ở thanh bên. Vì phần mở rộng Protel cũng được nhận dạng nên khi kéo thả chúng được gán đúng thao tác tự động."
+        }
+      }
+    },
+    "easyshape5000": {
+      "app": {
+        "title": "{app} - CAM trình duyệt cho máy phay CNC router",
+        "toolbar": {
+          "title": "{app} - Không gian làm việc CAM CNC router"
+        },
+        "sidebars": {
+          "left": "Cảnh và thao tác"
+        }
+      },
+      "modals": {
+        "welcome": {
+          "tagline": "CAM cho phay CNC, từ biên dạng 2.5D đến phù điêu 3D.",
+          "sibling": "Cũng có trong bộ EasyCAM5000: <link/>, dành cho chế tạo PCB.",
+          "pipelines": {
+            "cnc": {
+              "title": "Không gian 2D",
+              "text": "Biên dạng 2.5D, phay hốc, khoan và khắc.",
+              "action": "Bắt đầu 2D"
+            },
+            "3d": {
+              "title": "Không gian 3D",
+              "text": "Như trên, cộng khắc V và bản đồ phù điêu, phẳng hoặc trục xoay",
+              "action": "Bắt đầu 3D"
+            }
+          }
+        },
+        "quickstart": {
+          "subtitle": "Tải tệp thiết kế vector hoặc lưới",
+          "dropIntro": "Thả tệp thiết kế của bạn vào bên dưới để bắt đầu:",
+          "hint": "Lưu ý: Bạn cũng có thể kéo tệp trực tiếp vào vùng vẽ. Mở <strong>Thiết lập phôi</strong> ở thanh bên phải để cấu hình kích thước vật liệu."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/laser.html
+    @description Laser Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tài liệu EasyTrace5000 - Hướng dẫn xử lý PCB bằng laser</title>
+  
+  <meta name="description" content="Hướng dẫn chế tạo PCB bằng laser: đầu ra SVG bù kerf và PNG DPI cao để bóc đồng, khuôn kem hàn (stencil) và dọn lớp phủ hàn (solder mask).">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/laser">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/laser">
+  <meta property="og:title" content="Tài liệu EasyTrace5000 - Hướng dẫn xử lý PCB bằng laser">
+  <meta property="og:description" content="Hướng dẫn chế tạo PCB bằng laser: đầu ra SVG bù kerf và PNG DPI cao để bóc đồng, khuôn kem hàn (stencil) và dọn lớp phủ hàn (solder mask).">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="en_US">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser",
+        "name": "EasyTrace5000 Doc - PCB Laser Processing Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article",
+        "headline": "EasyTrace5000 Laser Processing Guide",
+        "description": "Laser PCB fabrication with EasyTrace5000: the UV and Fiber + CNC pipelines, kerf-compensated SVG and high-DPI PNG output, laser software profiles and stencils.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Laser Guide", "item": "https://cam.eltryus.design/easytrace5000/doc/laser" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Trang chủ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Đường dẫn điều hướng">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.vi.html" draggable="false">Tài liệu</a></li>
+        <li><span aria-current="page">Hướng dẫn laser</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Bật/tắt menu điều hướng" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Điều hướng chính">
+      <a href="cnc.vi.html" draggable="false">Hướng dẫn CNC</a>
+      <a href="laser.vi.html" class="active" aria-current="page" draggable="false">Hướng dẫn laser</a>
+      <a href="operations.vi.html" draggable="false">Thao tác (operation)</a>
+      <a href="parameters.vi.html" draggable="false">Tham số</a>
+      <a href="accessibility.vi.html" draggable="false">Trợ năng</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Mở ứng dụng</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Kho GitHub (mở trong tab mới)">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Mục lục">
+      <p class="doc-sidebar-title">Nội dung</p>
+      <ol>
+        <li><a href="#safety" draggable="false">Nguy cơ khói độc</a></li>
+        <li><a href="#overview" draggable="false">Quy trình laser hoạt động thế nào</a></li>
+        <li>
+          <a href="#workflow" draggable="false">Quy trình làm việc</a>
+          <ol>
+            <li><a href="#workflow-machine" draggable="false">1. Chọn máy</a></li>
+            <li><a href="#workflow-load" draggable="false">2. Nạp &amp; đặt vị trí</a></li>
+            <li><a href="#workflow-settings" draggable="false">3. Cài đặt laser</a></li>
+            <li><a href="#workflow-generate" draggable="false">4. Tạo</a></li>
+            <li><a href="#workflow-export" draggable="false">5. Xuất</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#strategies" draggable="false">Chiến lược phay bỏ đồng</a>
+          <ol>
+            <li><a href="#strategy-offset" draggable="false">Đường offset</a></li>
+            <li><a href="#strategy-filled" draggable="false">Đa giác tô đặc</a></li>
+            <li><a href="#strategy-hatch" draggable="false">Tô gạch chéo (hatch)</a></li>
+            <li><a href="#spacing" draggable="false">Khoảng cách dòng</a></li>
+          </ol>
+        </li>
+        <li><a href="#cut-ops" draggable="false">Khoan &amp; cắt viền</a></li>
+        <li><a href="#stencil" draggable="false">Khuôn in kem hàn (stencil)</a></li>
+        <li><a href="#export-formats" draggable="false">Định dạng xuất</a></li>
+        <li><a href="#controllers" draggable="false">Ghi chú về bộ điều khiển</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>Dự án phát triển nhanh nên tài liệu có thể đã lỗi thời. Hãy thận trọng khi sử dụng.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Hướng dẫn xử lý bằng laser EasyTrace5000</h1>
+        <p class="tagline">Vector bù kerf và raster DPI cao để bóc đồng và làm khuôn kem hàn</p>
+      </section>
+
+      <section id="safety">
+        <h2>Nguy cơ khói độc</h2>
+        <div class="callout callout--warning">
+          <h3>Bắt buộc phải thông gió chủ động</h3>
+          <p>Laser làm bay hơi epoxy, nhựa phenolic và sợi thủy tinh trong PCB, thải ra khói độc cao gồm carbon monoxide, formaldehyde và nhiều chất gây ung thư.</p>
+          <ul>
+            <li><strong>Laser fiber và laser diode</strong> phải được thông gió ra ngoài trời hoặc chạy qua bộ lọc HEPA và than hoạt tính cấp công nghiệp.</li>
+            <li><strong>Laser UV</strong> cũng cần thận trọng như vậy. Bóc bằng laser vẫn tạo ra hạt vi mô và khói hóa chất, êm hơn và khó thấy hơn luồng khói của laser diode.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="overview">
+        <h2>Quy trình laser hoạt động thế nào</h2>
+        <p>Máy được chọn một lần trên màn hình chào hỏi và được giữ cho lần truy cập sau:</p>
+        <ul>
+          <li><strong>Laser UV</strong> - mọi thao tác đều chạy trên laser: cách ly, phay bỏ đồng, khoan, cắt viền và khuôn kem hàn.</li>
+          <li><strong>Laser fiber + CNC</strong> - laser bóc lớp đồng (cách ly và phay bỏ đồng), còn máy phay khoan và cắt viền bo.</li>
+          <li><strong>CNC</strong> - mọi thứ trên máy phay; xem <a href="cnc.vi.html" draggable="false">Hướng dẫn CNC</a>.</li>
+        </ul>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-steps.svg"></div>
+          <figcaption>Một thao tác laser chạy hai giai đoạn. Với Laser fiber + CNC, một công việc trộn cả laser và máy phay.</figcaption>
+        </figure>
+
+        <p>Một thao tác laser chạy hai <strong>giai đoạn</strong> thay vì bốn: không có chiều sâu cần đặt và không có đường chạy dao cần lập kế hoạch, nên những gì bạn tạo ra chính là những gì bạn xuất. Đó là lý do trang này ngắn hơn trang CNC.</p>
+        <p>Quy trình hỗn hợp là phần hữu ích. Một bo mạch có thể được laser fiber bóc phần cách ly đồng trong khi lỗ và đường viền được phay trên máy phay - cùng dự án, cùng tệp nguồn, cùng gốc, hai định dạng đầu ra từ một lần xuất.</p>
+        <p>Ứng dụng không điều khiển laser của bạn. Nó xử lý hình học - bù kerf, đường biên thực, tạo vùng tô và sắp thứ tự đường đi - rồi trao cho bạn một tệp để LightBurn, EZCAD, RDWorks hoặc xTool Studio chạy.</p>
+      </section>
+
+      <section id="workflow">
+        <h2>Quy trình làm việc</h2>
+
+        <h3 id="workflow-machine">1. Chọn máy</h3>
+        <p>Hãy chọn <em>Laser UV</em> hoặc <em>Laser fiber + CNC</em> trên màn hình chào hỏi trước khi nạp bất cứ thứ gì. Quy trình quyết định thao tác nào chạy trên laser, hiển thị tham số nào và có bao nhiêu giai đoạn; mỗi thao tác giữ máy mà nó được tạo ra.</p>
+        <p>Thao tác laser hiển thị độ rộng cách ly, chiến lược phay bỏ đồng, kích thước điểm laser và mặt cắt. Nó không hiển thị số lượt, chiều sâu hay tốc độ tiến dao, vì không thứ nào trong số đó có nghĩa với một chùm tia.</p>
+
+        <h3 id="workflow-load">2. Nạp &amp; đặt vị trí</h3>
+        <p>Giống hệt quy trình CNC. Cách ly và phay bỏ đồng dùng Gerber, khoan dùng Excellon, cắt viền dùng Gerber hoặc SVG, khuôn kem hàn dùng lớp kem hàn hoặc lớp phủ hàn. Đặt gốc, xoay và lật gương đúng như khi phay - xem <a href="cnc.vi.html#workflow-coords" draggable="false">Đặt bo mạch</a>.</p>
+        <p>Bo mạch bị xoay hoặc lật gương được xuất đúng kích thước và vị trí thật, nên không có gì bị cắt xén và không có gì rơi vào vùng trống.</p>
+
+        <h3 id="workflow-settings">3. Cài đặt laser</h3>
+        <p>Tất cả nằm trong Cài đặt máy, ở phần laser, và áp dụng cho mọi thao tác laser.</p>
+        <dl>
+          <dt>Phần mềm laser</dt>
+          <dd>Chương trình sẽ chạy tệp: LightBurn, LaserGRBL, xTool Studio, RDWorks / Ruida, hoặc Generic. Mỗi phần mềm kèm các tùy chọn riêng bên dưới - <em>SVG Grouping</em>, <em>Reverse Cut Order</em>, quản lý nhiệt, màu riêng cho từng lượt cách ly và phay bỏ đồng, và màu lớp - được đặt theo cách phần mềm đó đọc tốt nhất.</dd>
+          <dt>Kích thước điểm laser</dt>
+          <dd>Đường kính tiêu điểm hiệu dụng của chùm tia, tính bằng milimét. Nó đóng vai trò giống đường kính dao trên máy phay, nên mọi offset đều được bù kerf theo nó. Đặt trong Cài đặt máy; thao tác chỉ hiển thị ở chế độ chỉ đọc.</dd>
+          <dt>Định dạng xuất</dt>
+          <dd>SVG cho vector, PNG cho raster DPI cao. Chọn PNG sẽ ẩn các tùy chọn chiến lược tô, vì phần mềm laser của bạn sẽ làm việc tô.</dd>
+          <dt>DPI xuất</dt>
+          <dd>Chỉ cho PNG, tối đa 4000 DPI. Ảnh chính xác về kích thước, nên khi nhập vào sẽ đúng kích thước vật lý.</dd>
+        </dl>
+        <p>Hãy đo kích thước điểm laser thay vì tin vào bảng thông số. Đó là giá trị duy nhất mà mọi thứ khác được suy ra từ nó, và sai giá trị sẽ biểu hiện thành đường mạch luôn quá mảnh hoặc quá to.</p>
+
+        <h3 id="workflow-generate">4. Tạo</h3>
+        <p>Đặt các tham số của thao tác và nhấn nút tạo của nó - <em>Generate Laser Paths</em> cho cách ly và phay bỏ đồng. Khi xong, thao tác đã sẵn sàng để xuất - không có giai đoạn xem trước hay đường chạy dao nào phải đi qua. Thay đổi kích thước điểm laser, hoặc bất kỳ cài đặt máy nào khác, sau đó sẽ đưa nó ra khỏi Trình quản lý xuất cho đến khi bạn tạo lại.</p>
+
+        <h3 id="workflow-export">5. Xuất</h3>
+        <p>Mở Trình quản lý xuất (Actions &rarr; Export Files…). Thao tác laser được đóng gói thay vì biên dịch: Trình quản lý xuất nêu tên phần mềm laser đang dùng và nhận lề xuất, cùng các tùy chọn tệp mà mọi lần xuất đều có - <em>Base Name</em>, <em>Export as single file</em> và <em>Bundle files into one .zip</em>.</p>
+        <dl>
+          <dt>Lề xuất</dt>
+          <dd>Vùng đệm tính bằng milimét quanh hình vẽ, để đầu laser có chỗ chạy quá và không có gì nằm sát mép.</dd>
+        </dl>
+        <p>Cách phần mềm của bạn đọc tệp được đặt trong Cài đặt máy, ở mục <em>Laser Software</em>:</p>
+        <dl>
+          <dt>Màu lớp</dt>
+          <dd>Một màu cho mỗi thao tác - đỏ cho cách ly, xanh dương cho khoan, tùy quy trình của bạn. Phần mềm laser gán công suất, tốc độ và tần số theo các màu đó.</dd>
+          <dt>Màu riêng cho từng lượt cách ly/phay bỏ đồng</dt>
+          <dd>Cho mỗi lượt một màu riêng thay vì một màu cho mỗi lớp, dành cho phần mềm gán cài đặt theo màu thay vì theo nhóm.</dd>
+          <dt>Nhóm SVG</dt>
+          <dd>Cách nhóm SVG - theo lớp, theo nhóm, theo màu hoặc phẳng - để khớp với cách phần mềm của bạn tách tệp thành các công việc.</dd>
+          <dt>Đảo thứ tự cắt</dt>
+          <dd>Đảo thứ tự ghi hình học, dành cho phần mềm xử lý tệp từ đầu sai.</dd>
+          <dt>Quản lý nhiệt</dt>
+          <dd>Sắp xếp các lượt để đầu laser rời xa phần vừa cắt (xem <a href="#controllers" draggable="false">Ghi chú về bộ điều khiển</a>).</dd>
+        </dl>
+      </section>
+
+      <section id="strategies">
+        <h2>Chiến lược phay bỏ đồng</h2>
+        <p>Mọi thứ bắt đầu từ vùng cần bóc. Với thao tác phay bỏ đồng, đó là chính lớp đồng. Với thao tác cách ly, đó là một dải quanh mọi đường mạch và pad, rộng bằng độ rộng cách ly bạn đặt.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-laser-halo.svg"></div>
+          <figcaption>Độ rộng cách ly xác định một dải quanh đồng, và dải đó là phần bị bóc</figcaption>
+        </figure>
+
+        <p>Khi vùng đã có, chiến lược quyết định chùm tia phủ nó như thế nào.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-laser-strategies.svg"></div>
+          <figcaption>Ba cách để phủ một vùng</figcaption>
+        </figure>
+
+        <h3 id="strategy-offset">Đường offset (đồng tâm)</h3>
+        <p>Các đường đồng tâm thu nhỏ dần vào trong từ đường biên. Số lượt lấy từ độ rộng cách ly, kích thước điểm laser và cài đặt khoảng cách của bạn - bạn không đặt trực tiếp.</p>
+        <p><strong>Khuyến nghị.</strong> Các đường đồng tâm đi theo hình dạng của vùng, nên không để lại vệt ở góc như khi một đường gạch thẳng kết thúc áp vào đường cong.</p>
+
+        <h3 id="strategy-filled">Đa giác tô đặc</h3>
+        <p>Xuất vùng thành một hình đặc duy nhất và để phần mềm laser của bạn tự tạo phần tô. Dùng khi bạn tin vào kiểu gạch có sẵn của LightBurn hay EZCAD hơn một tệp đầy các đường riêng lẻ, hoặc khi tệp sẽ quá lớn để xử lý.</p>
+
+        <h3 id="strategy-hatch">Tô gạch chéo (hatch)</h3>
+        <p>Các đường có hướng dày đặc trên vùng theo góc bạn chọn. 45° cắt đều cả đường mạch ngang lẫn dọc, nên là mặc định. Các <strong>lượt hatch</strong> bổ sung được xoay từ góc cơ sở đó để độ phủ đều thay vì vệt theo một hướng.</p>
+        <p>Các nét thẳng hàng được hợp nhất trên toàn bộ công việc, kể cả khi chúng đến từ các thao tác khác nhau. Trên bo mạch dày đặc, điều đó loại bỏ phần lớn số dòng và một phần tương ứng thời gian di chuyển của đầu laser.</p>
+
+        <h3 id="spacing">Khoảng cách dòng</h3>
+        <p>Offset và hatch dùng chung một điều khiển khoảng cách với ba cách diễn đạt cùng một thứ. Chọn đơn vị mà phần mềm laser của bạn dùng để khỏi phải quy đổi trong đầu:</p>
+        <dl>
+          <dt>Bước ngang (%)</dt>
+          <dd>Phần chồng lấn giữa các đường liền kề tính theo phần trăm kích thước điểm laser. 50% là mặc định hợp lý; hạ xuống khoảng 30% nếu bạn thấy các vệt đồng chưa được bóc giữa các đường.</dd>
+          <dt>Số dòng trên centimet</dt>
+          <dd>Mật độ dòng tuyệt đối theo hệ mét. Thứ mà hầu hết phần mềm laser fiber châu Âu mong đợi.</dd>
+          <dt>Số dòng trên inch</dt>
+          <dd>Tương tự theo hệ Anh. Thứ mà hầu hết phần mềm galvo mong đợi.</dd>
+        </dl>
+        <p>Thao tác phay bỏ đồng còn có giá trị <strong>đệm phay bỏ đồng</strong> - lề bổ sung được bóc vượt ngoài đường viền đồng, để chùm tia có chỗ ở mép của vùng đổ đồng.</p>
+      </section>
+
+      <section id="cut-ops">
+        <h2>Khoan &amp; cắt viền bo</h2>
+        <p>Lỗ và đường viền là các nét cắt đơn thay vì vùng cần bóc, nên chúng không có chiến lược tô. Chúng có <strong>mặt cắt</strong>, quyết định kerf rơi vào đâu:</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+          <figcaption>Mặt cắt quyết định cạnh nào của chùm tia rơi lên đường của bạn</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Bên ngoài</strong> - đường đi nằm lệch nửa điểm laser ra ngoài đường vẽ, nên bo mạch ra đúng kích thước thiết kế.</li>
+          <li><strong>Bên trong</strong> - lệch nửa điểm vào trong, cho các lỗ mở cần giữ nguyên kích thước.</li>
+          <li><strong>Trên đường</strong> - đi thẳng theo đường vẽ không bù, lấy nửa kerf từ mỗi bên.</li>
+        </ul>
+        <p>Ba tùy chọn giống như máy phay, với kích thước điểm laser thay cho đường kính dao.</p>
+      </section>
+
+      <section id="stencil">
+        <h2>Khuôn in kem hàn (stencil)</h2>
+        <p>Khuôn kem hàn là một công việc laser bình thường. Các lỗ hở được cắt thẳng từ phôi khuôn của bạn, và hình học giống với thứ mà máy cắt decal/dao kéo sẽ đi theo.</p>
+        <p>Trong quy trình laser, khuôn bắt đầu như một nét cắt vector thuần - cùng tệp mà dao kéo nhận - mà phần mềm laser cắt như mọi đường viền khác. <em>Stencil Output</em> vẫn có thể chuyển nó sang máy phay nếu bạn muốn phay.</p>
+        <dl>
+          <dt>Aperture offset</dt>
+          <dd>Thu nhỏ hoặc nới rộng mọi lỗ hở. Giá trị âm nhỏ như -0.05 mm là điểm khởi đầu thường dùng; nó ngăn kem hàn bắc cầu giữa các pad gần nhau. Với laser, hãy nhớ chùm tia có độ rộng riêng - kích thước điểm laser đã được tính rồi, nên đây là lề kem hàn của bạn, không phải kerf.</dd>
+          <dt>Corner radius</dt>
+          <dd>Bo tròn góc lỗ hở. Chùm tia không có lưỡi dao để kéo, nên laser không cần điều này như máy vẽ dao - hãy để ở 0 trừ khi bạn muốn lỗ hở bo tròn vì chính nó, điều này giúp nhả kem hàn sạch hơn một chút trên linh kiện bước chân mịn.</dd>
+          <dt>Exclude pads over drill holes</dt>
+          <dd>Bỏ các lỗ hở nằm trên lỗ khoan, để bạn không bôi kem hàn vào via.</dd>
+          <dt>Registration holes</dt>
+          <dd>Các lỗ căn chỉnh tùy chọn nằm ngoài bo, để ghim khuôn lên PCB. Chúng bỏ qua aperture offset và corner radius - chúng phải khớp với chốt của bạn, không phải kem hàn.</dd>
+        </dl>
+        <p>Phim polyimide và lá thép mỏng là phôi thường dùng. Cả hai đều cắt sạch, và cả hai cần thông gió như với bo mạch - xem <a href="#safety" draggable="false">cảnh báo khói</a> ở trên.</p>
+      </section>
+
+      <section id="export-formats">
+        <h2>Định dạng xuất</h2>
+
+        <h3>SVG (vector)</h3>
+        <p>Các nét xuất ra là đường tóc (hairline): chúng hiện thành đường nhìn thấy được trong trình duyệt, và nhập vào phần mềm CAM như các vector cắt độ rộng bằng không. Bạn có cả thứ có thể nhìn bằng mắt và thứ máy có thể đi theo, từ cùng một tệp.</p>
+        <p>Đường cong được xuất thành lệnh cung tròn thật thay vì nhiều đoạn ngắn, giúp tệp nhỏ và cho đầu laser một đường cong mượt để đi theo.</p>
+
+        <h3>PNG (raster)</h3>
+        <p>Raster hóa là lựa chọn đúng cho các chế độ khắc ảnh trực tiếp và cho chiếu quang trở. Nhưng lỗ và đường viền là các nét cắt đơn mất ý nghĩa khi thành điểm ảnh, nên xuất PNG cho bạn <strong>hai tệp</strong>: PNG DPI cao cho lớp đồng, và một tệp <code>-vectors.svg</code> đi kèm chứa đường khoan và cắt viền. Nạp cả hai vào phần mềm điều khiển và chúng khớp chính xác.</p>
+      </section>
+
+      <section id="controllers">
+        <h2>Ghi chú về bộ điều khiển</h2>
+        <div class="callout callout--warning">
+          <h4>Phần mềm laser có thể hoàn tác thứ tự đường đi</h4>
+          <p>Các tệp xuất được sắp thứ tự có chủ ý để quản lý sự tích nhiệt: mỗi lượt hoàn tất trước khi lượt kế tiếp bắt đầu, và đầu laser rời xa phần vừa cắt thay vì nán lại một khu vực. Hầu hết phần mềm điều khiển - LightBurn, RDWorks, EZCAD, xTool Studio - sắp xếp lại đường đi khi nhập và bỏ đi thứ tự đó.</p>
+          <p>Để giữ nó, hãy tắt tối ưu hóa hoặc sắp xếp đường đi trong phần mềm laser để nó tôn trọng thứ tự tệp. Tại thời điểm viết, xTool Studio không có cách tắt nó và chỉ tách theo lớp, màu hoặc số lượt - nếu bạn dùng xTool, yêu cầu họ cung cấp tùy chọn giữ nguyên sẽ rất hữu ích.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Chân trang">
+      <p>
+        <a href="#doc-content" draggable="false">Về đầu trang</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Hỗ trợ phát triển</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Giấy phép AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">bởi ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="laser" hreflang="en" data-doc-lang="en">English</a> · <a href="laser.vi.html" hreflang="vi" data-doc-lang="vi" aria-current="true" style="font-weight:700">Tiếng Việt</a> · <a href="laser.zh.html" hreflang="zh" data-doc-lang="zh">中文</a></nav>
+<script>
+(function () {
+  var here = "vi", map = {"en":"laser","vi":"laser.vi.html","zh":"laser.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

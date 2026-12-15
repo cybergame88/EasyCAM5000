@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/parameters.html
+    @description EasyShape5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 Tài liệu - Hướng dẫn tham số</title>
+  <meta name="description" content="Mọi tham số của EasyShape5000 kèm phạm vi và giá trị mặc định - dao, chiều sâu, tốc độ tiến dao, cùng các cài đặt khắc V (V-carve), phù điêu và trục xoay, nhóm theo thao tác và giai đoạn.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/parameters">
+  <meta property="og:title" content="EasyShape5000 Tài liệu - Hướng dẫn tham số">
+  <meta property="og:description" content="Mọi tham số của EasyShape5000 kèm phạm vi và giá trị mặc định - dao, chiều sâu, tốc độ tiến dao, cùng các cài đặt khắc V (V-carve), phù điêu và trục xoay, nhóm theo thao tác và giai đoạn.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="vi_VN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Documentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "name": "EasyShape5000 Doc - Parameter Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article",
+        "headline": "EasyShape5000 Parameter Guide",
+        "description": "Every EasyShape5000 parameter: ranges, defaults, and what each one does across operations and machine settings.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Parameters", "item": "https://cam.eltryus.design/easyshape5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Trang chủ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Đường dẫn điều hướng">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.vi.html" draggable="false">Tài liệu</a></li>
+        <li><span aria-current="page">Tham số</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Bật/tắt menu điều hướng" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Điều hướng chính">
+      <a href="guide.vi.html" draggable="false">Hướng dẫn quy trình</a>
+      <a href="operations.vi.html" draggable="false">Thao tác</a>
+      <a href="parameters.vi.html" class="active" aria-current="page" draggable="false">Tham số</a>
+      <a href="accessibility.vi.html" draggable="false">Trợ năng</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">Mở ứng dụng</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Kho GitHub (mở trong tab mới)">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="Đổi giao diện" aria-label="Đổi giao diện">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Mục lục">
+      <p class="doc-sidebar-title">Nội dung</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">Cách đọc trang này</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">Cài đặt máy</a></li>
+        <li><a href="#stage-geometry" draggable="false">Hình học XY</a></li>
+        <li><a href="#stage-strategy" draggable="false">Chiến lược Z</a></li>
+        <li><a href="#stage-machine" draggable="false">Tốc độ tiến dao &amp; đường chạy dao</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+      </nav>
+
+      <main id="doc-content" class="doc-main">
+        <div class="callout callout--warning">
+          <p>Phát triển diễn ra nhanh, tài liệu có thể đã lỗi thời. Hãy thận trọng khi sử dụng.</p>
+        </div>
+
+        <section class="hero">
+          <h1>Hướng dẫn tham số EasyShape5000</h1>
+          <p class="tagline">Mọi trường, phạm vi, giá trị mặc định và tác dụng của chúng</p>
+        </section>
+
+        <section id="reading-this-page">
+          <h2>Cách đọc trang này</h2>
+          <p>Các tham số được nhóm theo <strong>bước</strong> mà chúng xuất hiện, rồi đến tiêu đề mục chứa chúng trong bảng điều khiển. Đó cũng là thứ tự bạn gặp chúng trong ứng dụng: Hình học XY trước khi tạo, Chiến lược Z trước khi xem trước, Tốc độ tiến dao &amp; đường chạy dao trước khi có đường chạy dao.</p>
+
+          <p>Có bốn cột cần giải thích:</p>
+          <dl>
+            <dt>Giá trị</dt>
+            <dd>Phạm vi trường chấp nhận, hoặc các tùy chọn trong danh sách thả xuống. Giá trị ngoài phạm vi sẽ bị biểu mẫu từ chối thay vì bị cắt ngầm.</dd>
+            <dt>Mặc định</dt>
+            <dd>Giá trị ban đầu của một thao tác mới. Các trường lấy từ dao không có mặc định - chúng được điền theo dao bạn chọn.</dd>
+            <dt>Áp dụng cho</dt>
+            <dd>Những thao tác hiển thị trường này. Trường bạn không tìm thấy thường thuộc về một loại thao tác khác.</dd>
+            <dt>Hiển thị khi</dt>
+            <dd>Một số trường có điều kiện và chỉ xuất hiện khi một cài đặt khác được bật, hoặc đặt ở một giá trị nhất định. Nếu một tham số được nêu ở đây nhưng không có trong bảng điều khiển của bạn thì đó là lý do.</dd>
+          </dl>
+
+          <div class="callout callout--info">
+            <h4>Cùng nội dung này có trong ứng dụng</h4>
+            <p>Mọi mô tả bên dưới đều là văn bản chú giải của trường đó - di chuột lên <strong>?</strong> bên cạnh bất kỳ nhãn nào để xem ngay tại chỗ. Trang này và ứng dụng dùng chung một gói chuỗi văn bản nên không thể lệch nhau.</p>
+          </div>
+
+          <p>Để biết mỗi thao tác <em>làm gì</em>, xem <a href="operations.vi.html" draggable="false">Hướng dẫn thao tác</a>. Để biết các giai đoạn khớp với nhau thế nào, xem <a href="guide.vi.html#how-a-job-works" draggable="false">Một công việc vận hành ra sao</a>.</p>
+
+          <div class="callout callout--warning">
+            <h4>Cài đặt máy không nằm trên trang này</h4>
+            <p>Z an toàn, Z di chuyển, độ dày phôi, mốc Z-zero, bộ hậu xử lý, số dòng và bù chiều dài dao áp dụng cho toàn bộ công việc chứ không theo từng thao tác. Chúng được trình bày trong <a href="guide.vi.html#machine-settings" draggable="false">Hướng dẫn quy trình</a>.</p>
+          </div>
+        </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>Cài đặt máy</h2>
+        <p>Các cài đặt này áp dụng cho mọi thao tác. Giá trị mặc định là của ứng dụng: thiết lập của bộ hậu xử lý có thể đặt trường ở giá trị riêng của nó, hoặc khóa trường khi được chọn. Các trường riêng của bộ hậu xử lý, như khối bắt đầu và kết thúc, xuất hiện bên dưới nó.</p>
+        <h3>Bộ hậu xử lý</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Cài đặt</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bộ hậu xử lý</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>Chọn thiết lập cho bộ điều khiển CNC của bạn: G-code mà nó ghi ra và các giá trị khởi đầu của những cài đặt này. Một thiết lập cũng có thể khóa một số cài đặt.</td>
+            </tr>
+            <tr>
+              <td><strong>Đơn vị G-code</strong><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Milimét (G21) / Inch (G20)</td>
+              <td>Milimét (G21)</td>
+              <td>Đặt đơn vị cho tệp G-code được xuất (G21 cho mm, G20 cho inch).</td>
+            </tr>
+            <tr>
+              <td><strong>Số dòng (N)</strong><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Thêm số dòng vào đầu các khối G-code (N10, N20…). Chỉ hiển thị khi bộ điều khiển của bộ hậu xử lý chấp nhận.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước số dòng</strong><br><span class="param-condition">Hiển thị khi Số dòng (N) được bật</span><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>Khoảng tăng giữa các số dòng liên tiếp (từ N). Bước 10 sẽ xuất N10, N20, N30… chừa chỗ để chèn thêm khối thủ công tại bộ điều khiển máy.</td>
+            </tr>
+            <tr>
+              <td><strong>Offset chiều dài dao</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Không / Bảng dao của bộ điều khiển (G43 Hn) / Bảng dao của bộ điều khiển, H lấy từ T (Tn M06 G43) / Đo tại thời điểm thay dao (macro của bộ điều khiển) (tùy bộ hậu xử lý)</td>
+              <td>do bộ hậu xử lý đặt</td>
+              <td>Nơi bộ điều khiển lấy chiều dài Z của dao mới sau khi thay dao. 'Bảng dao của bộ điều khiển' giả định bạn đã đo từng dao và nhập vào bảng offset của bộ điều khiển. 'H lấy từ T': bộ điều khiển lấy thanh ghi offset từ từ T. 'Đo tại thời điểm thay dao' nghĩa là một macro của bộ điều khiển dò dao và quản lý Z, nên không xuất G43. 'Không' không xuất gì và bạn tự đặt lại Z=0 trên mũi dao mới.</td>
+            </tr>
+            <tr>
+              <td><strong>Z0 tuyệt đối</strong><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Z0 được cố định trên máy - tức mặt bàn - thay vì chạm dao trên phôi. Không được cắt xuống dưới mức này, nên hãy đặt Z zero của phôi tại mặt bàn. Chương trình trục thứ 4 được nâng lên theo chiều cao trục xoay. Hiện chưa hỗ trợ chương trình trộn thao tác phẳng và thao tác trục thứ 4, cũng như cách thay thế trục.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Phôi</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Cài đặt</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Độ dày phôi</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>18</td>
+              <td>Tổng độ dày vật liệu phôi của bạn. Dùng để tính chiều sâu cắt viền.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều rộng</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>600</td>
+              <td>Chiều rộng phôi theo trục X.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều dài</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>400</td>
+              <td>Chiều dài phôi theo trục Y.</td>
+            </tr>
+            <tr>
+              <td><strong>Lề vừa khít</strong></td>
+              <td>&ge; 0 mm</td>
+              <td>0</td>
+              <td>Khoảng hở thêm quanh hình học khi dùng Vừa với đối tượng.</td>
+            </tr>
+            <tr>
+              <td><strong>Vật liệu</strong></td>
+              <td>FR / Ván ép / MDF / Gỗ cứng / Gỗ mềm / Acrylic / Nhôm (mềm) / Xốp / Ván tạo mẫu / Tùy chỉnh</td>
+              <td>Ván ép</td>
+              <td>Vật liệu phôi. Dùng để gợi ý tốc độ tiến dao và tốc độ trục chính; không làm thay đổi bất kỳ tọa độ nào được tạo ra.</td>
+            </tr>
+            <tr>
+              <td><strong>Mốc Z zero</strong></td>
+              <td>Bề mặt vật liệu (mặt trên) / Mặt bàn máy (spoilboard)</td>
+              <td>Mặt bàn máy (spoilboard)</td>
+              <td>Vị trí của Z0. 'Bề mặt vật liệu' nghĩa là bạn đặt zero trên mặt phôi; 'Mặt bàn máy' nghĩa là bạn đặt zero trên spoilboard và chiều sâu được đo từ đó.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Độ cao &amp; tốc độ tiến dao</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Cài đặt</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Z an toàn</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>&mdash;</td>
+              <td>25</td>
+              <td>Độ cao an toàn tối đa cho các di chuyển nhanh và thay dao (G0). Phải cao hơn mọi kẹp và đồ gá.</td>
+            </tr>
+            <tr>
+              <td><strong>Z di chuyển</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>&mdash;</td>
+              <td>10</td>
+              <td>Độ cao so với bo mạch (Z=0) mà dao di chuyển giữa các đường cắt.</td>
+            </tr>
+            <tr>
+              <td><strong>Tốc độ chạy nhanh</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>&mdash;</td>
+              <td>2000</td>
+              <td>Tốc độ tiến dao (mm/min) cho các di chuyển nhanh G0 (di chuyển và đưa lên Z an toàn).</td>
+            </tr>
+            <tr>
+              <td><strong>Dung dịch làm mát</strong><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Không / Sương / Tràn</td>
+              <td>Không</td>
+              <td>Dung dịch làm mát mà chương trình bật khi bắt đầu và tắt khi kết thúc: sương hoặc tràn, theo mã riêng của bộ hậu xử lý (M7/M8 và M9 trên hầu hết các bộ hậu xử lý). Chọn Không thì để người vận hành tự xử lý.</td>
+            </tr>
+            <tr>
+              <td><strong>Hút bụi</strong><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Bật hệ thống hút chân không hoặc hút bụi khi chương trình bắt đầu và tắt khi kết thúc, theo mã riêng của bộ hậu xử lý (M10/M11 trên hầu hết các bộ hậu xử lý, M331/M332 trên Makera, một ngõ ra phụ trên WinPC-NC).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Trục thứ 4</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Cài đặt</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Trục xoay của máy</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>A - dọc theo X của vùng làm việc / B - dọc theo Y của vùng làm việc</td>
+              <td>A - dọc theo X của vùng làm việc</td>
+              <td>Trục xoay quay quanh trục máy nào: X cho từ A, Y cho từ B. Đây là cách lắp trục xoay nên mọi thao tác trục thứ 4 đều dùng nó, và thay đổi sẽ đánh dấu các thao tác đó cần tạo lại. Chỉ xuất được những từ mà bộ hậu xử lý khai báo.</td>
+            </tr>
+            <tr>
+              <td><strong>Phía mâm cặp</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Đầu thấp (về phía -X / -Y) / Đầu cao (về phía +X / +Y)</td>
+              <td>Đầu thấp (về phía -X / -Y)</td>
+              <td>Mâm cặp giữ ở đầu nào của trục xoay. Cài đặt biên phía mâm cặp của mỗi thao tác áp dụng ở đầu đó, còn cài đặt biên phía đuôi áp dụng ở đầu còn lại.</td>
+            </tr>
+            <tr>
+              <td><strong>Cách xuất trục thứ 4</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>Từ xoay (A/B theo độ) / Từ xoay (A/B theo mm cung) / Thay thế trục (Y mang chiều dài cung) (tùy bộ hậu xử lý)</td>
+              <td>do bộ hậu xử lý đặt</td>
+              <td>Cách trục thứ 4 được gửi đến máy. 'Từ xoay' gửi A hoặc B và bỏ Y - phần CAM tự quấn - theo độ, hoặc theo milimét cung với trục xoay hiệu chuẩn theo đơn vị tuyến tính. 'Thay thế trục' giữ Y mang milimét cung tại bán kính tham chiếu, dành cho trục xoay nối vào driver Y đã hiệu chuẩn steps/mm. Chỉ cung cấp các cách mà bộ hậu xử lý của bạn khai báo.</td>
+            </tr>
+            <tr>
+              <td><strong>Thời gian chờ ổn định sau khi xoay</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>Tạm dừng sau mỗi lần xoay định vị, trước khi dao vào lại vật liệu, để trục xoay dẫn động bằng dây đai ổn định. Bắt đầu từ giá trị của bộ hậu xử lý; trục xoay servo hoặc dùng hộp số thường không cần.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều cao trục xoay</strong><br><span class="param-condition">Hiển thị khi Z0 tuyệt đối được bật</span><br><span class="param-condition">Hiển thị khi bộ hậu xử lý hỗ trợ</span><br><span class="param-condition">Loại máy: router</span></td>
+              <td>&ge; 0 mm</td>
+              <td>&mdash;</td>
+              <td>Đường tâm quay nằm cao hơn Z0 của máy bao nhiêu. Mọi giá trị Z của chương trình trục thứ 4 được đo từ đường này, nên mục này nâng nó vào hệ tọa độ của máy. Xuất trục thứ 4 với Z0 tuyệt đối sẽ bị từ chối khi trường này còn trống.</td>
+            </tr>
+            <tr>
+              <td><strong>Lưới trong chế độ xem trục thứ 4</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>Vẽ lưới nền trong cảnh trục thứ 4 của chế độ xem 3D tại Z0 của chương trình: là đường tâm quay, với Z0 tuyệt đối là mặt bàn (thấp hơn đường tâm một đoạn bằng chiều cao trục xoay), và với cách thay thế trục là mặt trên của phôi. Chỉ để hiển thị.</td>
+            </tr>
+            <tr>
+              <td><strong>Mâm cặp và ụ động</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>Vẽ một mâm cặp đơn giản hóa trong cảnh trục thứ 4 của chế độ xem 3D ở đầu chi tiết mà mâm cặp giữ, và một ụ động ở đầu kia khi thao tác giữ chi tiết giữa hai mũi tâm. Chỉ để hiển thị.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-geometry">
+        <h2>Hình học XY</h2>
+        <h3>Chọn dao</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dao</strong><br><span class="param-condition">Hiển thị khi Khoan nhiều dao tắt</span></td>
+              <td>thư viện dao</td>
+              <td>&mdash;</td>
+              <td>Phay biên dạng, Phay hốc, Khoan, Khắc, Khắc V (V-carve), Phù điêu / Khắc 2.5D, Trục xoay / Trục thứ 4</td>
+              <td>Chọn một dao từ thư viện của bạn. Đường kính dao sẽ được dùng để tính toán.</td>
+            </tr>
+            <tr>
+              <td><strong>Số dao</strong><br><span class="param-condition">Hiển thị khi Khoan nhiều dao tắt</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>Phay biên dạng, Phay hốc, Khoan, Khắc, Khắc V (V-carve), Phù điêu / Khắc 2.5D, Trục xoay / Trục thứ 4</td>
+              <td>Vị trí trong ổ chứa dao, ổ xoay hoặc collet nơi dao của thao tác này đặt - tức từ T mà bộ điều khiển sẽ nhận. Nếu máy của bạn không có bộ thay dao, để 1 ở mọi thao tác là an toàn.</td>
+            </tr>
+            <tr>
+              <td><strong>Đường kính dao</strong><br><span class="param-condition">Hiển thị khi Khoan nhiều dao tắt</span></td>
+              <td>0.01 - 25.4 mm</td>
+              <td>&mdash;</td>
+              <td>Phay biên dạng, Phay hốc, Khoan, Khắc, Khắc V (V-carve), Phù điêu / Khắc 2.5D, Trục xoay / Trục thứ 4</td>
+              <td>Đường kính cắt của dao - vòng tròn rộng nhất mà dao cắt. Với phay cách ly đồng và khắc, giá trị này được điền theo độ rộng hiệu dụng của mũi V ở chiều sâu yêu cầu, vì đó là giá trị mà offset phải dùng.</td>
+            </tr>
+            <tr>
+              <td><strong>Khoan nhiều dao</strong></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Khoan</td>
+              <td>Gán một chiến lược, một dao cắt và một số dao cho từng hàng của bảng khoan. Mỗi kích thước lỗ và mỗi kích thước rãnh có một hàng riêng.</td>
+            </tr>
+            <tr>
+              <td><strong>Góc mũi V</strong></td>
+              <td>10 - 150 °</td>
+              <td>90</td>
+              <td>Khắc V (V-carve)</td>
+              <td>Góc kẹp của mũi V. Các giá trị phổ biến là 60, 90 và 120 độ. Quyết định độ rộng cắt ở một chiều sâu nhất định.</td>
+            </tr>
+            <tr>
+              <td><strong>Bán kính đầu mũi</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>Khắc V (V-carve)</td>
+              <td>Bán kính tại chính đầu mũi dao. 0 là mũi nhọn hoàn hảo; mũi dao thực tế thường có bán kính đầu nhỏ hoặc phần phẳng.</td>
+            </tr>
+            <tr>
+              <td><strong>Hình dạng đầu dao</strong></td>
+              <td>Đầu cầu / Dao phay ngón đầu bằng / Đầu bo góc (bán kính góc)</td>
+              <td>Đầu cầu</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Hình học đầu dao mà bộ bù mô hình hóa. Đầu cầu bám đường cong tốt nhất, đầu bằng nhanh hơn trên phù điêu nông, đầu bo góc là đầu bằng có bán kính góc.</td>
+            </tr>
+            <tr>
+              <td><strong>Bán kính góc</strong><br><span class="param-condition">Hiển thị khi Hình dạng đầu dao là Đầu bo góc (bán kính góc)</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Bán kính góc của dao đầu bo góc. Bỏ qua với đầu cầu và đầu bằng.</td>
+            </tr>
+            <tr>
+              <td><strong>Hình dạng đầu dao</strong></td>
+              <td>Đầu cầu / Dao phay ngón đầu bằng / Đầu bo góc (bán kính góc)</td>
+              <td>Đầu cầu</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Hình dạng đầu cắt. Đầu cầu cho bề mặt cong mịn nhất. Đầu bằng để lại vết sò trên đường cong nhưng cắt mặt phẳng sạch. Đầu bo góc là dao phay ngón đầu bằng có góc bo tròn.</td>
+            </tr>
+            <tr>
+              <td><strong>Bán kính góc</strong><br><span class="param-condition">Hiển thị khi Hình dạng đầu dao là Đầu bo góc (bán kính góc)</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Bán kính góc của dao đầu bo góc. Chỉ dùng khi hình dạng đầu dao là Đầu bo góc. Phải nhỏ hơn một nửa đường kính dao.</td>
+            </tr>
+            <tr>
+              <td><strong>Bảo vệ va chạm</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Định vị 3+1 (mặt phẳng ở các góc cố định)</span></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Giới hạn chiều sâu đầu dao để cán dao và đầu kẹp không chạm vào bề mặt. Cần cuttingLength, shankDiameter, holderDiameter và holderStickout trong bản ghi dao; nếu thiếu sẽ bị bỏ qua mà không báo.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Phôi &amp; trục</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Động học trục xoay</strong></td>
+              <td>Hướng kính (gia công bề mặt liên tục) / Định vị 3+1 (mặt phẳng ở các góc cố định)</td>
+              <td>Hướng kính (gia công bề mặt liên tục)</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Hướng kính xoay chi tiết liên tục dưới dao để có bề mặt tròn mịn. Định vị 3+1 xoay đến một góc cố định, phay mặt đó phẳng, rồi xoay tiếp. Định vị cần bộ hậu xử lý có từ A hoặc B; hướng kính cũng chạy được trên máy có trục xoay nối vào driver Y.</td>
+            </tr>
+            <tr>
+              <td><strong>Tiết diện phôi</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Hướng kính (gia công bề mặt liên tục)</span></td>
+              <td>Tròn (đường kính phôi) / Vuông (cạnh = đường kính phôi)</td>
+              <td>Tròn (đường kính phôi)</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Tiết diện của phôi thô. Tròn bắt đầu cắt tại đường kính phôi. Vuông bắt đầu từ bán kính góc và tiện phôi thành tròn trong quá trình đi xuống, tốn thêm thời gian phay thô nhưng bạn đỡ phải tiện sơ bộ.</td>
+            </tr>
+            <tr>
+              <td><strong>Đường kính phôi</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Hướng kính (gia công bề mặt liên tục)</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Đường kính ngoài của phôi thô. Để trống để tự động điều chỉnh phôi vừa với mô hình. Đặt nhỏ hơn mô hình sẽ làm phẳng mọi thứ nằm ngoài, nên chỉ giảm khi phôi thật sự nhỏ hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Số mặt</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Định vị 3+1 (mặt phẳng ở các góc cố định)</span></td>
+              <td>2 (trước / sau) / 3 (lăng trụ tam giác) / 4 (phôi vuông) / 6 (phôi lục giác) / 8 (phôi bát giác)</td>
+              <td>4 (phôi vuông)</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Số mặt phẳng cần phay quanh chi tiết. Càng nhiều mặt càng xấp xỉ sát bề mặt tròn nhưng thời gian gia công tăng nhiều lần. Bốn mặt hợp với phôi vuông, sáu hoặc tám mặt hợp với phôi tròn đã tiện sơ bộ.</td>
+            </tr>
+            <tr>
+              <td><strong>Góc bắt đầu</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Định vị 3+1 (mặt phẳng ở các góc cố định)</span></td>
+              <td>-360 - 360 °</td>
+              <td>0</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Xoay toàn bộ nhóm mặt. Dùng để căn mặt đầu tiên thẳng hàng với một chi tiết trên mô hình, hoặc đặt đường phân chia ở chỗ bạn không ngại nhìn thấy.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều rộng phôi (giữa hai mặt phẳng)</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Định vị 3+1 (mặt phẳng ở các góc cố định)</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Khoảng cách giữa hai mặt phẳng đối diện của phôi thô. Để trống để suy ra từ mô hình. Mọi phần của mô hình nhô ra ngoài phôi sẽ không thể gia công tới và bị làm phẳng, nên hãy tăng giá trị này nếu chi tiết lớn hơn khai báo.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Biên mô hình</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Biên bóng hình</strong></td>
+              <td>Dừng tại mép mô hình / Cuộn qua mép (tạo thành vách biên) / Kéo dài ra ngoài mép (+mm)</td>
+              <td>Dừng tại mép mô hình</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Điều gì xảy ra tại đường bóng hình của mô hình. Dừng giữ nguyên phần phôi xung quanh. Cuộn qua tạo một vách đi xuống qua mép. Kéo dài tiếp tục cắt thêm một khoảng nhất định ra ngoài.</td>
+            </tr>
+            <tr>
+              <td><strong>Độ kéo dài biên</strong><br><span class="param-condition">Hiển thị khi Biên bóng hình là Cuộn qua mép (tạo thành vách biên) hoặc Kéo dài ra ngoài mép (+mm)</span></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Biên được tạo ra cách bóng hình bao xa. Dùng cho Cuộn qua và Kéo dài.</td>
+            </tr>
+            <tr>
+              <td><strong>Giới hạn trong vết chân mô hình</strong></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Chỉ cắt ở nơi mô hình thực sự nằm. Để tắt để phay sạch toàn bộ lưới xuống tận đáy.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Gá kẹp &amp; hai đầu</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cắt vượt trục</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Định vị 3+1 (mặt phẳng ở các góc cố định)</span></td>
+              <td>0 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Mỗi mặt được phép cắt vượt qua trục quay bao xa. Các mặt đối diện dừng đúng tại trục chỉ tiếp xúc, không chồng lên nhau, nên độ rơ hoặc sai số chạm dao sẽ để lại một gờ trên đường tâm. Để trống sẽ là một bán kính dao; 0 dừng đúng trên trục. Mục này chỉ làm sâu thêm phần phế liệu - không bao giờ cắt vào phần trụ dẫn động bán kính tối thiểu, nên bạn có thể đặt cả hai.</td>
+            </tr>
+            <tr>
+              <td><strong>Bán kính tối thiểu</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Bán kính của phần trụ dẫn động mà dao không bao giờ cắt vào: phần mâm cặp kẹp và mũi tâm ụ động tì vào. Đây cũng là bán kính mà đầu Vát côn thu nhỏ về. Với Định vị 3+1, nó áp dụng như một hình trụ quanh đường tâm, nên giá trị này là giới hạn cứng cho độ sâu mà mọi mặt có thể xuống gần trục - mặc định 2mm giữ lại lõi 2mm mà không mặt nào cắt xuyên qua. Đặt 0 cho đầu tự do mà bạn muốn cắt đứt hẳn.</td>
+            </tr>
+            <tr>
+              <td><strong>Gá kẹp</strong></td>
+              <td>Giữa hai mũi tâm (có ụ động đỡ) / Chỉ mâm cặp (công-xôn)</td>
+              <td>Giữa hai mũi tâm (có ụ động đỡ)</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Giữa hai mũi tâm giả định có ụ động đỡ đầu xa, nên vật liệu phía sau đầu đó được bảo vệ. Chỉ mâm cặp giả định chi tiết công-xôn và đầu xa để trống.</td>
+            </tr>
+            <tr>
+              <td><strong>Biên phía mâm cặp</strong></td>
+              <td>Dừng tại hình học (tiện đến lõi) / Cuộn qua - gờ (cần đầu phẳng) / Vát côn - thu nhỏ về phần trụ dẫn động</td>
+              <td>Dừng tại hình học (tiện đến lõi)</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Điều gì xảy ra tại nơi mô hình kết thúc ở phía mâm cặp. Dừng tại hình học là mặc định và là lựa chọn đáng tin cậy: phần phế liệu được tiện xuống bán kính tối thiểu và dao dừng tại chi tiết. Cuộn qua để lại một gờ nhỏ quanh mép, nhưng chỉ hoạt động với đầu phẳng và gần vuông góc với trục - đầu nghiêng, vòm hoặc lệch tâm sẽ hiện vòng gợn sò, và bạn sẽ nhận được cảnh báo. Vát côn thu nhỏ dần về phần trụ dẫn động thay vì bậc.</td>
+            </tr>
+            <tr>
+              <td><strong>Offset phía mâm cặp</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Dịch vị trí mà đầu mô hình phía mâm cặp được coi là kết thúc, dọc theo trục. Giá trị âm dừng sớm hơn mép thật - dùng cho đế nghiêng hoặc dốc tiếp tuyến mà dao không vào gọn được. Giá trị dương gia công xa hơn qua mép, tiện phế liệu xuống bán kính tối thiểu trong quá trình đó. Giá trị âm quá lớn sẽ không còn gì để gia công và bạn sẽ nhận được cảnh báo. Với Cuộn qua và Vát côn, đây là chiều sâu gờ hoặc chiều dài côn và luôn dương.</td>
+            </tr>
+            <tr>
+              <td><strong>Biên phía đuôi</strong></td>
+              <td>Dừng tại hình học (tiện đến lõi) / Cuộn qua - gờ (cần đầu phẳng) / Vát côn - thu nhỏ về phần trụ dẫn động</td>
+              <td>Dừng tại hình học (tiện đến lõi)</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Điều gì xảy ra tại nơi mô hình kết thúc ở phía ụ động. Dừng tại hình học là mặc định và là lựa chọn đáng tin cậy: phần phế liệu được tiện xuống bán kính tối thiểu và dao dừng tại chi tiết. Cuộn qua để lại một gờ nhỏ quanh mép, nhưng chỉ hoạt động với đầu phẳng và gần vuông góc với trục - đầu nghiêng, vòm hoặc lệch tâm sẽ hiện vòng gợn sò, và bạn sẽ nhận được cảnh báo. Vát côn thu nhỏ dần về phần trụ dẫn động thay vì bậc.</td>
+            </tr>
+            <tr>
+              <td><strong>Offset phía đuôi</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Dịch vị trí mà đầu mô hình phía ụ động được coi là kết thúc, dọc theo trục. Giá trị âm dừng sớm hơn mép thật - dùng cho mặt trên nghiêng hoặc dốc tiếp tuyến mà dao không vào gọn được. Giá trị dương gia công xa hơn qua mép, tiện phế liệu xuống bán kính tối thiểu trong quá trình đó. Giá trị âm quá lớn sẽ không còn gì để gia công và bạn sẽ nhận được cảnh báo. Với Cuộn qua và Vát côn, đây là chiều sâu gờ hoặc chiều dài côn và luôn dương.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Cài đặt cắt</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phát hiện lồng nhau</strong></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Phay biên dạng, Phay hốc</td>
+              <td>Khi bật, các hình nằm hoàn toàn bên trong hình khác được coi là lỗ và bị trừ khỏi biên ngoài khi tạo offset.</td>
+            </tr>
+            <tr>
+              <td><strong>Phía cắt</strong></td>
+              <td>Bên ngoài / Bên trong / Trên đường (tâm)</td>
+              <td>Bên ngoài</td>
+              <td>Phay biên dạng</td>
+              <td>Vị trí của dao so với đường viền đa giác. Bên ngoài lấy bỏ vật liệu quanh hình. Bên trong lấy bỏ vật liệu bên trong. Trên đường đặt tâm dao trùng với đường.</td>
+            </tr>
+            <tr>
+              <td><strong>Khoét góc</strong></td>
+              <td>Không / Dogbone / T-Bone</td>
+              <td>Không</td>
+              <td>Phay biên dạng, Phay hốc</td>
+              <td>Dao tròn không thể vào tới các góc trong nhọn - nó để lại góc bo bằng bán kính dao, nên chi tiết vuông sẽ không lắp khít. Dogbone cắt lẹm mỗi góc dọc theo đường phân giác; T-Bone cắt lẹm dọc theo cạnh dài hơn, giấu vết khía ở một bên. Áp dụng cho lượt chạy dọc theo thành. Không dùng cho cắt Trên đường.</td>
+            </tr>
+            <tr>
+              <td><strong>Khoét khi góc nhỏ hơn</strong><br><span class="param-condition">Hiển thị khi Khoét góc là Dogbone hoặc T-Bone</span></td>
+              <td>10 - 179 °</td>
+              <td>170</td>
+              <td>Phay biên dạng, Phay hốc</td>
+              <td>Chỉ các góc có góc trong nhỏ hơn giá trị này mới được cắt khoét. Góc 90° luôn thỏa; tăng về phía 179° để bao gồm cả các góc gần phẳng, giảm xuống để bỏ qua các góc thoải.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiến lược phay hốc</strong></td>
+              <td>Offset đồng tâm</td>
+              <td>Offset đồng tâm</td>
+              <td>Phay hốc</td>
+              <td>Cách lấy bỏ phần bên trong hốc. Offset đồng tâm thu nhỏ dần vào trong qua các lượt. Raster quét qua lại theo các đường thẳng.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước ngang</strong></td>
+              <td>1 - 95 %</td>
+              <td>40</td>
+              <td>Phay hốc</td>
+              <td>Phần trăm đường kính dao chồng lên nhau ở mỗi lượt. 50% là mặc định tốt.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Chiều sâu &amp; số lượt</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chiều sâu bắt đầu</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Khắc V (V-carve)</td>
+              <td>Offset chiều sâu bắt đầu. Dùng để khắc bên dưới đáy hốc có sẵn.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều sâu khắc tối đa</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Khắc V (V-carve)</td>
+              <td>Chiều sâu tối đa cho các đường khắc V. Đặt 0 để không giới hạn, lấy chiều sâu tự nhiên (không có đáy phẳng). Đặt &gt; 0 để giới hạn chiều sâu và tạo các vòng đáy phẳng cho vùng rộng.</td>
+            </tr>
+            <tr>
+              <td><strong>Ánh xạ chiều sâu</strong></td>
+              <td>Co giãn theo chiều sâu (phù điêu nghệ thuật) / Chiều cao mô hình thực (chi tiết có kích thước)</td>
+              <td>Co giãn theo chiều sâu (phù điêu nghệ thuật)</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Co giãn kéo dãn dải chiều cao của mô hình cho vừa chiều sâu khắc - dùng cho tác phẩm nghệ thuật. Thực giữ nguyên số milimét thật của mô hình - dùng cho chi tiết có kích thước.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều sâu khắc</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>&mdash;</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Tổng chiều sâu khắc dưới bề mặt. Để trống để dùng chiều cao của chính mô hình.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều sâu bắt đầu</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Chiều sâu của bề mặt nơi phù điêu bắt đầu. Dùng để khắc bên trong đáy hốc có sẵn.</td>
+            </tr>
+            <tr>
+              <td><strong>Đảo ngược (chế độ khuôn)</strong></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Cắt bản âm của mô hình, nên kết quả là khuôn của nó.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều sâu khắc</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Hướng kính (gia công bề mặt liên tục)</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Cắt sâu bao nhiêu dưới bề mặt phôi, đo theo bán kính. Để trống để đi theo mô hình xuống đến điểm mảnh nhất của nó. Chiều sâu tự động gần trục quay làm việc tạo rất chậm, nên hãy đặt giá trị cụ thể với mô hình cao.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều sâu khắc</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Định vị 3+1 (mặt phẳng ở các góc cố định)</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Mỗi mặt được phép cắt sâu bao nhiêu dưới mặt phẳng của mặt phôi. Để trống để đi vừa qua trục quay, là mức sâu nhất mà một mặt có thể cắt có ích - phần xa hơn thuộc về mặt đối diện. Chỉ đặt giá trị để dừng nông hơn mức đó.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Số lượt &amp; bước ngang</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lượt</strong></td>
+              <td>Phay thô / Phay tinh / Cả hai (một dao)</td>
+              <td>Phay tinh</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Phay thô lấy bỏ phần lớn vật liệu theo các lớp phẳng, phay tinh quét raster bề mặt. Cả hai chạy lần lượt với cùng một dao.</td>
+            </tr>
+            <tr>
+              <td><strong>Lượt</strong></td>
+              <td>Phay thô / Phay tinh / Cả hai (một dao)</td>
+              <td>Phay tinh</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Tạo những lượt nào. Phay thô lấy bỏ phần lớn vật liệu theo các lớp bán kính không đổi. Phay tinh bám theo bề mặt. Cả hai chạy lần lượt với một dao.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Phay thô</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bước xuống phay thô</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay thô hoặc Cả hai (một dao)</span></td>
+              <td>0.2 - 10 mm</td>
+              <td>1.5</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Chiều sâu Z lấy đi ở mỗi lớp phay thô.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước ngang phay thô</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay thô hoặc Cả hai (một dao)</span></td>
+              <td>10 - 90 %</td>
+              <td>45</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Bước ngang giữa các lượt phay thô, tính theo phần trăm đường kính dao.</td>
+            </tr>
+            <tr>
+              <td><strong>Lượng dư phay tinh</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay thô hoặc Cả hai (một dao)</span></td>
+              <td>0 - 2 mm</td>
+              <td>0.3</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Vật liệu để lại trên bề mặt cho lượt phay tinh lấy đi.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước xuống phay thô</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Hướng kính (gia công bề mặt liên tục) và Lượt là Phay thô hoặc Cả hai (một dao)</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Mỗi lớp phay thô lấy bỏ bao nhiêu bán kính. Nhỏ hơn thì nhẹ dao hơn nhưng lâu hơn. Khoảng một phần ba đường kính dao là điểm xuất phát an toàn.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước xuống phay thô</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Định vị 3+1 (mặt phẳng ở các góc cố định) và Lượt là Phay thô hoặc Cả hai (một dao)</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Mỗi lớp phay thô lấy bỏ bao nhiêu chiều sâu trên một mặt. Nhỏ hơn thì nhẹ dao hơn nhưng lâu hơn. Khoảng một phần ba đường kính dao là điểm xuất phát an toàn.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước ngang phay thô</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay thô hoặc Cả hai (một dao)</span></td>
+              <td>5 - 90 %</td>
+              <td>45</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Khoảng cách giữa các đường quét phay thô, tính theo phần trăm đường kính dao. 45% là mặc định tốt cho phay thô.</td>
+            </tr>
+            <tr>
+              <td><strong>Lượng dư để phay tinh</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay thô hoặc Cả hai (một dao)</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.3</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Vật liệu phay thô để lại trên bề mặt cho lượt phay tinh lấy đi. 0.3mm là mặc định tốt. Quá ít thì vết phay thô lộ ra, quá nhiều thì phay tinh phải làm việc nặng.</td>
+            </tr>
+            <tr>
+              <td><strong>Hướng phay thô</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Hướng kính (gia công bề mặt liên tục) và Lượt là Phay thô hoặc Cả hai (một dao)</span></td>
+              <td>Dọc theo trục / Quanh chu vi</td>
+              <td>Dọc theo trục</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Hướng chạy của các đường quét phay thô. Dọc theo trục hợp với chi tiết dài và mảnh. Quanh chu vi hợp với chi tiết ngắn và mập, đồng thời giữ dao ăn tải đều hơn.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Phay tinh</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bước ngang phay tinh</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay tinh hoặc Cả hai (một dao)</span></td>
+              <td>2 - 50 %</td>
+              <td>10</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Bước ngang giữa các lượt phay tinh, tính theo phần trăm đường kính dao. Thấp hơn thì mịn hơn nhưng chậm hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Hướng raster</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay tinh hoặc Cả hai (một dao)</span></td>
+              <td>Dọc theo X / Dọc theo Y</td>
+              <td>Dọc theo X</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Hướng các lượt quét. Nên chạy vuông góc với các chi tiết dài của mô hình thay vì dọc theo chúng.</td>
+            </tr>
+            <tr>
+              <td><strong>Lượt phay tinh chéo</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay tinh hoặc Cả hai (một dao)</span></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Thêm lượt phay tinh thứ hai vuông góc 90 độ với lượt đầu. Thời gian phay tinh gần như gấp đôi và cải thiện rõ rệt các bề mặt cong.</td>
+            </tr>
+            <tr>
+              <td><strong>Bỏ qua đáy phẳng</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay tinh hoặc Cả hai (một dao)</span></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Bỏ qua lượt đáy phẳng. An toàn khi phay thô đã làm sạch đáy bằng cùng một dao.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước ngang phay tinh</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay tinh hoặc Cả hai (một dao)</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Khoảng cách giữa các lượt phay tinh, tính theo phần trăm đường kính dao. 10% cho bề mặt mịn. Giá trị lớn hơn nhanh hơn nhưng để lại vết sò thấy được.</td>
+            </tr>
+            <tr>
+              <td><strong>Kiểu đường phay tinh</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Hướng kính (gia công bề mặt liên tục) và Lượt là Phay tinh hoặc Cả hai (một dao)</span></td>
+              <td>Xoắn ốc (đường xoắn liên tục) / Dọc theo trục / Vòng quanh (các vòng)</td>
+              <td>Xoắn ốc (đường xoắn liên tục)</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Xoắn ốc là một đường xoắn liên tục với một điểm vào duy nhất và không có vết nối, và là mặc định tốt nhất. Dọc theo trục hợp với chi tiết có đặc điểm theo trục. Vòng quanh cắt các vòng kín và hợp với chi tiết có chi tiết theo hướng quay.</td>
+            </tr>
+            <tr>
+              <td><strong>Hướng raster</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Định vị 3+1 (mặt phẳng ở các góc cố định) và Lượt là Phay tinh hoặc Cả hai (một dao)</span></td>
+              <td>Dọc theo trục xoay / Ngang qua mặt</td>
+              <td>Dọc theo trục xoay</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Hướng chạy của các đường phay tinh trên mỗi mặt. Dọc theo trục xoay cho các lượt dài liên tục. Ngang qua mặt hợp với chi tiết có chi tiết chạy quanh chi tiết thay vì dọc theo nó.</td>
+            </tr>
+            <tr>
+              <td><strong>Lượt phay tinh chéo</strong><br><span class="param-condition">Hiển thị khi Động học trục xoay là Định vị 3+1 (mặt phẳng ở các góc cố định) và Lượt là Phay tinh hoặc Cả hai (một dao)</span></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Thêm lượt phay tinh thứ hai vuông góc 90 độ với lượt đầu. Thời gian phay tinh gần như gấp đôi và cải thiện rõ rệt bề mặt trên các mặt cong.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Chiến lược khoan</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phay lỗ</strong><br><span class="param-condition">Hiển thị khi Khoan nhiều dao tắt</span></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>Khoan</td>
+              <td>Nếu chọn, tạo đường phay tròn bên trong mọi lỗ khoan lớn hơn dao. Nếu bỏ chọn, tạo một nhát khoan/khoan nhấp đơn giản tại tâm.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước ngang</strong><br><span class="param-condition">Hiển thị khi Khoan nhiều dao tắt và Phay lỗ bật</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>Khoan</td>
+              <td>Phần trăm đường kính dao chồng lên nhau ở mỗi vòng phay đồng tâm bên trong các lỗ quá cỡ.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Độ phân giải &amp; độ hoàn thiện</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chiều dài đường tối thiểu</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>Khắc V (V-carve)</td>
+              <td>Loại bỏ các chuỗi khắc ngắn hơn giá trị này. Xóa các đốm li ti do đường viền nhiễu để lại.</td>
+            </tr>
+            <tr>
+              <td><strong>Ngưỡng góc</strong></td>
+              <td>5 - 90 °</td>
+              <td>30</td>
+              <td>Khắc V (V-carve)</td>
+              <td>Góc tách mà dưới mức này một nhánh trục giữa được coi là đường dựng và bị loại bỏ. Tăng lên để bỏ bớt chi tiết trên các đường viền cong.</td>
+            </tr>
+            <tr>
+              <td><strong>Khoảng cách lấy mẫu biên</strong></td>
+              <td>0.02 - 1 mm</td>
+              <td>0.15</td>
+              <td>Khắc V (V-carve)</td>
+              <td>Bước dùng để lấy mẫu lại đường viền trước khi dựng trục giữa. Giảm xuống cho chữ rất nhỏ; phải nhỏ hơn độ rộng nét mảnh nhất.</td>
+            </tr>
+            <tr>
+              <td><strong>Ngưỡng nhiễu</strong></td>
+              <td>0 - 1 mm</td>
+              <td>0</td>
+              <td>Khắc V (V-carve)</td>
+              <td>Loại bỏ các nhánh trục giữa có khoảng hở thay đổi ít hơn giá trị này. 0 để tắt.</td>
+            </tr>
+            <tr>
+              <td><strong>Kích thước ô lưới</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Bước lưới lấy mẫu tính bằng mm. Để trống để suy ra từ kích thước mô hình và giới hạn độ phân giải bên dưới.</td>
+            </tr>
+            <tr>
+              <td><strong>Độ phân giải lưới tự động</strong></td>
+              <td>128 - 4096 ô</td>
+              <td>1024</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Giới hạn cạnh dài nhất của lưới suy ra. Cao hơn bắt được chi tiết mịn hơn nhưng tốn thời gian cắt lớp và bộ nhớ.</td>
+            </tr>
+            <tr>
+              <td><strong>Đơn giản hóa đường chạy</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay tinh hoặc Cả hai (một dao)</span></td>
+              <td>0 - 0.1 mm</td>
+              <td>0.01</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Độ lệch tối đa cho phép khi làm thẳng các đường phay tinh. Giá trị lớn hơn cho G-code nhỏ hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Đoạn phay thô tối thiểu</strong><br><span class="param-condition">Hiển thị khi Lượt là Phay thô hoặc Cả hai (một dao)</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.2</td>
+              <td>Phù điêu / Khắc 2.5D</td>
+              <td>Loại bỏ các đoạn phay thô ngắn hơn giá trị này. Giảm giật cục mà không đổi kết quả cắt.</td>
+            </tr>
+            <tr>
+              <td><strong>Kích thước ô lưới</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Kích thước một ô lấy mẫu trên bề mặt mô hình. Để trống để suy ra từ cài đặt độ phân giải bên dưới. Đặt thủ công sẽ ghi đè cài đặt đó và có thể làm việc tạo rất chậm trên chi tiết lớn.</td>
+            </tr>
+            <tr>
+              <td><strong>Độ phân giải lưới tự động</strong></td>
+              <td>128 - 4096 ô</td>
+              <td>1024</td>
+              <td>Trục xoay / Trục thứ 4</td>
+              <td>Độ phân giải lấy mẫu dọc theo kích thước dài nhất của mô hình, dùng khi kích thước ô là tự động. Cao hơn bắt được chi tiết mịn hơn nhưng lâu hơn. 1024 phù hợp với hầu hết công việc.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>Chiến lược Z</h2>
+        <h3>Chiều sâu &amp; số lượt</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phay nhiều độ sâu</strong><br><span class="param-condition">Hiển thị khi Phay lỗ bật</span></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>Khoan</td>
+              <td>Phay các lỗ quá cỡ theo nhiều mức Z thay vì một lượt full chiều sâu. Nhẹ hơn cho dao nhỏ.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều sâu mỗi lượt</strong><br><span class="param-condition">Hiển thị khi Phay lỗ bật và Phay nhiều độ sâu bật</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>2</td>
+              <td>Khoan</td>
+              <td>Vật liệu lấy bỏ ở mỗi mức Z khi phay lỗ quá cỡ.</td>
+            </tr>
+            <tr>
+              <td><strong>Cách vào dao</strong><br><span class="param-condition">Hiển thị khi Phay lỗ bật</span></td>
+              <td>Xoắn ốc (vào dao xoắn) / Ăn xuống (thẳng đứng)</td>
+              <td>Xoắn ốc (vào dao xoắn)</td>
+              <td>Khoan</td>
+              <td>Cách dao đi vào lỗ quá cỡ. Xoắn ốc đi xuống theo đường xoắn và tải dao nhẹ nhàng; Ăn xuống đi thẳng vào và cần mũi cắt được ở tâm.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều sâu cắt</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>18</td>
+              <td>Phay biên dạng, Phay hốc, Khoan, Khắc</td>
+              <td>Chiều sâu mục tiêu cuối cùng cho mọi đường cắt, so với bề mặt vật liệu (Z=0). Nên là giá trị âm (ví dụ -0.05mm).</td>
+            </tr>
+            <tr>
+              <td><strong>Cắt nhiều độ sâu</strong></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>Phay biên dạng, Phay hốc, Khắc</td>
+              <td>Bật nhiều lượt ở các độ sâu khác nhau cho các đường cắt sâu. Giảm tải cho dao.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều sâu mỗi lượt</strong><br><span class="param-condition">Hiển thị khi Cắt nhiều độ sâu bật</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>3</td>
+              <td>Phay biên dạng, Phay hốc, Khắc</td>
+              <td>Chiều sâu tăng thêm của mỗi lượt khi dùng cắt nhiều độ sâu. Nhỏ hơn = nhẹ dao hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Kiểu vào dao</strong></td>
+              <td>Ăn xuống (thẳng đứng)</td>
+              <td>Ăn xuống (thẳng đứng)</td>
+              <td>Phay biên dạng, Phay hốc</td>
+              <td>Cách dao đi vào vật liệu. Ăn xuống: thẳng xuống. Ramp: xiên. Xoắn ốc: đi xuống theo đường xoắn.</td>
+            </tr>
+            <tr>
+              <td><strong>Lượt phay tinh</strong></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Phay hốc</td>
+              <td>Thêm một lượt nhẹ cuối cùng ở full chiều sâu với bước ngang giảm để đáy hốc mịn hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Bước ngang phay tinh</strong><br><span class="param-condition">Hiển thị khi Lượt phay tinh bật</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>Phay hốc</td>
+              <td>Phần trăm bước ngang cho lượt phay tinh. Giá trị thấp hơn cho bề mặt đẹp hơn.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Cầu giữ (tab)</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Số cầu giữ</strong></td>
+              <td>0 - 20</td>
+              <td>4</td>
+              <td>Phay biên dạng</td>
+              <td>Số cầu giữ nhỏ để lại không cắt, giữ bo cố định tại chỗ.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều rộng cầu giữ</strong></td>
+              <td>1 - 20 mm</td>
+              <td>6</td>
+              <td>Phay biên dạng</td>
+              <td>Chiều dài của mỗi cầu giữ, tính bằng mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều cao cầu giữ</strong></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>Phay biên dạng</td>
+              <td>Độ dày của cầu giữ. Giá trị -0.5mm trên đường cắt -1.8mm sẽ để lại cầu giữ dày 0.5mm.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Chiến lược khoan</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chiều sâu khoan nhấp</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>Khoan</td>
+              <td>Chiều sâu mỗi nhát khoan nhấp trước khi mũi rút lên để thoát phoi. Với chu trình cố định, đây là từ Q của G83 và G73; trên bộ hậu xử lý không có chu trình này, EasyCAM tự ghi vòng lặp khoan nhấp. 0, hoặc Chu trình cố định là Không, khoan một lần ăn xuống. Một hàng trong Bảng dao khoan có thể đặt giá trị riêng.</td>
+            </tr>
+            <tr>
+              <td><strong>Thời gian dừng</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>Khoan</td>
+              <td>Thời gian dừng ở đáy lỗ (giây). Giúp thoát phoi và giảm bavia.</td>
+            </tr>
+            <tr>
+              <td><strong>Độ cao rút dao</strong></td>
+              <td>0.1 - 20 mm</td>
+              <td>2</td>
+              <td>Khoan</td>
+              <td>Độ cao rút dao lên giữa các lỗ. Nên cao hơn bo nhưng giảm thiểu thời gian di chuyển.</td>
+            </tr>
+            <tr>
+              <td><strong>Chu trình cố định</strong></td>
+              <td>Không (G0 + G1) / G81 - Khoan đơn giản / G82 - Dừng đáy / G83 - Khoan nhấp (rút hoàn toàn) / G73 - Khoan nhấp (bẻ phoi)</td>
+              <td>Không (G0 + G1)</td>
+              <td>Khoan</td>
+              <td>Chu trình khoan lập trình sẵn. G83 (khoan nhấp) rút dao định kỳ để thoát phoi.</td>
+            </tr>
+            <tr>
+              <td><strong>Khoan mồi</strong></td>
+              <td>bật / tắt</td>
+              <td>tắt</td>
+              <td>Khoan</td>
+              <td>Khoan một lỗ dẫn nông tại mỗi vị trí trước lượt khoan chính. Cải thiện độ chính xác trên bề mặt cong hoặc không đều.</td>
+            </tr>
+            <tr>
+              <td><strong>Chiều sâu khoan mồi</strong><br><span class="param-condition">Hiển thị khi Khoan mồi bật</span></td>
+              <td>0.1 - 5 mm</td>
+              <td>1</td>
+              <td>Khoan</td>
+              <td>Chiều sâu của lỗ dẫn khoan mồi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>Tốc độ tiến dao &amp; đường chạy dao</h2>
+        <h3>Tốc độ tiến dao &amp; tốc độ trục chính</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tốc độ tiến dao</strong></td>
+              <td>10 - 10000 mm/min</td>
+              <td>&mdash;</td>
+              <td>Phay biên dạng, Phay hốc, Khoan, Khắc, Khắc V (V-carve), Phù điêu / Khắc 2.5D, Trục xoay / Trục thứ 4</td>
+              <td>Tốc độ di chuyển của dao khi cắt (mm/min hoặc in/min).</td>
+            </tr>
+            <tr>
+              <td><strong>Tốc độ ăn xuống</strong></td>
+              <td>10 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>Phay biên dạng, Phay hốc, Khoan, Khắc, Khắc V (V-carve), Phù điêu / Khắc 2.5D, Trục xoay / Trục thứ 4</td>
+              <td>Tốc độ dao đi xuống vào vật liệu (mm/min hoặc in/min). Thường chậm hơn tốc độ tiến dao.</td>
+            </tr>
+            <tr>
+              <td><strong>Tốc độ trục chính</strong></td>
+              <td>1000 - 60000 RPM</td>
+              <td>10000</td>
+              <td>Phay biên dạng, Phay hốc, Khoan, Khắc, Khắc V (V-carve), Phù điêu / Khắc 2.5D, Trục xoay / Trục thứ 4</td>
+              <td>Tốc độ quay của trục chính (RPM). Tốc độ cao hơn cho dao nhỏ hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Thời gian chờ trục chính</strong></td>
+              <td>0 - 30 s</td>
+              <td>1</td>
+              <td>Phay biên dạng, Phay hốc, Khoan, Khắc, Khắc V (V-carve), Phù điêu / Khắc 2.5D, Trục xoay / Trục thứ 4</td>
+              <td>Thời gian chờ tính bằng giây. Cần thiết cho trục chính có quán tính lớn cần thêm thời gian để đạt tốc độ.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Tùy chọn đường chạy dao</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Tham số</th><th scope="col">Giá trị</th><th scope="col">Mặc định</th><th scope="col">Áp dụng cho</th><th scope="col">Tác dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tối ưu đường chạy dao</strong><br><span class="param-condition">Loại máy: router</span></td>
+              <td>bật / tắt</td>
+              <td>bật</td>
+              <td>mọi thao tác</td>
+              <td>Sắp xếp lại và đơn giản hóa đường chạy dao đã hoàn tất để giảm thời gian di chuyển. Tắt để giữ các đường đúng theo thứ tự đã tạo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Chân trang">
+      <p>
+        <a href="#doc-content" draggable="false">Về đầu trang</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Ủng hộ phát triển</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Giấy phép AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">bởi ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Load the SVG Sprite
+        fetch('../../images/icons/sprite.svg')
+          .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.text();
+          })
+          .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+          })
+          .catch(err => console.warn('Failed to load icon sprite:', err));
+        // Theme toggle. Every theme but the default is a file, slow to
+        // arrive off localhost: the button waits for it, and the icon
+        // follows each change, including a saved theme that lands after
+        // this runs.
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn && window.ThemeLoader) {
+          const useEl = themeBtn.querySelector('use');
+          const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+          window.addEventListener('themechange', syncIcon);
+          syncIcon();
+          themeBtn.addEventListener('click', async () => {
+            themeBtn.disabled = true;
+            try {
+              await window.ThemeLoader.toggleTheme();
+            } catch (error) {
+              console.error('Theme toggle failed:', error);
+            } finally {
+              themeBtn.disabled = false;
+            }
+          });
+        }
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.doc-menu-toggle');
+        const nav = document.querySelector('.doc-nav');
+        if (menuBtn && nav) {
+          const useEl = menuBtn.querySelector('use');
+          menuBtn.addEventListener('click', () => {
+            const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', !isExpanded);
+            nav.classList.toggle('is-open');
+            if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+          });
+        }
+      });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="parameters" hreflang="en" data-doc-lang="en">English</a> · <a href="parameters.vi.html" hreflang="vi" data-doc-lang="vi" aria-current="true" style="font-weight:700">Tiếng Việt</a> · <a href="parameters.zh.html" hreflang="zh" data-doc-lang="zh">中文</a></nav>
+<script>
+(function () {
+  var here = "vi", map = {"en":"parameters","vi":"parameters.vi.html","zh":"parameters.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

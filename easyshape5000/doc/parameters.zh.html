@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/parameters.html
+    @description EasyShape5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 文档 - 参数指南</title>
+  <meta name="description" content="EasyShape5000 的全部参数及其范围与默认值——刀具、深度、进给，以及 V刻、浮雕和旋转轴设置，按操作和阶段分组。">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/parameters">
+  <meta property="og:title" content="EasyShape5000 文档 - 参数指南">
+  <meta property="og:description" content="EasyShape5000 的全部参数及其范围与默认值——刀具、深度、进给，以及 V刻、浮雕和旋转轴设置，按操作和阶段分组。">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="zh_CN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Documentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "name": "EasyShape5000 Doc - Parameter Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article",
+        "headline": "EasyShape5000 Parameter Guide",
+        "description": "Every EasyShape5000 parameter: ranges, defaults, and what each one does across operations and machine settings.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Parameters", "item": "https://cam.eltryus.design/easyshape5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">跳到主要内容</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 主页">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.zh.html" draggable="false">文档</a></li>
+        <li><span aria-current="page">参数</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="切换导航菜单" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="主导航">
+      <a href="guide.zh.html" draggable="false">工作流程指南</a>
+      <a href="operations.zh.html" draggable="false">操作</a>
+      <a href="parameters.zh.html" class="active" aria-current="page" draggable="false">参数</a>
+      <a href="accessibility.zh.html" draggable="false">无障碍</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">启动应用</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 仓库（在新标签页中打开）">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="切换主题" aria-label="切换主题">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="目录">
+      <p class="doc-sidebar-title">内容</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">如何阅读本页</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">机床设置</a></li>
+        <li><a href="#stage-geometry" draggable="false">XY 几何</a></li>
+        <li><a href="#stage-strategy" draggable="false">Z 策略</a></li>
+        <li><a href="#stage-machine" draggable="false">进给与刀具路径</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+      </nav>
+
+      <main id="doc-content" class="doc-main">
+        <div class="callout callout--warning">
+          <p>开发进展很快，文档可能已过时，请谨慎使用。</p>
+        </div>
+
+        <section class="hero">
+          <h1>EasyShape5000 参数指南</h1>
+          <p class="tagline">每个字段的范围、默认值及其作用</p>
+        </section>
+
+        <section id="reading-this-page">
+          <h2>如何阅读本页</h2>
+          <p>参数按 <strong>步骤</strong> 所处的步骤分组，再按其在面板中所属的小节标题分组。这也是您在应用中遇到它们的顺序：生成之前是 XY 几何，预览之前是 Z 策略，刀具路径之前是进给与刀具路径。</p>
+
+          <p>有四列值得说明：</p>
+          <dl>
+            <dt>取值</dt>
+            <dd>该字段接受的范围，或下拉列表中的选项。超出范围的输入会被表单拒绝，而不是被悄悄截断。</dd>
+            <dt>默认值</dt>
+            <dd>新建操作的初始值。由刀具派生的字段没有默认值——它们由您所选的刀具填入。</dd>
+            <dt>适用于</dt>
+            <dd>哪些操作会显示该字段。找不到的字段通常属于另一种操作类型。</dd>
+            <dt>显示条件</dt>
+            <dd>有些字段带有条件，只有在另一项设置开启或设为特定值时才会出现。如果某个参数在此有记载但您的面板中没有，原因就在于此。</dd>
+          </dl>
+
+          <div class="callout callout--info">
+            <h4>应用内有相同的文字</h4>
+            <p>下面的每条说明都是对应字段的提示文字——将鼠标悬停在任意标签旁的 <strong>?</strong> 即可就地查看。本页与应用读取同一套字符串，因此不会出现偏差。</p>
+          </div>
+
+          <p>想了解每个操作 <em>的作用</em>，请参阅 <a href="operations.zh.html" draggable="false">操作指南</a>。想了解各阶段如何衔接，请参阅 <a href="guide.zh.html#how-a-job-works" draggable="false">作业如何运作</a>.</p>
+
+          <div class="callout callout--warning">
+            <h4>机床设置不在本页</h4>
+            <p>安全高度、移动高度、毛坯厚度、Z 零点基准、后处理器、行号和刀具长度补偿作用于整个作业，而不是单个操作。它们在以下内容中介绍： <a href="guide.zh.html#machine-settings" draggable="false">工作流程指南</a>.</p>
+          </div>
+        </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>机床设置</h2>
+        <p>这些设置适用于每个操作。默认值取自应用：后处理器的设置可以让字段从它自己的值开始，或在选中时将其锁定。后处理器自带的字段（例如起始块和结束块）显示在其下方。</p>
+        <h3>后处理器</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">设置</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>后处理器</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>选择适用于您的 CNC 控制器的设置：它输出的 G-code，以及这些设置的起始值。某个设置也可能锁定其中一部分。</td>
+            </tr>
+            <tr>
+              <td><strong>G-code 单位</strong><br><span class="param-condition">后处理器支持时显示</span><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>毫米 (G21) / 英寸 (G20)</td>
+              <td>毫米 (G21)</td>
+              <td>设置导出的 G-code 文件所用的单位（G21 为毫米，G20 为英寸）。</td>
+            </tr>
+            <tr>
+              <td><strong>行号 (N)</strong><br><span class="param-condition">后处理器支持时显示</span><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>在 G-code 程序段前加上行号（N10、N20…）。仅当后处理器对应的控制器支持时才显示。</td>
+            </tr>
+            <tr>
+              <td><strong>行号步长</strong><br><span class="param-condition">行号 (N) 开启时显示</span><br><span class="param-condition">后处理器支持时显示</span><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>相邻行号（N 字）之间的增量。步长为 10 时输出 N10、N20、N30…，便于在机床控制器上手动插入程序段。</td>
+            </tr>
+            <tr>
+              <td><strong>刀具长度偏移</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>无 / 控制器刀具表 (G43 Hn) / 控制器刀具表，H 取自 T (Tn M06 G43) / 换刀时测量（控制器宏）（视后处理器而定）</td>
+              <td>由后处理器设定</td>
+              <td>换刀后控制器从哪里获得新刀具的 Z 长度。“控制器刀具表”假定您已把每把刀测量并录入控制器的偏移表。“H 取自 T”：控制器从 T 字取得偏移寄存器。“换刀时测量”表示由控制器宏对刀并接管 Z，因此不输出 G43。“无”不输出任何内容，需要您自己在新刀具上重新设置 Z 零点。</td>
+            </tr>
+            <tr>
+              <td><strong>绝对 Z0</strong><br><span class="param-condition">后处理器支持时显示</span><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>Z0 固定在机床上（即台面），而不是在毛坯上对刀。任何加工都不能低于它，因此请把毛坯的 Z 零点设在台面。第四轴程序会按旋转轴高度抬升。目前不支持混合平面操作与第四轴操作的程序，也不支持轴替换方式。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>毛坯</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">设置</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>毛坯厚度</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>18</td>
+              <td>毛坯材料的总厚度。用于外形切割深度的计算。</td>
+            </tr>
+            <tr>
+              <td><strong>宽度</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>600</td>
+              <td>毛坯沿 X 方向的宽度。</td>
+            </tr>
+            <tr>
+              <td><strong>长度</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>400</td>
+              <td>毛坯沿 Y 方向的长度。</td>
+            </tr>
+            <tr>
+              <td><strong>适配余量</strong></td>
+              <td>&ge; 0 mm</td>
+              <td>0</td>
+              <td>使用“适配对象”时在几何图形周围增加的间隙。</td>
+            </tr>
+            <tr>
+              <td><strong>材料</strong></td>
+              <td>FR / 胶合板 / MDF / 硬木 / 软木 / 亚克力 / 铝（软） / 泡沫 / 模型板 / 自定义</td>
+              <td>胶合板</td>
+              <td>毛坯材料。用于进给和转速建议；不会改变任何已生成的坐标。</td>
+            </tr>
+            <tr>
+              <td><strong>Z 零点基准</strong></td>
+              <td>材料表面（顶面） / 机床台面（牺牲板）</td>
+              <td>机床台面（牺牲板）</td>
+              <td>Z0 所在的位置。“材料表面”表示在毛坯顶面设零点；“机床台面”表示在牺牲板上设零点，深度从那里起算。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>高度与进给</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">设置</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>安全高度</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>&mdash;</td>
+              <td>25</td>
+              <td>快速移动和换刀（G0）时的最大安全高度。必须高于所有压板和夹具。</td>
+            </tr>
+            <tr>
+              <td><strong>移动高度</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>&mdash;</td>
+              <td>10</td>
+              <td>刀具在切削路径之间移动时位于板面（Z=0）之上的高度。</td>
+            </tr>
+            <tr>
+              <td><strong>快速进给</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>&mdash;</td>
+              <td>2000</td>
+              <td>G0 快速移动（行进和安全高度移动）的进给速度（mm/min）。</td>
+            </tr>
+            <tr>
+              <td><strong>冷却液</strong><br><span class="param-condition">后处理器支持时显示</span><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>无 / 雾冷 / 水冷</td>
+              <td>无</td>
+              <td>程序在开头开启、结尾关闭的冷却液：雾冷或水冷，使用后处理器自己的代码（多数后处理器为 M7/M8 和 M9）。选“无”则由操作员自行处理冷却液。</td>
+            </tr>
+            <tr>
+              <td><strong>吸尘</strong><br><span class="param-condition">后处理器支持时显示</span><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>在程序开头开启吸尘或真空装置，在结尾关闭，使用后处理器自己的代码（多数后处理器为 M10/M11，Makera 为 M331/M332，WinPC-NC 为辅助输出）。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>第四轴</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">设置</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>机床旋转轴</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>A - 沿工作区 X / B - 沿工作区 Y</td>
+              <td>A - 沿工作区 X</td>
+              <td>旋转轴绕哪根机床轴转动：X 对应 A 字，Y 对应 B 字。这取决于旋转轴的安装方式，所有第四轴操作都会用到它，更改后这些操作会被标记为需要重新生成。只有后处理器声明过的字才能导出。</td>
+            </tr>
+            <tr>
+              <td><strong>卡盘侧</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>低端（朝向 -X / -Y） / 高端（朝向 +X / +Y）</td>
+              <td>低端（朝向 -X / -Y）</td>
+              <td>卡盘夹持旋转轴的哪一端。每个操作的卡盘端边界设置作用于该端，尾端设置作用于另一端。</td>
+            </tr>
+            <tr>
+              <td><strong>第四轴方式</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>旋转字（A/B，单位为度） / 旋转字（A/B，单位为弧长 mm） / 轴替换（Y 承载弧长）（视后处理器而定）</td>
+              <td>由后处理器设定</td>
+              <td>第四轴如何传送到机床。“旋转字”发送 A 或 B 并舍弃 Y（由 CAM 完成展开），单位为度；对于按线性单位标定的旋转轴，则以弧长毫米表示。“轴替换”让 Y 在参考半径处承载弧长毫米数，适用于接在 Y 驱动器上且已标定 steps/mm 的旋转轴。只提供您的后处理器声明过的方式。</td>
+            </tr>
+            <tr>
+              <td><strong>分度稳定停留</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>每次分度旋转之后、刀具重新进入材料之前的暂停，让皮带传动的旋转轴稳定下来。起始值取自后处理器；伺服或齿轮传动的旋转轴一般不需要。</td>
+            </tr>
+            <tr>
+              <td><strong>旋转轴高度</strong><br><span class="param-condition">绝对 Z0 开启时显示</span><br><span class="param-condition">后处理器支持时显示</span><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>&ge; 0 mm</td>
+              <td>&mdash;</td>
+              <td>旋转中心线高出机床 Z0 的距离。第四轴程序中的每个 Z 值都从这条线起算，因此该值把它抬升到机床坐标系中。启用绝对 Z0 时，若此项为空，第四轴导出会被拒绝。</td>
+            </tr>
+            <tr>
+              <td><strong>第四轴视图中的网格</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>在 3D 视图的第四轴场景中，于程序的 Z0 处绘制地面网格：该处为旋转中心线；启用绝对 Z0 时为台面（位于中心线之下一个旋转轴高度处）；采用轴替换方式时为毛坯顶部。仅用于显示。</td>
+            </tr>
+            <tr>
+              <td><strong>卡盘与尾座</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>在 3D 视图的第四轴场景中，于卡盘夹持的工件一端绘制简化的卡盘；当操作采用顶尖夹持时，在另一端绘制尾座。仅用于显示。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-geometry">
+        <h2>XY 几何</h2>
+        <h3>刀具选择</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>刀具</strong><br><span class="param-condition">多刀钻孔关闭时显示</span></td>
+              <td>刀具库</td>
+              <td>&mdash;</td>
+              <td>轮廓切割、挖槽、钻孔、雕刻、V刻、浮雕 / 2.5D雕刻、旋转轴 / 第四轴</td>
+              <td>从刀具库中选择一把刀具。该刀具的直径将用于计算。</td>
+            </tr>
+            <tr>
+              <td><strong>刀号</strong><br><span class="param-condition">多刀钻孔关闭时显示</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>轮廓切割、挖槽、钻孔、雕刻、V刻、浮雕 / 2.5D雕刻、旋转轴 / 第四轴</td>
+              <td>此操作所用刀具所在的刀库位、转盘位或夹头——即控制器会收到的 T 字。如果您的机床没有换刀装置，所有操作都保留 1 即可。</td>
+            </tr>
+            <tr>
+              <td><strong>刀具直径</strong><br><span class="param-condition">多刀钻孔关闭时显示</span></td>
+              <td>0.01 - 25.4 mm</td>
+              <td>&mdash;</td>
+              <td>轮廓切割、挖槽、钻孔、雕刻、V刻、浮雕 / 2.5D雕刻、旋转轴 / 第四轴</td>
+              <td>刀具的切削直径——它所切出的最宽圆。在铜层隔离和雕刻中，该值取自 V型刀在所需深度处的有效宽度，因为偏移必须使用这个宽度。</td>
+            </tr>
+            <tr>
+              <td><strong>多刀钻孔</strong></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>钻孔</td>
+              <td>为钻孔表的每一行分别指定策略、刀具和刀号。每种孔径和每种槽尺寸各占一行。</td>
+            </tr>
+            <tr>
+              <td><strong>V型刀角度</strong></td>
+              <td>10 - 150 °</td>
+              <td>90</td>
+              <td>V刻</td>
+              <td>V型刀的夹角。常见值为 60、90 和 120 度。决定在给定深度处的切削宽度。</td>
+            </tr>
+            <tr>
+              <td><strong>刀尖半径</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>V刻</td>
+              <td>刀头最尖端的半径。0 表示理想尖点；实际刀具通常有一个很小的刀尖圆角或平头。</td>
+            </tr>
+            <tr>
+              <td><strong>刀尖形状</strong></td>
+              <td>球头 / 平底立铣刀 / 圆鼻（圆角半径）</td>
+              <td>球头</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>补偿器所建模的刀尖几何形状。球头最适合曲面，平头在浅浮雕上更快，圆鼻是带圆角半径的平头。</td>
+            </tr>
+            <tr>
+              <td><strong>圆角半径</strong><br><span class="param-condition">刀尖形状为圆鼻（圆角半径）时显示</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>圆鼻刀的圆角半径。对球头和平头无效。</td>
+            </tr>
+            <tr>
+              <td><strong>刀尖形状</strong></td>
+              <td>球头 / 平底立铣刀 / 圆鼻（圆角半径）</td>
+              <td>球头</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>切削刀尖的形状。球头能得到最光滑的曲面。平头在曲面上会留下残脊，但能把平面切得干净。圆鼻是带圆角的平底立铣刀。</td>
+            </tr>
+            <tr>
+              <td><strong>圆角半径</strong><br><span class="param-condition">刀尖形状为圆鼻（圆角半径）时显示</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>圆鼻刀的圆角半径。仅在刀尖形状为圆鼻时使用。必须小于刀具直径的一半。</td>
+            </tr>
+            <tr>
+              <td><strong>碰撞保护</strong><br><span class="param-condition">旋转运动方式为分度 3+1（固定角度的平面）时显示</span></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>限制刀尖深度，使刀柄和刀夹不会碰到表面。需要刀具记录中包含 cuttingLength、shankDiameter、holderDiameter 和 holderStickout；缺少时会被静默跳过。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>毛坯与轴</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>旋转运动方式</strong></td>
+              <td>径向（连续曲面加工） / 分度 3+1（固定角度的平面）</td>
+              <td>径向（连续曲面加工）</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>径向方式让工件在刀具下连续旋转，得到光滑的圆形表面。分度 3+1 先转到固定角度，把该面铣平，再转到下一个角度。分度方式需要带 A 或 B 字的后处理器；径向方式也可用于旋转轴接在 Y 驱动器上的机床。</td>
+            </tr>
+            <tr>
+              <td><strong>毛坯截面</strong><br><span class="param-condition">旋转运动方式为径向（连续曲面加工）时显示</span></td>
+              <td>圆形（直径 = 毛坯直径） / 方形（边长 = 毛坯直径）</td>
+              <td>圆形（直径 = 毛坯直径）</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>毛坯原料的截面。圆形从毛坯直径处开始切削。方形从角半径处开始，并在下切过程中把料车成圆，这会增加粗加工时间，但省去您预先车圆的工作。</td>
+            </tr>
+            <tr>
+              <td><strong>毛坯直径</strong><br><span class="param-condition">旋转运动方式为径向（连续曲面加工）时显示</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>原料的外径。留空则自动让毛坯适配模型。设得比模型小会把超出部分全部削平，所以只有在毛坯确实更小时才应减小。</td>
+            </tr>
+            <tr>
+              <td><strong>面数</strong><br><span class="param-condition">旋转运动方式为分度 3+1（固定角度的平面）时显示</span></td>
+              <td>2（正面 / 背面） / 3（三棱柱） / 4（方形毛坯） / 6（六角毛坯） / 8（八角毛坯）</td>
+              <td>4（方形毛坯）</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>围绕工件要铣出多少个平面。面数越多越接近圆面，但加工时间成倍增加。四面适合方形毛坯，六面或八面适合预先车圆的毛坯。</td>
+            </tr>
+            <tr>
+              <td><strong>起始角度</strong><br><span class="param-condition">旋转运动方式为分度 3+1（固定角度的平面）时显示</span></td>
+              <td>-360 - 360 °</td>
+              <td>0</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>旋转整组平面。可用它让第一个面对齐模型上的某个特征，或把分型线放在您不介意看到的位置。</td>
+            </tr>
+            <tr>
+              <td><strong>毛坯宽度（对边距）</strong><br><span class="param-condition">旋转运动方式为分度 3+1（固定角度的平面）时显示</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>原料毛坯的对边距离。留空则根据模型推算。模型上超出毛坯的部分无法加工到，会被削平，所以如果工件比您声明的更大，请增大该值。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>模型边界</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>轮廓边界</strong></td>
+              <td>在模型边缘停止 / 翻越边缘（形成边界壁） / 延伸出边缘（+mm）</td>
+              <td>在模型边缘停止</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>模型轮廓处如何处理。“停止”保留周围的毛坯；“翻越”在边缘外向下形成一道壁；“延伸”则继续向外多切一段设定的距离。</td>
+            </tr>
+            <tr>
+              <td><strong>边界延伸量</strong><br><span class="param-condition">轮廓边界为翻越边缘（形成边界壁）或延伸出边缘（+mm）时显示</span></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>边界形成于轮廓外多远处。用于“翻越”和“延伸”。</td>
+            </tr>
+            <tr>
+              <td><strong>限制在模型投影范围内</strong></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>只在模型实际所在的位置切削。关闭则会把整个网格一直清到底面。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>夹持与端部</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>过轴切削</strong><br><span class="param-condition">旋转运动方式为分度 3+1（固定角度的平面）时显示</span></td>
+              <td>0 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>每个面可以越过旋转轴多远进行切削。恰好停在轴线上的相对两面只是相切而不重叠，因此反向间隙或对刀误差会在中心线上留下一道脊。留空表示一个刀具半径；0 表示恰好停在轴线上。这只会加深废料部分的切削——绝不会切入最小半径的驱动端，所以两者可以同时设置。</td>
+            </tr>
+            <tr>
+              <td><strong>最小半径</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>刀具绝不会切入的驱动端半径：即卡盘夹持、尾座顶尖顶住的部分。它也是“锥形”端收拢到的半径。在分度 3+1 中，它以绕中心线的圆柱形式生效，因此该值是任何面在轴线附近下切深度的硬性下限——默认 2mm 会保留一个任何面都不会切穿的 2mm 芯。若想把自由端完全切断，请设为 0。</td>
+            </tr>
+            <tr>
+              <td><strong>夹持方式</strong></td>
+              <td>双顶尖（尾座支撑） / 仅卡盘（悬臂）</td>
+              <td>双顶尖（尾座支撑）</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>“双顶尖”假定尾座支撑远端，因此该端之外的材料受到保护。“仅卡盘”假定工件为悬臂，远端是空的。</td>
+            </tr>
+            <tr>
+              <td><strong>卡盘端边界</strong></td>
+              <td>在几何处停止（车至芯部） / 翻越——唇边（需要平端） / 锥形——收拢到驱动端</td>
+              <td>在几何处停止（车至芯部）</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>模型在卡盘端结束处如何处理。“在几何处停止”是默认且可靠的选择：废料被车到最小半径，刀具在工件处停止。“翻越”会在边缘留下一圈小唇边，但只适用于平整且与轴线基本垂直的端面——倾斜、拱形或偏心的端面会出现扇贝状环，并会给出警告。“锥形”则逐渐收拢到驱动端，而不是呈台阶状。</td>
+            </tr>
+            <tr>
+              <td><strong>卡盘端偏移</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>沿轴线移动模型卡盘端被视为结束的位置。负值会在真实边缘之前停下——适用于倾斜的底面或刀具无法干净切入的相切斜坡。正值则加工到边缘之外更远，并在此过程中把废料车到最小半径。负值过大会导致无可加工的内容，并给出警告。对于“翻越”和“锥形”，该值改为唇边深度或锥体长度，且始终为正。</td>
+            </tr>
+            <tr>
+              <td><strong>尾端边界</strong></td>
+              <td>在几何处停止（车至芯部） / 翻越——唇边（需要平端） / 锥形——收拢到驱动端</td>
+              <td>在几何处停止（车至芯部）</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>模型在尾座端结束处如何处理。“在几何处停止”是默认且可靠的选择：废料被车到最小半径，刀具在工件处停止。“翻越”会在边缘留下一圈小唇边，但只适用于平整且与轴线基本垂直的端面——倾斜、拱形或偏心的端面会出现扇贝状环，并会给出警告。“锥形”则逐渐收拢到驱动端，而不是呈台阶状。</td>
+            </tr>
+            <tr>
+              <td><strong>尾端偏移</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>沿轴线移动模型尾座端被视为结束的位置。负值会在真实边缘之前停下——适用于倾斜的顶面或刀具无法干净切入的相切斜坡。正值则加工到边缘之外更远，并在此过程中把废料车到最小半径。负值过大会导致无可加工的内容，并给出警告。对于“翻越”和“锥形”，该值改为唇边深度或锥体长度，且始终为正。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>切削设置</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>检测嵌套</strong></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>轮廓切割、挖槽</td>
+              <td>启用后，完全位于其他图形内部的图形会被视为孔，并在生成偏移时从外边界中减去。</td>
+            </tr>
+            <tr>
+              <td><strong>切削侧</strong></td>
+              <td>外侧 / 内侧 / 路径上（中心线）</td>
+              <td>外侧</td>
+              <td>轮廓切割</td>
+              <td>刀具相对于多边形轮廓的位置。“外侧”清除图形外围的材料，“内侧”清除图形内部，“路径上”让刀具中心位于线上。</td>
+            </tr>
+            <tr>
+              <td><strong>拐角让位</strong></td>
+              <td>无 / 狗骨形 (Dogbone) / T 形 (T-Bone)</td>
+              <td>无</td>
+              <td>轮廓切割、挖槽</td>
+              <td>圆形刀具无法加工到尖锐的内角——会留下与刀具半径相同的圆角，导致方形零件装不进去。Dogbone 沿角平分线过切每个拐角；T-Bone 沿较长的边过切，使缺口隐藏在一侧。作用于沿侧壁走刀的那一层。不适用于“路径上”切削。</td>
+            </tr>
+            <tr>
+              <td><strong>小于此角度时让位</strong><br><span class="param-condition">拐角让位为 Dogbone 或 T-Bone 时显示</span></td>
+              <td>10 - 179 °</td>
+              <td>170</td>
+              <td>轮廓切割、挖槽</td>
+              <td>只有内角小于此值的拐角才会做让位切削。90° 拐角始终满足条件；调高到接近 179° 可包含几乎平直的拐角，调低则跳过较平缓的拐角。</td>
+            </tr>
+            <tr>
+              <td><strong>挖槽策略</strong></td>
+              <td>同心偏移</td>
+              <td>同心偏移</td>
+              <td>挖槽</td>
+              <td>型腔内部的清除方式。“同心偏移”逐层向内收缩；“光栅（Raster）”沿直线往复扫描。</td>
+            </tr>
+            <tr>
+              <td><strong>步距</strong></td>
+              <td>1 - 95 %</td>
+              <td>40</td>
+              <td>挖槽</td>
+              <td>每一刀重叠的刀具直径百分比。50% 是不错的默认值。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>深度与刀次</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>起始深度</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>V刻</td>
+              <td>起始深度偏移。用于在已有型腔底面以下雕刻。</td>
+            </tr>
+            <tr>
+              <td><strong>最大雕刻深度</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>V刻</td>
+              <td>V刻切削的最大深度。设为 0 表示不限制，采用自然深度（没有平底）。设为 &gt; 0 则限制深度，并为宽阔区域生成平底环路。</td>
+            </tr>
+            <tr>
+              <td><strong>深度映射</strong></td>
+              <td>按深度缩放（艺术浮雕） / 按模型实际高度（带尺寸的零件）</td>
+              <td>按深度缩放（艺术浮雕）</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>“缩放”会把模型的高度范围拉伸到雕刻深度——适用于艺术作品。“实际高度”保持模型真实的毫米数——适用于带尺寸的零件。</td>
+            </tr>
+            <tr>
+              <td><strong>雕刻深度</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>&mdash;</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>表面以下的总雕刻深度。留空则使用模型自身的高度。</td>
+            </tr>
+            <tr>
+              <td><strong>起始深度</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>浮雕起始表面的深度。用于在已有型腔底面内雕刻。</td>
+            </tr>
+            <tr>
+              <td><strong>反转（模具模式）</strong></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>切削模型的负形，结果就是它的模具。</td>
+            </tr>
+            <tr>
+              <td><strong>雕刻深度</strong><br><span class="param-condition">旋转运动方式为径向（连续曲面加工）时显示</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>在毛坯表面以下切多深，按半径计量。留空则沿模型下切到其最细处。靠近旋转轴的自动深度会让生成非常慢，因此对高大的模型请设置明确的数值。</td>
+            </tr>
+            <tr>
+              <td><strong>雕刻深度</strong><br><span class="param-condition">旋转运动方式为分度 3+1（固定角度的平面）时显示</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>每个面可在毛坯面平面以下切多深。留空则刚好越过旋转轴，这是单个面所能有效到达的最大深度——再深的部分属于对面。仅在想停在比这更浅的位置时才设置数值。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>刀次与步距</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>刀次</strong></td>
+              <td>粗加工 / 精加工 / 两者（单刀）</td>
+              <td>精加工</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>粗加工以平面分层去除大部分材料，精加工以光栅方式走遍表面。“两者”使用同一把刀依次运行。</td>
+            </tr>
+            <tr>
+              <td><strong>刀次</strong></td>
+              <td>粗加工 / 精加工 / 两者（单刀）</td>
+              <td>精加工</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>要生成哪些刀次。粗加工以等半径分层去除大部分材料，精加工沿表面走刀，“两者”使用同一把刀按顺序运行。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>粗加工</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>粗加工层深</strong><br><span class="param-condition">刀次为粗加工或两者（单刀）时显示</span></td>
+              <td>0.2 - 10 mm</td>
+              <td>1.5</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>每个粗加工层去除的 Z 深度。</td>
+            </tr>
+            <tr>
+              <td><strong>粗加工步距</strong><br><span class="param-condition">刀次为粗加工或两者（单刀）时显示</span></td>
+              <td>10 - 90 %</td>
+              <td>45</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>粗加工刀次之间的横向步距，以刀具直径的百分比表示。</td>
+            </tr>
+            <tr>
+              <td><strong>精加工余量</strong><br><span class="param-condition">刀次为粗加工或两者（单刀）时显示</span></td>
+              <td>0 - 2 mm</td>
+              <td>0.3</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>留在表面、由精加工刀次去除的材料。</td>
+            </tr>
+            <tr>
+              <td><strong>粗加工层深</strong><br><span class="param-condition">旋转运动方式为径向（连续曲面加工）且刀次为粗加工或两者（单刀）时显示</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>每个粗加工层去除多少半径。越小对刀具越温和，但耗时越长。取刀具直径的三分之一左右是较稳妥的起点。</td>
+            </tr>
+            <tr>
+              <td><strong>粗加工层深</strong><br><span class="param-condition">旋转运动方式为分度 3+1（固定角度的平面）且刀次为粗加工或两者（单刀）时显示</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>每个粗加工层在一个面上去除多少深度。越小对刀具越温和，但耗时越长。取刀具直径的三分之一左右是较稳妥的起点。</td>
+            </tr>
+            <tr>
+              <td><strong>粗加工步距</strong><br><span class="param-condition">刀次为粗加工或两者（单刀）时显示</span></td>
+              <td>5 - 90 %</td>
+              <td>45</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>粗加工扫描线之间的距离，以刀具直径的百分比表示。粗加工用 45% 是不错的默认值。</td>
+            </tr>
+            <tr>
+              <td><strong>精加工留量</strong><br><span class="param-condition">刀次为粗加工或两者（单刀）时显示</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.3</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>粗加工留在表面、供精加工去除的材料。0.3mm 是不错的默认值。留得太少会透出粗加工痕迹，留得太多则精加工负担过重。</td>
+            </tr>
+            <tr>
+              <td><strong>粗加工方向</strong><br><span class="param-condition">旋转运动方式为径向（连续曲面加工）且刀次为粗加工或两者（单刀）时显示</span></td>
+              <td>沿轴向 / 沿圆周</td>
+              <td>沿轴向</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>粗加工扫描线的走向。沿轴向适合细长零件；沿圆周适合短粗零件，并能让刀具受力更均匀。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>精加工</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>精加工步距</strong><br><span class="param-condition">刀次为精加工或两者（单刀）时显示</span></td>
+              <td>2 - 50 %</td>
+              <td>10</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>精加工刀次之间的横向步距，以刀具直径的百分比表示。越小越光滑，也越慢。</td>
+            </tr>
+            <tr>
+              <td><strong>光栅方向</strong><br><span class="param-condition">刀次为精加工或两者（单刀）时显示</span></td>
+              <td>沿 X / 沿 Y</td>
+              <td>沿 X</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>刀次扫描的方向。应让它们横穿模型的长条细节，而不是沿着细节走。</td>
+            </tr>
+            <tr>
+              <td><strong>交叉精加工</strong><br><span class="param-condition">刀次为精加工或两者（单刀）时显示</span></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>增加与第一遍成 90 度的第二遍精加工。精加工时间大致翻倍，曲面效果明显改善。</td>
+            </tr>
+            <tr>
+              <td><strong>跳过平底</strong><br><span class="param-condition">刀次为精加工或两者（单刀）时显示</span></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>跳过平底刀次。若粗加工已用同一把刀清好底面，则可以放心跳过。</td>
+            </tr>
+            <tr>
+              <td><strong>精加工步距</strong><br><span class="param-condition">刀次为精加工或两者（单刀）时显示</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>精加工刀次之间的距离，以刀具直径的百分比表示。10% 可得到细腻的表面。数值越大越快，但会留下明显的残脊。</td>
+            </tr>
+            <tr>
+              <td><strong>精加工走刀模式</strong><br><span class="param-condition">旋转运动方式为径向（连续曲面加工）且刀次为精加工或两者（单刀）时显示</span></td>
+              <td>螺旋（连续螺旋线） / 沿轴向 / 环绕（环形）</td>
+              <td>螺旋（连续螺旋线）</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>螺旋是一条连续的螺旋线，只有一个入口且没有接刀痕，是最佳默认选择。“沿轴向”适合有轴向特征的零件。“环绕”切出闭合环，适合带有回转细节的零件。</td>
+            </tr>
+            <tr>
+              <td><strong>光栅方向</strong><br><span class="param-condition">旋转运动方式为分度 3+1（固定角度的平面）且刀次为精加工或两者（单刀）时显示</span></td>
+              <td>沿旋转轴 / 横跨平面</td>
+              <td>沿旋转轴</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>每个面上精加工走刀线的方向。“沿旋转轴”得到长而不间断的刀次；“横跨平面”适合细节环绕工件而非沿工件方向延伸的零件。</td>
+            </tr>
+            <tr>
+              <td><strong>交叉精加工</strong><br><span class="param-condition">旋转运动方式为分度 3+1（固定角度的平面）且刀次为精加工或两者（单刀）时显示</span></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>增加与第一遍成 90 度的第二遍精加工。精加工时间大致翻倍，曲面上的表面质量明显改善。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>钻孔策略</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>铣孔</strong><br><span class="param-condition">多刀钻孔关闭时显示</span></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>钻孔</td>
+              <td>勾选后，会在所有大于刀具的钻孔内生成圆形铣削路径。不勾选则在中心生成简单的啄钻/钻孔。</td>
+            </tr>
+            <tr>
+              <td><strong>步距</strong><br><span class="param-condition">多刀钻孔关闭且铣孔开启时显示</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>钻孔</td>
+              <td>在超大孔内，每一圈同心铣削环重叠的刀具直径百分比。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>分辨率与表面质量</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>最小路径长度</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>V刻</td>
+              <td>丢弃短于此值的雕刻链。可去除由噪点轮廓留下的细小斑点。</td>
+            </tr>
+            <tr>
+              <td><strong>拐角阈值</strong></td>
+              <td>5 - 90 °</td>
+              <td>30</td>
+              <td>V刻</td>
+              <td>分离角低于此值的中轴分支会被视为辅助线并丢弃。调高可在曲线轮廓上舍弃更多细节。</td>
+            </tr>
+            <tr>
+              <td><strong>边界采样间距</strong></td>
+              <td>0.02 - 1 mm</td>
+              <td>0.15</td>
+              <td>V刻</td>
+              <td>在构建中轴之前对轮廓重新采样所用的步长。处理非常小的文字时请调低；它必须小于最细笔画的宽度。</td>
+            </tr>
+            <tr>
+              <td><strong>噪声阈值</strong></td>
+              <td>0 - 1 mm</td>
+              <td>0</td>
+              <td>V刻</td>
+              <td>丢弃间隙变化小于此值的中轴分支。0 表示禁用。</td>
+            </tr>
+            <tr>
+              <td><strong>网格单元大小</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>采样网格间距，单位 mm。留空则根据模型尺寸和下方的分辨率上限推算。</td>
+            </tr>
+            <tr>
+              <td><strong>自动网格分辨率</strong></td>
+              <td>128 - 4096 个单元</td>
+              <td>1024</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>推算出的网格最长边的上限。越高越能捕捉精细细节，但会消耗更多切片时间和内存。</td>
+            </tr>
+            <tr>
+              <td><strong>路径简化</strong><br><span class="param-condition">刀次为精加工或两者（单刀）时显示</span></td>
+              <td>0 - 0.1 mm</td>
+              <td>0.01</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>拉直精加工路径时允许的最大偏差。数值越大，G-code 越小。</td>
+            </tr>
+            <tr>
+              <td><strong>最小粗加工线段</strong><br><span class="param-condition">刀次为粗加工或两者（单刀）时显示</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.2</td>
+              <td>浮雕 / 2.5D雕刻</td>
+              <td>丢弃短于此值的粗加工线段。可消除顿挫而不改变切削结果。</td>
+            </tr>
+            <tr>
+              <td><strong>网格单元大小</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>模型表面上一个采样单元的大小。留空则根据下方的分辨率设置推算。手动设置会覆盖它，并可能使大型零件的生成变得非常慢。</td>
+            </tr>
+            <tr>
+              <td><strong>自动网格分辨率</strong></td>
+              <td>128 - 4096 个单元</td>
+              <td>1024</td>
+              <td>旋转轴 / 第四轴</td>
+              <td>沿模型最长尺寸的采样分辨率，在单元大小为自动时使用。越高越能捕捉精细细节，但耗时越长。1024 适合大多数工作。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>Z 策略</h2>
+        <h3>深度与刀次</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>多层铣削</strong><br><span class="param-condition">铣孔开启时显示</span></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>钻孔</td>
+              <td>分多个 Z 层铣削超大孔，而不是一次切到全深。对小刀具更友好。</td>
+            </tr>
+            <tr>
+              <td><strong>每层深度</strong><br><span class="param-condition">铣孔和多层铣削均开启时显示</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>2</td>
+              <td>钻孔</td>
+              <td>铣削超大孔时每个 Z 层去除的材料。</td>
+            </tr>
+            <tr>
+              <td><strong>进刀方式</strong><br><span class="param-condition">铣孔开启时显示</span></td>
+              <td>螺旋（螺旋进刀） / 直插（垂直）</td>
+              <td>螺旋（螺旋进刀）</td>
+              <td>钻孔</td>
+              <td>刀具如何进入超大孔。“螺旋”沿螺旋线下切，对刀具负荷较轻；“直插”直接垂直扎入，需要能中心切削的刀具。</td>
+            </tr>
+            <tr>
+              <td><strong>切削深度</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>18</td>
+              <td>轮廓切割、挖槽、钻孔、雕刻</td>
+              <td>所有切削的最终目标深度，相对于材料表面（Z=0）。应为负值（例如 -0.05mm）。</td>
+            </tr>
+            <tr>
+              <td><strong>多层切削</strong></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>轮廓切割、挖槽、雕刻</td>
+              <td>为深切削启用不同深度的多次走刀。可减轻刀具负荷。</td>
+            </tr>
+            <tr>
+              <td><strong>每层深度</strong><br><span class="param-condition">多层切削开启时显示</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>3</td>
+              <td>轮廓切割、挖槽、雕刻</td>
+              <td>使用多层切削时每一刀的递增深度。越小 = 对刀具越温和。</td>
+            </tr>
+            <tr>
+              <td><strong>进刀类型</strong></td>
+              <td>直插（垂直）</td>
+              <td>直插（垂直）</td>
+              <td>轮廓切割、挖槽</td>
+              <td>刀具如何进入材料。直插：垂直向下。斜坡（Ramp）：斜向下。螺旋：螺旋向下。</td>
+            </tr>
+            <tr>
+              <td><strong>精加工刀次</strong></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>挖槽</td>
+              <td>在全深度处追加一道轻切的最终刀次，并减小步距，使型腔底面更平滑。</td>
+            </tr>
+            <tr>
+              <td><strong>精加工步距</strong><br><span class="param-condition">精加工刀次开启时显示</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>挖槽</td>
+              <td>精加工刀次的步距百分比。数值越小，表面质量越好。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>连接桥</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>连接桥数量</strong></td>
+              <td>0 - 20</td>
+              <td>4</td>
+              <td>轮廓切割</td>
+              <td>留着不切的小连接桥数量，用来固定板子。</td>
+            </tr>
+            <tr>
+              <td><strong>连接桥宽度</strong></td>
+              <td>1 - 20 mm</td>
+              <td>6</td>
+              <td>轮廓切割</td>
+              <td>每个连接桥的长度，单位 mm。</td>
+            </tr>
+            <tr>
+              <td><strong>连接桥高度</strong></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>轮廓切割</td>
+              <td>连接桥的厚度。在 -1.8mm 的切削上设置 -0.5mm，会留下 0.5mm 厚的连接桥。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>钻孔策略</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>啄钻深度</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>钻孔</td>
+              <td>钻头每次啄钻下钻多深后退刀排屑。使用固定循环时，它就是 G83 和 G73 的 Q 字；对于不支持固定循环的后处理器，EasyCAM 会自己写出啄钻循环。0，或固定循环选“无”，则一次钻到底。钻孔刀具表中的某一行可以设置自己的值。</td>
+            </tr>
+            <tr>
+              <td><strong>暂停时间</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>钻孔</td>
+              <td>在孔底的暂停时长（秒）。有助于排屑并减少毛刺。</td>
+            </tr>
+            <tr>
+              <td><strong>退刀高度</strong></td>
+              <td>0.1 - 20 mm</td>
+              <td>2</td>
+              <td>钻孔</td>
+              <td>孔与孔之间退刀所到的高度。应高于板面，同时尽量缩短行程时间。</td>
+            </tr>
+            <tr>
+              <td><strong>固定循环</strong></td>
+              <td>无 (G0 + G1) / G81 - 简单钻孔 / G82 - 暂停 / G83 - 啄钻（完全退刀） / G73 - 啄钻（断屑）</td>
+              <td>无 (G0 + G1)</td>
+              <td>钻孔</td>
+              <td>预置的钻孔循环。G83（啄钻）会周期性退刀以排屑。</td>
+            </tr>
+            <tr>
+              <td><strong>点钻</strong></td>
+              <td>开 / 关</td>
+              <td>关</td>
+              <td>钻孔</td>
+              <td>在主钻孔之前，先在每个位置钻一个浅的定位孔。可提高在曲面或不平表面上的精度。</td>
+            </tr>
+            <tr>
+              <td><strong>点钻深度</strong><br><span class="param-condition">点钻开启时显示</span></td>
+              <td>0.1 - 5 mm</td>
+              <td>1</td>
+              <td>钻孔</td>
+              <td>点钻定位孔的深度。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>进给与刀具路径</h2>
+        <h3>进给与转速</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>进给速度</strong></td>
+              <td>10 - 10000 mm/min</td>
+              <td>&mdash;</td>
+              <td>轮廓切割、挖槽、钻孔、雕刻、V刻、浮雕 / 2.5D雕刻、旋转轴 / 第四轴</td>
+              <td>刀具切削时移动的速度（mm/min 或 in/min）。</td>
+            </tr>
+            <tr>
+              <td><strong>下刀速度</strong></td>
+              <td>10 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>轮廓切割、挖槽、钻孔、雕刻、V刻、浮雕 / 2.5D雕刻、旋转轴 / 第四轴</td>
+              <td>刀具下切进入材料的速度（mm/min 或 in/min）。通常比进给速度慢。</td>
+            </tr>
+            <tr>
+              <td><strong>主轴转速</strong></td>
+              <td>1000 - 60000 RPM</td>
+              <td>10000</td>
+              <td>轮廓切割、挖槽、钻孔、雕刻、V刻、浮雕 / 2.5D雕刻、旋转轴 / 第四轴</td>
+              <td>主轴的旋转速度（RPM）。刀具越小，转速越高。</td>
+            </tr>
+            <tr>
+              <td><strong>主轴等待时间</strong></td>
+              <td>0 - 30 s</td>
+              <td>1</td>
+              <td>轮廓切割、挖槽、钻孔、雕刻、V刻、浮雕 / 2.5D雕刻、旋转轴 / 第四轴</td>
+              <td>等待的秒数。对于惯性大、需要更多时间才能升到设定转速的主轴至关重要。</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>刀具路径选项</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">参数</th><th scope="col">取值</th><th scope="col">默认值</th><th scope="col">适用于</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>优化刀具路径</strong><br><span class="param-condition">机型：雕刻机</span></td>
+              <td>开 / 关</td>
+              <td>开</td>
+              <td>所有操作</td>
+              <td>对完成的刀具路径重新排序并简化，以缩短空行程时间。关闭后路径将严格保持生成时的顺序。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="页脚">
+      <p>
+        <a href="#doc-content" draggable="false">返回顶部</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">支持开发</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">AGPLv3 许可</a> |
+        <a href="https://www.eltryus.design/" draggable="false">作者：ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Load the SVG Sprite
+        fetch('../../images/icons/sprite.svg')
+          .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.text();
+          })
+          .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+          })
+          .catch(err => console.warn('Failed to load icon sprite:', err));
+        // Theme toggle. Every theme but the default is a file, slow to
+        // arrive off localhost: the button waits for it, and the icon
+        // follows each change, including a saved theme that lands after
+        // this runs.
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn && window.ThemeLoader) {
+          const useEl = themeBtn.querySelector('use');
+          const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+          window.addEventListener('themechange', syncIcon);
+          syncIcon();
+          themeBtn.addEventListener('click', async () => {
+            themeBtn.disabled = true;
+            try {
+              await window.ThemeLoader.toggleTheme();
+            } catch (error) {
+              console.error('Theme toggle failed:', error);
+            } finally {
+              themeBtn.disabled = false;
+            }
+          });
+        }
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.doc-menu-toggle');
+        const nav = document.querySelector('.doc-nav');
+        if (menuBtn && nav) {
+          const useEl = menuBtn.querySelector('use');
+          menuBtn.addEventListener('click', () => {
+            const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', !isExpanded);
+            nav.classList.toggle('is-open');
+            if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+          });
+        }
+      });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="parameters" hreflang="en" data-doc-lang="en">English</a> · <a href="parameters.vi.html" hreflang="vi" data-doc-lang="vi">Tiếng Việt</a> · <a href="parameters.zh.html" hreflang="zh" data-doc-lang="zh" aria-current="true" style="font-weight:700">中文</a></nav>
+<script>
+(function () {
+  var here = "zh", map = {"en":"parameters","vi":"parameters.vi.html","zh":"parameters.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

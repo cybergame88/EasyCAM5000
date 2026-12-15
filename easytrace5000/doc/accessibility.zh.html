@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/accessibility.html
+    @description EasyTrace5000 Accessibility Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+    
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 文档 - 无障碍指南</title>
+
+  <meta name="description" content="EasyTrace5000 的无障碍信息。包括键盘导航、焦点管理、屏幕阅读器支持和 WCAG 2.1 合规性的详细说明。">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/accessibility">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/accessibility">
+  <meta property="og:title" content="EasyTrace5000 文档 - 无障碍指南">
+  <meta property="og:description" content="EasyTrace5000 的键盘操作与无障碍合规性。">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="zh_CN">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/accessibility",
+        "name": "EasyTrace5000 Doc - Accessibility Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article",
+        "headline": "EasyTrace5000 Accessibility Guide",
+        "description": "Accessibility information for EasyTrace5000. Details on keyboard navigation, focus management, screen reader support, and WCAG 2.1 compliance.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/accessibility",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-09-04",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Accessibility", "item": "https://cam.eltryus.design/easytrace5000/doc/accessibility" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#doc-content" class="skip-link">跳到主要内容</a>
+
+  <!-- Header -->
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 主页">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.zh.html" draggable="false">文档</a></li>
+        <li><span aria-current="page">无障碍</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="切换导航菜单" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="主导航">
+      <a href="cnc.zh.html" draggable="false">CNC 指南</a>
+      <a href="laser.zh.html" draggable="false">激光指南</a>
+      <a href="operations.zh.html" draggable="false">操作</a>
+      <a href="parameters.zh.html" draggable="false">参数</a>
+      <a href="accessibility.zh.html" class="active" aria-current="page" draggable="false">无障碍</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">启动应用</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 仓库（在新标签页中打开）">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="切换主题" aria-label="切换主题">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <!-- Sidebar TOC -->
+    <nav class="doc-sidebar" id="toc" aria-label="目录">
+      <p class="doc-sidebar-title">目录</p>
+      <ol>
+        <li>
+          <a href="#keyboard-navigation-overview" draggable="false">键盘导航概述</a>
+        </li>
+        <li>
+          <a href="#zone-specific-controls" draggable="false">各区域专属操作</a>
+        </li>
+        <li>
+          <a href="#modals-dialogs" draggable="false">模态窗口与对话框</a>
+        </li>
+        <li>
+          <a href="#screen-reader-support" draggable="false">屏幕阅读器支持</a>
+        </li>
+        <li>
+          <a href="#wcag-21-compliance" draggable="false">WCAG 2.1 合规性</a>
+        </li>
+        <li>
+          <a href="#known-limitations" draggable="false">已知限制</a>
+        </li>
+        <li>
+          <a href="#reporting-issues" draggable="false">报告问题</a>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="doc-content" class="doc-main">
+      <section class="hero">
+        <h1>EasyTrace5000 无障碍指南</h1>
+        <p class="tagline">键盘导航、屏幕阅读器支持与 WCAG 合规性</p>
+      </section>
+
+      <p>
+        EasyTrace5000 的设计目标是仅用键盘即可操作，并兼容辅助技术。本文档详细介绍键盘操作、焦点管理以及 WCAG 2.1 合规方面的工作。
+      </p>
+      <h2 id="keyboard-navigation-overview">
+        键盘导航概述
+      </h2>
+      <p>
+        界面采用<strong>焦点区域（Focus Zone）</strong>策略，可完全通过键盘操作。用户可以在主要工作区之间直接跳转，从而减少重复按 Tab 键。
+      </p>
+      <h3 id="global-navigation">
+        全局导航
+      </h3>
+      <p>
+        这些快捷键在全局范围内有效，用于在应用结构中导航。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              按键
+            </th>
+            <th align="left">
+              操作
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>F6</code>
+            </td>
+            <td align="left">
+              按顺序向前循环切换焦点区域：<strong>工具栏</strong> → <strong>操作树</strong> → <strong>画布</strong> → <strong>属性面板</strong>
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>F6</code>
+            </td>
+            <td align="left">
+              按相反顺序循环切换焦点区域
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Tab</code>
+            </td>
+            <td align="left">
+              将焦点移到当前区域内的下一个可交互元素
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              将焦点移到上一个可交互元素
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F1</code>
+            </td>
+            <td align="left">
+              打开“帮助与快捷键”窗口
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              在 2D 画布与 3D 刀具路径视图之间切换
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>1</code> - <code>5</code>
+            </td>
+            <td align="left">
+              在某个类别的文件和生成结果之间循环切换选择（1：隔离，2：钻孔，3：清铜，4：钢网，5：外形切割），并播报该类别
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              删除当前选中项（在操作树之外）
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>I</code>
+            </td>
+            <td align="left">
+              打开“添加文件”对话框
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>B</code> / <code>C</code>
+            </td>
+            <td align="left">
+              将原点设在所选内容的左下角或中心；未选择任何内容时则针对全部内容
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>Alt</code> + <code>D</code>
+            </td>
+            <td align="left">
+              开启/关闭详细调试日志
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>注意：</strong>页面加载后首次按 <code>Tab</code> 键时会出现<strong>跳转链接（Skip Link）</strong>，可直接跳到画布。每次按 <code>F6</code> 都会通过状态区域播报所到达的区域。
+        </p>
+      </blockquote>
+      <h2 id="zone-specific-controls">
+        各区域专属操作
+      </h2>
+      <p>
+        每个区域获得焦点后都有各自专属的交互方式。
+      </p>
+      <h3 id="toolbar-sidebar-headers">
+        工具栏与侧边栏标题
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              按键
+            </th>
+            <th align="left">
+              操作
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code> / <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              在工具栏按钮之间移动
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              激活当前焦点按钮，或打开其下拉列表并定位到第一项
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              在已打开的下拉列表的各项之间移动（循环）
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              跳到下拉列表的第一项或最后一项
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              关闭下拉列表并将焦点返回到其按钮
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Tab</code> <em>（在下拉列表中）</em>
+            </td>
+            <td align="left">
+              关闭列表并继续前进
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> <em>（在侧边栏分组标题上）</em>
+            </td>
+            <td align="left">
+              在分组标题之间移动，并进入该分组的字段
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        帮助文字作为字段的说明（<code>aria-describedby</code>）附加在每个字段上，因此字段获得焦点时屏幕阅读器会朗读它。标签旁的 <code>?</code> 图标仅用于装饰，不是 Tab 停靠点。
+      </p>
+      <h3 id="operations-tree-left-sidebar">
+        操作树（左侧边栏）
+      </h3>
+      <p>
+        操作树采用<strong>漫游 tabindex（roving tabindex）</strong>模式。按 <code>Tab</code> 进入树列表，然后使用方向键导航。
+      </p>
+      <p>
+        每个操作类别包含一个源文件，每个生成结果——偏移、预览、刀具路径——都会作为独立的子节点出现，并带有各自的可见性开关。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              按键
+            </th>
+            <th align="left">
+              操作
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              将焦点移到上一个或下一个可见项
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>→</code>
+            </td>
+            <td align="left">
+              展开某个类别/文件，或将焦点移到第一个子项
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>←</code>
+            </td>
+            <td align="left">
+              折叠某个类别/文件，或将焦点移到其父项
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              跳到树中的第一项或最后一项
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              选中该项（打开属性）或展开/折叠类别
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              移除当前焦点所在的文件或生成结果节点
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>V</code>
+            </td>
+            <td align="left">
+              切换所选图层的可见性
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="canvas-controls">
+        画布操作
+      </h3>
+      <p>
+        这些操作在<strong>画布</strong>区域获得焦点时生效。
+      </p>
+      <p>
+        <strong>视图操作</strong>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              按键
+            </th>
+            <th align="left">
+              操作
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> / <code>←</code> / <code>→</code>
+            </td>
+            <td align="left">
+              平移视图
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Arrow</code>
+            </td>
+            <td align="left">
+              快速平移
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>+</code> / <code>-</code>
+            </td>
+            <td align="left">
+              放大 / 缩小
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>F</code> / <code>=</code>
+            </td>
+            <td align="left">
+              将所有几何缩放至适合视图
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              在 2D 画布与 3D 刀具路径视图之间切换
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>显示与工具</strong>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              按键
+            </th>
+            <th align="left">
+              操作
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>W</code>
+            </td>
+            <td align="left">
+              切换线框模式
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>G</code>
+            </td>
+            <td align="left">
+              切换网格可见性
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>B</code>
+            </td>
+            <td align="left">
+              将原点设为左下角（预览）
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>C</code>
+            </td>
+            <td align="left">
+              将原点设为中心（预览）
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>O</code>
+            </td>
+            <td align="left">
+              保存/确认当前原点位置
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>3D 视图</strong>
+      </p>
+      <p>
+        这些操作在 3D 视口获得焦点后适用。按 <code>F2</code> 进入 3D，然后按 <code>F6</code> 直到焦点到达视口。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              按键
+            </th>
+            <th align="left">
+              操作
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> / <code>←</code> / <code>→</code>
+            </td>
+            <td align="left">
+              环绕旋转相机
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Arrow</code>
+            </td>
+            <td align="left">
+              平移相机目标点
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>+</code> / <code>-</code>
+            </td>
+            <td align="left">
+              放大 / 缩小
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Page Up</code> / <code>Page Down</code>
+            </td>
+            <td align="left">
+              放大 / 缩小
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>F</code>
+            </td>
+            <td align="left">
+              将模型缩放至适合视图
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              返回 2D 画布
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="property-panel-right-sidebar">
+        属性面板（右侧边栏）
+      </h3>
+      <p>
+        此面板处理所选阶段节点的参数输入。它显示的字段随阶段而变，因此始终适用同一套按键。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              按键
+            </th>
+            <th align="left">
+              操作
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code> / <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              移到下一个或上一个字段
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↓</code> / <code>↑</code>
+            </td>
+            <td align="left">
+              在属性行之间移动
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              编辑当前焦点行的控件
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↓</code> / <code>↑</code> <em>（在数字字段或下拉列表中）</em>
+            </td>
+            <td align="left">
+              按步进调整数值，与该控件的常规行为一致
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> <em>（编辑时）</em>
+            </td>
+            <td align="left">
+              提交数值并移到下一行
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code> <em>（编辑时）</em>
+            </td>
+            <td align="left">
+              将焦点返回到该行；已输入的值仍然生效
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="modals-dialogs">
+        模态窗口与对话框
+      </h2>
+      <p>
+        模态窗口打开时，焦点被限制在窗口内直至关闭，全局导航键（<code>F6</code>）被禁用。关闭模态窗口后，焦点会返回到打开它的元素。如果模态窗口的内容区可滚动，焦点会落在可滚动的内容区上，因此方向键和 <code>Page Up</code> / <code>Page Down</code> 可立即使用。
+      </p>
+      <h3 id="general-navigation">
+        通用导航
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              按键
+            </th>
+            <th align="left">
+              操作
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code>
+            </td>
+            <td align="left">
+              向前循环切换输入框和按钮
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              向后循环切换输入框和按钮
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              关闭模态窗口或取消当前操作
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              滚动较长模态窗口的内容区
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="confirmations">
+        确认提示
+      </h3>
+      <p>
+        EasyTrace5000 没有撤销功能，因此删除操作或生成结果前会先进行确认。确认框是一个警告对话框（alert dialog），可用 <code>Tab</code> 到达其按钮，<code>Escape</code> 取消；无论选择哪种结果，焦点都会返回到你之前所在的树节点。
+      </p>
+      <h3 id="sortable-lists-export-manager">
+        可排序列表（导出管理器）
+      </h3>
+      <p>
+        导出管理器中的操作列表支持拖放，并提供完整的键盘等效操作：
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              按键
+            </th>
+            <th align="left">
+              操作
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Space</code>
+            </td>
+            <td align="left">
+              <strong>抓取</strong>当前焦点项以进行重新排序
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              在列表中上移或下移已抓取的项
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Space</code>
+            </td>
+            <td align="left">
+              将该项<strong>放下</strong>到新位置
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              取消抓取操作并恢复原位置
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="drill-tooling-table">
+        钻孔刀具表
+      </h3>
+      <p>
+        按孔径划分的钻孔表是一个模态网格。<code>Tab</code> 在单元格之间移动，<code>Escape</code> 关闭模态窗口。每个输入框和下拉列表都有无障碍名称，同时包含其孔径和所在列，因此单元格不会被当作孤立的数字播报。
+      </p>
+      <h2 id="screen-reader-support">
+        屏幕阅读器支持
+      </h2>
+      <h3 id="live-regions">
+        实时区域（Live Regions）
+      </h3>
+      <ul>
+        <li>
+          <strong>状态区域</strong>：一个 polite（礼貌）区域承载普通的进度和完成消息；另有一个独立的 assertive（断言）区域承载错误，这样紧急程度不会丢失。
+        </li>
+        <li>
+          可见的状态文字本身不是实时区域。因此，每条消息几秒后恢复的空闲状态是静默的，不会被再次播报。
+        </li>
+        <li>
+          状态消息会播报文件加载、生成进度、阶段完成以及错误。
+        </li>
+        <li>
+          长时间任务运行期间，进度遮罩会锁定页面：无法编辑、拖放或启动其他任何操作，按 <code>Escape</code> 或遮罩上的“取消”按钮可停止任务，进度通过 polite 状态区域播报，任务结束后焦点会返回原处。
+        </li>
+        <li>
+          状态日志保存完整历史记录，可通过键盘访问：用 <code>Tab</code> 移到状态栏左侧的箭头，然后按 <code>Enter</code>。
+        </li>
+      </ul>
+      <h3 id="semantic-structure">
+        语义结构
+      </h3>
+      <ul>
+        <li>
+          主要地标（landmark）：<code>&lt;header&gt;</code>（工具栏）、<code>&lt;main&gt;</code>（画布）、<code>&lt;aside&gt;</code>（侧边栏）、<code>&lt;footer&gt;</code>（状态栏）
+        </li>
+        <li>
+          各分区内保持标题层级结构
+        </li>
+        <li>
+          表单标签通过 <code>for</code>/<code>id</code> 与输入框关联
+        </li>
+      </ul>
+      <h3 id="button-labels">
+        按钮标签
+      </h3>
+      <p>
+        所有仅含图标的按钮都带有描述其功能的 <code>aria-label</code> 属性：
+      </p>
+      <ul>
+        <li>
+          “适合视图”、“放大”、“缩小”
+        </li>
+        <li>
+          “切换可见性”、“删除”等
+        </li>
+      </ul>
+      <h3 id="svg-icons">
+        SVG 图标
+      </h3>
+      <p>
+        装饰性图标在进入页面时会被标记为 <code>aria-hidden=&quot;true&quot;</code>，包括加载后注入到树节点和阶段节点中的图标。本身带有含义的图标则会被赋予无障碍名称。
+      </p>
+      <h2 id="wcag-21-compliance">
+        WCAG 2.1 合规性
+      </h2>
+      <p>
+        EasyTrace5000 以符合 <strong>WCAG 2.1 AA 级</strong>为目标。虽然应用对键盘用户功能完整，但某些视觉方面（例如画布上复杂的几何图形）存在固有局限。
+      </p>
+      <h3 id="implemented-guidelines">
+        已实现的准则
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              准则
+            </th>
+            <th>
+              说明
+            </th>
+            <th>
+              状态
+            </th>
+            <th>
+              实现说明
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>1.1.1</strong>
+            </td>
+            <td>
+              非文本内容
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              仅含图标的按钮带有 <code>aria-label</code> 属性；装饰性图标使用 <code>aria-hidden=&quot;true&quot;</code>。文档插图带有 <code>&lt;title&gt;</code> 和说明文字。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.3.1</strong>
+            </td>
+            <td>
+              信息和关系
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              语义化 HTML5 地标（<code>&lt;main&gt;</code>、<code>&lt;aside&gt;</code>、<code>&lt;nav&gt;</code>），并为“操作”面板使用恰当的 ARIA 树角色。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.3.2</strong>
+            </td>
+            <td>
+              有意义的顺序
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              DOM 顺序与视觉布局一致；焦点顺序在侧边栏和画布之间合乎逻辑地流转。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.1</strong>
+            </td>
+            <td>
+              颜色的使用
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              状态消息（成功/错误）同时使用文字标签和颜色指示。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.13</strong>
+            </td>
+            <td>
+              悬停/聚焦时的内容
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              自定义的 <code>TooltipManager</code> 确保提示在获得焦点时持续显示、可被悬停，且不会遮挡当前操作的内容。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.1</strong>
+            </td>
+            <td>
+              键盘
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              所有交互元素（按钮、输入框、树节点、画布）均可通过键盘访问。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.2</strong>
+            </td>
+            <td>
+              无键盘陷阱
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              模态对话框在打开期间有意锁定焦点，但在关闭时会正确释放。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.4</strong>
+            </td>
+            <td>
+              字符键快捷键
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              单键快捷键仅限于其所属区域，并在表单和文本输入中被完全禁用。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.1</strong>
+            </td>
+            <td>
+              绕过块
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              首次按 Tab 键时会出现“跳到画布”链接。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.3</strong>
+            </td>
+            <td>
+              焦点顺序
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              模态窗口和面板对焦点的管理合乎逻辑；关闭模态窗口后焦点会返回到触发它的元素。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.6</strong>
+            </td>
+            <td>
+              标题和标签
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              描述性标题标识了所有主要工作区；输入框均有关联的 <code>&lt;label&gt;</code> 元素。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.7</strong>
+            </td>
+            <td>
+              焦点可见
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              所有交互元素上都会显示高对比度的 CSS 焦点环（<code>:focus-visible</code>）。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.5.3</strong>
+            </td>
+            <td>
+              标签包含在名称中
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              无障碍名称与可见文字一致。导航链接依靠其可见文字；<code>aria-label</code> 仅用于仅含图标的控件，并与可视提示保持一致。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.2.1</strong>
+            </td>
+            <td>
+              获得焦点时
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              聚焦到输入框或树项永远不会触发上下文变化（提交/跳转）。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.2.2</strong>
+            </td>
+            <td>
+              输入时
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              参数更改会更新预览或需要明确确认；不会出现意外的页面重新加载。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>4.1.2</strong>
+            </td>
+            <td>
+              名称、角色、值
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              自定义控件（树视图、开关）使用正确的 ARIA 角色（<code>tree</code>、<code>treeitem</code>、<code>button</code>）。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>4.1.3</strong>
+            </td>
+            <td>
+              状态消息
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              动态更新（文件加载、生成进度、成功消息）通过 <code>aria-live</code> 区域播报。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="partial-or-planned-support">
+        部分支持或计划支持
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              准则
+            </th>
+            <th>
+              说明
+            </th>
+            <th>
+              状态
+            </th>
+            <th>
+              备注
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>1.4.3</strong>
+            </td>
+            <td>
+              对比度（最低）
+            </td>
+            <td>
+              部分
+            </td>
+            <td>
+              大多数默认文字满足 4.5:1，但默认深色和浅色主题中的部分次要文字和提示文字不满足。软件附带高对比度的深色和浅色主题，可在欢迎界面中选择。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.10</strong>
+            </td>
+            <td>
+              重排
+            </td>
+            <td>
+              部分
+            </td>
+            <td>
+              工作区按横向视口布局，不会重排为单列；视口宽度低于约 768 CSS 像素时会改为显示警告栏。由于浏览器缩放在放大的同时会使视口变窄，在宽屏上高倍缩放时就会触发这一情况。可折叠侧边栏已在计划中。在此期间，仅放大文字或使用操作系统的显示缩放，可以在不缩窄视口的前提下放大内容。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.11</strong>
+            </td>
+            <td>
+              非文本对比度
+            </td>
+            <td>
+              部分
+            </td>
+            <td>
+              默认主题中的部分界面边框和禁用状态可能低于 3:1；高对比度主题可作为替代。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.1.1</strong>
+            </td>
+            <td>
+              非文本内容（3D 视图）
+            </td>
+            <td>
+              部分
+            </td>
+            <td>
+              3D 刀具路径视图是一个 WebGPU 画布，没有非视觉的等效形式。刀具路径统计信息——刀次数、预计时间、移动距离——会以文字形式显示在操作树的“刀具路径”节点以及导出管理器中。工作流程中没有任何环节必须使用 3D 视图。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.2.x</strong>
+            </td>
+            <td>
+              基于时间的媒体
+            </td>
+            <td>
+              不适用
+            </td>
+            <td>
+              应用不包含音频或视频内容。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="known-limitations">
+        已知限制
+      </h2>
+      <ol>
+        <li>
+          <p>
+            <strong>画布交互</strong>：2D 画布预览仅为视觉形式。几何数据可通过操作树获取，但空间关系需要目视检查。
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>3D 视图</strong>：3D 刀具路径视图仅为视觉形式，不过相机可完全通过键盘操作。工作流程并不要求使用它：无需打开它，也能完成操作的生成、导出和切削。
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>复杂几何的反馈</strong>：生成偏移或刀具路径时，详细的几何结果以视觉方式显示，除进度和成功/失败状态外，不会完整地向屏幕阅读器播报。
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>拖放上传文件</strong>：需要指针设备。替代方式：点击拖放区域，或使用操作树中的文件输入按钮。
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>触控设备</strong>：触控缩放/平移可用，但键盘导航才是主要的无障碍途径。
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>颜色编码的警告</strong>：钻孔操作的警告使用颜色编码（绿/黄/红）。状态消息会以文字形式提供同样的信息。
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>窄视口和高倍缩放</strong>：参见上文准则 1.4.10。将平板电脑旋转为横向，或加宽窗口，即可恢复完整工作区。
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>音频</strong>：EasyTrace5000 不发出任何声音。每次状态变化都以文字报告，因此没有任何信息仅靠音频传达。
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>EasyShape5000</strong>：本指南仅涵盖 EasyTrace5000。
+          </p>
+        </li>
+      </ol>
+      <h2 id="reporting-issues">
+        报告问题
+      </h2>
+      <p>
+        如果你遇到无障碍方面的障碍，请通过 <strong>GitHub Issues</strong> 反馈。
+      </p>
+      <p>
+        我们为此类报告提供了专用模板，以确保包含必要的技术细节。
+      </p>
+      <ol>
+        <li>
+          前往<a href="https://github.com/RicardoJCMarques/EasyCAM5000/issues/new/choose">“New Issue”页面</a>
+        </li>
+        <li>
+          选择 <strong>Accessibility Report</strong> 模板
+        </li>
+        <li>
+          填写必要信息（浏览器、操作系统、辅助技术）
+        </li>
+      </ol>
+      <h2 id="resources">
+        资源
+      </h2>
+      <ul>
+        <li>
+          <a href="https://www.w3.org/WAI/WCAG21/quickref/">WCAG 2.1 准则</a>
+        </li>
+        <li>
+          <a href="https://www.w3.org/WAI/ARIA/apg/">WAI-ARIA 创作实践</a>
+        </li>
+        <li>
+          <a href="https://webaim.org/techniques/keyboard/">WebAIM 键盘测试</a>
+        </li>
+      </ul>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="页脚">
+      <p>
+        <a href="#doc-content" draggable="false" aria-label="滚动回顶部">返回顶部</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 仓库（在新标签页中打开）">GitHub</a> |
+        <a href="/#support" draggable="false" aria-label="通过赞助支持开发">支持开发</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false" aria-label="AGPLv3 许可证（在新标签页中打开）">AGPLv3 许可</a> |
+        <a href="https://www.eltryus.design/" draggable="false" aria-label="Eltryus，EasyCAM5000 的开发者">由 ELTRYUS 出品</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile Menu Logic
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="accessibility" hreflang="en" data-doc-lang="en">English</a> · <a href="accessibility.vi.html" hreflang="vi" data-doc-lang="vi">Tiếng Việt</a> · <a href="accessibility.zh.html" hreflang="zh" data-doc-lang="zh" aria-current="true" style="font-weight:700">中文</a></nav>
+<script>
+(function () {
+  var here = "zh", map = {"en":"accessibility","vi":"accessibility.vi.html","zh":"accessibility.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

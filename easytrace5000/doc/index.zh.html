@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+  @file        easytrace5000/doc/index.html
+  @description EasyTrace5000 Documentation
+  @author      Eltryus - Ricardo Marques
+  @copyright   2025-2026 Eltryus - Ricardo Marques
+  @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+  SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+  SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 文档 - PCB CAM 指南与参考</title>
+
+  <meta name="description" content="EasyTrace5000 文档：PCB 隔离铣削、按直径分配刀具的钻孔、清铜、外形切割、锡膏钢网与激光输出。">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/">
+  <meta property="og:title" content="EasyTrace5000 文档 - PCB CAM 指南与参考">
+  <meta property="og:description" content="EasyTrace5000 文档：PCB 隔离铣削、按直径分配刀具的钻孔、清铜、外形切割、锡膏钢网与激光输出。">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="en_US">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="preload" as="image" href="../../images/EasyTrace5000_workspace.webp" type="image/webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "headline": "EasyTrace5000 Documentation",
+        "description": "Guides and technical reference for EasyTrace5000 PCB CAM workflows, including isolation routing, peck/mill drilling, copper clearing, and laser output.",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg",
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10",
+        "hasPart": [
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article",
+        "headline": "EasyTrace5000 CNC Milling Guide",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article",
+        "headline": "EasyTrace5000 Laser Processing Guide",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article",
+        "headline": "EasyTrace5000 Operation Guide",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article",
+        "headline": "EasyTrace5000 Parameter Guide",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article",
+        "headline": "EasyTrace5000 Accessibility Guide",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/accessibility"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">跳转到主要内容</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 首页">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><span aria-current="page">文档</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="切换导航菜单" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="主导航">
+      <a href="cnc.zh.html" draggable="false">CNC 指南</a>
+      <a href="laser.zh.html" draggable="false">激光指南</a>
+      <a href="operations.zh.html" draggable="false">操作</a>
+      <a href="parameters.zh.html" draggable="false">参数</a>
+      <a href="accessibility.zh.html" draggable="false">无障碍</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">启动应用</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 仓库（在新标签页中打开）">GitHub</a>
+
+      <button id="theme-toggle" class="btn btn--icon" title="切换主题" aria-label="切换主题">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper">
+    <main id="doc-content" class="doc-main doc-main--wide">
+      <div class="callout callout--warning">
+        <p>开发进展很快，文档可能已过时，请谨慎使用。</p>
+      </div>
+
+      <section class="hero">
+        <h1>EasyTrace5000 文档</h1>
+        <p class="tagline">将 Gerber、Excellon 和 SVG 转换为隔离铣削 G-code、可直接用于激光的矢量与光栅图，或拖刀锡膏钢网</p>
+
+        <figure>
+          <img src="../../images/EasyTrace5000_workspace.webp" width="1152" height="648" alt="EasyTrace5000 工作区，显示已加载的 Gerber 文件及生成的隔离铣削刀具路径">
+          <figcaption>已加载 PCB 几何数据的 EasyTrace5000 工作区</figcaption>
+        </figure>
+
+        <div class="hero-actions">
+          <a href="../" class="btn btn--primary" draggable="false">启动应用程序</a>
+          <a href="cnc.zh.html" class="btn btn--secondary" draggable="false">CNC 铣削指南</a>
+        </div>
+      </section>
+
+      <section id="introduction">
+        <h2>什么是 EasyTrace5000？</h2>
+        <p>EasyTrace5000 是一款开源的、基于浏览器的 PCB 原型制作 CAM 工具。它读取 EDA 软件已经导出的文件 - Gerber RS-274X 铜层、Excellon 钻孔文件、SVG 轮廓 - 并生成机器所需的内容：用于 CNC 雕刻机的 G-code，用于激光的彩色编码 SVG 或高 DPI PNG，或用于刻字机/拖刀的矢量切割文件。</p>
+        <p>一切都在浏览器本地运行。无需安装，无需上传云端，无需账号。您的文件始终留在您的电脑上。</p>
+        <div class="callout callout--info">
+          <h3>只需选择一次机器</h3>
+          <p>欢迎界面会询问您使用哪种流程：<strong>CNC</strong>、<strong>UV 激光</strong>或<strong>光纤激光 + CNC</strong>，其中激光负责烧蚀铜层，雕刻机负责钻孔和切割外形 - 同一个项目，同样的源文件，一次导出。</p>
+        </div>
+      </section>
+
+      <section id="pipelines">
+        <h2>选择指南</h2>
+        <div class="pipeline-grid">
+
+          <a href="cnc.zh.html" class="pipeline-card pipeline-card--stable" draggable="false" aria-label="阅读 CNC 铣削指南">
+            <h3>
+              <svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-cnc"></use></svg>
+              CNC 铣削
+              <span class="doc-badge doc-badge--stable">稳定</span>
+            </h3>
+            <p>多层隔离铣削、清铜、按直径刀具表钻孔、带连接桥的外形切割，以及铣削钢网。十种后处理器、自动换刀，并在导出前提供 3D 刀具路径视图。</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">阅读 CNC 指南 &rarr;</span>
+          </a>
+
+          <a href="laser.zh.html" class="pipeline-card pipeline-card--dev" draggable="false" aria-label="阅读激光加工指南">
+            <h3>
+              <svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-laser"></use></svg>
+              激光加工
+              <span class="doc-badge doc-badge--dev">测试版</span>
+            </h3>
+            <p>带切缝补偿的矢量与高 DPI 光栅图，用于铜层烧蚀、光刻胶曝光和锡膏钢网。支持同心、填充和网纹清除，并为 LightBurn 或 EZCAD 提供彩色编码图层。</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">阅读激光指南 &rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="operations">
+        <h2>您可以制作什么</h2>
+        <p>五种操作涵盖从铜层到成品外形的整块电路板，另加锡膏钢网。每种操作接收一个源文件和少量参数，并生成各自的图层，便于您在继续之前检查。</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">操作</th>
+              <th scope="col">功能</th>
+              <th scope="col">CNC 雕刻机</th>
+              <th scope="col">激光</th>
+              <th scope="col">刻字机/拖刀</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>铜层隔离</strong></td>
+              <td>在走线和焊盘周围切出间隙通道，使它们相互分离</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>清铜</strong></td>
+              <td>去除整片铜区域，而不仅仅是隔离</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>钻孔</strong></td>
+              <td>孔和槽，并根据孔径为每个孔选择相应策略</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>外形切割</strong></td>
+              <td>将电路板切离，并保留连接桥以防其移位</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>锡膏钢网</strong></td>
+              <td>根据焊盘几何形状生成锡膏开孔</td>
+              <td>&#10003;</td><td>&#10003;</td><td>&#10003;</td>
+            </tr>
+            <tr>
+              <td><strong>阻焊</strong></td>
+              <td>清除 UV 阻焊开窗（<code>.gts</code> / <code>.gbs</code>），露出铜焊盘</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>丝印</strong></td>
+              <td>在电路板表面雕刻元件标识和轮廓（<code>.gto</code> / <code>.gbo</code>）</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>每种操作的完整说明及其所用参数见<a href="operations.zh.html" draggable="false">操作指南</a>和<a href="parameters.zh.html" draggable="false">参数指南</a>。</p>
+      </section>
+
+      <section id="supported-formats">
+        <h2>支持的文件格式</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Gerber (RS-274X)</h3>
+            <p>铜层、阻焊层、锡膏层和板框层。支持 <code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.gts</code> <code>.gbs</code> <code>.gtp</code> <code>.gbp</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code>，包括宏、铺铜和闪光焊盘形状。</p>
+          </div>
+          <div class="feature-card">
+            <h3>Excellon</h3>
+            <p>包含孔位、尺寸和槽定义的钻孔文件。支持 <code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code>。前导零和后导零格式均可处理。</p>
+          </div>
+          <div class="feature-card">
+            <h3>SVG</h3>
+            <p>完整支持路径，包括圆弧和贝塞尔曲线，适用于自定义轮廓或手绘图稿。导入时可将圆形和长圆形转换为钻孔几何，因此无需 Excellon 文件即可对 SVG 电路板钻孔。</p>
+          </div>
+        </div>
+        <p>已针对 KiCad 和 EasyEDA 的输出进行开发和测试。使用 Protel 文件扩展名导出 Gerber，可通过拖放将每个文件分配给需要它的操作。</p>
+      </section>
+
+      <section id="quick-start">
+        <h2>快速入门</h2>
+        <p>两条路线的开头相同。区别在于您需要告诉机器多少信息。</p>
+
+        <div class="workflow-split">
+          <div class="workflow-column workflow-column--cnc">
+            <h3><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-cnc"></use></svg> CNC 铣削</h3>
+            <ol>
+              <li>将 Gerber 和 Excellon 文件<strong>加载</strong>到工作区。</li>
+              <li><strong>定位</strong>电路板：原点、旋转、镜像。</li>
+              <li><strong>配置机床：</strong>后处理器、安全高度、速度。</li>
+              <li><strong>偏移：</strong>设置刀具、刀号和层数，然后点击<em>生成偏移</em>。</li>
+              <li><strong>预览：</strong>设置深度和进刀方式，然后点击<em>生成预览</em>。</li>
+              <li><strong>刀具路径：</strong>设置进给速度，然后点击<em>计算刀具路径</em>。画布将切换为 3D。</li>
+              <li><strong>导出：</strong>排列操作顺序并下载 G-code。</li>
+            </ol>
+            <p>完整流程见 <a href="cnc.zh.html" draggable="false">CNC 指南</a>。</p>
+          </div>
+          <div class="workflow-column workflow-column--laser">
+            <h3><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-laser"></use></svg> 激光加工</h3>
+            <ol>
+              <li>将 Gerber 或 SVG 文件<strong>加载</strong>到工作区。</li>
+              <li><strong>定位</strong>电路板：原点、旋转、镜像。</li>
+              <li><strong>配置机床：</strong>激光软件、光斑大小、SVG 或 PNG 输出。</li>
+              <li><strong>生成：</strong>选择清除策略，然后点击<em>生成激光几何</em>。</li>
+              <li><strong>导出：</strong>打开导出管理器并下载。图层颜色由激光软件的设置决定。</li>
+            </ol>
+            <p>无需设置深度，也没有刀具路径步骤 - 生成什么就导出什么。完整流程见<a href="laser.zh.html" draggable="false">激光指南</a>。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="double-sided-pcb">
+        <h2>双面 PCB 铣削工作流程</h2>
+        <p>EasyTrace5000 支持双面 PCB 铣削，具备自动识别图层所属面、生成定位销、按面镜像，以及分两阶段独立导出 G-code 的功能。</p>
+
+        <div class="callout callout--info">
+          <h3>两阶段翻面的工作原理</h3>
+          <p>EDA 工具导出的顶层（<code>.gtl</code>）和底层（<code>.gbl</code>）Gerber 图层都是从电路板顶部观察的视角。在<strong>双面 PCB</strong> 模式下，<strong>第 1 面（顶层）</strong>的操作按未翻转导出，而<strong>第 2 面（底层）</strong>的操作会绕板中心沿您选定的翻转轴自动镜像。</p>
+        </div>
+
+        <ol>
+          <li><strong>加载电路板文件：</strong>导入顶层铜（<code>.gtl</code>）、底层铜（<code>.gbl</code>）、钻孔（<code>.drl</code>）和外形切割（<code>.gko</code>）。铜层文件会根据 Gerber X2 属性、文件扩展名或文件名自动标记为 <code>TOP</code> 或 <code>BOT</code>。</li>
+          <li><strong>启用双面 PCB 模式：</strong>在<em>板件放置</em>中勾选<strong>双面 PCB</strong>，并选择<strong>翻转轴</strong>：
+            <ul>
+              <li><strong>水平（X 镜像）：</strong>像翻书页一样将实体电路板左右翻转。</li>
+              <li><strong>垂直（Y 镜像）：</strong>将实体电路板上下翻转。</li>
+            </ul>
+          </li>
+          <li><strong>核对操作所属面：</strong>点击操作树中任意文件上的 <code>TOP</code> / <code>BOT</code> 标记，切换其加工阶段。请将<em>钻孔</em>和<em>外形切割</em>保持在 <strong>BOT（第 2 面）</strong>，这样电路板在最后一刀之前都能保持刚性。</li>
+          <li><strong>选择对位方式：</strong>
+            <ul>
+              <li><strong>定位销（钻孔）：</strong>设置销的直径（例如 <code>3.0 mm</code>）、板外边距和进入牺牲板的深度（例如 <code>3.5 mm</code>），然后点击<strong>创建定位销</strong>。两个销直接放置在翻转对称轴上（可选 <code>+5 mm</code> 的非对称偏移，以防止 180&deg; 旋转错误），并分配给<strong>第 1 面（顶层）</strong>。</li>
+              <li><strong>固定夹具 / 挡块：</strong>无需在牺牲板上钻孔。设置<strong>第 1 面角点</strong>（例如 <code>(0, 0)</code>），即铣削第 1 面时电路板左下角的就位位置；设置<strong>第 2 面角点</strong>（例如 <code>(200, 0)</code>），即翻转后同一个实体角点靠在对侧挡块上的位置。</li>
+            </ul>
+          </li>
+          <li><strong>检查两个视图：</strong>使用<strong>查看面</strong>（<em>顶层</em> / <em>底层（翻转）</em>），在生成偏移、预览和刀具路径之前核对走线对位。</li>
+          <li><strong>分两阶段导出 &amp; 加工：</strong>打开<em>导出管理器</em>。文件会自动分成 <code>side1-top</code>（定位销 + 顶层铜）和 <code>side2-bottom-flipped</code>（底层铜 + 钻孔 + 外形切割）。先加工第 1 面，将电路板翻转并套在牺牲板的定位销上，然后加工第 2 面，无需重新设置 X/Y 零点。</li>
+        </ol>
+
+        <p>有关牺牲板和定位销对位的技巧，请参阅 <a href="cnc.zh.html#double-sided" draggable="false">CNC 指南中的双面章节</a>。</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
+          <figcaption>方法 1：放置在翻转对称轴上的定位销，翻转后会映射到自身。</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-jig.svg"></div>
+          <figcaption>方法 2：固定夹具挡块使电路板的同一个实体角点在第 1 面位于 (0, 0)，在第 2 面位于 (200, 0)。</figcaption>
+        </figure>
+      </section>
+
+      <section id="extended-tools">
+        <h2>扩展 PCB 工具</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>清除多余铜层</h3>
+            <p>使用 <strong>Actions &rarr; Clear Unused Copper</strong>，从板框中减去已隔离的铜，并自动生成整板清铜操作。</p>
+          </div>
+          <div class="feature-card">
+            <h3>电路板拼板</h3>
+            <p>在 <em>Board Placement &rarr; Panelization</em> 下，将电路板阵列为 <code>M &times; N</code> 网格并自定义 X/Y 间距，也可随时恢复为 <code>1 &times; 1</code>。</p>
+          </div>
+          <div class="feature-card">
+            <h3>项目保存/加载 &amp; 撤销/重做</h3>
+            <p>通过 <strong>Actions</strong> 将工作区（文件、参数、双面设置、拼板配置）保存为 <code>.easytrace.json</code>，并使用 <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> 撤销或重做更改。</p>
+          </div>
+          <div class="feature-card">
+            <h3>3D 仿真 &amp; 双层铜</h3>
+            <p>在 3D 视图（<kbd>F2</kbd>）中，可通过速度和拖动控件回放刀具路径。双面项目会在 3D PCB 毛坯的相对两面分别显示顶层铜和底层铜。</p>
+          </div>
+          <div class="feature-card">
+            <h3>CAM DRC 检查</h3>
+            <p>运行 <strong>Actions &rarr; Run CAM DRC Check</strong>，直接在 2D 画布上标出小于刀具的焊盘间隙、过细的走线、过浅的穿透切割以及已失效的偏移。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="accessibility">
+        <h2>控制 &amp; 无障碍</h2>
+        <p>EasyTrace5000 中的一切都可以通过按钮、菜单和树来完成 - 下面的快捷键供熟悉之后使用，也供无法使用指针设备的用户使用。应用程序被设计为可完全通过键盘操作，并以 WCAG 2.1 AA 级为目标。<kbd>F6</kbd> 在四个工作区之间循环切换，因此无需按 Tab 遍历整个侧边栏；模态对话框会正确锁定并释放焦点，状态更新则通过动态区域播报。<a href="accessibility.zh.html" draggable="false">无障碍指南</a>提供完整列表以及各项准则的当前状态。</p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>基本导航</h3>
+            <ul class="key-list">
+              <li><kbd>F6</kbd> 循环切换焦点区域</li>
+              <li><kbd data-i18n="keys.shift">Shift</kbd>+<kbd>F6</kbd> 反向循环</li>
+              <li><kbd>1</kbd>-<kbd>5</kbd> 循环切换操作</li>
+              <li><kbd>F1</kbd> 帮助 &amp; 快捷键</li>
+              <li><kbd data-i18n="keys.escape">Esc</kbd> 关闭 / 取消选择</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>视图</h3>
+            <ul class="key-list">
+              <li><kbd>F</kbd> / <kbd>=</kbd> / <kbd data-i18n="keys.home">Home</kbd> 适应视图</li>
+              <li><kbd>+</kbd> / <kbd>-</kbd> 放大 / 缩小</li>
+              <li>方向键 平移（配合 <kbd data-i18n="keys.shift">Shift</kbd> 更快）</li>
+              <li><kbd>F2</kbd> 切换 2D / 3D</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>显示</h3>
+            <ul class="key-list">
+              <li><kbd>W</kbd> 线框</li>
+              <li><kbd>G</kbd> 网格</li>
+              <li><kbd>V</kbd> 切换图层可见性</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>原点</h3>
+            <ul class="key-list">
+              <li><kbd>B</kbd> 预览左下角</li>
+              <li><kbd>C</kbd> 预览中心</li>
+              <li><kbd>O</kbd> 保存当前原点</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>操作树</h3>
+            <ul class="key-list">
+              <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> 移动</li>
+              <li><kbd>&rarr;</kbd> / <kbd>&larr;</kbd> 展开 / 折叠</li>
+              <li><kbd>Enter</kbd> / <kbd>Space</kbd> 选择</li>
+              <li><kbd data-i18n="keys.delete">Delete</kbd> 删除</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>调整导出顺序</h3>
+            <ul class="key-list">
+              <li><kbd>Space</kbd> 抓取一项</li>
+              <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> 移动该项</li>
+              <li><kbd>Space</kbd> 放下该项</li>
+              <li><kbd data-i18n="keys.escape">Esc</kbd> 取消抓取</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="other-app">
+        <h2>要做 PCB 以外的东西？</h2>
+        <p><a href="/easyshape5000/doc/index.zh.html" draggable="false">EasyShape5000</a> 是套件中面向雕刻机的部分：在可移动、编组和变换的场景图上处理 SVG 和 STL，支持轮廓切割、挖槽、钻孔和雕刻，以及 V刻、3D 浮雕和第四轴旋转。文件支持相同，后处理器相同，但界面和操作集不同。</p>
+      </section>
+
+      <section id="sponsors" class="sponsors-section">
+        <h2>项目赞助商</h2>
+        <p>EasyTrace5000 是由社区赞助商支持的开源软件。</p>
+
+        <div class="sponsor-grid">
+          <a href="https://fablabbenfica.pt/fabacademyLisboa/" class="sponsor-slot sponsor-slot--filled" target="_blank" rel="noopener noreferrer" title="Fab Academy @ Fab Lab Benfica" draggable="false" aria-label="访问 Fab Lab Benfica 的 Fab Academy 页面。">
+            <img src="../../images/sponsors/sponsor-FabAcademy@FabLabBenfica.webp" alt="赞助商 - Fab Academy @ Fab Lab Benfica" width="378" height="180" loading="lazy" decoding="async">
+          </a>
+
+          <a href="/#support" class="sponsor-slot sponsor-slot--empty" title="成为赞助商" draggable="false" aria-label="可用赞助位 2。点击打开支持与赞助选项。">
+            <div class="slot-content" aria-hidden="true">
+              <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+              <span>您的 Logo</span>
+            </div>
+          </a>
+
+          <a href="/#support" class="sponsor-slot sponsor-slot--empty" title="成为赞助商" draggable="false" aria-label="可用赞助位 3。点击打开支持与赞助选项。">
+            <div class="slot-content" aria-hidden="true">
+              <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+              <span>您的 Logo</span>
+            </div>
+          </a>
+        </div>
+
+        <p><a href="/#support" draggable="false" aria-label="了解更多成为赞助商的信息">成为赞助商 &rarr;</a></p>
+        <p class="sponsor-note">您的 Logo 将展示在此处及文档中</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="页脚">
+      <p>
+        <a href="#doc-content" draggable="false">返回顶部</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">支持开发</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">AGPLv3 许可</a> |
+        <a href="https://www.eltryus.design/" draggable="false">by ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="./" hreflang="en" data-doc-lang="en">English</a> · <a href="index.vi.html" hreflang="vi" data-doc-lang="vi">Tiếng Việt</a> · <a href="index.zh.html" hreflang="zh" data-doc-lang="zh" aria-current="true" style="font-weight:700">中文</a></nav>
+<script>
+(function () {
+  var here = "zh", map = {"en":"./","vi":"index.vi.html","zh":"index.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
+    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
+  });
+  if (want && want !== here) {
+    var target = map[want] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  }
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>
