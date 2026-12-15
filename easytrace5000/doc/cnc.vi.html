@@ -385,6 +385,14 @@
           <li><strong>Chạy Mặt 2 (<code>side2-bottom-flipped</code>):</strong> Phay đồng mặt dưới đã lật gương, khoan lỗ linh kiện, và chạy cắt viền sau cùng.</li>
         </ol>
 
+        <h3>Xem trước bộ gá</h3>
+        <p>Khi bật PCB hai mặt, EasyTrace5000 vẽ bộ gá để bạn kiểm tra trước khi phay:</p>
+        <ul>
+          <li><strong>Sơ đồ trong panel Đặt bo mạch:</strong> ngay dưới <em>Phương pháp căn chỉnh</em> có sơ đồ cập nhật trực tiếp, cho thấy vị trí bo ở Mặt 1 và Mặt 2, các góc chặn <code>A1</code> / <code>A2</code>, hoặc chốt định vị và trục lật, kèm tọa độ máy. Sơ đồ cảnh báo khi bo lớn hơn khoảng cách hai góc chặn hoặc Mặt 2 rơi vào tọa độ âm, và khi chốt đối xứng (bo có thể lắp ngược 180&deg;).</li>
+          <li><strong>Khung 2D và 3D:</strong> jig (hoặc chốt định vị và trục lật nét đứt màu đỏ) được vẽ trên khung nhìn. Hai góc chặn cùng một đường, Mặt 2 ở bên phải, được vẽ thành <strong>jig chữ U</strong>: thanh đáy nối hai góc và một cánh ở mỗi đầu; các trường hợp khác vẽ hai góc chữ L. Chốt được xem trước cả khi chưa bấm <em>Tạo chốt căn chỉnh</em>.</li>
+          <li><strong>Mặt xem:</strong> <em>Mặt trên</em> / <em>Mặt dưới (đã lật)</em> giữ cố định tọa độ máy, nên ở chế độ jig bo dịch rõ từ góc chặn 1 sang góc chặn 2 (ví dụ từ <code>(0, 0)</code> sang <code>(160, 0)</code>). Trong 3D chỉ hiện đường dao của mặt đang xem. Đổi mặt xem không bao giờ làm thay đổi G-code: mỗi thao tác luôn được xuất theo phép biến đổi của mặt <code>TOP</code> / <code>BOT</code> của chính nó.</li>
+        </ul>
+
         <figure>
           <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
           <figcaption>Chốt định vị trên trục đối xứng khi lật với offset bất đối xứng +5mm để tránh lỗi xoay 180&deg;.</figcaption>

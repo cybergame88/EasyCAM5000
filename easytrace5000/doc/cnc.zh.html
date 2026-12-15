@@ -385,6 +385,14 @@
           <li><strong>运行第 2 面（<code>side2-bottom-flipped</code>）：</strong>铣削镜像后的底层铜，钻元件孔，最后运行外形切割。</li>
         </ol>
 
+        <h3>装夹预览</h3>
+        <p>启用双面 PCB 后，EasyTrace5000 会绘制装夹示意，方便在加工前检查：</p>
+        <ul>
+          <li><strong>电路板放置面板示意图：</strong>在<em>对齐方式</em>下方显示实时示意图，标出第 1 面和第 2 面的板位置、挡块角 <code>A1</code> / <code>A2</code>，或定位销与翻转轴，并附机床坐标。当板尺寸大于挡块间距、第 2 面进入负坐标，或定位销对称（板可旋转 180&deg; 装入）时会给出警告。</li>
+          <li><strong>2D 与 3D 视图：</strong>夹具（或定位销与红色虚线翻转轴）会绘制在视图中。两个挡块位于同一直线且第 2 面在右侧时，绘制为 <strong>U 形夹具</strong>：底边连接两个角，两端各有一个侧臂；其他情况绘制两个 L 形挡块。点击<em>创建定位销</em>之前即可预览定位销。</li>
+          <li><strong>查看面：</strong><em>顶面</em> / <em>底面（翻转）</em>切换时保持机床坐标不动，因此在夹具模式下板会从挡块 1 移动到挡块 2（例如从 <code>(0, 0)</code> 到 <code>(160, 0)</code>）。3D 中只显示当前查看面的刀具路径。切换查看面不会改变 G 代码：每个操作始终按其自身 <code>TOP</code> / <code>BOT</code> 面的变换导出。</li>
+        </ul>
+
         <figure>
           <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
           <figcaption>位于翻转对称轴上的定位销，带有 +5mm 非对称偏移，以防止 180&deg; 旋转错误。</figcaption>

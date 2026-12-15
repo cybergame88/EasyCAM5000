@@ -385,6 +385,14 @@
           <li><strong>Run Side 2 (<code>side2-bottom-flipped</code>):</strong> Mill the mirrored bottom copper, drill component holes, and run the cutout last.</li>
         </ol>
 
+        <h3>Setup Preview</h3>
+        <p>With Double-Sided PCB enabled, EasyTrace5000 draws the fixture so you can check the setup before cutting:</p>
+        <ul>
+          <li><strong>Placement panel sketch:</strong> a live diagram under <em>Alignment Method</em> shows where the board sits for Side 1 and Side 2, the stop corners <code>A1</code> / <code>A2</code>, or the pins and flip axis, with machine coordinates. It warns when the board is larger than the stop spacing or Side 2 reaches negative coordinates, and when pins are symmetric (the board could fit rotated 180&deg;).</li>
+          <li><strong>2D and 3D views:</strong> the jig (or the pins and the dashed red flip axis) is drawn on the canvas. Two stops on one line with Side 2 to the right are drawn as a <strong>U-shaped jig</strong>: a base joining both corners and an arm at each end; otherwise two L stops. Pins are previewed before you click <em>Create Alignment Pins</em>.</li>
+          <li><strong>View Side:</strong> <em>Top</em> / <em>Bottom (Flipped)</em> keep machine coordinates fixed, so in jig mode the board visibly moves from stop 1 to stop 2 (e.g. from <code>(0, 0)</code> to <code>(160, 0)</code>). In 3D only the toolpaths of the side in view are shown. Switching the view side never changes the G-code: each operation is always exported with the transform of its own <code>TOP</code> / <code>BOT</code> side.</li>
+        </ul>
+
         <figure>
           <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
           <figcaption>Alignment pins on the flip symmetry axis with an asymmetric +5mm offset to prevent 180&deg; rotation errors.</figcaption>
