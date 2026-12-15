@@ -336,7 +336,20 @@
         "createPins": "Create Alignment Pins",
         "jigSide1": "Side 1 Corner (Top)",
         "jigSide2": "Side 2 Corner (Flipped)",
-        "jigHint": "Side 1 seats the board corner at Side 1; after flipping, the same corner seats at Side 2."
+        "jigHint": "Side 1 seats the board corner at Side 1; after flipping, the same corner seats at Side 2.",
+        "diagram": {
+          "title": "Double-sided setup sketch",
+          "side1": "Side 1 (Top)",
+          "side2": "Side 2 (Flipped)",
+          "axis": "Flip axis",
+          "pin": "Pin",
+          "noBoard": "Load a board to see the setup sketch.",
+          "jigNote": "Corner A of the board seats at stop 1 for Side 1; flip the board and seat the same corner A at stop 2. Do not re-zero X/Y.",
+          "tooBig": "The board ({size} mm) is larger than the stop spacing ({gap} mm): Side 2 overlaps stop 1.",
+          "negative": "Side 2 reaches negative machine coordinates.",
+          "pinsNote": "Side 1 drills both pin holes through the board into the spoilboard. Put pins in the spoilboard, flip the board over the red axis onto them, and run Side 2 without re-zeroing X/Y.",
+          "symmetric": "Symmetric pins: the board can also fit rotated 180°. Enable Asymmetric to prevent it."
+        }
       },
       "panelize": {
         "title": "Panelization (Board Array)",

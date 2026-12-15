@@ -309,7 +309,20 @@
         "createPins": "Tạo chốt căn chỉnh",
         "jigSide1": "Góc mặt 1 (mặt trên)",
         "jigSide2": "Góc mặt 2 (đã lật)",
-        "jigHint": "Mặt 1 đặt góc bo vào vị trí mặt 1; sau khi lật, cùng góc đó được đặt vào vị trí mặt 2."
+        "jigHint": "Mặt 1 đặt góc bo vào vị trí mặt 1; sau khi lật, cùng góc đó được đặt vào vị trí mặt 2.",
+        "diagram": {
+          "title": "Sơ đồ gá phay hai mặt",
+          "side1": "Mặt 1 (Trên)",
+          "side2": "Mặt 2 (Đã lật)",
+          "axis": "Trục lật",
+          "pin": "Chốt",
+          "noBoard": "Nạp bo mạch để xem sơ đồ gá.",
+          "jigNote": "Mặt 1: tì góc A của bo vào góc chặn 1. Lật bo và tì đúng góc A đó vào góc chặn 2. Không đặt lại 0 cho X/Y.",
+          "tooBig": "Bo ({size} mm) lớn hơn khoảng cách hai góc chặn ({gap} mm): Mặt 2 sẽ đè lên góc chặn 1.",
+          "negative": "Mặt 2 chạy vào vùng tọa độ máy âm.",
+          "pinsNote": "Mặt 1 khoan hai lỗ chốt xuyên bo xuống bàn hy sinh. Cắm chốt vào bàn hy sinh, lật bo quanh trục đỏ lên các chốt, rồi chạy Mặt 2 mà không đặt lại 0 cho X/Y.",
+          "symmetric": "Chốt đối xứng: bo vẫn lắp được khi xoay 180°. Bật Bất đối xứng để tránh."
+        }
       },
       "panelize": {
         "title": "Ghép bo (panel) (mảng bo mạch)",

@@ -242,6 +242,16 @@
       const bottomBtn = document.getElementById('view-side-bottom-btn');
       const createPinsBtn = document.getElementById('create-alignment-pins-btn');
 
+      const drawDiagram = () => {
+        const num = (id, d) => { const v = parseFloat(document.getElementById(id)?.value); return Number.isFinite(v) ? v : d; };
+        window.DoubleSidedDiagram?.render(document.getElementById('ds-diagram'), this.scene, {
+          margin: num('alignment-pin-margin', 5),
+          asymmetric: !!document.getElementById('alignment-pin-asymmetric')?.checked
+        });
+      };
+      ['alignment-pin-margin', 'alignment-pin-asymmetric'].forEach(id =>
+        document.getElementById(id)?.addEventListener('change', drawDiagram));
+
       const syncUI = () => {
         const ds = this.scene.getDoubleSided();
         if (toggle && toggle.checked !== ds.enabled) toggle.checked = ds.enabled;
@@ -258,6 +268,7 @@
         if (bottomBtn) bottomBtn.classList.toggle('btn--active', ds.viewSide === 'bottom');
         this.syncMirrorCheckboxes();
         this.navTreePanel?.refreshSideBadges();
+        drawDiagram();
       };
 
       const commitJig = () => {
@@ -271,6 +282,7 @@
             side2: { x: Number.isFinite(x2) ? x2 : 200, y: Number.isFinite(y2) ? y2 : 0 }
           }
         });
+        syncUI();
         this.updateOriginDisplay();
         this.ctrl.refresh3D();
       };
@@ -303,6 +315,7 @@
 
       flipSelect?.addEventListener('change', (e) => {
         this.scene.setDoubleSided({ flipAxis: e.target.value });
+        syncUI();
         this.updateOriginDisplay();
         this.ctrl.refresh3D();
       });

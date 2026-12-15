@@ -256,6 +256,18 @@
   display: none;
 }
 
+.ds-diagram {
+  margin: 6px 0 10px;
+  padding: 6px;
+  border: 1px solid var(--color-border, #444);
+  border-radius: 6px;
+  background: var(--color-bg-tertiary, rgba(0,0,0,0.15));
+  color: var(--color-text-secondary, #aaa);
+}
+.ds-diagram svg { display: block; max-height: 190px; }
+.ds-diagram .field-hint { display: block; margin-top: 4px; }
+.ds-diagram .ds-diagram__warn { color: var(--color-warning, #f59e0b); }
+
 .view-side-buttons .btn--active {
   background: var(--color-accent-primary);
   color: var(--color-text-inverse, #fff);
