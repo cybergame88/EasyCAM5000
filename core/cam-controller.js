@@ -428,7 +428,7 @@
       const frameAxis = focus.axis;
       const radial = frameAxis !== null;
       // Same matrix GeometryTranslator stamps into every plan.
-      const machineMatrix = this.core.pipelineContext.getTransforms().machineMatrix;
+      const machineMatrix = this.viewMachineMatrix();
       const w2m = p => TransformMath.applyToPoint(machineMatrix, p);
       const box = radial ? null : this.get3DStockBox(w2m);
       // The model and the 2D mirror sit on the cut surface; the stock box
@@ -485,7 +485,11 @@
         if (!entry?.plans?.length) continue;
         // The same split for toolpaths: a developed or indexed batch wraps about the axis.
         if (entry.plans.some(p => p.metadata?.developedSpace === true || p.metadata?.indexedApothem != null) !== radial) continue;
-        const vis = this.core.store.getOperation(opId)?.layerVisibility;
+        const planOp = this.core.store.getOperation(opId);
+        // Double-sided: only the side in view is clamped where the scene shows it.
+        const ds = this.core.scene?.doubleSided;
+        if (ds?.enabled && (planOp?.side || 'top') !== (ds.viewSide || 'top')) continue;
+        const vis = planOp?.layerVisibility;
         if (vis?.generated !== false && vis?.toolpath !== false) plans.push(...entry.plans);
       }
       view.setPlans(plans);
@@ -532,9 +536,20 @@
       });
     }
 
+    /**
+     * World -> machine matrix for the 3D scene. Double-sided: the side in view,
+     * so the board and stock sit where that side is clamped (jig mode puts Side 2
+     * at its own stop). Toolpaths carry their own side's matrix.
+     */
+    viewMachineMatrix() {
+      const ds = this.core.scene?.doubleSided;
+      const side = ds?.enabled ? (ds.viewSide || 'top') : null;
+      return this.core.pipelineContext.getTransforms(side ? { side } : null).machineMatrix;
+    }
+
     /** The stock box in the machine frame, outside render3D. */
     currentStockBox() {
-      const machineMatrix = this.core.pipelineContext.getTransforms().machineMatrix;
+      const machineMatrix = this.viewMachineMatrix();
       return this.get3DStockBox(p => TransformMath.applyToPoint(machineMatrix, p));
     }
 
