@@ -14,7 +14,8 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const APPS = ['easytrace5000', 'easyshape5000'];
 const DIRS = ['.', 'easytrace5000/doc', 'easyshape5000/doc'];
-const LANGS = { en: 'English', vi: 'Tiếng Việt', zh: '中文' };
+// Same order and names as CAMConfig.constants.languages; a page lists those it has.
+const LANGS = { en: 'English', pt: 'Português', es: 'Español', fr: 'Français', de: 'Deutsch', vi: 'Tiếng Việt', zh: '中文', ar: 'العربية' };
 const MARK_START = '<!-- doc-i18n:start -->';
 const MARK_END = '<!-- doc-i18n:end -->';
 const NAV_START = '<!-- doc-i18n:nav -->';
@@ -80,11 +81,13 @@ function localizeLinks(html, lang, pages, self) {
     } else if (p === './' || p === 'index.html') {
       return `href="index.${lang}.html${h}"`;
     }
+    // Another app's docs: only when that page has this language.
+    const has = (app, page) => fs.existsSync(path.join(ROOT, app, 'doc', `${page}.${lang}.html`));
     for (const app of APPS) {
       for (const prefix of [`/${app}/doc`, `${app}/doc`]) {
-        if (p === `${prefix}/` || p === prefix) return `href="${prefix}/index.${lang}.html${h}"`;
+        if ((p === `${prefix}/` || p === prefix) && has(app, 'index')) return `href="${prefix}/index.${lang}.html${h}"`;
         const mm = p.match(new RegExp(`^${prefix}/([a-z]+)(\\.html)?$`));
-        if (mm) return `href="${prefix}/${mm[1]}.${lang}.html${h}"`;
+        if (mm && has(app, mm[1])) return `href="${prefix}/${mm[1]}.${lang}.html${h}"`;
       }
     }
     return m;

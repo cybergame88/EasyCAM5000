@@ -158,7 +158,7 @@
       <a href="easyshape5000/doc/index.zh.html" draggable="false">EasyShape5000 文档</a>
       <span class="separator" aria-hidden="true"></span>
       <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 代码仓库（在新标签页打开）">GitHub</a>
-      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="zh" selected>中文</option></select><!-- doc-i18n:/nav -->
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh" selected>中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
       <button id="theme-toggle" class="btn btn--icon" title="切换主题" aria-label="切换主题">
         <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
       </button>
@@ -486,7 +486,7 @@
 <!-- doc-i18n:start -->
 <script>
 (function () {
-  var here = "zh", map = {"en":"./","vi":"index.vi.html","zh":"index.zh.html"}, KEY = 'cam-language';
+  var here = "zh", map = {"en":"./","pt":"index.pt.html","es":"index.es.html","fr":"index.fr.html","de":"index.de.html","vi":"index.vi.html","zh":"index.zh.html","ar":"index.ar.html"}, KEY = 'cam-language';
   var q = new URLSearchParams(location.search).get('lang');
   try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
   var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
