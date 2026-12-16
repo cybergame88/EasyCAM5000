@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        index.html
+    @description EasyCAM5000 Landing Page
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+    
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyCAM5000 - Công cụ CAM miễn phí chạy trên trình duyệt</title>
+
+  <meta name="description" content="Phần mềm CAM miễn phí, mã nguồn mở, chạy hoàn toàn phía máy khách dành cho người làm chế tạo. Gồm EasyTrace5000 để gia công PCB và EasyShape5000 để phay CNC 2.5D, 3D và trục thứ 4.">
+  <meta name="keywords" content="CAM Suite, PCB CAM, CNC Router software, browser CAM tool, open source CAM, G-code generator">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cam.eltryus.design/">
+  <meta property="og:title" content="EasyCAM5000 - Công cụ CAM miễn phí chạy trên trình duyệt">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:description" content="Phần mềm CAM miễn phí, mã nguồn mở, chạy hoàn toàn phía máy khách dành cho người làm chế tạo. Gồm EasyTrace5000 để gia công PCB và EasyShape5000 để phay CNC 2.5D, 3D và trục thứ 4.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="vi_VN">
+
+  <link rel="icon" type="image/png" href="images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="images/favicon/site.webmanifest">
+
+  <link rel="preload" as="image" href="images/EasyTrace5000_workspace.webp" type="image/webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/",
+        "logo": "https://www.eltryus.design/images/logo.webp",
+        "sameAs": [
+          "https://github.com/RicardoJCMarques"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/#webpage",
+        "url": "https://cam.eltryus.design/",
+        "name": "EasyCAM5000 - Free Browser-Based CAM Software",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/#suite" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/#suite",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/#webpage" },
+        "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "CAM Software",
+        "operatingSystem": "Any (Browser-based)",
+        "browserRequirements": "Requires JavaScript and WebAssembly support",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        },
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "description": "Free, open-source, client-side CAM software for makers. Featuring EasyTrace5000 for PCB fabrication and EasyShape5000 for 2.5D, 3D and 4th-axis CNC routing.",
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "sameAs": [
+          "https://github.com/RicardoJCMarques/EasyCAM5000"
+        ],
+        "hasPart": [
+          { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+          { "@id": "https://cam.eltryus.design/easyshape5000/#app" }
+        ],
+        "screenshot": {
+          "@type": "ImageObject",
+          "url": "https://cam.eltryus.design/images/social-trace.jpg",
+          "caption": "EasyCAM5000"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/",
+        "description": "Browser-based CAM for PCB prototyping. Gerber, Excellon and SVG to isolation-routing G-code or laser-ready SVG and PNG.",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#suite" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/",
+        "description": "Browser-based CAM for CNC routers. SVG and STL to G-code with profile, pocket, drill, engrave, V-carve, relief and 4th-axis rotary.",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#suite" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Chuyển đến nội dung chính</a>
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Trang chủ EasyCAM5000">EasyCAM5000</a></div>
+    <button class="doc-menu-toggle" aria-label="Bật/tắt menu điều hướng" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+    <nav class="doc-nav" aria-label="Điều hướng chính">
+      <a href="easytrace5000/" draggable="false">EasyTrace5000</a>
+      <a href="easytrace5000/doc/index.vi.html" draggable="false">Tài liệu EasyTrace5000</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="easyshape5000/" draggable="false">EasyShape5000</a>
+      <a href="easyshape5000/doc/index.vi.html" draggable="false">Tài liệu EasyShape5000</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Kho mã GitHub (mở trong tab mới)">GitHub</a>
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="vi" selected>Tiếng Việt</option><option value="zh">中文</option></select><!-- doc-i18n:/nav -->
+      <button id="theme-toggle" class="btn btn--icon" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper">
+    <main id="doc-content" class="doc-main doc-main--wide">
+      <section class="hero">
+        <h1>EasyCAM5000 - Công cụ CAM chạy trên trình duyệt dành cho người làm chế tạo</h1>
+        <p class="tagline">Phần mềm gia công miễn phí, mã nguồn mở, chạy hoàn toàn trong trình duyệt của bạn. Từ phay cách ly PCB đến chế tác gỗ trục thứ 4. Không cần cài đặt, tuyệt đối không tài khoản, không đám mây.</p>
+      </section>
+      <section id="suite-tools">
+        <div class="pipeline-grid" style="margin-top: -2rem; margin-bottom: 4rem;">
+          <a href="easytrace5000/" class="pipeline-card pipeline-card--stable" draggable="false" aria-label="Mở không gian làm việc EasyTrace5000">
+            <h2>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="9" y1="3" x2="9" y2="21"></line>
+                <circle cx="14" cy="9" r="2"></circle>
+                <path d="M14 11v10"></path>
+              </svg>
+              EasyTrace5000
+              <span class="doc-badge doc-badge--stable">Đang chạy</span>
+            </h2>
+            <p>Công cụ CAM cho PCB. Chuyển Gerber, Excellon và SVG thành G-code CNC, hoặc thành SVG/PNG sẵn sàng cho laser để ăn mòn đồng và làm khuôn in kem hàn. Giải pháp thay thế FlatCAM chạy phía máy khách.</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">Mở không gian làm việc EasyTrace5000</span>
+          </a>
+          <a href="easyshape5000/" class="pipeline-card pipeline-card--dev" draggable="false" aria-label="Mở không gian làm việc EasyShape5000">
+            <h2>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path>
+                <polygon points="18 2 22 6 12 16 8 16 8 12 18 2"></polygon>
+              </svg>
+              EasyShape5000
+              <span class="doc-badge doc-badge--stable">Đang chạy</span>
+            </h2>
+            <p>Công cụ CAM cho máy phay CNC, dùng SVG và STL. Phay biên dạng, phay hốc, khoan và khắc, cùng khắc V (V-carve), phù điêu 3D và trục xoay thứ 4 với chế độ xem đường chạy dao 3D. Giải pháp thay thế Easel chạy phía máy khách.</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">Mở không gian làm việc EasyShape5000</span>
+          </a>
+        </div>
+      </section>
+      <section id="about-trace">
+          <h2>Công cụ CAM PCB EasyTrace5000</h2>
+        <p>EasyTrace5000 là công cụ CAM miễn phí, mã nguồn mở, được xây dựng riêng cho chế tạo mẫu PCB. Nó nhận các tệp sản xuất chuẩn mà phần mềm EDA của bạn xuất ra - các lớp đồng Gerber RS-274X, tệp khoan Excellon và đường viền SVG - rồi tạo ra những gì máy cần để làm ra bo mạch.</p>
+        <figure>
+          <img src="images/EasyTrace5000_workspace.webp" width="1152" height="648" alt="Không gian làm việc EasyTrace5000 với tệp Gerber đã nạp và các đường chạy dao phay cách ly đã tạo">
+          <figcaption>EasyTrace5000 với bo mạch đã nạp và các offset cách ly đã tạo</figcaption>
+        </figure>
+        <p>Năm thao tác (operation) bao trọn một bo mạch từ đầu đến cuối: phay cách ly đồng nhiều lượt, phay bỏ đồng, khoan với bảng dao theo từng đường kính, cắt viền bo có cầu giữ (tab), và khuôn in kem hàn (stencil). Bạn chọn máy cho từng thao tác, nên một bo mạch có thể được laser ăn mòn lớp đồng, khoan và phay viền trên máy phay CNC, còn khuôn in được cắt bằng dao kéo - tất cả từ một dự án và một bộ tệp.</p>
+        <p>Được phát triển và thử nghiệm với đầu ra của KiCad và EasyEDA. Xuất Gerber với phần mở rộng tệp kiểu Protel giúp thao tác kéo thả tự gán từng tệp vào đúng thao tác cần đến nó.</p>
+        <p><a href="easytrace5000/doc/index.vi.html" draggable="false">Tài liệu</a> &middot; <a href="easytrace5000/doc/cnc.vi.html" draggable="false">Hướng dẫn CNC</a> &middot; <a href="easytrace5000/doc/laser.vi.html" draggable="false">Hướng dẫn laser</a> &middot; <a href="easytrace5000/doc/accessibility.vi.html" draggable="false">Khả năng truy cập</a></p>
+      </section>
+      <section id="about-shape">
+        <h2>Công cụ CAM máy phay CNC EasyShape5000</h2>
+        <p>EasyShape5000 là phần dành cho máy phay trong bộ công cụ. Nhập hình SVG hoặc lưới STL, sắp xếp và biến đổi các hình trên sơ đồ cảnh (scene graph), gán một thao tác cho từng hình, rồi xuất G-code.</p>
+        <figure>
+          <img src="images/EasyShape5000_workspace.webp" width="1152" height="648" alt="Không gian làm việc EasyShape5000 với cảnh đã nạp và các đường chạy dao đã tạo" loading="lazy">
+          <figcaption>EasyShape5000 với cảnh đã nạp và các thao tác đã gán</figcaption>
+        </figure>
+        <p>Phay biên dạng có cầu giữ (tab), phay hốc, khoan và khắc theo đường tâm đảm nhận các công việc phẳng. Khắc V (V-carve), phù điêu 3D từ lưới và trục xoay thứ 4 - liên tục hoặc chia độ 3+1 - đảm nhận mọi thứ không phẳng, với chế độ xem 3D để kiểm tra đường chạy dao trước khi cắt.</p>
+        <p>Nó dùng chung bộ phân tích tệp, bộ máy hình học và mọi bộ hậu xử lý với EasyTrace5000. Khác biệt nằm ở giao diện và tập thao tác.</p>
+        <p><a href="easyshape5000/doc/index.vi.html" draggable="false">Tài liệu</a> &middot; <a href="easyshape5000/doc/guide.vi.html" draggable="false">Hướng dẫn quy trình</a> &middot; <a href="easyshape5000/doc/operations.vi.html" draggable="false">Thao tác (operation)</a></p>
+      </section>
+      <section id="which-one">
+        <h2>Tôi nên chọn cái nào?</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">EasyTrace5000</th>
+              <th scope="col">EasyShape5000</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Đầu vào</th><td>Gerber, Excellon, SVG</td><td>SVG, STL</td></tr>
+            <tr><th scope="row">Mô hình làm việc</th><td>một tệp cho mỗi thao tác</td><td>nhóm thao tác theo từng hình</td></tr>
+            <tr><th scope="row">Biến đổi</th><td>ở cấp bo mạch</td><td>theo từng hình/nhóm lồng nhau</td></tr>
+            <tr><th scope="row">Hoàn tác / làm lại</th><td>không</td><td>đầy đủ lịch sử</td></tr>
+            <tr><th scope="row">Loại máy</th><td>máy phay CNC, laser/dao kéo</td><td>máy phay CNC</td></tr>
+            <tr><th scope="row">Thao tác 3D</th><td>không</td><td>khắc V (V-carve), phù điêu, trục xoay</td></tr>
+            <tr><th scope="row">Đầu ra</th><td>G-code, SVG, PNG</td><td>G-code</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="features">
+        <h2>Cả hai ứng dụng mang đến cho bạn</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Quy trình theo từng giai đoạn</h3>
+            <p>Đặt thông số, tạo, xem kết quả, rồi chuyển tiếp. Mỗi bước giữ một lớp riêng mà bạn có thể hiện, ẩn và làm lại độc lập - nên đổi tốc độ tiến dao không bao giờ làm mất hình học bạn đã tạo.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Cung tròn thật trong đầu ra</h3>
+            <p>Đường cong được xuất thành lệnh cung <code>G2</code> và <code>G3</code> thay vì hàng trăm đoạn thẳng nhỏ xíu. Tệp nhỏ hơn, chuyển động mượt hơn, và máy không bị giật khi phải xử lý một đa giác xấp xỉ.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Thay dao và bù chiều dài dao</h3>
+            <p>Tự động thay dao với các bộ hậu xử lý hỗ trợ, kèm bù chiều dài dao tường minh, ngầm định hoặc bằng đầu dò. Thao tác khoan có thể gán mũi khoan và số dao khác nhau cho từng cỡ lỗ.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Đường chạy dao 3D và trục thứ 4</h3>
+            <p>Khắc V (V-carve) với chiều sâu biến thiên thực sự, phù điêu bề mặt từ lưới có tính đến hình dạng đầu dao thực tế, và gia công xoay liên tục hoặc chia độ 3+1 - xem trước 3D trước khi bạn chạy thật.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Thao tác được bằng bàn phím</h3>
+            <p>Điều hướng bằng bàn phím đầy đủ với các vùng tiêu điểm, cây có thể điều hướng, hộp thoại giữ tiêu điểm và thông báo cho trình đọc màn hình. Mục tiêu về khả năng truy cập là WCAG 2.1 mức AA.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Không gì rời khỏi máy của bạn</h3>
+            <p>Mọi tệp bạn mở đều được xử lý trong bộ nhớ trình duyệt. Không tải lên, không xử lý đám mây, không tài khoản. Đóng tab là không còn gì sót lại ở đâu cả.</p>
+          </div>
+        </div>
+      </section>
+      <section id="formats">
+        <h2>Định dạng đầu vào và đầu ra</h2>
+        <p>Bộ công cụ đọc các tệp sản xuất do các phần mềm PCB như KiCad, EasyEDA, Altium và Eagle xuất ra, cùng các định dạng vector và lưới được dùng bởi phần mềm thiết kế và dựng mô hình.</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Định dạng</th>
+              <th scope="col">Phần mở rộng</th>
+              <th scope="col">Dùng bởi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gerber</strong> (RS-274X)</td>
+              <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.gts</code> <code>.gbs</code> <code>.gtp</code> <code>.gbp</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code></td>
+              <td>EasyTrace5000</td>
+            </tr>
+            <tr>
+              <td><strong>Excellon</strong> (tệp khoan)</td>
+              <td><code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code></td>
+              <td>EasyTrace5000</td>
+            </tr>
+            <tr>
+              <td><strong>SVG</strong></td>
+              <td><code>.svg</code></td>
+              <td>cả hai</td>
+            </tr>
+            <tr>
+              <td><strong>STL</strong> (lưới)</td>
+              <td><code>.stl</code> (nhị phân và ASCII)</td>
+              <td>EasyShape5000</td>
+            </tr>
+            <tr>
+              <td><strong>G-code</strong> (đầu ra)</td>
+              <td>phần mở rộng theo bộ hậu xử lý</td>
+              <td>cả hai</td>
+            </tr>
+            <tr>
+              <td><strong>Vector &amp; raster</strong> (đầu ra)</td>
+              <td><code>.svg</code> nét mảnh (hairline), <code>.png</code> tới 4000 DPI</td>
+              <td>EasyTrace5000</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Hỗ trợ SVG bao gồm toàn bộ đặc tả path, kể cả cung tròn và đường cong Bézier, đồng thời giữ nguyên cấu trúc nhóm từ Inkscape, Illustrator hoặc Figma. Không hỗ trợ clone và clip path.</p>
+      </section>
+      <section id="posts">
+        <h2>Bộ hậu xử lý</h2>
+        <p>Bộ công cụ đi kèm mười phương ngữ G-code, dùng chung cho cả hai ứng dụng:</p>
+        <p>GRBL &middot; grblHAL &middot; UCCNC &middot; Mach3 &middot; LinuxCNC &middot; Fanuc &middot; WinPC-NC &middot; Makera (Carvera) &middot; Marlin &middot; Roland RML</p>
+        <p>Mỗi bộ tự đặt phần mở rộng tệp, định dạng cung tròn và cách viết lệnh thay dao riêng.</p>
+      </section>
+      <section id="how-it-works">
+        <h2>Cách hoạt động</h2>
+        <p>Cả hai ứng dụng đều theo ba bước giống nhau, từ tệp thiết kế đến lệnh cho máy.</p>
+        <div class="step-grid">
+          <div class="step-card">
+            <h3>1 - Nạp tệp và định vị</h3>
+            <p>Thả tệp của bạn vào. Đặt vị trí gốc máy và cách đặt phôi, rồi cấu hình máy một lần: bộ hậu xử lý, độ cao an toàn, tốc độ tiến dao và tốc độ trục chính.</p>
+          </div>
+          <div class="step-card">
+            <h3>2 - Đặt thông số và tạo</h3>
+            <p>Chọn dao, đặt thông số cho thao tác rồi tạo. Xem kết quả trên canvas, chỉnh sửa, tạo lại. Mọi việc bạn làm ở đây đều không phá hủy dữ liệu.</p>
+          </div>
+          <div class="step-card">
+            <h3>3 - Đường chạy dao và xuất</h3>
+            <p>Tạo đường chạy dao, kiểm tra ở 2D hoặc 3D, sau đó sắp xếp thứ tự các thao tác và xuất - G-code cho máy phay, SVG hoặc PNG mã hóa màu cho laser hoặc dao kéo.</p>
+          </div>
+        </div>
+      </section>
+      <section id="docs">
+        <h2>Tài liệu</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>EasyTrace5000</h3>
+            <ul class="sub-feature-list">
+              <li><a href="easytrace5000/doc/index.vi.html" draggable="false">Trang chủ tài liệu</a></li>
+              <li><a href="easytrace5000/doc/cnc.vi.html" draggable="false">Hướng dẫn phay CNC</a></li>
+              <li><a href="easytrace5000/doc/laser.vi.html" draggable="false">Hướng dẫn gia công laser</a></li>
+              <li><a href="easytrace5000/doc/operations.vi.html" draggable="false">Thao tác (operation)</a></li>
+              <li><a href="easytrace5000/doc/parameters.vi.html" draggable="false">Thông số</a></li>
+              <li><a href="easytrace5000/doc/accessibility.vi.html" draggable="false">Khả năng truy cập & phím tắt</a></li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>EasyShape5000</h3>
+            <ul class="sub-feature-list">
+              <li><a href="easyshape5000/doc/index.vi.html" draggable="false">Trang chủ tài liệu</a></li>
+              <li><a href="easyshape5000/doc/guide.vi.html" draggable="false">Hướng dẫn quy trình</a></li>
+              <li><a href="easyshape5000/doc/operations.vi.html" draggable="false">Thao tác (operation)</a></li>
+              <li><a href="easyshape5000/doc/parameters.vi.html" draggable="false">Thông số</a></li>
+              <li><a href="easyshape5000/doc/accessibility.vi.html" draggable="false">Khả năng truy cập & phím tắt</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="status">
+          <h2>Trước khi cắt</h2>
+          <div class="callout callout--warning">
+            <h3>Hãy kiểm tra đầu ra trước khi tin dùng</h3>
+            <p>Đây là phần mềm của người chơi nghiệp dư do một người viết. Các bộ hậu xử lý đang được sử dụng và hoạt động, nhưng "bộ điều khiển X, firmware Y" bao hàm rất nhiều trường hợp - hãy đọc chương trình đầu tiên mà một bộ hậu xử lý mới tạo ra, hoặc chạy không (chạy trên không) trước khi đưa nó lại gần vật liệu.</p>
+            <p>Phần laser đang ở giai đoạn beta; hãy kiểm tra tệp đã xuất trong phần mềm laser của bạn trước khi bắn laser. <a href="https://github.com/RicardoJCMarques/EasyCAM5000/discussions" target="_blank" draggable="false">Báo cáo những gì hoạt động trên máy của bạn</a> là đóng góp hữu ích nhất mà bất kỳ ai cũng có thể làm - biết cái gì chạy được cũng hữu ích không kém biết cái gì không.</p>
+          </div>
+      </section>
+      <section id="open-source">
+        <h2>Mã nguồn mở</h2>
+        <p>EasyCAM5000 được cấp phép theo AGPLv3 và được phát triển công khai bởi <a href="https://www.eltryus.design/" draggable="false">Eltryus</a>. Toàn bộ mã nguồn, nhật ký thay đổi và trình theo dõi lỗi đều có trên GitHub. Báo lỗi kèm tệp - và xác nhận một bộ hậu xử lý chạy tốt trên máy của bạn - hiện có giá trị hơn cả mã.</p>
+        <p><a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">Kho mã</a> &middot; <a href="https://github.com/RicardoJCMarques/EasyCAM5000/blob/main/CHANGELOG.md" target="_blank" draggable="false">Nhật ký thay đổi</a> &middot; <a href="https://github.com/RicardoJCMarques/EasyCAM5000/issues/new/choose" target="_blank" draggable="false">Báo lỗi</a> &middot; <a href="https://github.com/RicardoJCMarques/EasyCAM5000/discussions" target="_blank" draggable="false">Thảo luận</a></p>
+      </section>
+      <section id="support" class="sponsors-section">
+        <h2>Ủng hộ EasyCAM5000</h2>
+        <p>Khoản ủng hộ dùng cho thời gian phát triển, hosting, và phần cứng thử nghiệm để kiểm tra trực tiếp nhiều loại máy hơn thay vì dựa vào báo cáo của người dùng.</p>
+        <p><a href="https://ko-fi.com/eltryus" target="_blank" class="btn btn--primary" draggable="false">Ủng hộ trên Ko-fi</a></p>
+        <div class="sponsor-grid">
+          <a href="https://fablabbenfica.pt/fabacademyLisboa/" class="sponsor-slot sponsor-slot--filled" target="_blank" rel="noopener noreferrer" title="Fab Academy @ Fab Lab Benfica" draggable="false" aria-label="Truy cập trang Fab Academy của Fab Lab Benfica.">
+            <img src="images/sponsors/sponsor-FabAcademy@FabLabBenfica.webp" alt="Nhà tài trợ - Fab Academy @ Fab Lab Benfica" width="376" height="180" loading="lazy" decoding="async">
+          </a>
+          <a href="mailto:sponsor@eltryus.design" class="sponsor-slot sponsor-slot--empty" title="Trở thành nhà tài trợ" draggable="false" aria-label="Vị trí nhà tài trợ 2 còn trống. Liên hệ chúng tôi về tài trợ.">
+            <div class="slot-content" aria-hidden="true">
+              <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+              <span>Logo của bạn</span>
+            </div>
+          </a>
+          <a href="mailto:sponsor@eltryus.design" class="sponsor-slot sponsor-slot--empty" title="Trở thành nhà tài trợ" draggable="false" aria-label="Vị trí nhà tài trợ 3 còn trống. Liên hệ chúng tôi về tài trợ.">
+            <div class="slot-content" aria-hidden="true">
+              <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+              <span>Logo của bạn</span>
+            </div>
+          </a>
+        </div>
+        <p><a href="mailto:sponsor@eltryus.design" draggable="false">Liên hệ với chúng tôi về tài trợ &rarr;</a></p>
+        <p class="sponsor-note">Nhà sản xuất và đối tác trong ngành được hiển thị trên màn hình chào mừng và xuyên suốt tài liệu</p>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Chân trang">
+      <p>
+        <a href="#doc-content" draggable="false">Lên đầu trang</a> |
+        <a href="easytrace5000/" draggable="false">Mở EasyTrace5000</a> |
+        <a href="easyshape5000/" draggable="false">Mở EasyShape5000</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="LICENSE" target="_blank" draggable="false">AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">bởi Eltryus</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="themes/theme-loader.js"></script>
+  <script defer src="images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file: the button waits for it, and the
+      // icon follows each change, including a saved theme that lands after this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        // Set initial icon
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        // Handle click and swap icon
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          // Swap the icon between hamburger and close
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && !window.__TAURI_INTERNALS__ && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "vi", map = {"en":"./","vi":"index.vi.html","zh":"index.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

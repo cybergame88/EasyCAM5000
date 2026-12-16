@@ -152,12 +152,13 @@
     </button>
     <nav class="doc-nav" aria-label="Main Navigation">
       <a href="easytrace5000/" draggable="false">EasyTrace5000</a>
-      <a href="easytrace5000/doc/" draggable="false" aria-label="EasyTrace5000 Docs">Docs</a>
+      <a href="easytrace5000/doc/" draggable="false">EasyTrace5000 Docs</a>
       <span class="separator" aria-hidden="true"></span>
       <a href="easyshape5000/" draggable="false">EasyShape5000</a>
-      <a href="easyshape5000/doc/" draggable="false" aria-label="EasyShape5000 Docs">Docs</a>
+      <a href="easyshape5000/doc/" draggable="false">EasyShape5000 Docs</a>
       <span class="separator" aria-hidden="true"></span>
       <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub Repository (opens in a new tab)">GitHub</a>
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en" selected>English</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option></select><!-- doc-i18n:/nav -->
       <button id="theme-toggle" class="btn btn--icon" title="Toggle Theme" aria-label="Toggle Theme">
         <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
       </button>
@@ -482,5 +483,27 @@
       window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
     }
   </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "en", map = {"en":"./","vi":"index.vi.html","zh":"index.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
 </body>
 </html>

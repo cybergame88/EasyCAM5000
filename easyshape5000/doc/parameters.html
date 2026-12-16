@@ -143,6 +143,8 @@
       <a href="/easyshape5000/" draggable="false">Launch App</a>
       <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub Repository (opens in a new tab)">GitHub</a>
 
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en" selected>English</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option></select><!-- doc-i18n:/nav -->
+
       <button id="theme-toggle" class="btn btn--icon" title="Toggle Theme" aria-label="Toggle Theme">
         <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
       </button>
@@ -1255,7 +1257,6 @@
       });
   </script>
 <!-- doc-i18n:start -->
-<nav class="doc-lang-switch" aria-label="Language" style="position:fixed;top:8px;right:12px;z-index:1000;font-size:13px;background:var(--color-bg-secondary,#222);padding:4px 10px;border-radius:6px;opacity:.9"><a href="parameters" hreflang="en" data-doc-lang="en" aria-current="true" style="font-weight:700">English</a> · <a href="parameters.vi.html" hreflang="vi" data-doc-lang="vi">Tiếng Việt</a> · <a href="parameters.zh.html" hreflang="zh" data-doc-lang="zh">中文</a></nav>
 <script>
 (function () {
   var here = "en", map = {"en":"parameters","vi":"parameters.vi.html","zh":"parameters.zh.html"}, KEY = 'cam-language';
@@ -1263,14 +1264,17 @@
   try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
   var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
   want = want && want.split('-')[0];
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[data-doc-lang]');
-    if (a) try { localStorage.setItem(KEY, a.getAttribute('data-doc-lang')); } catch (e2) {}
-  });
-  if (want && want !== here) {
-    var target = map[want] || (here !== 'en' ? map.en : null);
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
     if (target) location.replace(target + location.hash);
-  }
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
 })();
 </script>
 <!-- doc-i18n:end -->

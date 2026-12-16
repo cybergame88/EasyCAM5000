@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        index.html
+    @description EasyCAM5000 Landing Page
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+    
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyCAM5000 - 免费的浏览器端 CAM 工具</title>
+
+  <meta name="description" content="面向创客的免费、开源、纯客户端 CAM 软件。包含用于 PCB 制作的 EasyTrace5000，以及用于 2.5D、3D 和第四轴 CNC 雕铣的 EasyShape5000。">
+  <meta name="keywords" content="CAM Suite, PCB CAM, CNC Router software, browser CAM tool, open source CAM, G-code generator">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cam.eltryus.design/">
+  <meta property="og:title" content="EasyCAM5000 - 免费的浏览器端 CAM 工具">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:description" content="面向创客的免费、开源、纯客户端 CAM 软件。包含用于 PCB 制作的 EasyTrace5000，以及用于 2.5D、3D 和第四轴 CNC 雕铣的 EasyShape5000。">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+
+  <link rel="icon" type="image/png" href="images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="images/favicon/site.webmanifest">
+
+  <link rel="preload" as="image" href="images/EasyTrace5000_workspace.webp" type="image/webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/",
+        "logo": "https://www.eltryus.design/images/logo.webp",
+        "sameAs": [
+          "https://github.com/RicardoJCMarques"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/#webpage",
+        "url": "https://cam.eltryus.design/",
+        "name": "EasyCAM5000 - Free Browser-Based CAM Software",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/#suite" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/#suite",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/#webpage" },
+        "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "CAM Software",
+        "operatingSystem": "Any (Browser-based)",
+        "browserRequirements": "Requires JavaScript and WebAssembly support",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        },
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "description": "Free, open-source, client-side CAM software for makers. Featuring EasyTrace5000 for PCB fabrication and EasyShape5000 for 2.5D, 3D and 4th-axis CNC routing.",
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "sameAs": [
+          "https://github.com/RicardoJCMarques/EasyCAM5000"
+        ],
+        "hasPart": [
+          { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+          { "@id": "https://cam.eltryus.design/easyshape5000/#app" }
+        ],
+        "screenshot": {
+          "@type": "ImageObject",
+          "url": "https://cam.eltryus.design/images/social-trace.jpg",
+          "caption": "EasyCAM5000"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/",
+        "description": "Browser-based CAM for PCB prototyping. Gerber, Excellon and SVG to isolation-routing G-code or laser-ready SVG and PNG.",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#suite" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/",
+        "description": "Browser-based CAM for CNC routers. SVG and STL to G-code with profile, pocket, drill, engrave, V-carve, relief and 4th-axis rotary.",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#suite" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">跳到主要内容</a>
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 主页">EasyCAM5000</a></div>
+    <button class="doc-menu-toggle" aria-label="切换导航菜单" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+    <nav class="doc-nav" aria-label="主导航">
+      <a href="easytrace5000/" draggable="false">EasyTrace5000</a>
+      <a href="easytrace5000/doc/index.zh.html" draggable="false">EasyTrace5000 文档</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="easyshape5000/" draggable="false">EasyShape5000</a>
+      <a href="easyshape5000/doc/index.zh.html" draggable="false">EasyShape5000 文档</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub 代码仓库（在新标签页打开）">GitHub</a>
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="zh" selected>中文</option></select><!-- doc-i18n:/nav -->
+      <button id="theme-toggle" class="btn btn--icon" title="切换主题" aria-label="切换主题">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper">
+    <main id="doc-content" class="doc-main doc-main--wide">
+      <section class="hero">
+        <h1>EasyCAM5000 - 面向创客的浏览器端 CAM 工具</h1>
+        <p class="tagline">免费、开源的制造软件，完全在浏览器中运行。从 PCB 隔离铣削到第四轴木工加工。无需安装，绝对没有账号和云端。</p>
+      </section>
+      <section id="suite-tools">
+        <div class="pipeline-grid" style="margin-top: -2rem; margin-bottom: 4rem;">
+          <a href="easytrace5000/" class="pipeline-card pipeline-card--stable" draggable="false" aria-label="启动 EasyTrace5000 工作区">
+            <h2>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="9" y1="3" x2="9" y2="21"></line>
+                <circle cx="14" cy="9" r="2"></circle>
+                <path d="M14 11v10"></path>
+              </svg>
+              EasyTrace5000
+              <span class="doc-badge doc-badge--stable">已上线</span>
+            </h2>
+            <p>PCB CAM 工具。将 Gerber、Excellon 和 SVG 转换为 CNC G-code，或转换为可直接用于激光的 SVG/PNG，用于铜层烧蚀和锡膏钢网。FlatCAM 的纯客户端替代品。</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">启动 EasyTrace5000 工作区</span>
+          </a>
+          <a href="easyshape5000/" class="pipeline-card pipeline-card--dev" draggable="false" aria-label="启动 EasyShape5000 工作区">
+            <h2>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path>
+                <polygon points="18 2 22 6 12 16 8 16 8 12 18 2"></polygon>
+              </svg>
+              EasyShape5000
+              <span class="doc-badge doc-badge--stable">已上线</span>
+            </h2>
+            <p>面向 CNC 雕刻机的 CAM 工具，支持 SVG 和 STL。轮廓切割、挖槽、钻孔和雕刻，以及 V刻、3D 浮雕和第四轴旋转加工，并提供 3D 刀具路径视图。Easel 的纯客户端替代品。</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">启动 EasyShape5000 工作区</span>
+          </a>
+        </div>
+      </section>
+      <section id="about-trace">
+          <h2>EasyTrace5000 PCB CAM 工具</h2>
+        <p>EasyTrace5000 是一款免费、开源、专为 PCB 原型制作而设计的 CAM 工具。它读取 EDA 软件导出的标准生产文件 - Gerber RS-274X 铜层、Excellon 钻孔文件和 SVG 轮廓 - 并生成机床制作电路板所需的内容。</p>
+        <figure>
+          <img src="images/EasyTrace5000_workspace.webp" width="1152" height="648" alt="已载入 Gerber 文件并生成隔离刀具路径的 EasyTrace5000 工作区">
+          <figcaption>已载入电路板并生成隔离偏移的 EasyTrace5000</figcaption>
+        </figure>
+        <p>五个操作即可完成一块电路板的全部流程：多层隔离铜层、清铜、按直径分配刀具表的钻孔、带连接桥的外形切割，以及锡膏钢网。每个操作都可单独选择机床，因此同一块板的铜层可以用激光烧蚀，孔和外形在雕刻机上铣削，钢网则用拖刀切割 - 全部来自同一个项目和同一组文件。</p>
+        <p>基于 KiCad 和 EasyEDA 的输出进行开发和测试。以 Protel 文件扩展名导出 Gerber，拖放时即可自动把每个文件分配给对应的操作。</p>
+        <p><a href="easytrace5000/doc/index.zh.html" draggable="false">文档</a> &middot; <a href="easytrace5000/doc/cnc.zh.html" draggable="false">CNC 指南</a> &middot; <a href="easytrace5000/doc/laser.zh.html" draggable="false">激光指南</a> &middot; <a href="easytrace5000/doc/accessibility.zh.html" draggable="false">无障碍</a></p>
+      </section>
+      <section id="about-shape">
+        <h2>EasyShape5000 CNC 雕刻机 CAM 工具</h2>
+        <p>EasyShape5000 是套件中面向雕刻机的部分。导入 SVG 图稿或 STL 网格，在场景图上排列和变换图形，为每个图形指定一个操作，然后导出 G-code。</p>
+        <figure>
+          <img src="images/EasyShape5000_workspace.webp" width="1152" height="648" alt="已载入场景并生成刀具路径的 EasyShape5000 工作区" loading="lazy">
+          <figcaption>已载入场景并分配操作的 EasyShape5000</figcaption>
+        </figure>
+        <p>带连接桥的轮廓切割、挖槽清除、钻孔和中心线雕刻可处理平面加工。V刻、基于网格的 3D 浮雕以及第四轴旋转加工 - 连续或分度 3+1 - 则处理所有非平面的工作，并提供 3D 视图，便于在切削前检查刀具路径。</p>
+        <p>它与 EasyTrace5000 共用文件解析器、几何引擎和所有后处理器。不同之处在于界面和操作集。</p>
+        <p><a href="easyshape5000/doc/index.zh.html" draggable="false">文档</a> &middot; <a href="easyshape5000/doc/guide.zh.html" draggable="false">工作流程指南</a> &middot; <a href="easyshape5000/doc/operations.zh.html" draggable="false">操作</a></p>
+      </section>
+      <section id="which-one">
+        <h2>我该选哪一个？</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">EasyTrace5000</th>
+              <th scope="col">EasyShape5000</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">输入</th><td>Gerber, Excellon, SVG</td><td>SVG, STL</td></tr>
+            <tr><th scope="row">工作模型</th><td>每个操作一个文件</td><td>按图形划分的操作组</td></tr>
+            <tr><th scope="row">变换</th><td>板级</td><td>按图形/嵌套组</td></tr>
+            <tr><th scope="row">撤销 / 重做</th><td>无</td><td>完整历史记录</td></tr>
+            <tr><th scope="row">机床</th><td>CNC 雕刻机、激光/拖刀</td><td>CNC 雕刻机</td></tr>
+            <tr><th scope="row">3D 操作</th><td>无</td><td>V刻、浮雕、旋转轴</td></tr>
+            <tr><th scope="row">输出</th><td>G-code, SVG, PNG</td><td>G-code</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="features">
+        <h2>两款应用都提供</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>分阶段的工作流程</h3>
+            <p>设置参数、生成、查看结果，然后继续。每一步都有自己的图层，可单独显示、隐藏和重做 - 因此修改进给速度绝不会丢掉已经生成的几何。</p>
+          </div>
+          <div class="feature-card">
+            <h3>输出中的真实圆弧</h3>
+            <p>曲线以 <code>G2</code> 和 <code>G3</code> 圆弧指令导出，而不是成百上千条细小线段。文件更小，运动更平滑，机床也不会因为要处理多边形近似而卡顿。</p>
+          </div>
+          <div class="feature-card">
+            <h3>换刀与刀长补偿</h3>
+            <p>在支持的后处理器上可自动换刀，并提供显式、隐式或基于探针的刀长补偿。钻孔操作可为每种孔径分配不同的钻头和刀号。</p>
+          </div>
+          <div class="feature-card">
+            <h3>3D 与第四轴刀具路径</h3>
+            <p>具有真实变深度的 V刻，考虑刀尖真实形状的网格浮雕曲面加工，以及连续或分度 3+1 的旋转加工 - 在正式加工前可先进行 3D 预览。</p>
+          </div>
+          <div class="feature-card">
+            <h3>支持键盘操作</h3>
+            <p>完整的键盘导航，包括焦点区域、可导航的树、锁定焦点的对话框和屏幕阅读器播报。无障碍目标为 WCAG 2.1 AA 级。</p>
+          </div>
+          <div class="feature-card">
+            <h3>数据不会离开你的电脑</h3>
+            <p>你打开的每个文件都在浏览器内存中处理。无需上传，没有云端处理，也没有账号。关闭标签页后，不会在任何地方留下任何东西。</p>
+          </div>
+        </div>
+      </section>
+      <section id="formats">
+        <h2>输入与输出格式</h2>
+        <p>本套件可读取 KiCad、EasyEDA、Altium 和 Eagle 等 PCB 工具导出的生产文件，以及设计和建模软件所使用的矢量和网格格式。</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">格式</th>
+              <th scope="col">扩展名</th>
+              <th scope="col">使用者</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gerber</strong> (RS-274X)</td>
+              <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.gts</code> <code>.gbs</code> <code>.gtp</code> <code>.gbp</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code></td>
+              <td>EasyTrace5000</td>
+            </tr>
+            <tr>
+              <td><strong>Excellon</strong> 钻孔文件</td>
+              <td><code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code></td>
+              <td>EasyTrace5000</td>
+            </tr>
+            <tr>
+              <td><strong>SVG</strong></td>
+              <td><code>.svg</code></td>
+              <td>两者</td>
+            </tr>
+            <tr>
+              <td><strong>STL</strong> 网格</td>
+              <td><code>.stl</code>（二进制和 ASCII）</td>
+              <td>EasyShape5000</td>
+            </tr>
+            <tr>
+              <td><strong>G-code</strong> 输出</td>
+              <td>扩展名取决于后处理器</td>
+              <td>两者</td>
+            </tr>
+            <tr>
+              <td><strong>矢量与光栅</strong>输出</td>
+              <td><code>.svg</code> 发丝线，<code>.png</code> 最高 4000 DPI</td>
+              <td>EasyTrace5000</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>SVG 支持涵盖完整的路径规范，包括圆弧和贝塞尔曲线，并保留来自 Inkscape、Illustrator 或 Figma 的分组层级。不支持克隆和剪切路径。</p>
+      </section>
+      <section id="posts">
+        <h2>后处理器</h2>
+        <p>本套件内置十种方言，两款应用共用：</p>
+        <p>GRBL &middot; grblHAL &middot; UCCNC &middot; Mach3 &middot; LinuxCNC &middot; Fanuc &middot; WinPC-NC &middot; Makera (Carvera) &middot; Marlin &middot; Roland RML</p>
+        <p>每种方言各自设定文件扩展名、圆弧格式和换刀指令写法。</p>
+      </section>
+      <section id="how-it-works">
+        <h2>工作原理</h2>
+        <p>两款应用都遵循相同的三个步骤，从设计文件到机床指令。</p>
+        <div class="step-grid">
+          <div class="step-card">
+            <h3>1 - 载入与定位</h3>
+            <p>把文件拖进来。设定机床原点的位置和工件的摆放方式，然后一次性配置机床：后处理器、安全高度、进给与转速。</p>
+          </div>
+          <div class="step-card">
+            <h3>2 - 设置参数并生成</h3>
+            <p>选择刀具，设置操作参数，然后生成。在画布上查看结果，调整，再次生成。你在这里的任何操作都不具破坏性。</p>
+          </div>
+          <div class="step-card">
+            <h3>3 - 刀具路径与导出</h3>
+            <p>生成刀具路径，在 2D 或 3D 中检查，然后排列操作顺序并导出 - 雕刻机用 G-code，激光或刀具用按颜色编码的 SVG 或 PNG。</p>
+          </div>
+        </div>
+      </section>
+      <section id="docs">
+        <h2>文档</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>EasyTrace5000</h3>
+            <ul class="sub-feature-list">
+              <li><a href="easytrace5000/doc/index.zh.html" draggable="false">文档首页</a></li>
+              <li><a href="easytrace5000/doc/cnc.zh.html" draggable="false">CNC 铣削指南</a></li>
+              <li><a href="easytrace5000/doc/laser.zh.html" draggable="false">激光加工指南</a></li>
+              <li><a href="easytrace5000/doc/operations.zh.html" draggable="false">操作</a></li>
+              <li><a href="easytrace5000/doc/parameters.zh.html" draggable="false">参数</a></li>
+              <li><a href="easytrace5000/doc/accessibility.zh.html" draggable="false">无障碍与快捷键</a></li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>EasyShape5000</h3>
+            <ul class="sub-feature-list">
+              <li><a href="easyshape5000/doc/index.zh.html" draggable="false">文档首页</a></li>
+              <li><a href="easyshape5000/doc/guide.zh.html" draggable="false">工作流程指南</a></li>
+              <li><a href="easyshape5000/doc/operations.zh.html" draggable="false">操作</a></li>
+              <li><a href="easyshape5000/doc/parameters.zh.html" draggable="false">参数</a></li>
+              <li><a href="easyshape5000/doc/accessibility.zh.html" draggable="false">无障碍与快捷键</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="status">
+          <h2>切削之前</h2>
+          <div class="callout callout--warning">
+            <h3>在依赖输出结果之前请先检查</h3>
+            <p>这是由一个人编写的业余爱好者软件。后处理器都在使用并能正常工作，但“控制器 X、固件 Y”的组合涵盖范围很广 - 在让新的后处理器接近材料之前，请先阅读它生成的第一个程序，或者空跑一遍。</p>
+            <p>激光路线处于测试（beta）阶段；在出光之前，请在你的激光软件中检查导出的文件。 <a href="https://github.com/RicardoJCMarques/EasyCAM5000/discussions" target="_blank" draggable="false">反馈在你的机床上哪些可用</a>是任何人都能做出的最有价值的贡献 - 了解哪些可用与了解哪些不可用同样有帮助。</p>
+          </div>
+      </section>
+      <section id="open-source">
+        <h2>开源</h2>
+        <p>EasyCAM5000 采用 AGPLv3 许可，由 <a href="https://www.eltryus.design/" draggable="false">Eltryus</a> 公开开发。完整源代码、更新日志和问题跟踪器都在 GitHub 上。目前，附带文件的错误报告，以及确认某个后处理器能在你的机床上正常工作，比代码更有价值。</p>
+        <p><a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">代码仓库</a> &middot; <a href="https://github.com/RicardoJCMarques/EasyCAM5000/blob/main/CHANGELOG.md" target="_blank" draggable="false">更新日志</a> &middot; <a href="https://github.com/RicardoJCMarques/EasyCAM5000/issues/new/choose" target="_blank" draggable="false">报告错误</a> &middot; <a href="https://github.com/RicardoJCMarques/EasyCAM5000/discussions" target="_blank" draggable="false">讨论区</a></p>
+      </section>
+      <section id="support" class="sponsors-section">
+        <h2>支持 EasyCAM5000</h2>
+        <p>支持资金将用于开发时间、托管，以及购置测试硬件，以便直接覆盖更多机床，而不必依赖用户反馈。</p>
+        <p><a href="https://ko-fi.com/eltryus" target="_blank" class="btn btn--primary" draggable="false">在 Ko-fi 上支持</a></p>
+        <div class="sponsor-grid">
+          <a href="https://fablabbenfica.pt/fabacademyLisboa/" class="sponsor-slot sponsor-slot--filled" target="_blank" rel="noopener noreferrer" title="Fab Academy @ Fab Lab Benfica" draggable="false" aria-label="访问 Fab Lab Benfica 的 Fab Academy 页面。">
+            <img src="images/sponsors/sponsor-FabAcademy@FabLabBenfica.webp" alt="赞助商 - Fab Academy @ Fab Lab Benfica" width="376" height="180" loading="lazy" decoding="async">
+          </a>
+          <a href="mailto:sponsor@eltryus.design" class="sponsor-slot sponsor-slot--empty" title="成为赞助商" draggable="false" aria-label="赞助位 2 空缺。请联系我们洽谈赞助。">
+            <div class="slot-content" aria-hidden="true">
+              <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+              <span>你的 Logo</span>
+            </div>
+          </a>
+          <a href="mailto:sponsor@eltryus.design" class="sponsor-slot sponsor-slot--empty" title="成为赞助商" draggable="false" aria-label="赞助位 3 空缺。请联系我们洽谈赞助。">
+            <div class="slot-content" aria-hidden="true">
+              <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+              <span>你的 Logo</span>
+            </div>
+          </a>
+        </div>
+        <p><a href="mailto:sponsor@eltryus.design" draggable="false">联系我们洽谈赞助 &rarr;</a></p>
+        <p class="sponsor-note">制造商和行业合作伙伴将在欢迎界面和整套文档中获得展示</p>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="页脚">
+      <p>
+        <a href="#doc-content" draggable="false">返回顶部</a> |
+        <a href="easytrace5000/" draggable="false">打开 EasyTrace5000</a> |
+        <a href="easyshape5000/" draggable="false">打开 EasyShape5000</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="LICENSE" target="_blank" draggable="false">AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">由 Eltryus 出品</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="themes/theme-loader.js"></script>
+  <script defer src="images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file: the button waits for it, and the
+      // icon follows each change, including a saved theme that lands after this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        // Set initial icon
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        // Handle click and swap icon
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          // Swap the icon between hamburger and close
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && !window.__TAURI_INTERNALS__ && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "zh", map = {"en":"./","vi":"index.vi.html","zh":"index.zh.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>
