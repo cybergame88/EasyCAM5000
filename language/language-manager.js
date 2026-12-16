@@ -488,7 +488,12 @@
      */
     applyStaticText(root = document) {
       for (const el of root.querySelectorAll('[data-i18n]')) {
-        if (el.firstElementChild) this.fillSlots(el, el.dataset.i18n);
+        if (el.firstElementChild && el.hasAttribute('data-i18n-help')
+          && ![...el.children].some(child => child.dataset.i18nSlot)) {
+          // The help icon initStaticTooltips appended is kept; only the words change.
+          for (const node of [...el.childNodes]) if (node.nodeType === Node.TEXT_NODE) node.remove();
+          el.prepend(document.createTextNode(this.t(el.dataset.i18n)));
+        } else if (el.firstElementChild) this.fillSlots(el, el.dataset.i18n);
         else el.textContent = this.t(el.dataset.i18n);
       }
       for (const el of root.querySelectorAll('[data-i18n-attr]')) {

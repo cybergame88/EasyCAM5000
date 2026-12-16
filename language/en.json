@@ -68,6 +68,7 @@
       "progress": "Application loading progress"
     },
     "toolbar": {
+      "language": "Language",
       "toolManager": "Tool Library…",
       "label": "Main toolbar",
       "actions": "Actions",

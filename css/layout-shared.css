@@ -50,6 +50,17 @@
   gap: var(--spacing-xs);
 }
 
+/* Toolbar language picker: compact, sized to the longest name. */
+.toolbar .toolbar-language,
+select.toolbar-language {
+  width: auto;
+  min-width: 0;
+  max-width: 9rem;
+  height: 1.9rem;
+  padding: 0 1.6rem 0 0.5rem;
+  margin-right: var(--spacing-sm);
+  font-size: 0.8rem;
+}
 .toolbar-separator,
 .toolbar .separator {
   width: 1px;

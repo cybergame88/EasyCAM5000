@@ -1303,6 +1303,32 @@
       if (overlay) setTimeout(() => overlay.classList.add('is-hidden'), delay);
     }
 
+    /** Toolbar language picker: every listed and custom language; the page rewords in place. */
+    setupLanguagePicker() {
+      const select = document.getElementById('toolbar-language');
+      if (!select) return;
+      const fill = () => {
+        select.replaceChildren(...i18n.available().map(([value, label]) =>
+          new Option(label, value, false, value === i18n.locale)));
+        select.value = i18n.locale;
+      };
+      fill();
+      window.addEventListener('localechange', fill);
+      select.addEventListener('change', async () => {
+        const value = select.value;
+        select.disabled = true;
+        try {
+          await i18n.setLocale(value);
+        } catch (err) {
+          console.error('Language change failed:', err);
+          this.ui?.setStatus?.(i18n.t('messages.language.loadFailed', { error: err }), 'error');
+          select.value = i18n.locale;
+        } finally {
+          select.disabled = false;
+        }
+      });
+    }
+
     setupToolbarDropdown(btnId, menuId) {
       const btn = document.getElementById(btnId);
       const menu = document.getElementById(menuId);
@@ -1385,6 +1411,7 @@
       onClick('zoom-in-btn', () => this.ui.zoomIn());
       onClick('zoom-out-btn', () => this.ui.zoomOut());
       onClick('btn-help', () => this.modalManager.showModal('help'));
+      this.setupLanguagePicker();
       onClick('btn-toggle-3d', () => this.toggle3DMode());
       // Pointing at or tabbing to the toggle runs the 3D module ahead of the click.
       const toggle3D = document.getElementById('btn-toggle-3d');

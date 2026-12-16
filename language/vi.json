@@ -48,6 +48,7 @@
       "progress": "Tiến trình tải ứng dụng"
     },
     "toolbar": {
+      "language": "Ngôn ngữ",
       "toolManager": "Thư viện dao…",
       "label": "Thanh công cụ chính",
       "actions": "Thao tác",

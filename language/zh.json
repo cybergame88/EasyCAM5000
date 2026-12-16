@@ -48,6 +48,7 @@
       "progress": "应用加载进度"
     },
     "toolbar": {
+      "language": "语言",
       "toolManager": "刀具库…",
       "label": "主工具栏",
       "actions": "操作",
