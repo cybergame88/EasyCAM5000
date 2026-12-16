@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/parameters.html
+    @description EasyTrace5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Doc EasyTrace5000 - Guide des paramètres</title>
+
+  <meta name="description" content="Tous les paramètres d'EasyTrace5000 avec plages et valeurs par défaut - numéro d'outil, perçage multi-outils, profondeurs, avances et réglages laser, regroupés par étape.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/parameters">
+  <meta property="og:title" content="Doc EasyTrace5000 - Guide des paramètres">
+  <meta property="og:description" content="Tous les paramètres d'EasyTrace5000 avec plages et valeurs par défaut - numéro d'outil, perçage multi-outils, profondeurs, avances et réglages laser, regroupés par étape.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="fr_FR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "fr",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "Documentation EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "name": "Doc EasyTrace5000 - Guide des paramètres",
+        "inLanguage": "fr",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article",
+        "headline": "Guide des paramètres EasyTrace5000",
+        "description": "Tous les paramètres d'EasyTrace5000 : plages, valeurs par défaut et rôle, regroupés par Géométrie, Stratégie, Machine et Laser.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "inLanguage": "fr",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentation", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Paramètres", "item": "https://cam.eltryus.design/easytrace5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Aller au contenu principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Page d'accueil EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Fil d'Ariane">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.fr.html" draggable="false">Documentation</a></li>
+        <li><span aria-current="page">Paramètres</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Afficher/masquer le menu de navigation" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navigation principale">
+      <a href="cnc.fr.html" draggable="false">Guide CNC</a>
+      <a href="laser.fr.html" draggable="false">Guide laser</a>
+      <a href="operations.fr.html" draggable="false">Opérations</a>
+      <a href="parameters.fr.html" class="active" aria-current="page" draggable="false">Paramètres</a>
+      <a href="accessibility.fr.html" draggable="false">Accessibilité</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Lancer l'application</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Dépôt GitHub (s'ouvre dans un nouvel onglet)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Changer de thème" aria-label="Changer de thème">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Table des matières">
+      <p class="doc-sidebar-title">Sommaire</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">Lire cette page</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">Paramètres machine</a></li>
+        <li><a href="#stage-geometry" draggable="false">Géométrie XY</a></li>
+        <li><a href="#stage-strategy" draggable="false">Stratégie Z</a></li>
+        <li><a href="#stage-machine" draggable="false">Avances &amp; Parcours</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>Le développement avance vite, la documentation peut être obsolète. Procédez avec prudence.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Guide des paramètres EasyTrace5000</h1>
+        <p class="tagline">Chaque champ, sa plage, sa valeur par défaut et ce qu'il modifie</p>
+      </section>
+
+      <section id="reading-this-page">
+        <h2>Lire cette page</h2>
+        <p>Les paramètres sont regroupés par <strong>étape</strong> où ils apparaissent, puis par le titre de section sous lequel ils figurent dans le panneau. C'est l'ordre dans lequel vous les rencontrez dans l'application : Géométrie source avant de générer les décalages, Stratégie Z avant l'aperçu, Avances &amp; Parcours avant les parcours d'outil.</p>
+
+        <p>Quatre colonnes méritent une explication :</p>
+        <dl>
+          <dt>Valeurs</dt>
+          <dd>La plage acceptée par le champ, ou les options de la liste déroulante. Les saisies hors plage sont refusées par le formulaire plutôt que silencieusement ramenées dans les limites.</dd>
+          <dt>Par défaut</dt>
+          <dd>La valeur initiale d'une nouvelle opération. Les champs dérivés de l'outil n'ont pas de valeur par défaut - ils sont initialisés à partir de l'outil choisi.</dd>
+          <dt>S'applique à</dt>
+          <dd>Les opérations qui affichent le champ. Un champ introuvable appartient généralement à un autre type d'opération.</dd>
+          <dt>Affiché lorsque</dt>
+          <dd>Plusieurs champs sont conditionnels et n'apparaissent que lorsqu'un autre réglage est activé, ou réglé sur une valeur particulière. Si un paramètre est documenté ici mais absent de votre panneau, c'est pour cette raison.</dd>
+        </dl>
+
+        <div class="callout callout--info">
+          <h4>La machine filtre aussi le formulaire</h4>
+          <p>Certains paramètres n'existent que sur un type de machine. Un champ marqué d'une machine n'apparaît pas sur les autres - les réglages de remplissage laser n'apparaissent jamais sur une opération de fraiseuse, et la profondeur et l'avance jamais sur une opération laser. Quand rien n'est indiqué, le champ concerne la fraiseuse.</p>
+        </div>
+
+        <div class="callout callout--info">
+          <h4>Le même texte figure dans l'application</h4>
+          <p>Chaque description ci-dessous est le texte d'info-bulle du champ - survolez le <strong>?</strong> à côté d'une étiquette pour l'afficher sur place. Cette page et l'application lisent le même pack de chaînes, elles ne peuvent donc pas diverger.</p>
+        </div>
+
+        <p>Pour ce que <em>fait</em> chaque opération, consultez le <a href="operations.fr.html" draggable="false">Guide des opérations</a>. Pour l'enchaînement des étapes, consultez <a href="cnc.fr.html#how-a-job-works" draggable="false">Fonctionnement d'un travail</a>.</p>
+
+        <div class="callout callout--warning">
+          <h4>Les paramètres machine ne figurent pas sur cette page</h4>
+          <p>Le post-processeur, le Z de sécurité et de transition, l'avance rapide, les unités, l'épaisseur du PCB, les numéros de ligne, la compensation de longueur d'outil et la taille du spot laser s'appliquent à tout le travail plutôt qu'à chaque opération. Ils sont décrits dans la <a href="cnc.fr.html#machine-reference" draggable="false">Référence des paramètres machine</a>.</p>
+        </div>
+      </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>Paramètres machine</h2>
+        <p>Ils s'appliquent à toutes les opérations. Les valeurs par défaut sont celles de l'application : la configuration d'un post-processeur peut initialiser un champ à sa propre valeur, ou le verrouiller tant qu'il est sélectionné. Les champs propres à un post-processeur, comme ses blocs de début et de fin, apparaissent sous celui-ci.</p>
+        <h3>Post-processeur</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Réglage</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Post-processeur</strong><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>Sélectionne la configuration pour votre contrôleur CNC : le G-code qu'il écrit et les valeurs d'initialisation de ces réglages. Une configuration peut également en verrouiller certains.</td>
+            </tr>
+            <tr>
+              <td><strong>Unités G-code</strong><br><span class="param-condition">Affiché lorsque le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>Millimètres (G21) / Pouces (G20)</td>
+              <td>Millimètres (G21)</td>
+              <td>Définit les unités du fichier G-code exporté (G21 pour mm, G20 pour pouces).</td>
+            </tr>
+            <tr>
+              <td><strong>Numéros de ligne (N)</strong><br><span class="param-condition">Affiché lorsque le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Préfixe les blocs G-code avec des numéros de ligne (N10, N20…). Pris en charge par Fanuc, LinuxCNC, Mach3, UCCNC et WinPC-NC. Ignoré par Grbl.</td>
+            </tr>
+            <tr>
+              <td><strong>Incrément des numéros de ligne</strong><br><span class="param-condition">Affiché lorsque Numéros de ligne (N) est activé</span><br><span class="param-condition">Affiché lorsque le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>Incrément entre deux numéros de ligne successifs (mots N). Un pas de 10 donne N10, N20, N30… laissant de l'espace pour insérer manuellement des blocs sur la machine.</td>
+            </tr>
+            <tr>
+              <td><strong>Décalage de longueur d'outil</strong><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>Aucun / Table d'outils du contrôleur (G43 Hn) / Table d'outils du contrôleur, H depuis T (Tn M06 G43) / Mesuré au changement (macro contrôleur) (selon le post-processeur)</td>
+              <td>défini par le post-processeur</td>
+              <td>Origine de la longueur en Z du nouvel outil pour le contrôleur après un changement. Table d'outils du contrôleur suppose que chaque outil a été mesuré dans la table des décalages. H depuis T : le contrôle prend le registre de décalage d'après le mot T. Mesuré au changement signifie qu'une macro palpe l'outil et gère Z, aucun G43 n'est donc émis. Aucun n'émet rien et vous refaites vous-même le zéro Z sur la nouvelle fraise.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Brut</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Réglage</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Épaisseur du brut</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>1.8</td>
+              <td>Épaisseur totale de votre matériau brut. Utilisée pour le calcul de profondeur de découpe.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Hauteurs &amp; Avances</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Réglage</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Z de sécurité</strong><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>&mdash;</td>
+              <td>5</td>
+              <td>Hauteur de sécurité maximale pour les déplacements rapides et changements d'outil (G0). Doit dégager toutes les brides et fixations.</td>
+            </tr>
+            <tr>
+              <td><strong>Z de transition</strong><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>&mdash;</td>
+              <td>2</td>
+              <td>Hauteur au-dessus de la carte (Z=0) à laquelle l'outil se déplace entre les trajectoires d'usinage.</td>
+            </tr>
+            <tr>
+              <td><strong>Avance rapide</strong><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>&mdash;</td>
+              <td>1000</td>
+              <td>Vitesse d'avance (mm/min) pour les déplacements rapides G0 (trajets et déplacements au Z de sécurité).</td>
+            </tr>
+            <tr>
+              <td><strong>Arrosage</strong><br><span class="param-condition">Affiché lorsque le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>Aucun / Micro-lubrification / Arrosage</td>
+              <td>Aucun</td>
+              <td>Lubrification activée au début du programme et coupée à la fin : micro-lubrification ou arrosage, selon les codes propres au post-processeur (M7/M8 et M9 sur la plupart). Aucun laisse la gestion à l'opérateur.</td>
+            </tr>
+            <tr>
+              <td><strong>Aspiration</strong><br><span class="param-condition">Affiché lorsque le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Active l'aspiration ou le dépoussiéreur au début du programme et la coupe à la fin, selon les codes propres au post-processeur (M10/M11 sur la plupart, M331/M332 sur Makera, une sortie auxiliaire sur WinPC-NC).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>4e axe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Réglage</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Axe rotatif machine</strong><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>A - le long de X espace de travail / B - le long de Y espace de travail</td>
+              <td>A - le long de X espace de travail</td>
+              <td>Axe machine autour duquel tourne l'axe rotatif : X correspond au mot A, Y au mot B. Il s'agit du montage de l'axe rotatif ; chaque opération 4 axes l'utilise, et sa modification force la régénération. Seuls les mots déclarés par le post-processeur peuvent être exportés.</td>
+            </tr>
+            <tr>
+              <td><strong>Côté mandrin</strong><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>Extrémité basse (vers -X / -Y) / Extrémité haute (vers +X / +Y)</td>
+              <td>Extrémité basse (vers -X / -Y)</td>
+              <td>Extrémité de l'axe rotatif où est monté le mandrin. Les paramètres de bordure côté mandrin s'appliquent à cette extrémité, et ceux de contre-pointe à l'autre.</td>
+            </tr>
+            <tr>
+              <td><strong>Routage du 4e axe</strong><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>Mot rotatif (A/B en degrés) / Mot rotatif (A/B en mm d'arc) / Remplacement d'axe (Y porte la longueur d'arc) (selon le post-processeur)</td>
+              <td>défini par le post-processeur</td>
+              <td>Façon dont le 4e axe est transmis à la machine. Mot rotatif envoie des degrés sur A ou B et supprime Y (la FAO gère l'enroulement), ou en millimètres d'arc pour un rotatif étalonné en unités linéaires. Remplacement d'axe conserve Y portant des millimètres d'arc au rayon de référence, pour un axe rotatif relié au pilote Y avec étalonnage en pas/mm. Seuls les routages déclarés par votre post-processeur sont proposés.</td>
+            </tr>
+            <tr>
+              <td><strong>Temporisation de stabilisation d'indexation</strong><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>Pause après chaque rotation d'indexation, avant que l'outil ne réattaque la matière, pour laisser se stabiliser un axe rotatif entraîné par courroie. Prend par défaut la valeur du post-processeur ; les axes à servomoteur ou réducteur n'en ont généralement pas besoin.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Sortie laser</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Réglage</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Logiciel laser</strong><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>Générique, LaserGRBL, xTool Studio, LightBurn, RDWorks / Ruida</td>
+              <td>xTool Studio</td>
+              <td>Le programme dans lequel vous ouvrirez le fichier exporté. Il détermine le regroupement des calques, l'encodage des passes par couleur et la palette utilisée.</td>
+            </tr>
+            <tr>
+              <td><strong>Taille du spot laser</strong><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>0.02</td>
+              <td>Largeur effective du trait de coupe de votre faisceau laser. Le fabricant doit l'indiquer dans la fiche technique. Valeurs courantes : laser UV 0.02-0.08mm, laser fibre 0.03-0.15mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Format d'exportation</strong><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>SVG - Vectoriel / PNG - Image matricielle</td>
+              <td>SVG - Vectoriel</td>
+              <td>SVG exporte des tracés vectoriels que les logiciels laser (LightBurn, RDWorks) interprètent avec leurs propres réglages de puissance/vitesse par calque de couleur. PNG exporte une image matricielle au DPI spécifié - utile pour les modes de gravure d'image directe.</td>
+            </tr>
+            <tr>
+              <td><strong>DPI d'exportation</strong><br><span class="param-condition">Affiché lorsque Format d'exportation vaut PNG - Image matricielle</span><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>100 - 4000 DPI</td>
+              <td>1000</td>
+              <td>Résolution de l'image PNG exportée. Une résolution plus élevée offre des détails plus fins mais alourdit le fichier. 1000 DPI convient à la plupart des circuits imprimés. Faites correspondre cette valeur au réglage de gravure de votre logiciel laser.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-geometry">
+        <h2>Géométrie XY</h2>
+        <h3>Paramètres de pochoir</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sortie pochoir</strong><br><span class="param-condition">Classe de machine : fraiseuse, couteau traînant</span></td>
+              <td>Fraisage CNC (G-code) / Vinyle / Laser CO2 (SVG)</td>
+              <td>Fraisage CNC (G-code)</td>
+              <td>Pochoir de soudure (Exp.)</td>
+              <td>Machine sur laquelle le pochoir est découpé. Fraiseuse usine les ouvertures et exporte du G-code ; Lame découpe sur la ligne avec décalage de lame et exporte un fichier vectoriel. La modification ajuste les paramètres et étapes de l'opération.</td>
+            </tr>
+            <tr>
+              <td><strong>Décalage d'ouverture</strong><br><span class="param-condition">Classe de machine : fraiseuse, laser, couteau traînant</span></td>
+              <td>-1 - 1 mm</td>
+              <td>-0.05</td>
+              <td>Pochoir de soudure (Exp.)</td>
+              <td>Réduit (négatif) ou agrandit (positif) les ouvertures de pochoir. -0.05mm est une valeur par défaut courante pour éviter les ponts de soudure.</td>
+            </tr>
+            <tr>
+              <td><strong>Ignorer les régions</strong><br><span class="param-condition">Classe de machine : fraiseuse, laser, couteau traînant</span></td>
+              <td>activé / désactivé</td>
+              <td>activé</td>
+              <td>Pochoir de soudure (Exp.)</td>
+              <td>Si coché, ignore les grands plans de cuivre et les pistes, en générant uniquement des ouvertures pour les vraies pastilles de composants (flashs).</td>
+            </tr>
+            <tr>
+              <td><strong>Exclure les pastilles traversantes</strong><br><span class="param-condition">Classe de machine : fraiseuse, laser, couteau traînant</span></td>
+              <td>activé / désactivé</td>
+              <td>activé</td>
+              <td>Pochoir de soudure (Exp.)</td>
+              <td>Supprime automatiquement les ouvertures de pochoir situées directement au-dessus des trous traversants pour éviter que la pâte à braser ne tombe dedans.</td>
+            </tr>
+            <tr>
+              <td><strong>Trous d'alignement</strong><br><span class="param-condition">Classe de machine : fraiseuse, laser, couteau traînant</span></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Pochoir de soudure (Exp.)</td>
+              <td>Génère 4 trous d'alignement circulaires hors des limites de la carte pour maintenir le pochoir lors de l'application manuelle.</td>
+            </tr>
+            <tr>
+              <td><strong>Diamètre des trous d'alignement</strong><br><span class="param-condition">Affiché lorsque Trous d'alignement est activé</span><br><span class="param-condition">Classe de machine : fraiseuse, laser, couteau traînant</span></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>Pochoir de soudure (Exp.)</td>
+              <td>Diamètre physique des broches/goupilles d'alignement que vous prévoyez d'utiliser.</td>
+            </tr>
+            <tr>
+              <td><strong>Marge d'alignement</strong><br><span class="param-condition">Affiché lorsque Trous d'alignement est activé</span><br><span class="param-condition">Classe de machine : fraiseuse, laser, couteau traînant</span></td>
+              <td>1 - 25 mm</td>
+              <td>5</td>
+              <td>Pochoir de soudure (Exp.)</td>
+              <td>Distance à laquelle placer les trous d'alignement hors des limites calculées de la carte.</td>
+            </tr>
+            <tr>
+              <td><strong>Rayon de coin d'ouverture</strong><br><span class="param-condition">Classe de machine : couteau traînant</span></td>
+              <td>0 - 2 mm</td>
+              <td>0</td>
+              <td>Pochoir de soudure (Exp.)</td>
+              <td>Arrondit chaque coin d'ouverture pour qu'une lame traînante ou un traceur vinyle puisse le suivre. Un rayon inférieur à la compensation de coupe ressortira carré, car une fraise ronde ne peut pas usiner un coin plus serré qu'elle-même.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Sélection d'outil</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Perçage multi-outils</strong></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Perçage</td>
+              <td>Attribue une stratégie, un outil et un numéro d'outil par ligne du tableau de perçage. Chaque taille de trou et de rainure dispose de sa propre ligne.</td>
+            </tr>
+            <tr>
+              <td><strong>Outil</strong><br><span class="param-condition">Affiché lorsque Perçage multi-outils est désactivé</span></td>
+              <td>bibliothèque d'outils</td>
+              <td>&mdash;</td>
+              <td>Usinage d'isolation, Évidement du cuivre, Découpe de carte, Perçage, Pochoir de soudure (Exp.)</td>
+              <td>Sélectionnez un outil dans votre bibliothèque. Le diamètre de l'outil sera utilisé pour les calculs.</td>
+            </tr>
+            <tr>
+              <td><strong>Numéro d'outil</strong><br><span class="param-condition">Affiché lorsque Perçage multi-outils est désactivé</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>Usinage d'isolation, Évidement du cuivre, Découpe de carte, Perçage, Pochoir de soudure (Exp.)</td>
+              <td>L'emplacement de magasin, le logement de carrousel ou la pince où se trouve l'outil de cette opération - le mot T que recevra votre contrôleur. Si votre machine n'a pas de changeur d'outils, laisser 1 sur chaque opération convient.</td>
+            </tr>
+            <tr>
+              <td><strong>Diamètre de l'outil</strong><br><span class="param-condition">Affiché lorsque Perçage multi-outils est désactivé</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>Usinage d'isolation, Évidement du cuivre, Découpe de carte, Perçage, Pochoir de soudure (Exp.)</td>
+              <td>Diamètre de coupe de l'outil - le cercle le plus large qu'il usine. Pour l'isolation du cuivre et la gravure, il est initialisé avec la largeur effective du V-bit à la profondeur voulue, car c'est ce que le décalage doit utiliser.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Paramètres de découpe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nombre de passes</strong></td>
+              <td>1 - 30</td>
+              <td>3</td>
+              <td>Usinage d'isolation</td>
+              <td>Nombre de passes de décalage à créer. Davantage de passes évacuent plus de cuivre mais prennent plus de temps.</td>
+            </tr>
+            <tr>
+              <td><strong>Recouvrement</strong></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>Usinage d'isolation, Évidement du cuivre</td>
+              <td>Pourcentage du diamètre de l'outil de chevauchement à chaque passe. 50 % est une bonne valeur par défaut.</td>
+            </tr>
+            <tr>
+              <td><strong>Combiner les trajectoires décalées</strong></td>
+              <td>activé / désactivé</td>
+              <td>activé</td>
+              <td>Usinage d'isolation</td>
+              <td>Fusionne toutes les passes de décalage en une seule géométrie. Réduit la complexité du G-code mais perd le contrôle individuel des passes.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Isolation</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Largeur d'isolation</strong><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>0.05 - 2.5 mm</td>
+              <td>0.3</td>
+              <td>Usinage d'isolation</td>
+              <td>Largeur totale de cuivre à ablater autour des pistes, mesurée depuis le bord de la piste vers l'extérieur. Le nombre de passes laser est calculé automatiquement d'après cette valeur, la taille du spot et le pourcentage de recouvrement.</td>
+            </tr>
+            <tr>
+              <td><strong>Marge d'évidement</strong><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>0 - 10 mm</td>
+              <td>1</td>
+              <td>Évidement du cuivre</td>
+              <td>Marge supplémentaire ablatée autour d'une région de cuivre, au-delà de son propre contour. Donne de l'espace au faisceau sur les bords d'un plan de masse.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Stratégie d'évidement</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stratégie d'évidement</strong><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>Polygone plein - Le logiciel laser gère le remplissage / Trajectoires décalées - Concentriques, sans bavure / Hachures - Lignes directionnelles</td>
+              <td>Polygone plein - Le logiciel laser gère le remplissage</td>
+              <td>Usinage d'isolation, Évidement du cuivre</td>
+              <td>Façon dont le laser remplit les zones où le cuivre doit être retiré.
+
+• Polygone plein : exporte des formes pleines - votre logiciel laser gère le motif de remplissage. SVG uniquement.
+• Trajectoires décalées : trajectoires concentriques se rétrécissant vers l'intérieur. Le plus fiable pour éviter les stries.
+• Hachures parallèles : lignes droites à angle fixe. Rapide mais dans une seule direction.
+• Hachures : groupes de lignes perpendiculaires. Davantage de passes décalent l'angle entre elles.</td>
+            </tr>
+            <tr>
+              <td><strong>Taille du spot laser</strong><br><span class="param-condition">Affiché lorsque Stratégie d'évidement vaut Trajectoires décalées - Concentriques, sans bavure ou Hachures - Lignes directionnelles</span><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Usinage d'isolation, Évidement du cuivre</td>
+              <td>Rappel en lecture seule de la taille de spot configurée dans les Paramètres machine, où elle se modifie. Les stratégies de décalage et de hachurage espacent leurs passes d'après cette valeur.</td>
+            </tr>
+            <tr>
+              <td><strong>Mode d'espacement des passes</strong><br><span class="param-condition">Affiché lorsque Stratégie d'évidement vaut Trajectoires décalées - Concentriques, sans bavure ou Hachures - Lignes directionnelles</span><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>% de recouvrement / Lignes par cm / Lignes par pouce</td>
+              <td>% de recouvrement</td>
+              <td>Usinage d'isolation, Évidement du cuivre</td>
+              <td>Choisissez la méthode de définition de l'espacement entre deux passes laser consécutives. Le recouvrement utilise un pourcentage de la taille du spot. Lignes/cm et LPI définissent directement la densité.</td>
+            </tr>
+            <tr>
+              <td><strong>Recouvrement</strong><br><span class="param-condition">Affiché lorsque Stratégie d'évidement vaut Trajectoires décalées - Concentriques, sans bavure ou Hachures - Lignes directionnelles et Mode d'espacement des passes vaut % de recouvrement</span><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>Usinage d'isolation, Évidement du cuivre</td>
+              <td>Pourcentage du diamètre du spot par lequel deux trajectoires adjacentes se chevauchent. Des valeurs plus faibles (plus de chevauchement) améliorent l'enlèvement de cuivre mais augmentent le temps de traitement. 50 % est une bonne valeur de départ ; baissez à 30 % en cas de traînées.</td>
+            </tr>
+            <tr>
+              <td><strong>Lignes par cm</strong><br><span class="param-condition">Affiché lorsque Stratégie d'évidement vaut Trajectoires décalées - Concentriques, sans bavure ou Hachures - Lignes directionnelles et Mode d'espacement des passes vaut Lignes par cm</span><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>1 - 1000 lignes/cm</td>
+              <td>200</td>
+              <td>Usinage d'isolation, Évidement du cuivre</td>
+              <td>Nombre de passes laser par centimètre. Des valeurs plus élevées produisent une couverture plus dense.</td>
+            </tr>
+            <tr>
+              <td><strong>Lignes par pouce</strong><br><span class="param-condition">Affiché lorsque Stratégie d'évidement vaut Trajectoires décalées - Concentriques, sans bavure ou Hachures - Lignes directionnelles et Mode d'espacement des passes vaut Lignes par pouce</span><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>5 - 2540 lignes/pouce</td>
+              <td>508</td>
+              <td>Usinage d'isolation, Évidement du cuivre</td>
+              <td>Nombre de passes laser par pouce. Des valeurs plus élevées produisent une couverture plus dense.</td>
+            </tr>
+            <tr>
+              <td><strong>Passes de hachurage</strong><br><span class="param-condition">Affiché lorsque Stratégie d'évidement vaut Hachures - Lignes directionnelles</span><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>1 - 8</td>
+              <td>2</td>
+              <td>Usinage d'isolation, Évidement du cuivre</td>
+              <td>Nombre de passes de hachurage à effectuer. Chaque passe supplémentaire pivote par rapport à l'angle de base afin d'homogénéiser la couverture plutôt que de créer des stries dans une seule direction.</td>
+            </tr>
+            <tr>
+              <td><strong>Angle de hachurage</strong><br><span class="param-condition">Affiché lorsque Stratégie d'évidement vaut Hachures - Lignes directionnelles</span><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>0 - 180 °</td>
+              <td>45</td>
+              <td>Usinage d'isolation, Évidement du cuivre</td>
+              <td>Angle des lignes de hachurage en degrés. Pour des hachures parallèles, les lignes suivent cet angle. Pour un quadrillage, le second groupe s'exécute perpendiculairement (angle + 90°). 45° est une bonne valeur par défaut - elle coupe à la fois les pistes horizontales et verticales.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Paramètres de découpe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Côté de découpe</strong><br><span class="param-condition">Classe de machine : laser</span></td>
+              <td>Extérieur (trait de coupe vers l'extérieur) / Intérieur (trait de coupe vers l'intérieur) / Sur la ligne (aucune compensation)</td>
+              <td>Extérieur (trait de coupe vers l'extérieur)</td>
+              <td>Découpe de carte, Perçage</td>
+              <td>Position du trait de coupe laser par rapport au contour de la carte.
+
+• Extérieur : le laser coupe à l'extérieur de la ligne (la carte garde sa taille).
+• Intérieur : le laser coupe à l'intérieur de la ligne (la carte rétrécit du trait de coupe).
+• Sur la ligne : le laser suit exactement la ligne (la carte rétrécit d'un demi-trait de coupe de chaque côté).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Paramètres de découpe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Côté de découpe</strong></td>
+              <td>Extérieur / Intérieur / Sur le tracé (ligne médiane)</td>
+              <td>Extérieur</td>
+              <td>Découpe de carte</td>
+              <td>Position de l'outil par rapport au contour du polygone. Extérieur enlève la matière autour de la forme. Intérieur enlève à l'intérieur. Sur le tracé centre l'outil sur la ligne.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Stratégie de perçage</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fraiser les trous</strong><br><span class="param-condition">Affiché lorsque Perçage multi-outils est désactivé</span></td>
+              <td>activé / désactivé</td>
+              <td>activé</td>
+              <td>Perçage</td>
+              <td>Si coché, génère des trajectoires circulaires de fraisage pour les trous de perçage plus grands que l'outil. Si décoché, génère un perçage/débourrage simple au centre.</td>
+            </tr>
+            <tr>
+              <td><strong>Recouvrement</strong><br><span class="param-condition">Affiché lorsque Perçage multi-outils est désactivé et Fraiser les trous est activé</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>Perçage</td>
+              <td>Pourcentage du diamètre de l'outil à faire chevaucher sur chaque anneau de fraisage concentrique à l'intérieur des trous surdimensionnés.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>Stratégie Z</h2>
+        <h3>Stratégie d'usinage</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Type d'entrée</strong></td>
+              <td>Plongée (verticale)</td>
+              <td>Plongée (verticale)</td>
+              <td>Usinage d'isolation, Évidement du cuivre, Découpe de carte, Pochoir de soudure (Exp.)</td>
+              <td>Façon dont l'outil pénètre dans la matière. Plongée : descente verticale. Rampe : diagonale. Hélicoïdale : descente en spirale.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Profondeur &amp; Passes</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Profondeur de découpe</strong></td>
+              <td>-10 - 0 mm</td>
+              <td>-0.1</td>
+              <td>Usinage d'isolation, Évidement du cuivre, Découpe de carte, Perçage, Pochoir de soudure (Exp.)</td>
+              <td>Profondeur cible finale pour toutes les découpes, par rapport à la surface du matériau (Z=0). Doit être une valeur négative (ex. -0.05mm).</td>
+            </tr>
+            <tr>
+              <td><strong>Découpe multi-passes en Z</strong></td>
+              <td>activé / désactivé</td>
+              <td>activé</td>
+              <td>Usinage d'isolation, Évidement du cuivre, Découpe de carte, Pochoir de soudure (Exp.)</td>
+              <td>Active plusieurs passes à différentes profondeurs pour les découpes profondes. Préserve l'outil.</td>
+            </tr>
+            <tr>
+              <td><strong>Profondeur par passe</strong><br><span class="param-condition">Affiché lorsque Découpe multi-passes en Z est activé</span></td>
+              <td>0.001 - 5 mm</td>
+              <td>0.1</td>
+              <td>Usinage d'isolation, Évidement du cuivre, Découpe de carte, Pochoir de soudure (Exp.)</td>
+              <td>Profondeur incrémentale de chaque passe lors d'une découpe multi-passes. Plus elle est faible, plus l'outil est préservé.</td>
+            </tr>
+            <tr>
+              <td><strong>Fraisage multi-passes en Z</strong><br><span class="param-condition">Affiché lorsque Fraiser les trous est activé</span></td>
+              <td>activé / désactivé</td>
+              <td>activé</td>
+              <td>Perçage</td>
+              <td>Fraise les trous surdimensionnés en plusieurs niveaux Z plutôt qu'en une seule passe à pleine profondeur. Plus doux pour les petits outils.</td>
+            </tr>
+            <tr>
+              <td><strong>Profondeur par passe</strong><br><span class="param-condition">Affiché lorsque Fraiser les trous est activé et Fraisage multi-passes en Z est activé</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>0.5</td>
+              <td>Perçage</td>
+              <td>Matière retirée par niveau Z lors du fraisage d'un trou surdimensionné.</td>
+            </tr>
+            <tr>
+              <td><strong>Méthode d'entrée</strong><br><span class="param-condition">Affiché lorsque Fraiser les trous est activé</span></td>
+              <td>Hélicoïdale (entrée en spirale) / Plongée (verticale)</td>
+              <td>Hélicoïdale (entrée en spirale)</td>
+              <td>Perçage</td>
+              <td>Façon dont l'outil pénètre dans un trou surdimensionné. Hélicoïdale descend en spirale et ménage l'outil ; Plongée descend droit et nécessite une fraise coupant au centre.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Paramètres de découpe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nombre d'attaches</strong></td>
+              <td>0 - 12</td>
+              <td>0</td>
+              <td>Découpe de carte</td>
+              <td>Nombre de petites attaches laissées non coupées pour maintenir la carte en place.</td>
+            </tr>
+            <tr>
+              <td><strong>Largeur d'attache</strong></td>
+              <td>0.1 - 10 mm</td>
+              <td>0.5</td>
+              <td>Découpe de carte</td>
+              <td>Longueur de chaque attache de maintien en mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Hauteur d'attache</strong></td>
+              <td>0.1 - 5 mm</td>
+              <td>0.5</td>
+              <td>Découpe de carte</td>
+              <td>Épaisseur de l'attache. Une valeur de -0.5mm sur une découpe de -1.8mm laissera une attache de 0.5mm d'épaisseur.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Stratégie de perçage</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Profondeur de débourrage</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>Perçage</td>
+              <td>Profondeur de chaque passe avant dégagement pour évacuer les copeaux. Avec cycles fixes, correspond au mot Q de G83 et G73 ; sur un post-processeur sans cycles, EasyCAM génère la boucle directement. 0 ou cycle fixe Aucun perce en une seule plongée. Une ligne d'Outillage de perçage peut définir sa propre valeur.</td>
+            </tr>
+            <tr>
+              <td><strong>Temps de temporisation</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>Perçage</td>
+              <td>Durée de la pause au fond du trou (secondes). Permet d'évacuer les copeaux et réduit les bavures.</td>
+            </tr>
+            <tr>
+              <td><strong>Hauteur de dégagement</strong></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Perçage</td>
+              <td>Hauteur de dégagement entre les trous. Doit dégager la carte tout en réduisant le temps de parcours.</td>
+            </tr>
+            <tr>
+              <td><strong>Cycle fixe</strong></td>
+              <td>Aucun (G0 + G1) / G81 - Perçage simple / G82 - Temporisation / G83 - Débourrage (dégagement complet) / G73 - Débourrage (brise-copeaux)</td>
+              <td>Aucun (G0 + G1)</td>
+              <td>Perçage</td>
+              <td>Cycle de perçage préprogrammé. G83 (débourrage) se dégage périodiquement pour évacuer les copeaux.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>Avances &amp; Parcours</h2>
+        <h3>Vitesses &amp; Avances</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Vitesse d'avance</strong></td>
+              <td>1 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>toutes les opérations</td>
+              <td>Vitesse de déplacement de l'outil pendant l'usinage (mm/min ou po/min).</td>
+            </tr>
+            <tr>
+              <td><strong>Vitesse de plongée</strong></td>
+              <td>1 - 2000 mm/min</td>
+              <td>&mdash;</td>
+              <td>toutes les opérations</td>
+              <td>Vitesse à laquelle l'outil descend dans la matière (mm/min ou po/min). En général plus lente que l'avance d'usinage.</td>
+            </tr>
+            <tr>
+              <td><strong>Vitesse de broche</strong></td>
+              <td>100 - 30000 RPM</td>
+              <td>10000</td>
+              <td>toutes les opérations</td>
+              <td>Vitesse de rotation de la broche (tr/min). Vitesse plus élevée pour les petits outils.</td>
+            </tr>
+            <tr>
+              <td><strong>Attente de broche</strong></td>
+              <td>0 - 60 s</td>
+              <td>1</td>
+              <td>toutes les opérations</td>
+              <td>Temps d'attente en secondes. Indispensable pour les broches à forte inertie qui nécessitent du temps pour atteindre leur vitesse.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Options de parcours</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Par défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Optimiser les parcours d'outil</strong><br><span class="param-condition">Classe de machine : fraiseuse</span></td>
+              <td>activé / désactivé</td>
+              <td>activé</td>
+              <td>toutes les opérations</td>
+              <td>Réordonne et simplifie le parcours d'outil fini afin de réduire le temps de déplacement. Désactivez pour conserver exactement l'ordre dans lequel les trajectoires ont été générées.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Pied de page">
+      <p>
+        <a href="#doc-content" draggable="false">Retour en haut</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Soutenir le développement</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Sous licence AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">par ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "fr", map = {"en":"parameters","pt":"parameters.pt.html","es":"parameters.es.html","fr":"parameters.fr.html","de":"parameters.de.html","vi":"parameters.vi.html","zh":"parameters.zh.html","ar":"parameters.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/laser.html
+    @description Laser Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doc - Guia de Processamento Laser de PCB</title>
+
+  <meta name="description" content="Guia de fabrico de PCB por laser: saída SVG com compensação de kerf e PNG de alta resolução (DPI) para ablação de cobre, estênceis de pasta de solda e remoção de máscara de solda.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/laser">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/laser">
+  <meta property="og:title" content="EasyTrace5000 Doc - Guia de Processamento Laser de PCB">
+  <meta property="og:description" content="Guia de fabrico de PCB por laser: saída SVG com compensação de kerf e PNG de alta resolução (DPI) para ablação de cobre, estênceis de pasta de solda e remoção de máscara de solda.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="pt_PT">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "Documentação do EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser",
+        "name": "EasyTrace5000 Doc - Guia de Processamento Laser de PCB",
+        "inLanguage": "pt",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article",
+        "headline": "Guia de Processamento Laser do EasyTrace5000",
+        "description": "Fabrico de PCB por laser com o EasyTrace5000: os fluxos Laser UV e Fibra + CNC, saída SVG com compensação de kerf e PNG de alta resolução, perfis de software laser e estênceis.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser",
+        "inLanguage": "pt",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentação", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Guia Laser", "item": "https://cam.eltryus.design/easytrace5000/doc/laser" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Saltar para o Conteúdo Principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Página inicial do EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Trilho de navegação">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.pt.html" draggable="false">Documentação</a></li>
+        <li><span aria-current="page">Guia Laser</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Alternar Menu de Navegação" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navegação Principal">
+      <a href="cnc.pt.html" draggable="false">Guia CNC</a>
+      <a href="laser.pt.html" class="active" aria-current="page" draggable="false">Guia Laser</a>
+      <a href="operations.pt.html" draggable="false">Operações</a>
+      <a href="parameters.pt.html" draggable="false">Parâmetros</a>
+      <a href="accessibility.pt.html" draggable="false">Acessibilidade</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Abrir a Aplicação</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositório GitHub (abre num novo separador)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt" selected>Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Alternar Tema" aria-label="Alternar Tema">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Índice">
+      <p class="doc-sidebar-title">Conteúdo</p>
+      <ol>
+        <li><a href="#safety" draggable="false">Perigo de Fumos</a></li>
+        <li><a href="#overview" draggable="false">Como Funciona o Fluxo Laser</a></li>
+        <li>
+          <a href="#workflow" draggable="false">O Fluxo de Trabalho</a>
+          <ol>
+            <li><a href="#workflow-machine" draggable="false">1. Escolher a Máquina</a></li>
+            <li><a href="#workflow-load" draggable="false">2. Carregamento e Posicionamento</a></li>
+            <li><a href="#workflow-settings" draggable="false">3. Definições do Laser</a></li>
+            <li><a href="#workflow-generate" draggable="false">4. Gerar</a></li>
+            <li><a href="#workflow-export" draggable="false">5. Exportar</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#strategies" draggable="false">Estratégias de Remoção</a>
+          <ol>
+            <li><a href="#strategy-offset" draggable="false">Percursos de Desvio</a></li>
+            <li><a href="#strategy-filled" draggable="false">Polígono Preenchido</a></li>
+            <li><a href="#strategy-hatch" draggable="false">Preenchimento por Hachura</a></li>
+            <li><a href="#spacing" draggable="false">Espaçamento entre Linhas</a></li>
+          </ol>
+        </li>
+        <li><a href="#cut-ops" draggable="false">Furação e Recorte</a></li>
+        <li><a href="#stencil" draggable="false">Estênceis</a></li>
+        <li><a href="#export-formats" draggable="false">Formatos de Exportação</a></li>
+        <li><a href="#controllers" draggable="false">Notas sobre Controladores</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>O desenvolvimento avança depressa e a documentação pode estar desatualizada. Proceda com alguma cautela.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Guia de Processamento Laser do EasyTrace5000</h1>
+        <p class="tagline">Vetores com compensação de kerf e rasters de alta resolução para ablação de cobre e estênceis</p>
+      </section>
+
+      <section id="safety">
+        <h2>Perigo de Fumos</h2>
+        <div class="callout callout--warning">
+          <h3>A ventilação ativa é obrigatória</h3>
+          <p>O processamento laser vaporiza o epóxi, a resina fenólica e a fibra de vidro de uma PCB, libertando fumos altamente tóxicos, incluindo monóxido de carbono, formaldeído e uma série de substâncias cancerígenas.</p>
+          <ul>
+            <li><strong>Lasers de fibra e de díodo</strong> têm de ser ventilados para o exterior ou passar por filtragem HEPA e de carvão de nível industrial.</li>
+            <li><strong>Lasers UV</strong> merecem a mesma cautela. A ablação continua a produzir partículas microscópicas e fumos químicos, mais discretos e menos visíveis do que a pluma de um díodo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="overview">
+        <h2>Como Funciona o Fluxo Laser</h2>
+        <p>A máquina é escolhida uma vez, no ecrã de boas-vindas, e fica guardada para a próxima visita:</p>
+        <ul>
+          <li><strong>Laser UV</strong> - todas as operações correm no laser: isolamento, remoção, furação, recorte e estêncil.</li>
+          <li><strong>Laser de Fibra + CNC</strong> - o laser faz a ablação do cobre (isolamento e remoção) e a fresadora fura e recorta a placa.</li>
+          <li><strong>CNC</strong> - tudo na fresadora; consulte o <a href="cnc.pt.html" draggable="false">Guia CNC</a>.</li>
+        </ul>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-steps.svg"></div>
+          <figcaption>Uma operação laser tem duas etapas. Com Laser de Fibra + CNC, um mesmo trabalho combina laser e fresadora.</figcaption>
+        </figure>
+
+        <p>Uma operação laser tem duas <strong>etapas</strong> em vez de quatro: não há profundidade a definir nem percurso de ferramenta a planear, por isso o que gera é o que exporta. É por isso que esta página é mais curta do que a de CNC.</p>
+        <p>O fluxo misto é a parte útil. Uma placa pode ter o isolamento do cobre feito por ablação num laser de fibra enquanto os furos e o contorno são fresados na fresadora - o mesmo projeto, os mesmos ficheiros de origem, a mesma origem, dois formatos de saída numa única exportação.</p>
+        <p>A aplicação não controla o seu laser. Trata da geometria - compensação de kerf, limites reais, geração de preenchimento e ordenação dos percursos - e entrega-lhe um ficheiro para o LightBurn, EZCAD, RDWorks ou xTool Studio executar.</p>
+      </section>
+
+      <section id="workflow">
+        <h2>O Fluxo de Trabalho</h2>
+
+        <h3 id="workflow-machine">1. Escolher a Máquina</h3>
+        <p>Escolha <em>Laser UV</em> ou <em>Laser de Fibra + CNC</em> no ecrã de boas-vindas antes de carregar o que quer que seja. O fluxo decide que operações correm no laser, que parâmetros mostram e quantas etapas têm; cada operação mantém a máquina com que foi criada.</p>
+        <p>Uma operação laser mostra a largura de isolamento, a estratégia de remoção, o diâmetro do ponto focal e o lado de corte. Não mostra passagens, profundidade nem avanços, porque nada disso tem significado para um feixe.</p>
+
+        <h3 id="workflow-load">2. Carregamento e Posicionamento</h3>
+        <p>Idêntico ao fluxo CNC. O isolamento e a remoção usam Gerber, a furação usa Excellon, o recorte usa Gerber ou SVG, os estênceis usam uma camada de pasta ou de máscara de solda. Defina a origem, a rotação e o espelhamento exatamente como faria para fresagem - consulte <a href="cnc.pt.html#workflow-coords" draggable="false">Posicionar a Placa</a>.</p>
+        <p>Uma placa rodada ou espelhada é exportada no seu tamanho e posição reais, por isso nada é cortado e nada fica numa tela em branco.</p>
+
+        <h3 id="workflow-settings">3. Definições do Laser</h3>
+        <p>Todas estas opções estão em Configurações da Máquina, na secção do laser, e aplicam-se a todas as operações laser.</p>
+        <dl>
+          <dt>Software de Laser</dt>
+          <dd>O programa que vai executar o ficheiro: LightBurn, LaserGRBL, xTool Studio, RDWorks / Ruida ou Genérico. Cada um traz as suas próprias opções abaixo - <em>Agrupamento SVG</em>, <em>Inverter Ordem de Corte</em>, gestão térmica, uma cor exclusiva por passagem de isolamento e de remoção, e as cores das camadas - definidas para o que esse programa lê melhor.</dd>
+          <dt>Diâmetro do Ponto Focal (Spot)</dt>
+          <dd>O diâmetro focal efetivo do seu feixe, em milímetros. Desempenha o mesmo papel que o diâmetro da ferramenta na fresadora, por isso todos os desvios são compensados em kerf em relação a ele. Defina-o em Configurações da Máquina; a operação mostra-o apenas para leitura.</dd>
+          <dt>Formato de Exportação</dt>
+          <dd>SVG para vetores, PNG para um raster de alta resolução. Escolher PNG oculta as opções de estratégia de preenchimento, porque será o seu software laser a fazer o preenchimento.</dd>
+          <dt>DPI de Exportação</dt>
+          <dd>Apenas PNG, até 4000 DPI. A imagem é dimensionalmente exata, por isso é importada no tamanho físico correto.</dd>
+        </dl>
+        <p>Meça o diâmetro do ponto em vez de confiar na ficha técnica. É o valor de que tudo o resto deriva, e um erro aqui manifesta-se em pistas sistematicamente demasiado finas ou demasiado grossas.</p>
+
+        <h3 id="workflow-generate">4. Gerar</h3>
+        <p>Defina os parâmetros da operação e clique no seu botão de geração - <em>Gerar Percursos Laser</em> para isolamento e remoção. Quando terminar, a operação está pronta a exportar - não há etapa de pré-visualização nem de percurso de ferramenta a atravessar. Alterar depois o diâmetro do ponto, ou qualquer outra configuração da máquina, retira-a do Gestor de Exportação até a gerar novamente.</p>
+
+        <h3 id="workflow-export">5. Exportar</h3>
+        <p>Abra o Gestor de Exportação (Ações &rarr; Exportar Ficheiros…). As operações laser são empacotadas em vez de compiladas: o Gestor de Exportação indica o software laser em uso e recebe a margem de exportação, além das opções de ficheiro que todas as exportações têm - <em>Nome Base</em>, <em>Exportar como ficheiro único</em> e <em>Empacotar ficheiros num único .zip</em>.</p>
+        <dl>
+          <dt>Margem de Exportação</dt>
+          <dd>Uma margem em milímetros à volta do desenho, para a cabeça ter espaço de overscan e nada ficar encostado ao limite.</dd>
+        </dl>
+        <p>A forma como o seu software lê o ficheiro é definida em Configurações da Máquina, em <em>Software de Laser</em>:</p>
+        <dl>
+          <dt>Cores das Camadas</dt>
+          <dd>Uma cor por operação - vermelho para isolamento, azul para furação, o que o seu fluxo de trabalho usar. O software laser associa potência, velocidade e frequência a essas cores.</dd>
+          <dt>Cor Exclusiva por Passagem de Isolamento/Remoção</dt>
+          <dd>Dá a cada passagem a sua própria cor em vez de uma cor por camada, para software que atribui definições por cor em vez de por grupo.</dd>
+          <dt>Agrupamento SVG</dt>
+          <dd>Como o SVG é agrupado - por camada, por grupo, por cor ou plano - para corresponder à forma como o seu software divide um ficheiro em trabalhos.</dd>
+          <dt>Inverter Ordem de Corte</dt>
+          <dd>Inverte a ordem em que a geometria é escrita, para software que processa um ficheiro a partir da ponta errada.</dd>
+          <dt>Ativar Gestão Térmica</dt>
+          <dd>Ordena as passagens para que a cabeça se afaste do que acabou de cortar (consulte <a href="#controllers" draggable="false">Notas sobre Controladores</a>).</dd>
+        </dl>
+      </section>
+
+      <section id="strategies">
+        <h2>Estratégias de Remoção</h2>
+        <p>Tudo parte da área que tem de ser removida por ablação. Numa operação de remoção, essa área é o próprio cobre. Numa operação de isolamento, é uma faixa à volta de cada pista e pad, tão larga quanto a largura de isolamento definida.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-laser-halo.svg"></div>
+          <figcaption>A largura de isolamento define uma faixa à volta do cobre, e é essa faixa que é removida por ablação</figcaption>
+        </figure>
+
+        <p>Depois de a área existir, a estratégia decide como o feixe a cobre.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-laser-strategies.svg"></div>
+          <figcaption>As três formas de cobrir uma área</figcaption>
+        </figure>
+
+        <h3 id="strategy-offset">Percursos de Desvio (concêntricos)</h3>
+        <p>Linhas concêntricas que encolhem para dentro a partir do contorno. O número de passagens resulta da largura de isolamento, do diâmetro do ponto e da sua definição de espaçamento - não o define diretamente.</p>
+        <p><strong>Recomendado.</strong> Os percursos concêntricos seguem a forma da área, por isso não deixam as estrias nos cantos que surgem quando uma linha de hachura reta termina contra uma curva.</p>
+
+        <h3 id="strategy-filled">Polígono Preenchido</h3>
+        <p>Exporta a área como uma única forma sólida e deixa o seu software laser gerar o próprio preenchimento. Use-o quando confiar mais na hachura nativa do LightBurn ou do EZCAD do que num ficheiro cheio de linhas individuais, ou quando o ficheiro ficaria demasiado grande para gerir.</p>
+
+        <h3 id="strategy-hatch">Preenchimento por Hachura</h3>
+        <p>Linhas direcionais densas sobre a área, num ângulo à sua escolha. 45° atravessa de forma uniforme pistas horizontais e verticais, e é por isso o valor predefinido. As <strong>passagens de hachura</strong> adicionais são rodadas a partir desse ângulo base, para que a cobertura fique uniforme em vez de criar estrias numa só direção.</p>
+        <p>Os traços colineares são fundidos em todo o trabalho, mesmo quando vêm de operações diferentes. Numa placa densa, isso elimina uma grande parte das linhas e uma parte equivalente do tempo de deslocação da cabeça.</p>
+
+        <h3 id="spacing">Espaçamento entre Linhas</h3>
+        <p>O desvio e a hachura partilham um único controlo de espaçamento com três formas de exprimir a mesma coisa. Escolha a unidade que o seu software laser usa, para não ter de fazer conversões de cabeça:</p>
+        <dl>
+          <dt>Passo Lateral %</dt>
+          <dd>Sobreposição entre linhas adjacentes, em percentagem do diâmetro do ponto. 50% é um valor predefinido sensato; desça para cerca de 30% se vir estrias de cobre não removido entre as linhas.</dd>
+          <dt>Linhas por cm</dt>
+          <dd>Densidade absoluta de linhas no sistema métrico. É o que a maioria do software europeu para lasers de fibra espera.</dd>
+          <dt>Linhas por polegada</dt>
+          <dd>O mesmo no sistema imperial. É o que a maioria do software galvo espera.</dd>
+        </dl>
+        <p>As operações de remoção têm também um valor de <strong>margem de remoção</strong> - margem adicional removida para além do contorno do próprio cobre, para dar ao feixe espaço nas extremidades de uma área de cobre.</p>
+      </section>
+
+      <section id="cut-ops">
+        <h2>Furação e Recorte da Placa</h2>
+        <p>Furos e contornos são cortes de linha única e não áreas a remover, por isso não têm estratégia de preenchimento. O que têm é o <strong>lado de corte</strong>, que decide onde fica o kerf:</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+          <figcaption>O lado de corte decide que extremidade do feixe fica sobre a sua linha</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Exterior</strong> - o percurso fica meio ponto fora da linha, por isso a placa sai com o tamanho projetado.</li>
+          <li><strong>Interior</strong> - meio ponto para dentro, para aberturas que têm de manter o seu tamanho.</li>
+          <li><strong>Sobre a Linha</strong> - exatamente sobre a linha, sem compensação, retirando meio kerf de cada lado.</li>
+        </ul>
+        <p>As mesmas três opções da fresadora, com o diâmetro do ponto a fazer as vezes do diâmetro da ferramenta.</p>
+      </section>
+
+      <section id="stencil">
+        <h2>Estênceis</h2>
+        <p>Um estêncil de pasta de solda é um trabalho laser normal. As aberturas são cortadas diretamente no material do estêncil, e a geometria é a mesma que um plotter de vinil/lâmina de arrasto seguiria.</p>
+        <p>Num fluxo laser, um estêncil começa como um simples corte vetorial - o mesmo ficheiro que uma lâmina de arrasto recebe - que o seu software laser corta como qualquer outro contorno. A <em>Saída do Estêncil</em> pode ainda mudá-lo para a fresadora, se preferir fresá-lo.</p>
+        <dl>
+          <dt>Desvio da Abertura</dt>
+          <dd>Encolhe ou alarga cada abertura. Um pequeno valor negativo como -0.05 mm é o ponto de partida habitual; evita pontes de pasta entre pads próximos. Num laser, lembre-se de que o feixe tem a sua própria largura - o diâmetro do ponto já está contabilizado, por isso esta é a sua margem de pasta, não o seu kerf.</dd>
+          <dt>Raio de Canto</dt>
+          <dd>Arredonda os cantos das aberturas. Um feixe não tem lâmina para arrastar, por isso um laser não precisa disto como um plotter de lâmina - deixe a 0, a menos que queira aberturas arredondadas por si só, o que liberta a pasta de forma ligeiramente mais limpa em componentes de passo fino.</dd>
+          <dt>Excluir pads sobre furos</dt>
+          <dd>Remove as aberturas que ficam sobre um furo, para não colocar pasta dentro de uma via.</dd>
+          <dt>Furos de Registo</dt>
+          <dd>Furos de alinhamento opcionais fora da placa, para fixar o estêncil sobre a PCB. Ignoram o desvio da abertura e o raio de canto - têm de corresponder aos seus pinos-guia, não à sua pasta.</dd>
+        </dl>
+        <p>Película de poliimida e chapa fina de aço são os materiais habituais. Ambos cortam de forma limpa, e ambos exigem a mesma ventilação que uma placa - consulte o <a href="#safety" draggable="false">aviso sobre fumos</a> acima.</p>
+      </section>
+
+      <section id="export-formats">
+        <h2>Formatos de Exportação</h2>
+
+        <h3>SVG (vetorial)</h3>
+        <p>Os traços exportados são linhas finíssimas (hairlines): aparecem como linhas visíveis num navegador e são importados no software CAM como vetores de corte de largura zero. Obtém algo que pode realmente ver e algo que a sua máquina pode realmente seguir, a partir do mesmo ficheiro.</p>
+        <p>As curvas são exportadas como verdadeiros comandos de arco em vez de muitos segmentos curtos, o que mantém o ficheiro pequeno e dá à cabeça uma curva suave para seguir.</p>
+
+        <h3>PNG (raster)</h3>
+        <p>A rasterização é a escolha certa para modos de gravação direta de imagem e para exposição de fotorresistente. Mas furos e contornos são cortes de linha única que perdem o significado como píxeis, por isso uma exportação PNG produz <strong>dois ficheiros</strong>: o PNG de alta resolução para o cobre e um <code>-vectors.svg</code> correspondente com os percursos de furação e recorte. Carregue ambos no seu software de controlo e ficam perfeitamente alinhados.</p>
+      </section>
+
+      <section id="controllers">
+        <h2>Notas sobre Controladores</h2>
+        <div class="callout callout--warning">
+          <h4>O seu software laser pode desfazer a ordem dos percursos</h4>
+          <p>Os ficheiros exportados são ordenados de propósito para gerir a acumulação de calor: cada passagem termina antes de a seguinte começar, e a cabeça afasta-se do que acabou de cortar em vez de se demorar numa só zona. A maioria do software de controlo - LightBurn, RDWorks, EZCAD, xTool Studio - reordena os percursos ao importar e descarta essa ordenação.</p>
+          <p>Para a manter, desative a otimização ou ordenação de percursos no seu software laser, para que respeite a ordem do ficheiro. À data em que este texto foi escrito, o xTool Studio não oferece forma de a desativar e apenas divide por camada, cor ou número de passagens - se usa xTool, pedir-lhes uma opção de passagem direta (pass-through) ajudaria.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Rodapé">
+      <p>
+        <a href="#doc-content" draggable="false">Voltar ao Topo</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Apoiar o Desenvolvimento</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Licenciado sob AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">por ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "pt", map = {"en":"laser","pt":"laser.pt.html","es":"laser.es.html","fr":"laser.fr.html","de":"laser.de.html","vi":"laser.vi.html","zh":"laser.zh.html","ar":"laser.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/guide.html
+    @description EasyShape5000 Workflow Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 Doc - Arbeitsablauf-Anleitung für CNC-Fräsen</title>
+
+  <meta name="description" content="Schritt-für-Schritt-Arbeitsablauf für CNC-Fräsen: SVG oder STL importieren, platzieren, Operationen zuweisen, 2D- und 3D-Werkzeugbahnen generieren, Werkzeugnummern festlegen und G-Code mit Werkzeugwechseln exportieren.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/guide">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/guide">
+  <meta property="og:title" content="EasyShape5000 Doc - Arbeitsablauf-Anleitung für CNC-Fräsen">
+  <meta property="og:description" content="Schritt-für-Schritt-Arbeitsablauf für CNC-Fräsen: SVG oder STL importieren, platzieren, Operationen zuweisen, 2D- und 3D-Werkzeugbahnen generieren, Werkzeugnummern festlegen und G-Code mit Werkzeugwechseln exportieren.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="de_DE">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "de",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Dokumentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide",
+        "name": "EasyShape5000 Doc - Arbeitsablauf-Anleitung für CNC-Fräsen",
+        "inLanguage": "de",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article",
+        "headline": "EasyShape5000 Arbeitsablauf-Anleitung für das Fräsen",
+        "description": "Schritt-für-Schritt-Arbeitsablauf für CNC-Fräsen: SVG oder STL importieren, platzieren, Operationen zuweisen, 2D- und 3D-Werkzeugbahnen generieren, Werkzeugnummern festlegen und G-Code mit Werkzeugwechseln exportieren.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide",
+        "inLanguage": "de",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Dokumentation", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Arbeitsablauf-Anleitung", "item": "https://cam.eltryus.design/easyshape5000/doc/guide" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 Startseite">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Brotkrümelnavigation">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.de.html" draggable="false">Dokumentation</a></li>
+        <li><span aria-current="page">Arbeitsablauf-Anleitung</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Navigationsmenü umschalten" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Hauptnavigation">
+      <a href="guide.de.html" class="active" aria-current="page" draggable="false">Arbeitsablauf-Anleitung</a>
+      <a href="operations.de.html" draggable="false">Operationen</a>
+      <a href="parameters.de.html" draggable="false">Parameter</a>
+      <a href="accessibility.de.html" draggable="false">Barrierefreiheit</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">App starten</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub-Repository (öffnet in einem neuen Tab)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de" selected>Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Design umschalten" aria-label="Design umschalten">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Inhaltsverzeichnis">
+      <p class="doc-sidebar-title">Inhalt</p>
+      <ol>
+        <li><a href="#interface" draggable="false">Überblick über die Oberfläche</a></li>
+        <li><a href="#how-a-job-works" draggable="false">Buckets und Stufen</a></li>
+        <li>
+          <a href="#workflow" draggable="false">Der Arbeitsablauf</a>
+          <ol>
+            <li><a href="#workflow-import" draggable="false">1. Dateien importieren</a></li>
+            <li><a href="#workflow-scene" draggable="false">2. Der Szenenbaum</a></li>
+            <li><a href="#workflow-assign" draggable="false">3. Operationen zuweisen</a></li>
+            <li><a href="#workflow-geometry" draggable="false">4. Geometrie</a></li>
+            <li><a href="#workflow-strategy" draggable="false">5. Tiefe &amp; Vorschau</a></li>
+            <li><a href="#workflow-toolpaths" draggable="false">6. Werkzeugbahnen</a></li>
+            <li><a href="#workflow-export" draggable="false">7. Export</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#op-3d" draggable="false">Arbeiten in 3D</a>
+          <ol>
+            <li><a href="#coordinates" draggable="false">Rohteil, Z-Nullpunkt &amp; Koordinaten</a></li>
+            <li><a href="#rotary-frame" draggable="false">Das Drehachsen-Koordinatensystem</a></li>
+          </ol>
+        </li>
+        <li><a href="#scene-management" draggable="false">Szenenverwaltung</a></li>
+        <li><a href="#transforms" draggable="false">Formtransformationen</a></li>
+        <li><a href="#machine-settings" draggable="false">Rohteil- &amp; Maschineneinstellungen</a></li>
+        <li><a href="#export-manager" draggable="false">Der Export-Manager</a></li>
+        <li><a href="#tips" draggable="false">Tipps &amp; Fehlerbehebung</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+      <div class="callout callout--warning">
+        <p>Die Entwicklung schreitet schnell voran, die Dokumentation kann veraltet sein. Bitte mit etwas Vorsicht vorgehen.</p>
+      </div>
+
+      <section class="hero">
+        <h1>EasyShape5000 Arbeitsablauf-Anleitung für das Fräsen</h1>
+        <p class="tagline">Von SVG oder STL zu G-Code für Ihre CNC-Fräse</p>
+      </section>
+
+      <section id="interface">
+        <h2>Überblick über die Oberfläche</h2>
+        <p>Eine zentrale Arbeitsfläche mit je einer Seitenleiste links und rechts. Links liegt das Panel <strong>Operationen</strong> über <strong>Importierte Objekte</strong>, dem Szenenbaum. Rechts folgen <strong>Rohteil-Einrichtung</strong>, dann <strong>Maschineneinstellungen</strong>, dann <strong>Operationseinstellungen</strong> für das, was Sie gerade ausgewählt haben. Die Fußzeile enthält Status, Protokoll und Anzeigeoptionen.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-interface.svg"></div>
+          <figcaption>(1) Werkzeugleiste, (2) Operationen, (3) Szenenbaum, (4) Arbeitsfläche, (5) Rohteil-Einrichtung, (6) Maschineneinstellungen, (7) Operationseinstellungen, (8) Statusleiste</figcaption>
+        </figure>
+
+        <p>Die Operationseinstellungen ändern sich mit Ihrer Auswahl. Wählen Sie eine Form, erhalten Sie deren Transformationsfelder sowie die Operations-Tabs. Wählen Sie eine Stufe innerhalb einer Operation, erhalten Sie die Parameter dieser Stufe mit der zugehörigen Schaltfläche darunter.</p>
+
+        <h3>2D und 3D</h3>
+        <p>Die Arbeitsfläche startet in 2D. Die Auswahl einer Stufe <strong>Werkzeugbahnen</strong> wechselt in die 3D-Ansicht, denn dort lohnt sich der Blick auf eine Werkzeugbahn. 3D-Operationen wechseln früher: V-Carve, Relief und Drehachse zeichnen ab ihrer ersten Stufe in 3D, da es nichts Flaches zu zeigen gibt. Ein unter dem Tab Drehachse ausgewähltes Netz wird auf der Drehachse gezeichnet, wo es auch geschnitten wird.</p>
+        <p>Die Ansichtsschaltfläche rechts in der Werkzeugleiste - oder <kbd>F2</kbd> - wechselt zwischen 2D und 3D. Eine Szene ohne 2D-Geometrie bleibt in 3D.</p>
+      </section>
+
+      <section id="how-a-job-works">
+        <h2>Buckets und Stufen</h2>
+        <p>Operationen werden <strong>pro Form</strong> zugewiesen. Wählen Sie Formen aus und legen Sie sie in einen <strong>Operations-Bucket</strong> - der Bucket besitzt diese Formen und ihre Parameter, und Sie können beliebig viele davon anlegen.</p>
+        <p>Jeder Bucket wird dann in <strong>Stufen</strong> generiert. Eine Stufe ist das, worauf die große Schaltfläche wirkt: Parameter der Stufe einstellen, ausführen, und Sie erhalten eine Ebene, die Sie einzeln ein- und ausblenden und neu erzeugen können. Das erneute Ausführen einer Stufe ersetzt ihre eigene Ebene und löscht die nachfolgenden, nie die vorherigen.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-steps.svg"></div>
+          <figcaption>Flache Operationen durchlaufen vier Stufen. 3D-Operationen legen ihre Tiefe beim Generieren fest und durchlaufen daher drei.</figcaption>
+        </figure>
+
+        <p>Ändern Sie etwas, von dem eine frühere Stufe abhängt - den Werkzeugdurchmesser, die Position einer Form, die Drehachse -, wird der Bucket ungültig: Die nachfolgenden Stufen werden gelöscht, und die Meldung nennt die Stufe, zu der Sie zurückkehren müssen. Eine Änderung des Vorschubs kann Sie nie Ihre Geometrie kosten.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-bucket.svg"></div>
+          <figcaption>Ein Bucket nach einem vollständigen Durchlauf. Jede Stufe erzeugt eine Ebene mit eigenem Augen-Schalter.</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <h4>Die Stufe Werkzeugbahnen ist eine Vorschau des Programms</h4>
+          <p>Was sie zeichnet, wird auch exportiert: dieselbe Bewegung, dieselbe Reihenfolge, dieselben Tiefen. Nur Präambel, Postambel und die Bewegungen zwischen den Operationen kommen später hinzu, wenn der Export-Manager den Auftrag zusammenstellt. Ein Bucket, der <em>Werkzeugbahnen berechnen</em> nicht durchlaufen hat, erscheint dort nicht.</p>
+        </div>
+
+        <p>Während eine Stufe läuft, wartet der Rest der Seite unter einer Fortschrittsanzeige. <em>Abbrechen</em> oder <kbd data-i18n="keys.escape">Esc</kbd> stoppt eine Generierung.</p>
+      </section>
+
+      <section id="workflow">
+        <h2>Der Arbeitsablauf</h2>
+        <p>Design importieren, Formen auswählen, Operationen zuweisen, jeden Bucket durch seine Stufen führen, exportieren.</p>
+
+        <h3 id="workflow-import">1. Dateien importieren</h3>
+        <p>Ziehen Sie eine SVG- oder STL-Datei auf die Arbeitsfläche, oder verwenden Sie Aktionen &rarr; Dateien importieren…. Eine SVG behält ihre Gruppenstruktur: Gruppen werden zu Gruppen im Szenenbaum, Pfade und Formen zu auswählbaren Elementen. Eine STL kommt als Gruppe an, die ein Netz pro Volumenkörper der Datei enthält.</p>
+        <p>Beim Import wird nichts verändert. Verschieben, drehen und skalieren Sie nach Belieben - die Originalgeometrie bleibt erhalten und Ihre Transformationen werden darauf angewendet, sodass Sie jederzeit zum Ausgangspunkt zurückkehren können. Ein Netz ist ein Szenenobjekt wie jede Form, mit einem Z-Versatz und zwei zusätzlichen eigenen Drehungen (siehe <a href="#transforms" draggable="false">Formtransformationen</a>).</p>
+
+        <h3 id="workflow-scene">2. Der Szenenbaum</h3>
+        <p><strong>Importierte Objekte</strong> (linke Seitenleiste, unteres Panel) listet jede Form und Gruppe Ihres Arbeitsbereichs auf. Jede Zeile hat drei Bedienelemente:</p>
+        <dl>
+          <dt>Sichtbarkeit (Augensymbol)</dt>
+          <dd>Blendet die Form auf der Arbeitsfläche aus. Ausgeblendete Formen werden bei der Rahmenauswahl übersprungen und nicht exportiert.</dd>
+          <dt>Sperren (Schlosssymbol)</dt>
+          <dd>Verhindert, dass die Form verschoben, gedreht oder gelöscht wird. Sie können sie weiterhin auswählen und so wieder entsperren.</dd>
+          <dt>Löschen (Papierkorbsymbol)</dt>
+          <dd>Entfernt sie aus der Szene. Rückgängig mit <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Z</kbd>.</dd>
+        </dl>
+        <p>Gruppen lassen sich einklappen, und das Sperren einer Gruppe sperrt alles darin. Gruppieren und Gruppierung aufheben befinden sich in der Werkzeugleiste des Baums (<kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd> und <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd>). Das Aufheben einer Gruppierung verschiebt nie etwas - die Kinder behalten ihre bisherige Position.</p>
+
+        <h3 id="workflow-assign">3. Operationen zuweisen</h3>
+        <p>Wählen Sie eine oder mehrere Formen aus und wählen Sie dann eine Operation aus den Tabs rechts. Die Formen landen in einem neuen Bucket, und die Parameter erscheinen mit sinnvollen Standardwerten für das Werkzeug, das diese Operation vorschlägt.</p>
+        <p>Ein Bucket besitzt seine Formen und seine eigenen Parameter. Dieselbe Form kann zu mehreren gehören - eine Tasche und ein Profil auf derselben Kontur sind der Normalfall - und jeder wird unabhängig generiert. Relief und Drehachse nehmen genau ein Netz pro Bucket; eine Auswahl mit mehr wird abgelehnt.</p>
+
+        <h3 id="workflow-geometry">4. Geometrie generieren</h3>
+        <p>Führen Sie die erste Stufe des Buckets aus. Bei flachen Operationen ist das <strong>XY-Geometrie</strong>: Werkzeug, Schnittseite, Zustellung und was die Operation sonst noch braucht.</p>
+        <p>Das Ergebnis erscheint als Ebene <strong>Offsets</strong> - dünne Mittellinien auf der Arbeitsfläche, die zeigen, wo das Werkzeug verfahren wird. Kurven bleiben Kurven, sodass ein versetzter Kreis als echter Bogen exportiert wird statt als hundert kurze Linien.</p>
+        <p>Ändern Sie danach einen Geometrieparameter, bleibt der Bucket ungültig, bis Sie neu generieren.</p>
+
+        <h3 id="workflow-strategy">5. Tiefe und die Vorschau</h3>
+        <p>Nur flache Operationen. Wenn die Offsets generiert sind, wählen Sie die Ebene Offsets und stellen die Tiefenparameter ein: Schnitttiefe, Mehrfachtiefe und Tiefe pro Durchlauf, Eintauchen, Haltestege bei einem Profil, ein Schlichtdurchgang bei einer Tasche.</p>
+        <p>Klicken Sie auf <em>Vorschau generieren</em> für die Ebene <strong>Vorschau</strong> - die Bahnen neu gezeichnet mit dem realen Werkzeugdurchmesser, sodass Sie das tatsächlich abgetragene Material sehen statt der Linie, der die Spindelmitte folgt. Dies ist die letzte Gelegenheit, einen Fräser zu erkennen, der für die Details Ihres Designs zu breit ist.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-offset-vs-preview.svg"></div>
+          <figcaption>Offsets (Mittellinie) im Vergleich zur Vorschau (volle Werkzeugbreite)</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>Die Schnitttiefe wird auf so viele Durchläufe wie nötig aufgeteilt; der letzte nimmt den Rest</figcaption>
+        </figure>
+
+        <h3 id="workflow-toolpaths">6. Werkzeugbahnen berechnen</h3>
+        <p>Wählen Sie die Ebene Vorschau (bei einer 3D-Operation die Ebene 3D-Bahnen) und stellen Sie die Maschinenparameter ein: Vorschubgeschwindigkeit, Eintauchvorschub, Spindeldrehzahl und Spindelanlaufzeit, die Werkzeugnummer und ob optimiert werden soll.</p>
+        <p>Klicken Sie auf <em>Werkzeugbahnen berechnen</em>. Die Arbeitsfläche wechselt in die 3D-Ansicht, damit Sie das Ergebnis prüfen können - Tiefendurchläufe, Eintauchbewegungen, Rückzüge und Eilgänge. Die Ansichtsschaltfläche der Werkzeugleiste oder <kbd>F2</kbd> bringt Sie zurück zu 2D.</p>
+
+        <h3 id="workflow-export">7. G-Code exportieren</h3>
+        <p>Wählen Sie die Ebene Werkzeugbahnen für eine Zusammenfassung und öffnen Sie dann den <a href="#export-manager" draggable="false">Export-Manager</a> aus ihrer Stufe Ausgabe oder über Aktionen &rarr; Dateien exportieren….</p>
+      </section>
+
+      <section id="op-3d">
+        <h2>Arbeiten in 3D</h2>
+        <p>V-Carve, Relief und Drehachse schneiden an jedem Punkt in einer anderen Tiefe statt in einer festen Tiefe pro Durchlauf. Sie überspringen die Tiefenstufe - die Höhe ist Teil der Bahn und wird beim Generieren der Geometrie festgelegt.</p>
+        <p>Relief und Drehachse nehmen ein Netz aus der Szene. Auflösung, Rohling und Tiefe sind Operationsparameter; wo das Modell liegt und wie es gedreht ist, bestimmt seine Formtransformation. Ändern Sie eines davon und generieren Sie erneut - das Modell wird jedes Mal neu geschnitten, ein erneuter Import ist also nicht nötig.</p>
+        <p>Die 3D-Ansicht zeichnet das Rohteil, das Modell und die Werkzeugbahnen. Animiert werden sie noch nicht.</p>
+
+        <h3 id="coordinates">Rohteil, Z-Nullpunkt und Koordinaten</h3>
+        <p>Dies ist der Teil, den man richtig einstellen sollte, bevor man etwas generiert. Die Geometrie wird dort platziert, wo Ihre Datei und Ihre Transformationen sie hinlegen, und dort bearbeitet, wo Ihr Rohteil laut Einstellung liegt - nichts richtet sie für Sie neu aus.</p>
+        <p>Zwei Einstellungen der Rohteil-Einrichtung bestimmen, wo der Fräser das Material vermutet:</p>
+        <dl>
+          <dt>Rohteildicke</dt>
+          <dd>Wie dick der Rohling ist. Die Tiefe wird daran gemessen, und die Prüfung der maximalen Tiefe verwendet sie, um zu verhindern, dass eine Operation in Ihren Maschinentisch schneidet.</dd>
+          <dt>Z-Nullpunkt-Referenz</dt>
+          <dd>Ob Z0 die <em>Materialoberfläche</em> oder der <em>Maschinentisch</em> ist. Was Sie wählen, muss das sein, worauf Sie die Maschine tatsächlich nullen, denn jede Tiefe im Programm wird davon aus gemessen.</dd>
+        </dl>
+        <p>Flache Operationen arbeiten dann wie gewohnt: X und Y ergeben sich aus der Lage der Form in der Szene, Z aus der Tiefe, die Sie relativ zu diesem Bezugspunkt einstellen.</p>
+        <p>Ein flaches Relief liegt mit der Oberseite des Modells auf der Rohteiloberfläche. Sein <strong>Z-Versatz</strong> verschiebt es von dort: negativ versenkt es für eine tiefere Schnitzerei im Rohteil, positiv hebt es an, und was über die Oberfläche hinausragt, bleibt flach auf Höhe der Oberfläche. <em>Starttiefe</em> senkt die gesamte Schnitzerei auf dieselbe Weise ab.</p>
+        <p>Eine Änderung der Rohteildicke oder der Z-Nullpunkt-Referenz lässt generierte Geometrie unverändert, macht berechnete Werkzeugbahnen aber veraltet: Berechnen Sie sie vor dem Export neu. Breite und Länge des Rohteils ändern nur die Darstellung in der Ansicht.</p>
+
+        <h3 id="rotary-frame">Das Drehachsen-Koordinatensystem</h3>
+        <p>Drehachsen- und indexierte Operationen verwenden das flache Bild überhaupt nicht. X verläuft entlang der Drehachse (Y bei einer B-Achse), und standardmäßig ist Z0 die <strong>Rotationsmittellinie</strong> - negatives Z unterhalb der Mittellinie ist also korrekte Ausgabe, kein Fehler. Zwei Einstellungen verschieben diesen Nullpunkt:</p>
+        <dl>
+          <dt>Absolutes Z0</dt>
+          <dd>Bei Postprozessoren, die es unterstützen, ist Z0 der Maschinentisch: Jedes 4-Achs-Programm wird um die eingegebene <em>Höhe der Drehachse</em> angehoben, nichts darf unterhalb von Z0 laufen, und ein Programm, das flache und 4-Achs-Bearbeitung mischt oder Achsersetzung verwendet, wird abgelehnt.</dd>
+          <dt>4-Achs-Routung</dt>
+          <dd>Die Routung mit Achsersetzung (Y trägt die Bogenlänge) misst von der Oberseite des Rohlings.</dd>
+        </dl>
+        <p>Drehung, Spiegelung und Nullpunkt des Arbeitsbereichs haben keine Wirkung auf Drehachsen-Operationen, und auch die Prüfung der maximalen Tiefe gilt nicht, da sie ein flaches Rohteil voraussetzt und ein Drehachsen-Auftrag legitimerweise darüber hinaus schneidet.</p>
+        <p>Das Netz wird quer zur Achse auf ihr zentriert. Entlang der Achse setzt <em>Futter</em> in der Formtransformation das vom Futter gehaltene Ende auf den Nullpunkt, <em>Zentriert</em> seine Mitte und <em>Zurücksetzen</em> die eigene Position aus der Datei; X, Y und Z verschieben es dann von dort. <em>Futterseite</em> in den Maschineneinstellungen gibt an, welches Ende das Futter hält: Die futterseitigen Einstellungen jeder Operation gelten dort, die reitstockseitigen am anderen Ende.</p>
+        <p>Die 3D-Ansicht zeichnet die Achse, ein Bodenraster bei Z0 des Programms und das Futter - bei Aufspannung zwischen Spitzen mit dem Reitstock - jeweils jenseits der Enden des Schnitts. Beides lässt sich unter 4. Achse in den Maschineneinstellungen ausschalten. Die <a href="operations.de.html#op-rotary-radial" draggable="false">Operationsanleitung</a> behandelt die Aufspannung und die Endeinstellungen.</p>
+        <p>Stellen Sie den Rohling so ein, wie das Teil tatsächlich aufgespannt ist, und prüfen Sie vor dem Start die Einrichtung der A-Achse und die Verfahrgrenzen an der Steuerung. Eine Änderung der Drehachse oder der Futterseite macht Drehachsen-Operationen ungültig; eine Änderung des Postprozessors macht indexierte ungültig.</p>
+      </section>
+
+      <section id="scene-management">
+        <h2>Szenenverwaltung</h2>
+        <p>Die Szene ist ein Baum aus Gruppen und Formen mit vollständigem Rückgängig und Wiederholen. Jede strukturelle Änderung lässt sich umkehren.</p>
+        <dl>
+          <dt>Gruppieren</dt>
+          <dd>Wählen Sie zwei oder mehr Elemente aus und verwenden Sie Gruppieren (oder <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd>). Die neue Gruppe erscheint dort, wo das erste ausgewählte Element war, und nichts wird verschoben.</dd>
+          <dt>Gruppierung aufheben</dt>
+          <dd>Wählen Sie eine Gruppe aus und verwenden Sie Gruppierung aufheben (oder <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd>). Die Kinder wandern zum übergeordneten Element der Gruppe und behalten ihre exakte Position.</dd>
+          <dt>Ziehen zum Verschieben</dt>
+          <dd>Klicken und ziehen Sie auf der Arbeitsfläche, um die Auswahl zu verschieben. Formen folgen der Richtung, in die Sie auf dem Bildschirm gezogen haben, auch innerhalb einer gedrehten oder skalierten Gruppe. Die Verschiebung wird beim Loslassen übernommen.</dd>
+          <dt>Mehrfachauswahl</dt>
+          <dd>Umschalt-Klick zum Umschalten, Strg-Klick zum Hinzufügen oder einen Auswahlrahmen ziehen. Alt-Klick wählt die einzelne Form innerhalb einer Gruppe statt der Gruppe.</dd>
+        </dl>
+      </section>
+
+      <section id="transforms">
+        <h2>Formtransformationen</h2>
+        <p><strong>Formtransformation</strong>, oben in den Operationseinstellungen, bearbeitet die Auswahl. Ihr Raster ist absolut: Es zeigt, wo sich die Auswahl befindet, und <em>Übernehmen</em> - oder <kbd>Enter</kbd> in einem Feld - schreibt, was Sie eingegeben haben. <em>Zurücksetzen</em> kehrt zur Platzierung aus der Datei zurück. Nichts hier verändert Ihre Originaldatei.</p>
+        <dl>
+          <dt>Versatz X / Y</dt>
+          <dd>Wie weit die Auswahl von der Position entfernt ist, an die ihre Datei sie gesetzt hat, in Millimetern.</dd>
+          <dt>Versatz Z</dt>
+          <dd>Nur für Netze: wie weit ein flaches Reliefmodell von seiner Auflage auf der Rohteiloberfläche angehoben ist (negativ versenkt es). Im Drehachsen-Koordinatensystem verschieben X, Y und Z das Netz von seinem Platz auf der Achse.</dd>
+          <dt>Drehung X / Y</dt>
+          <dd>Nur für Netze: neigt das Modell um seine eigene X-Achse, dann um seine Y-Achse, in Grad.</dd>
+          <dt>Drehung Z</dt>
+          <dd>Absolut, in Grad, um den Mittelpunkt der Form, unabhängig von der Skalierung.</dd>
+          <dt>Unten-Links / Futter / Zentriert</dt>
+          <dd>In der flachen Szene verschieben <em>Unten-Links</em> und <em>Zentriert</em> die Auswahl so, dass ihre untere linke Ecke bzw. ihr Mittelpunkt auf dem Nullpunkt liegt. Im Drehachsen-Koordinatensystem platzieren <em>Futter</em> und <em>Zentriert</em> das Netz entlang der Achse (siehe oben).</dd>
+          <dt>Skalierung und Spiegeln</dt>
+          <dd>Die Skalierung ist ein absoluter Faktor - 1.0 ist die Originalgröße - mit eigenem Übernehmen und Zurücksetzen. Die Spiegeln-Kontrollkästchen spiegeln X oder Y unabhängig voneinander und wirken sofort.</dd>
+        </dl>
+        <p>Ein Feld, das für die Auswahl nicht gilt - Z und die X/Y-Drehungen bei 2D-Geometrie, Unten-Links im Drehachsen-Koordinatensystem, Futter im flachen -, bleibt an seinem Platz, aber deaktiviert. Bei geöffneter 3D-Ansicht zeichnet das Fokussieren eines Versatz- oder Drehungsfelds einen Pfeil auf dem Modell, der zeigt, was ein positiver Wert bewirkt.</p>
+        <p>Was Sie auf der Arbeitsfläche sehen, was in der 3D-Ansicht erscheint und was geschnitten wird, sind alles dieselben Zahlen.</p>
+      </section>
+
+      <section id="machine-settings">
+        <h2>Rohteil-Einrichtung und Maschineneinstellungen</h2>
+        <p><strong>Rohteil-Einrichtung</strong> enthält den Rohling: Dicke, Breite und Länge, Material, die Z-Nullpunkt-Referenz und den Nullpunkt. Legen Sie den Nullpunkt per Versatz fest oder mit <em>Zentriert</em> und <em>Unten-Links</em>, die ihn auf die Auswahl setzen - oder, ohne Auswahl, auf alles. <em>An Objekt anpassen</em> bemisst das Rohteil um die Auswahl; ein Netz legt auch die Dicke fest. Auf der Arbeitsfläche bewirken <kbd>B</kbd> und <kbd>C</kbd> dasselbe wie die beiden Nullpunkt-Schaltflächen.</p>
+        <p><strong>Maschineneinstellungen</strong> gelten für jede Operation: der Postprozessor, Einheiten und Zeilennummern, Werkzeuglängenkorrektur, Absolutes Z0, Sicherheits- und Verfahrhöhen, Eilgangvorschub, Kühlmittel und Absaugung sowie die 4. Achse - um welche Maschinenachse sich die Drehachse dreht, welches Ende das Futter hält, die Routung, die Index-Verweilzeit und was die 3D-Ansicht zeichnet. Jedes Feld mit seinen Werten und seinem Standard ist in der <a href="parameters.de.html#machine-settings" draggable="false">Parameteranleitung</a> aufgeführt.</p>
+        <dl>
+          <dt>Postprozessor</dt>
+          <dd>Der G-Code-Dialekt, den Ihre Steuerung erwartet. Stellen Sie ihn zuerst ein: Seine Konfiguration entscheidet, welche anderen Einstellungen erscheinen und mit welchen Werten sie beginnen, und er kann einige davon sperren, solange er ausgewählt ist.</dd>
+          <dt>Werkzeuglängenkorrektur</dt>
+          <dd>Wird angezeigt, wenn der Postprozessor mehr als einen Modus bietet. <em>Werkzeugtabelle der Steuerung</em> teilt der Steuerung nach jedem Wechsel mit, welche Korrektur sie verwenden soll; <em>H aus T</em> lässt die Steuerung die Korrektur aus der Werkzeugnummer selbst übernehmen; <em>Beim Wechsel gemessen</em> überlässt es dem Makro des Postprozessors, da die Maschine das Werkzeug während des Wechsels vermisst. Wählen Sie, wofür Ihre Steuerung eingerichtet ist.</dd>
+          <dt>Zeilennummern</dt>
+          <dd>Jedes Programm kann <code>N</code>-Zeilennummern mit einer von Ihnen gewählten Schrittweite tragen. Jeder Postprozessor hat seinen eigenen Standard - manche Steuerungen und Dateisender verlangen sie, den meisten ist es egal.</dd>
+        </dl>
+
+        <div class="callout callout--warning">
+          <h4>Manche Einstellungen machen Operationen ungültig</h4>
+          <p>Indexiert 3+1 benötigt einen Postprozessor, der die A- oder B-Achse ansteuern kann, daher macht eine Änderung des Postprozessors generierte indexierte Operationen ungültig. Eine Änderung der Drehachse oder der Futterseite macht jede Drehachsen-Operation ungültig. Jede andere Maschineneinstellung macht berechnete Werkzeugbahnen veraltet, bis Sie sie neu berechnen.</p>
+        </div>
+
+        <h3>Die Parameter, die man zuerst verstehen sollte</h3>
+        <p>Vollständige Bereiche und Standardwerte für jedes Feld finden Sie in der <a href="parameters.de.html" draggable="false">Parameteranleitung</a>. Diese vier kommen in jedem Auftrag vor:</p>
+        <dl>
+          <dt>Werkzeug</dt>
+          <dd>Wählt den Fräser aus der Werkzeugbibliothek; sein Durchmesser bestimmt jeden Versatz. Bei einem V-Fräser ist der Werkzeugdurchmesser die <strong>Abflachung an der Spitze</strong>, nicht die Breite, die er an der Oberfläche schneidet.</dd>
+          <dt>Werkzeugnummer</dt>
+          <dd>Die Nummer, die Ihre Steuerung erhält. Nichts wird geraten - in welchem Platz ein Fräser sitzt, wissen nur Sie, und eine falsche Nummer bedeutet eine Kollision. Eine Operation ohne Nummer wird nicht generiert. Hat Ihre Maschine keinen Wechsler, ist 1 bei jeder Operation korrekt.</dd>
+          <dt>Schnitttiefe und Tiefe pro Durchlauf</dt>
+          <dd>Gesamttiefe ins Rohteil und das Maximum, das in einem Durchlauf abgetragen wird. So viele Durchläufe wie nötig werden für Sie generiert.</dd>
+          <dt>Vorschub, Eintauchen und Spindel</dt>
+          <dd>Schnittgeschwindigkeit, Abwärtsgeschwindigkeit und Spindeldrehzahl. Der Eintauchvorschub liegt meist bei 30-50% des Vorschubs. Die Spindelanlaufzeit hält das Programm an, bis die Spindel ihre Drehzahl erreicht hat.</dd>
+        </dl>
+      </section>
+
+      <section id="export-manager">
+        <h2>Der Export-Manager</h2>
+        <p>Im Export-Manager kommt der ganze Auftrag zusammen: die Reihenfolge der Operationen, Werkzeugwechsel zwischen ihnen, aufgeteilte Dateien und die Bewegungen von einer Operation zur nächsten. Öffnen Sie ihn aus der Stufe Ausgabe einer beliebigen Operation oder über Aktionen &rarr; Dateien exportieren….</p>
+
+        <ol>
+          <li><strong>Buckets prüfen.</strong> Alles, was <em>Werkzeugbahnen berechnen</em> durchlaufen hat, wird mit Typ, Werkzeug und Anzahl der Durchläufe aufgelistet. Haken Sie die gewünschten an.</li>
+          <li><strong>Reihenfolge festlegen.</strong> Ziehen Sie sie in die Reihenfolge, in der sie laufen sollen - die festgelegte Reihenfolge gilt als beabsichtigt. (Die Liste lässt sich auch per Tastatur umsortieren: <kbd>Space</kbd> zum Greifen, Pfeiltasten zum Verschieben, <kbd>Space</kbd> zum Ablegen.)</li>
+          <li><strong>Ausgabeoptionen einstellen</strong> (siehe unten).</li>
+          <li><strong>Werkzeugbahnen berechnen</strong>, um das Programm zu erstellen und den G-Code zu prüfen, mit Zeilenanzahl, Anzahl der Operationen, geschätzter Zeit und Strecke.</li>
+          <li><strong>Dateien exportieren</strong> zum Herunterladen.</li>
+        </ol>
+
+        <h3>Ausgabeoptionen</h3>
+        <p>Eine Option, die für den aktuellen Auftrag nicht gilt, ist ausgegraut, mit der Begründung daneben.</p>
+        <dl>
+          <dt>Basisname</dt>
+          <dd>Jede Datei beginnt damit, gefolgt von der Operation, die sie enthält. Bleibt er leer, ist es der Name der ersten Operation. Die Dateiendung kommt vom Postprozessor.</dd>
+          <dt>Als einzelne Datei exportieren</dt>
+          <dd>Fasst die Operationen zu einem Programm zusammen, geschnitten in Listenreihenfolge.</dd>
+          <dt>Bohrdateien nach Bohrer aufteilen</dt>
+          <dd>Mehrdateimodus für Bohraufträge mit mehr als einem Bohrer: ein Programm pro Bohrer, sodass jede Datei genau ein Werkzeug lädt.</dd>
+          <dt>Dateien in einer .zip bündeln</dt>
+          <dd>Standardmäßig an: Mehr als eine Datei wird als ein Archiv heruntergeladen, benannt nach dem Basisnamen.</dd>
+          <dt>Operationskommentare einfügen</dt>
+          <dd>Ein Kommentarblock am Anfang des Programms, der jede Operation benennt. G-Code-Kommentare sind immer auf Englisch und auf reines ASCII reduziert, damit jede Steuerung sie lesen kann.</dd>
+          <dt>Ausführliche Kommentare</dt>
+          <dd>Fügt diesem Block Werkzeug, Vorschübe, Tiefen, Zustellung und tiefstes Z jeder Operation hinzu, sodass eine alte Datei auch ohne das Projekt lesbar ist.</dd>
+          <dt>Werkzeugwechselbefehle einfügen</dt>
+          <dd>Gibt T und M6 plus die Werkzeuglängenkorrektur aus, wo immer eine Datei das Werkzeug wechselt - eine kombinierte Datei oder eine Bohrung mit mehreren Werkzeugen. Erfordert einen Postprozessor mit Werkzeugwechsel.</dd>
+          <dt>Operationen nach Werkzeug gruppieren</dt>
+          <dd>Sortiert die kombinierte Datei so um, dass Operationen mit gleichem Werkzeug direkt nacheinander laufen. Dies überschreibt die gezogene Reihenfolge und wird daher nur angewendet, wenn Sie es verlangen.</dd>
+          <dt>Bahnenreihenfolge optimieren (gesamter Auftrag)</dt>
+          <dd>Sortiert Bahnen um, um die Verfahrwege zwischen den Schnitten zu verkürzen. Standardmäßig an; schalten Sie es aus, um die generierte Reihenfolge beizubehalten, wenn Sie einer unerwarteten Bewegung nachgehen.</dd>
+        </dl>
+
+        <h3>Aufträge mit mehreren Werkzeugen</h3>
+        <p>Mit aktiviertem <em>Werkzeugwechselbefehle einfügen</em> und einem Postprozessor, der sie unterstützt, wird ein Auftrag mit mehreren Werkzeugen als ein Programm mit eingebetteten Wechseln exportiert. Andernfalls schalten Sie <em>Als einzelne Datei exportieren</em> aus und erhalten ein Programm pro Operation, das nacheinander geladen wird.</p>
+
+        <div class="callout callout--warning">
+          <h4>Werkzeugnummern verwalten Sie selbst</h4>
+          <p>Nichts hier kann wissen, in welchem Platz ein Fräser physisch sitzt, und es gibt auch nicht vor, es zu wissen. Vergeben Sie die Nummern, halten Sie sie mit der Maschine abgeglichen und prüfen Sie sie vor dem Start. Wenn eine Nummer zwei verschiedene Größen trägt, weist der Export-Manager darauf hin.</p>
+        </div>
+      </section>
+
+      <section id="tips">
+        <h2>Tipps &amp; Fehlerbehebung</h2>
+
+        <h3>SVG-Vorbereitung</h3>
+        <ul>
+          <li>Wandeln Sie Text vor dem Export in Pfade um.</li>
+          <li>Schließen Sie jeden Pfad, den Sie profilieren, als Tasche fräsen oder V-carven wollen. Gravieren und Bohren ist das egal.</li>
+          <li>Verwenden Sie Kreise und Langlöcher - keine Ellipsen - für Bohrungen und Schlitze.</li>
+          <li>Stellen Sie die Dokumenteinheiten auf Millimeter.</li>
+          <li>Vermeiden Sie Schnittmasken und SVG-Klone; beides wird nicht importiert.</li>
+          <li>Wenden Sie Transformationen in Inkscape an, wenn Formen an unerwarteten Positionen importiert werden.</li>
+        </ul>
+
+        <h3>Bewährte Vorgehensweisen</h3>
+        <h4>Mit einem integrierten Beispiel beginnen</h4>
+        <p>Laden Sie ein Beispiel aus dem Willkommensbildschirm und führen Sie es komplett durch, bevor Sie eigene Dateien verarbeiten. Der Flatpack-Couchtisch deckt den 2.5D-Weg ab; das V-Carve-Schild, die flache Relieffliese und die Drehachsen-Schachfigur decken die 3D-Wege ab.</p>
+
+        <h4>Werkzeugdurchmesser gegen Formgröße prüfen</h4>
+        <p>Wenn eine Tasche oder ein Profil nichts erzeugt, ist das Werkzeug zu groß für die Form. Wählen Sie einen kleineren Fräser oder skalieren Sie das Design hoch. Bei einer Tasche ist das zu erwarten und kein Fehler - einer Tasche soll das abzutragende Material ausgehen.</p>
+
+        <h4>Operationen nach dem Auftrag ordnen, nicht nach der Liste</h4>
+        <p>Zuerst Taschen und Innenkonturen, solange das Rohteil steif ist, dann Bohren, zuletzt Profilschnitte, damit sich Teile nicht verschieben, sobald sie freigeschnitten sind. Legen Sie diese Reihenfolge im Export-Manager fest; die Reihenfolge der Buckets beeinflusst die Ausgabe nicht.</p>
+
+        <h3>Häufige Probleme</h3>
+        <h4>Arbeitsfläche ist leer oder schwarz</h4>
+        <p><strong>Ursache:</strong> Grafik-Compositing des Browsers, häufig bei Laptops mit zwei GPUs. <strong>Lösung:</strong> Starten Sie den Browser neu; nach dem Neuladen wird korrekt dargestellt.</p>
+
+        <h4>Warnung „Offene Pfade erkannt“</h4>
+        <p><strong>Ursache:</strong> Profil, Tasche und V-Carve brauchen geschlossene Formen, und Ihre SVG enthält Pfade, die nicht geschlossen sind. <strong>Lösung:</strong> Schließen Sie sie in Ihrem Vektoreditor und importieren Sie erneut, oder verwenden Sie Gravieren, das offene Pfade bewusst akzeptiert.</p>
+
+        <h4>Formen werden an der falschen Position importiert</h4>
+        <p><strong>Ursache:</strong> Transformationen an übergeordneten Elementen in der SVG. <strong>Lösung:</strong> Wenden Sie die Transformationen vor dem Export in Ihrem Editor an, oder verschieben Sie die Formen einfach in der Szene - nichts ist destruktiv.</p>
+
+        <h4>Generierung ist langsam</h4>
+        <p><strong>Ursache:</strong> komplexe Geometrie oder eine sehr feine Auflösung bei einem großen Netz. <strong>Lösung (flach):</strong> weniger Durchläufe, eine größere Zustellung oder eine einfachere SVG. <strong>Lösung (3D):</strong> Verwenden Sie zuerst eine gröbere Auflösung, prüfen Sie, ob das Ergebnis stimmt, und verfeinern Sie sie dann für den endgültigen Durchlauf. Bei einem Drehachsen-Auftrag vermeidet eine explizite Schnitztiefe die langsame automatische Tiefe nahe der Achse.</p>
+
+        <h4>Ein Bucket ist ungültig</h4>
+        <p><strong>Ursache:</strong> Ein Parameter, von dem eine frühere Stufe abhängt, wurde geändert, eine Form darin wurde verschoben, oder eine Einstellung, die sie liest, hat sich geändert (der Postprozessor bei einem indexierten Auftrag, Drehachse oder Futterseite bei jedem Drehachsen-Auftrag). <strong>Lösung:</strong> Generieren Sie ab der in der Meldung genannten Stufe neu. Nur die Ebenen nach Ihrer Änderung werden gelöscht.</p>
+      </section>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Fußzeile">
+      <p>
+        <a href="#doc-content" draggable="false">Nach oben</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Entwicklung unterstützen</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Lizenziert unter AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">von ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "de", map = {"en":"guide","pt":"guide.pt.html","es":"guide.es.html","fr":"guide.fr.html","de":"guide.de.html","vi":"guide.vi.html","zh":"guide.zh.html","ar":"guide.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

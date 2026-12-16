@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/laser.html
+    @description Laser Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>توثيق EasyTrace5000 - دليل معالجة PCB بالليزر</title>
+  
+  <meta name="description" content="دليل تصنيع لوحات PCB بالليزر: مخرجات SVG معوَّضة لعرض الشق وPNG عالية الدقة لإزالة النحاس واستنسلات معجون اللحام وتنظيف قناع اللحام.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/laser">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/laser">
+  <meta property="og:title" content="توثيق EasyTrace5000 - دليل معالجة PCB بالليزر">
+  <meta property="og:description" content="دليل تصنيع لوحات PCB بالليزر: مخرجات SVG معوَّضة لعرض الشق وPNG عالية الدقة لإزالة النحاس واستنسلات معجون اللحام وتنظيف قناع اللحام.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="ar_AR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "ar",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "توثيق EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser",
+        "name": "توثيق EasyTrace5000 - دليل معالجة PCB بالليزر",
+        "inLanguage": "ar",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article",
+        "headline": "دليل المعالجة بالليزر في EasyTrace5000",
+        "description": "تصنيع لوحات PCB بالليزر باستخدام EasyTrace5000: مسارا UV و Fiber + CNC، ومخرجات SVG معوَّضة لعرض الشق وPNG عالية الدقة، وملفات تعريف برامج الليزر والاستنسلات.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser",
+        "inLanguage": "ar",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "التوثيق", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "دليل الليزر", "item": "https://cam.eltryus.design/easytrace5000/doc/laser" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="الصفحة الرئيسية لـ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.ar.html" draggable="false">التوثيق</a></li>
+        <li><span aria-current="page">دليل الليزر</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="تبديل قائمة التنقل" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="التنقل الرئيسي">
+      <a href="cnc.ar.html" draggable="false">دليل CNC</a>
+      <a href="laser.ar.html" class="active" aria-current="page" draggable="false">دليل الليزر</a>
+      <a href="operations.ar.html" draggable="false">العمليات</a>
+      <a href="parameters.ar.html" draggable="false">المعاملات</a>
+      <a href="accessibility.ar.html" draggable="false">إمكانية الوصول</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">تشغيل التطبيق</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="مستودع GitHub (يفتح في علامة تبويب جديدة)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar" selected>العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="تبديل السمة" aria-label="تبديل السمة">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="جدول المحتويات">
+      <p class="doc-sidebar-title">المحتويات</p>
+      <ol>
+        <li><a href="#safety" draggable="false">خطر الأبخرة</a></li>
+        <li><a href="#overview" draggable="false">كيف يعمل مسار الليزر</a></li>
+        <li>
+          <a href="#workflow" draggable="false">سير العمل</a>
+          <ol>
+            <li><a href="#workflow-machine" draggable="false">1. ضبط الماكينة</a></li>
+            <li><a href="#workflow-load" draggable="false">2. التحميل والتموضع</a></li>
+            <li><a href="#workflow-settings" draggable="false">3. إعدادات الليزر</a></li>
+            <li><a href="#workflow-generate" draggable="false">4. التوليد</a></li>
+            <li><a href="#workflow-export" draggable="false">5. التصدير</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#strategies" draggable="false">استراتيجيات الإزالة</a>
+          <ol>
+            <li><a href="#strategy-offset" draggable="false">مسارات إزاحة</a></li>
+            <li><a href="#strategy-filled" draggable="false">مضلع ممتلئ</a></li>
+            <li><a href="#strategy-hatch" draggable="false">تعبئة بالتهشير</a></li>
+            <li><a href="#spacing" draggable="false">تباعد الخطوط</a></li>
+          </ol>
+        </li>
+        <li><a href="#cut-ops" draggable="false">الثقب وقص الحواف</a></li>
+        <li><a href="#stencil" draggable="false">الاستنسلات</a></li>
+        <li><a href="#export-formats" draggable="false">تنسيقات التصدير</a></li>
+        <li><a href="#controllers" draggable="false">ملاحظات حول برامج التحكم</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>يتقدم التطوير بسرعة، وقد يكون التوثيق قديمًا. تابع ببعض الحذر.</p>
+      </div>
+
+      <section class="hero">
+        <h1>دليل المعالجة بالليزر في EasyTrace5000</h1>
+        <p class="tagline">متجهات معوَّضة لعرض الشق وصور نقطية عالية الدقة لإزالة النحاس والاستنسلات</p>
+      </section>
+
+      <section id="safety">
+        <h2>خطر الأبخرة</h2>
+        <div class="callout callout--warning">
+          <h3>التهوية الفعّالة إلزامية</h3>
+          <p>تُبخِّر المعالجة بالليزر الإيبوكسي والراتنج الفينولي والألياف الزجاجية في لوحة PCB، فتنطلق أبخرة شديدة السمية تشمل أول أكسيد الكربون والفورمالديهايد ومجموعة من المواد المسرطنة.</p>
+          <ul>
+            <li><strong>ليزرات الألياف والديود</strong> يجب تصريف أبخرتها إلى الخارج أو تمريرها عبر ترشيح صناعي بمرشحات HEPA والكربون.</li>
+            <li><strong>ليزرات UV</strong> تستحق الحذر نفسه. فالإزالة لا تزال تُنتج جسيمات مجهرية وأبخرة كيميائية، أهدأ وأقل وضوحًا من عمود دخان ليزر الديود.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="overview">
+        <h2>كيف يعمل مسار الليزر</h2>
+        <p>تُختار الماكينة مرة واحدة، في شاشة الترحيب، وتُحفظ لزيارتك التالية:</p>
+        <ul>
+          <li><strong>ليزر UV</strong> - تُنفَّذ كل العمليات بالليزر: العزل والإزالة والثقب وقص الحواف والاستنسل.</li>
+          <li><strong>ليزر الألياف (Fiber) + CNC</strong> - يزيل الليزر النحاس (العزل والإزالة)، وتتولى الراوتر الثقب وقص اللوحة.</li>
+          <li><strong>CNC</strong> - كل شيء على الراوتر؛ راجع <a href="cnc.ar.html" draggable="false">دليل CNC</a>.</li>
+        </ul>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-steps.svg"></div>
+          <figcaption>تمر عملية الليزر بمرحلتين. مع ليزر الألياف + CNC، تمزج مهمة واحدة بين الليزر والراوتر.</figcaption>
+        </figure>
+
+        <p>تمر عملية الليزر بـ<strong>مرحلتين</strong> بدلًا من أربع: لا يوجد عمق لضبطه ولا مسار أداة لتخطيطه، لذا فما تولّده هو ما تصدّره. ولهذا هذه الصفحة أقصر من صفحة CNC.</p>
+        <p>المسار المختلط هو الجزء المفيد. يمكن إزالة نحاس العزل في لوحة بليزر الألياف بينما تُفرَز ثقوبها ومحيطها على الراوتر - المشروع نفسه، وملفات المصدر نفسها، ونقطة الأصل نفسها، وتنسيقا مخرجات من تصدير واحد.</p>
+        <p>لا يتحكم التطبيق في الليزر الخاص بك. إنه يتولى الهندسة - تعويض عرض الشق، والحدود الحقيقية، وتوليد التعبئة، وترتيب المسارات - ويسلّمك ملفًا ليشغّله LightBurn أو EZCAD أو RDWorks أو xTool Studio.</p>
+      </section>
+
+      <section id="workflow">
+        <h2>سير العمل</h2>
+
+        <h3 id="workflow-machine">1. ضبط الماكينة</h3>
+        <p>اختر <em>ليزر UV</em> أو <em>ليزر الألياف (Fiber) + CNC</em> في شاشة الترحيب قبل تحميل أي شيء. يحدد المسار أي العمليات تُنفَّذ بالليزر، وأي المعاملات تُعرض لها، وكم مرحلة لها؛ وتحتفظ كل عملية بالماكينة التي أُنشئت بها.</p>
+        <p>تعرض عملية الليزر عرض العزل واستراتيجية الإزالة وحجم النقطة وجهة القطع. ولا تعرض الأشواط أو العمق أو التغذية، لأن أيًّا منها لا يعني شيئًا للشعاع.</p>
+
+        <h3 id="workflow-load">2. التحميل والتموضع</h3>
+        <p>مطابق لمسار CNC. يأخذ العزل والإزالة ملفات Gerber، ويأخذ الثقب ملفات Excellon، ويأخذ قص الحواف Gerber أو SVG، وتأخذ الاستنسلات طبقة معجون أو قناع لحام. اضبط نقطة الأصل والدوران والانعكاس تمامًا كما تفعل للتفريز - راجع <a href="cnc.ar.html#workflow-coords" draggable="false">تموضع اللوحة</a>.</p>
+        <p>تُصدَّر اللوحة المُدارة أو المعكوسة بحجمها وموضعها الحقيقيين، فلا يُقتطع شيء ولا يقع شيء على لوحة رسم فارغة.</p>
+
+        <h3 id="workflow-settings">3. إعدادات الليزر</h3>
+        <p>كل هذه موجودة في إعدادات الماكينة، ضمن قسم الليزر، وتنطبق على كل عمليات الليزر.</p>
+        <dl>
+          <dt>برنامج الليزر</dt>
+          <dd>البرنامج الذي سيشغّل الملف: LightBurn أو LaserGRBL أو xTool Studio أو RDWorks / Ruida أو Generic. يجلب كل منها خياراته الخاصة أسفله - <em>تجميع مسارات SVG</em>، و<em>عكس ترتيب القطع</em>، والإدارة الحرارية، ولون فريد لكل شوط عزل وإزالة، وألوان الطبقات - مضبوطة على ما يقرؤه ذلك البرنامج على أفضل وجه.</dd>
+          <dt>حجم نقطة الليزر</dt>
+          <dd>القطر البؤري الفعلي لشعاعك، بالمليمتر. يؤدي الدور نفسه الذي يؤديه قطر الأداة على الراوتر، لذا تُعوَّض كل إزاحة لعرض الشق بناءً عليه. اضبطه في إعدادات الماكينة؛ وتعرضه العملية للقراءة فقط.</dd>
+          <dt>تنسيق التصدير</dt>
+          <dd>SVG للمتجهات، وPNG لصورة نقطية عالية الدقة. اختيار PNG يخفي خيارات استراتيجية التعبئة، لأن برنامج الليزر هو من سيتولى التعبئة.</dd>
+          <dt>دقة التصدير (DPI)</dt>
+          <dd>لـPNG فقط، حتى 4000 DPI. الصورة دقيقة الأبعاد، لذا تُستورد بالحجم الفعلي الصحيح.</dd>
+        </dl>
+        <p>قِس حجم النقطة بنفسك بدلًا من الوثوق بورقة المواصفات. إنها القيمة الوحيدة التي يُشتق منها كل شيء آخر، والخطأ فيها يظهر كمسارات أرفع أو أسمك من اللازم بشكل منهجي.</p>
+
+        <h3 id="workflow-generate">4. التوليد</h3>
+        <p>اضبط معاملات العملية وانقر زر التوليد الخاص بها - <em>توليد مسارات الليزر</em> للعزل والإزالة. عند انتهائه تصبح العملية جاهزة للتصدير - لا توجد مرحلة معاينة أو مسار أداة للمرور بها. تغيير حجم النقطة، أو أي إعداد آخر للماكينة، بعد ذلك يُخرجها من مدير التصدير حتى تولّدها مجددًا.</p>
+
+        <h3 id="workflow-export">5. التصدير</h3>
+        <p>افتح مدير التصدير (الإجراءات &rarr; تصدير الملفات…). تُحزَّم عمليات الليزر بدلًا من تجميعها: يذكر مدير التصدير برنامج الليزر المستخدم ويأخذ هامش التصدير، إضافة إلى خيارات الملفات المشتركة في كل تصدير - <em>الاسم الأساسي</em> و<em>تصدير كملف واحد</em> و<em>حزم الملفات في أرشيف .zip واحد</em>.</p>
+        <dl>
+          <dt>هامش التصدير الإضافي</dt>
+          <dd>مساحة احتياطية بالمليمتر حول الرسم، ليجد الرأس مجالًا للتجاوز ولا يلتصق شيء بالحافة.</dd>
+        </dl>
+        <p>تُضبط طريقة قراءة برنامجك للملف في إعدادات الماكينة، ضمن <em>برنامج الليزر</em>:</p>
+        <dl>
+          <dt>ألوان الطبقات</dt>
+          <dd>لون لكل عملية - الأحمر للعزل، والأزرق للثقب، أو أي ما يستخدمه سير عملك. تربط برامج الليزر القدرة والسرعة والتردد بتلك الألوان.</dd>
+          <dt>لون فريد لكل شوط عزل/إزالة</dt>
+          <dd>يمنح كل شوط لونه الخاص بدلًا من لون واحد لكل طبقة، للبرامج التي تعيّن الإعدادات لكل لون بدلًا من كل مجموعة.</dd>
+          <dt>تجميع مسارات SVG</dt>
+          <dd>طريقة تجميع ملف SVG - حسب الطبقة، أو المجموعة، أو اللون، أو مسطّحًا - لتطابق طريقة تقسيم برنامجك للملف إلى مهام.</dd>
+          <dt>عكس ترتيب القطع</dt>
+          <dd>يقلب الترتيب الذي تُكتب به الهندسة، للبرامج التي تعالج الملف من الطرف الخاطئ.</dd>
+          <dt>تمكين الإدارة الحرارية</dt>
+          <dd>يرتّب الأشواط بحيث يبتعد الرأس عمّا قطعه للتو (راجع <a href="#controllers" draggable="false">ملاحظات حول برامج التحكم</a>).</dd>
+        </dl>
+      </section>
+
+      <section id="strategies">
+        <h2>استراتيجيات الإزالة</h2>
+        <p>يبدأ كل شيء من المنطقة التي تحتاج إلى إزالة. في عملية الإزالة تكون هي النحاس نفسه. وفي عملية العزل تكون شريطًا حول كل مسار ووسادة، بعرض العزل الذي تضبطه.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-laser-halo.svg"></div>
+          <figcaption>يحدد عرض العزل شريطًا حول النحاس، وهذا الشريط هو ما يُزال</figcaption>
+        </figure>
+
+        <p>بمجرد وجود المنطقة، تحدد الاستراتيجية كيف يغطيها الشعاع.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-laser-strategies.svg"></div>
+          <figcaption>الطرق الثلاث لتغطية منطقة</figcaption>
+        </figure>
+
+        <h3 id="strategy-offset">مسارات إزاحة (متحدة المركز)</h3>
+        <p>خطوط متحدة المركز تتقلص للداخل من الحدود. يأتي عدد الأشواط من عرض العزل وحجم النقطة وإعداد التباعد - لا تضبطه مباشرة.</p>
+        <p><strong>موصى به.</strong> تتبع المسارات متحدة المركز شكل المنطقة، فلا تترك الخطوط عند الزوايا التي تحصل عليها حين ينتهي خط تهشير مستقيم عند منحنى.</p>
+
+        <h3 id="strategy-filled">مضلع ممتلئ</h3>
+        <p>يصدّر المنطقة كشكل مصمت واحد ويترك برنامج الليزر يولّد تعبئته الخاصة. استخدمه حين تثق بالتهشير الأصلي في LightBurn أو EZCAD أكثر من ملف مليء بخطوط منفردة، أو حين يكون الملف بخلاف ذلك أكبر من أن يُعالَج.</p>
+
+        <h3 id="strategy-hatch">تعبئة بالتهشير</h3>
+        <p>خطوط اتجاهية كثيفة عبر المنطقة بزاوية تختارها. زاوية 45° تعبر المسارات الأفقية والرأسية بالتساوي، ولهذا هي الافتراضية. تُدار <strong>أشواط التهشير</strong> الإضافية عن تلك الزاوية الأساسية لتتوازن التغطية بدلًا من أن تظهر خطوط في اتجاه واحد.</p>
+        <p>تُدمج الخطوط المتسامتة عبر المهمة كلها، حتى حين تأتي من عمليات مختلفة. في لوحة كثيفة يزيل ذلك نسبة كبيرة من عدد الخطوط ونسبة مماثلة من زمن تنقل الرأس.</p>
+
+        <h3 id="spacing">تباعد الخطوط</h3>
+        <p>تتشارك الإزاحة والتهشير عنصر تحكم واحدًا للتباعد بثلاث طرق للتعبير عن الشيء نفسه. اختر الوحدة التي يستخدمها برنامج الليزر لديك حتى لا تحوّل في ذهنك:</p>
+        <dl>
+          <dt>نسبة التداخل %</dt>
+          <dd>التداخل بين الخطوط المتجاورة كنسبة مئوية من حجم النقطة. 50% قيمة افتراضية معقولة؛ اخفضها إلى نحو 30% إن رأيت خطوطًا من النحاس غير المُزال بين الخطوط.</dd>
+          <dt>خطوط لكل سم</dt>
+          <dd>كثافة خطوط مطلقة بالنظام المتري. ما تتوقعه معظم برامج ليزر الألياف الأوروبية.</dd>
+          <dt>خطوط لكل بوصة</dt>
+          <dd>الشيء نفسه بالنظام الإمبراطوري. ما تتوقعه معظم برامج الجلفو.</dd>
+        </dl>
+        <p>لعمليات الإزالة أيضًا قيمة <strong>هامش الإزالة</strong> - هامش إضافي يُزال خارج محيط النحاس نفسه، ليمنح الشعاع مجالًا عند حواف المساحة النحاسية.</p>
+      </section>
+
+      <section id="cut-ops">
+        <h2>الثقب وقص حواف اللوحة</h2>
+        <p>الثقوب والمحيطات قطوع أحادية الخط وليست مناطق للإزالة، لذا ليس لها استراتيجية تعبئة. ما لها هو <strong>جهة القطع</strong>، التي تحدد أين يقع عرض الشق:</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+          <figcaption>تحدد جهة القطع أي حافة من الشعاع تقع على خطك</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>خارجي</strong> - يقع المسار خارج الخط بنصف نقطة، فتخرج اللوحة بحجمها المصمَّم.</li>
+          <li><strong>داخلي</strong> - داخل الخط بنصف نقطة، للفتحات التي يجب أن تحافظ على حجمها.</li>
+          <li><strong>على الخط</strong> - مباشرة على الخط دون تعويض، فيأخذ نصف عرض الشق من كل جانب.</li>
+        </ul>
+        <p>الخيارات الثلاثة نفسها كما في الراوتر، مع حلول حجم النقطة محل قطر الأداة.</p>
+      </section>
+
+      <section id="stencil">
+        <h2>الاستنسلات</h2>
+        <p>استنسل معجون اللحام مهمة ليزر عادية. تُقطع الفتحات مباشرة من مادة الاستنسل، والهندسة هي نفسها التي تتبعها قاطعة الفينيل/السكين المسحوبة.</p>
+        <p>في مسار الليزر يبدأ الاستنسل كقطع متجهي بسيط - الملف نفسه الذي تأخذه السكين المسحوبة - يقطعه برنامج الليزر كأي محيط آخر. ولا يزال بإمكان <em>مخرجات الإستنسل</em> تحويله إلى الراوتر إن كنت تفضّل تفريزه.</p>
+        <dl>
+          <dt>إزاحة فتحة الإستنسل</dt>
+          <dd>تقلّص كل فتحة أو تكبّرها. قيمة سالبة صغيرة مثل -0.05 mm هي نقطة البداية المعتادة؛ فهي تمنع تجسير المعجون بين الوسادات المتقاربة. على الليزر، تذكّر أن للشعاع عرضه الخاص - حجم النقطة محسوب مسبقًا، لذا هذا هامش المعجون لا عرض الشق.</dd>
+          <dt>نصف قطر الركن</dt>
+          <dd>يدوّر أركان الفتحات. لا يملك الشعاع شفرة يسحبها، لذا لا يحتاج الليزر إلى هذا كما تحتاجه راسمة السكين - اتركه عند 0 ما لم ترغب في فتحات مدوّرة لذاتها، وهي بالفعل تُطلق المعجون بشكل أنظف قليلًا على القطع ذات الخطوة الدقيقة.</dd>
+          <dt>استبعاد وسادات الثقوب</dt>
+          <dd>يُسقط الفتحات الواقعة فوق ثقب، حتى لا تضع معجونًا في فتحة عبور (via).</dd>
+          <dt>ثقوب المحاذاة</dt>
+          <dd>ثقوب محاذاة اختيارية خارج اللوحة، لتثبيت الاستنسل فوق لوحة PCB. تتجاهل إزاحة الفتحة ونصف قطر الركن - يجب أن تطابق أوتاد التثبيت لديك، لا المعجون.</dd>
+        </dl>
+        <p>أفلام البولي إيميد ورقائق الفولاذ الرقيقة هي المواد المعتادة. كلاهما يُقطع بنظافة، وكلاهما يحتاج التهوية نفسها التي تحتاجها اللوحة - راجع <a href="#safety" draggable="false">تحذير الأبخرة</a> أعلاه.</p>
+      </section>
+
+      <section id="export-formats">
+        <h2>تنسيقات التصدير</h2>
+
+        <h3>SVG (متجهي)</h3>
+        <p>الخطوط المصدَّرة خطوط شعرية: تظهر كخطوط مرئية في المتصفح، وتُستورد في برامج CAM كمتجهات قطع بعرض صفري. تحصل على شيء يمكنك رؤيته فعلًا وشيء يمكن لماكينتك اتباعه فعلًا، من الملف نفسه.</p>
+        <p>تُصدَّر المنحنيات كأوامر أقواس حقيقية بدلًا من مقاطع قصيرة كثيرة، مما يُبقي الملف صغيرًا ويمنح الرأس منحنى سلسًا يتبعه.</p>
+
+        <h3>PNG (نقطي)</h3>
+        <p>التحويل إلى صورة نقطية هو الخيار الصحيح لأوضاع النقش المباشر للصور ولتعريض مقاوم الضوء. لكن الثقوب والمحيطات قطوع أحادية الخط تفقد معناها كبكسلات، لذا يمنحك تصدير PNG <strong>ملفين</strong>: صورة PNG عالية الدقة للنحاس، وملف <code>-vectors.svg</code> مطابق يحوي مسارات الثقب وقص الحواف. حمّل كليهما في برنامج التحكم لديك وسيتطابقان تمامًا.</p>
+      </section>
+
+      <section id="controllers">
+        <h2>ملاحظات حول برامج التحكم</h2>
+        <div class="callout callout--warning">
+          <h4>قد يُلغي برنامج الليزر ترتيب المسارات</h4>
+          <p>تُرتَّب الملفات المصدَّرة عمدًا لإدارة تراكم الحرارة: ينتهي كل شوط قبل بدء التالي، ويبتعد الرأس عمّا قطعه للتو بدلًا من البقاء في منطقة واحدة. معظم برامج التحكم - LightBurn وRDWorks وEZCAD وxTool Studio - تعيد فرز المسارات عند الاستيراد وتتخلص من ذلك الترتيب.</p>
+          <p>للحفاظ عليه، أوقف تحسين المسارات أو فرزها في برنامج الليزر لديك ليحترم ترتيب الملف. وقت كتابة هذا، لا يوفر xTool Studio طريقة لتعطيله ويقسّم فقط حسب الطبقة أو اللون أو عدد الأشواط - إن كنت تستخدم xTool، فإن مطالبتهم بخيار تمرير مباشر ستساعد.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="التذييل">
+      <p>
+        <a href="#doc-content" draggable="false">العودة إلى الأعلى</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">ادعم التطوير</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">مرخّص بموجب AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">بواسطة ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "ar", map = {"en":"laser","pt":"laser.pt.html","es":"laser.es.html","fr":"laser.fr.html","de":"laser.de.html","vi":"laser.vi.html","zh":"laser.zh.html","ar":"laser.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

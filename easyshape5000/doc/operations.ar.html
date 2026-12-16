@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/operations.html
+    @description EasyShape5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>توثيق EasyShape5000 - دليل العمليات</title>
+  <meta name="description" content="ما الذي تفعله كل عملية في EasyShape5000: المحيط، والجيب، والثقب، والنقش، وحفر V، والنقش البارز ثلاثي الأبعاد، والتشغيل الدوار على المحور الرابع بحركية شعاعية ومفهرسة 3+1.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/operations">
+  <meta property="og:title" content="توثيق EasyShape5000 - دليل العمليات">
+  <meta property="og:description" content="ما الذي تفعله كل عملية في EasyShape5000: المحيط، والجيب، والثقب، والنقش، وحفر V، والنقش البارز ثلاثي الأبعاد، والتشغيل الدوار على المحور الرابع بحركية شعاعية ومفهرسة 3+1.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="ar_AR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Documentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations",
+        "name": "EasyShape5000 Doc - Operation Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article",
+        "headline": "EasyShape5000 Operation Guide",
+        "description": "ما الذي تفعله كل عملية في EasyShape5000 ومتى تُستخدم: المحيط والجيب والثقب والنقش وحفر V والنقش البارز ثلاثي الأبعاد والمحور الرابع الدوار بحركية قطرية ومفهرسة 3+1.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Operations", "item": "https://cam.eltryus.design/easyshape5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="الصفحة الرئيسية لـ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.ar.html" draggable="false">التوثيق</a></li>
+        <li><span aria-current="page">العمليات</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="تبديل قائمة التنقل" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="التنقل الرئيسي">
+      <a href="guide.ar.html" draggable="false">دليل سير العمل</a>
+      <a href="operations.ar.html" class="active" aria-current="page" draggable="false">العمليات</a>
+      <a href="parameters.ar.html" draggable="false">المعاملات</a>
+      <a href="accessibility.ar.html" draggable="false">إمكانية الوصول</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">تشغيل التطبيق</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="مستودع GitHub (يفتح في علامة تبويب جديدة)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar" selected>العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="تبديل السمة" aria-label="تبديل السمة">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="جدول المحتويات">
+      <p class="doc-sidebar-title">المحتويات</p>
+      <ol>
+        <li><a href="#overview" draggable="false">نظرة عامة</a></li>
+        <li>
+          <a href="#ops-flat" draggable="false">العمليات المستوية</a>
+          <ol>
+            <li><a href="#op-profile" draggable="false">قطع المحيط</a></li>
+            <li><a href="#op-pocket" draggable="false">تفريغ الجيب</a></li>
+            <li><a href="#op-drill" draggable="false">ثقب الثقوب</a></li>
+            <li><a href="#op-engrave" draggable="false">نقش</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#ops-3d" draggable="false">العمليات ثلاثية الأبعاد</a>
+          <ol>
+            <li><a href="#op-vcarve" draggable="false">حفر V</a></li>
+            <li><a href="#op-relief" draggable="false">نقش بارز / نحت 2.5D</a></li>
+            <li><a href="#op-rotary-radial" draggable="false">دوار - شعاعي</a></li>
+            <li><a href="#op-rotary-indexed" draggable="false">دوار - مفهرس 3+1</a></li>
+          </ol>
+        </li>
+        <li><a href="#not-yet" draggable="false">غير متاح بعد</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>التطوير يسير بسرعة، وقد يكون التوثيق قديمًا. تابع بشيء من الحذر.</p>
+      </div>
+
+      <section class="hero">
+        <h1>دليل عمليات EasyShape5000</h1>
+        <p class="tagline">ما الذي تفعله كل عملية، ومتى تلجأ إليها، وما الذي تحتاجه</p>
+      </section>
+
+      <section id="overview">
+        <h2>نظرة عامة</h2>
+        <p>يُسند EasyShape5000 العمليات <strong>لكل شكل على حدة</strong>. حدد شكلًا أو أكثر على اللوحة أو في شجرة المشهد، وأسقطها في <strong>حاوية عملية</strong>، واضبط المعاملات، ثم ولّد. الحاويات مستقلة عن بعضها، ويمكن التراجع عن كل تغيير. كل معامل مذكور هنا موثق بالكامل في <a href="parameters.ar.html" draggable="false">دليل المعاملات</a>.</p>
+
+        <p>سبع عمليات تنتج مسارات أدوات. أربع منها عمليات مستوية تقطع عند عمق محدد؛ وثلاث تقطع بعمق مختلف عند كل نقطة وتعمل في الخلفية مع عرض ثلاثي الأبعاد للنتيجة.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">العملية</th>
+              <th scope="col">المصدر</th>
+              <th scope="col">الأداة المقترحة</th>
+              <th scope="col">تحتاج أشكالًا مغلقة</th>
+              <th scope="col">الحالة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>قطع المحيط</td><td>SVG</td><td>فريزة مسطحة 3.175 mm</td><td>نعم</td><td>مستقرة</td></tr>
+            <tr><td>تفريغ الجيب</td><td>SVG</td><td>فريزة مسطحة 3.175 mm</td><td>نعم</td><td>مستقرة</td></tr>
+            <tr><td>ثقب الثقوب</td><td>SVG</td><td>ريشة ثقب 3.175 mm</td><td>دوائر وأشكال مستطيلة مستديرة الطرفين</td><td>مستقرة</td></tr>
+            <tr><td>نقش</td><td>SVG</td><td>ريشة V بزاوية 10°، رأس 0.1 mm</td><td>لا</td><td>مستقرة</td></tr>
+            <tr><td>حفر V</td><td>SVG</td><td>ريشة V بزاوية 90°، رأس 0.3 mm</td><td>نعم</td><td>تجريبية</td></tr>
+            <tr><td>نقش بارز / نحت 2.5D</td><td>STL</td><td>فريزة كروية الرأس 3.175 mm</td><td>غير منطبق</td><td>تجريبية</td></tr>
+            <tr><td>تشغيل دوار / المحور الرابع</td><td>STL</td><td>فريزة كروية الرأس 3.175 mm</td><td>غير منطبق</td><td>تجريبية</td></tr>
+          </tbody>
+        </table>
+
+        <p>جميع العمليات السبع تُخرج G-code لراوتر CNC. أعمال الليزر والسكين المسحوبة موجودة في <a href="/easytrace5000/doc/index.ar.html" draggable="false">EasyTrace5000</a>.</p>
+      </section>
+
+      <section id="ops-flat">
+        <h2>العمليات المستوية</h2>
+        <p>تقطع هذه الأربع عند عمق تحدده، على عدد التمريرات اللازم. تبقى الهندسة المنحنية منحنية حتى الملف، فيُصدَّر القوس المُزاح كقوس حقيقي بدلًا من سلسلة من مقاطع خطية صغيرة.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>يُقسَّم عمق القطع إلى تمريرات؛ وكل عملية مستوية تعمل بهذه الطريقة</figcaption>
+        </figure>
+
+        <h3 id="op-profile"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-profile"></use></svg> قطع المحيط <span class="doc-badge doc-badge--stable">مستقرة</span></h3>
+        <p>يقطع على طول حدود الشكل. تحدد <strong>جهة القطع</strong> أي حافة من الأداة تقع على خطك.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+          <figcaption>الخارج يحافظ على مقاس القطعة، والداخل يحافظ على مقاس الفتحة، وعلى الخط يقسم الفرق بينهما</figcaption>
+        </figure>
+
+        <p>تترك <strong>ألسنة التثبيت</strong> جسورًا صغيرة غير مقطوعة كي لا تنفصل القطع في التمريرة الأخيرة. يُقاس ارتفاع اللسان صعودًا من أرضية القطع: لسان بارتفاع 2 mm في قطع عمقه 18 mm يترك 2 mm من المادة تمسك القطعة.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+          <figcaption>تقطع الألسنة مسار القطع في مواضع متباعدة بالتساوي حول المحيط</figcaption>
+        </figure>
+
+        <p>يعامل <strong>اكتشاف الثقوب المتداخلة</strong> الشكلَ الواقع بالكامل داخل شكل آخر على أنه ثقب، فمستطيل بداخله دائرة يُقطع حده الخارجي والداخلي بشكل صحيح بدلًا من معاملتهما كمحيطين لا علاقة بينهما.</p>
+        <p><strong>استخدمها لـ:</strong> قص القطع، والنوافذ الداخلية، والتحزيز على خط المنتصف.</p>
+        <p><strong>المعاملات الرئيسية:</strong> جهة القطع، واكتشاف الثقوب المتداخلة، والألسنة (العدد، والعرض، والارتفاع)، إضافة إلى إعدادات العمق.</p>
+
+        <h3 id="op-pocket"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-pocket"></use></svg> تفريغ الجيب <span class="doc-badge doc-badge--stable">مستقرة</span></h3>
+        <p>يفرّغ كامل داخل الشكل المغلق، متقدمًا نحو الداخل تمريرة بعد تمريرة بمقدار الخطوة الجانبية الذي تحدده. تُعامل الأشكال المتداخلة داخل الحد كجزر وتُترك قائمة.</p>
+        <p>نفاد المادة المراد إزالتها هو الحالة النهائية المقصودة، لذا فإن رسالة تقول إن الهندسة انهارت عند تمريرة ما تعني أن العملية انتهت بشكل طبيعي. إذا لم ينتج الجيب أي شيء على الإطلاق، فالأداة أعرض من الشكل.</p>
+        <p><strong>استخدمها لـ:</strong> التجاويف، وتجاويف التطعيم، وتسوية المساحات المحدودة.</p>
+        <p><strong>المعاملات الرئيسية:</strong> الخطوة الجانبية، واكتشاف التداخل، وتمريرة تشطيب اختيارية وخطوتها الجانبية، إضافة إلى إعدادات العمق والدخول. تمريرات الإزاحة نحو الداخل هي استراتيجية الجيب الوحيدة.</p>
+
+        <h3 id="op-drill"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> ثقب الثقوب <span class="doc-badge doc-badge--stable">مستقرة</span></h3>
+        <p>يعامل دوائر SVG والأشكال المستطيلة مستديرة الطرفين كثقوب، ويختار استراتيجية لكل ثقب بمقارنة حجمه بالأداة: ثقب مستقيم للأسفل عندما تطابق الأداة، وتفريز دائري عندما يكون الثقب أكبر. الثقب الأصغر من أن يُفرَّز يظل مُعلَّمًا، فلا يُسقط شيء بصمت.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+          <figcaption>يُقاس كل ثقب مقابل أداتك، ويُرمَّز بالألوان على اللوحة</figcaption>
+        </figure>
+
+        <h4>تفريز الثقوب والشقوق</h4>
+        <p>فعّل <em>تفريز الثقوب</em> وسيُقطع أي ثقب أعرض من الأداة بالتفريز بدلًا من الثقب: تنزل الأداة داخله وتسير في دائرة مُزاحة للداخل بمقدار نصف قطرها، بالعدد اللازم من التمريرات وفق الخطوة الجانبية لتفريغ الوسط. هكذا تحصل على ثقب 12 mm بفريزة 3 mm، وهو أبطأ من الثقب - ولهذا هو خيار.</p>
+        <p>تعمل الشقوق مستديرة الطرفين بالطريقة نفسها على طول خط. تسير الأداة على خط منتصف الشق وتتوقف قبل كل طرف بمقدار نصف قطر، فيطابق الشق النهائي العرض والطول اللذين رسمتهما. أي شيء في التحديد ليس دائرة ولا شكلًا مستطيلًا مستدير الطرفين يُتخطى مع تحذير بدلًا من التخمين.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-mill-holes.svg"></div>
+          <figcaption>تفريز ثقب أكبر من الأداة، وتفريز شق مستدير الطرفين</figcaption>
+        </figure>
+        <p><strong>الثقب بأدوات متعددة.</strong> فعّل <em>الثقب بأدوات متعددة</em> للحصول على جدول بصف لكل مقاس ثقب - لكل منها استراتيجيته وقطر أداته ورقم أداته. تملأ المطابقة التلقائية الاستراتيجية والأداة من مكتبة الأدوات. كل صف غير متخطى يحتاج أداة ورقم أداة خاصين به: يرفض الجدول التوليد حتى يحصل كل صف على كليهما. على ماكينة بلا مبدل أدوات، استخدم <em>تقسيم ملفات الثقب حسب الريشة</em> في مدير التصدير ليحمّل كل ملف ريشة واحدة بالضبط.</p>
+        <p><strong>استخدمها لـ:</strong> ثقوب التثبيت، وثقوب الأوتاد، والشقوق.</p>
+        <p><strong>المعاملات الرئيسية:</strong> تفريز الثقوب وخطوة التفريز الجانبية؛ دورة الثقب (G81/G82/G83/G73)، وعمق النقر، والتوقف، وارتفاع السحب؛ ثقب تمهيدي اختياري؛ نوع الدخول وإعدادات تعدد الأعماق.</p>
+
+        <h3 id="op-engrave"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-engrave"></use></svg> نقش <span class="doc-badge doc-badge--stable">مستقرة</span></h3>
+        <p>يتبع المسار بدقة، بلا إزاحة - يسير مركز الأداة على الخط. ولأنه لا توجد إزاحة، <strong>تعمل المسارات المفتوحة كما تعمل المغلقة</strong>، ولا ينهار شيء عندما تكون الأداة أعرض من الشكل.</p>
+        <p><strong>استخدمها لـ:</strong> الكتابة، والحدود الخارجية، وخطوط التحزيز، وأي رسم بخط واحد.</p>
+        <p><strong>المعاملات الرئيسية:</strong> عمق القطع، وتعدد الأعماق والعمق لكل تمريرة، والتغذية والسرعات.</p>
+        <div class="callout callout--info">
+          <h4>لا تعبئة</h4>
+          <p>يتبع النقش المسارات فقط - لا يوجد بعد وضع تظليل أو تعبئة مساحات. إذا احتجت إليه، أخبرني في متتبع المشكلات على GitHub.</p>
+        </div>
+      </section>
+
+      <section id="ops-3d">
+        <h2>العمليات ثلاثية الأبعاد <span class="doc-badge doc-badge--dev">تجريبية</span></h2>
+        <p>تقطع هذه الثلاث بعمق مختلف عند كل نقطة بدلًا من عمق مستوٍ لكل تمريرة، لذا تتخطى خطوة العمق كليًا - فالارتفاع جزء من المسار. تُولَّد في الخلفية وتُعرض في العرض ثلاثي الأبعاد (<kbd>F2</kbd>).</p>
+        <p>إنها أحدث جزء في المجموعة. تحقق من النتيجة في العرض ثلاثي الأبعاد ونفّذ تشغيلًا تجريبيًا قبل القطع.</p>
+
+        <h3 id="op-vcarve"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-vcarve"></use></svg> حفر V <span class="doc-badge doc-badge--dev">تجريبية</span></h3>
+        <p>حفر متغير العمق بريشة V. تنزل الريشة أعمق حيث يكون الشكل عريضًا وترتفع حيث يضيق، فيتبع عرض القطع الشكل وتنتهي الزوايا بنقطة حادة نظيفة - وهو المظهر الذي تراه في الحروف واللافتات المحفورة.</p>
+        <p>حيث تكون المساحة أعرض مما تبلغه الريشة عند أقصى عمق لديك، تُسوّى الأرضية عند ذلك العمق وتُضاف تمريرة حولها، فتحصل المساحات العريضة على أرضية مشغولة سليمة بدلًا من أرضية مستحيلة.</p>
+        <p><strong>استخدمها لـ:</strong> الحروف المحفورة، والتطعيمات الزخرفية، وأعمال اللافتات.</p>
+        <p><strong>المعاملات الرئيسية:</strong> الزاوية المحصورة لريشة V ونصف قطر رأسها؛ عمق البداية؛ أقصى عمق؛ وأربعة إعدادات للجودة - الحد الأدنى لطول السلسلة، وزاوية الركن، وتباعد العينات، وعتبة الضوضاء - تتحكم في مقدار التفاصيل الدقيقة التي تبقى. أرخِها إذا خرج الحفر مشوشًا؛ وشدّدها إذا ضاعت التفاصيل الدقيقة.</p>
+        <div class="callout callout--warning">
+          <h4>قطر الأداة هو أعرض ما تقطعه الريشة</h4>
+          <p>بالنسبة لريشة V، <em>قطر الأداة</em> هو أعرض قطر قطع لها، وهو يحد من أقصى عرض يبلغه الحفر؛ و<em>نصف قطر رأس الريشة</em> هو نصف الجزء المسطح (أو الكروي) عند طرف الرأس تمامًا - 0 لنقطة حقيقية. كلاهما يأتي من مكتبة الأدوات عند اختيار ريشة. <em>زاوية ريشة V</em> الأضيق تقطع الشكل نفسه بعمق أكبر.</p>
+        </div>
+
+        <h3 id="op-relief"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-relief"></use></svg> نقش بارز / نحت 2.5D <span class="doc-badge doc-badge--dev">تجريبية</span></h3>
+        <p>ينحت ملف STL مستوردًا كسطح، بتمريرات تخشين لإزالة الكتلة وتمريرة تشطيب لإظهار التفاصيل.</p>
+        <p><strong>اختر شكل الرأس الصحيح.</strong> الفريزة كروية الرأس والفريزة المسطحة والفريزة ذات الرأس المدور الحواف تبلغ كل منها عمقًا مختلفًا على المنحدر نفسه، وتُحسب المسارات للشكل الذي تخبره بأنه لديك. الاختيار الخاطئ يحفر في النموذج أو يترك مادة خلفه - إنه ليس إعدادًا شكليًا.</p>
+        <p>يختار <strong>تعيين العمق</strong> بين <em>مدرج حسب العمق</em>، الذي يمد نطاق ارتفاع النموذج ليملأ عمق الحفر - وهو المناسب للأعمال الفنية - و<em>الارتفاع الفعلي للنموذج</em>، الذي ينحت النموذج بملّيمتراته الحقيقية - وهو المناسب للقطع ذات الأبعاد المحددة.</p>
+        <p>تحدد <strong>حدود الظل</strong> ما يحدث عند حافة النموذج: <em>توقف عند حافة النموذج</em> يترك المادة المحيطة كما هي، و<em>الالتفاف</em> يشكّل جدارًا نازلًا بعد الحافة، و<em>تمديد لما بعد الحافة</em> يواصل القطع مسافة محددة بعدها.</p>
+        <p><strong>الموضع.</strong> يستقر النموذج وقمته على سطح الخامة، حيث يضعه تحويل الشكل في X وY. يحركه <em>Z</em> الخاص به من هناك: القيمة السالبة تغرسه في الخامة لحفر أعمق، والموجبة ترفعه، وأي جزء فوق السطح يُترك مستويًا عند السطح. يُميل الدوران حول X وY الشبكة قبل تقطيعها. راجع <a href="guide.ar.html#coordinates" draggable="false">الخامة، وصفر Z، والإحداثيات</a>.</p>
+        <p><strong>استخدمها لـ:</strong> القوالب، وبلاطات التضاريس، والميداليات، وأي سطح منحوت من شبكة.</p>
+        <p><strong>المعاملات الرئيسية:</strong> شكل رأس الأداة ونصف قطر الركن؛ تعيين العمق، وعمق الحفر وعمق البداية؛ حدود الظل وامتدادها وحد البصمة؛ التمريرة (تخشين، أو تشطيب، أو كلاهما)؛ نزول التخشين وخطوته الجانبية وسماحية التشطيب؛ الخطوة الجانبية للتشطيب، واتجاه المسح، والتشطيب المتقاطع، وتخطي الأرضية المستوية؛ حجم خلية الشبكة والدقة.</p>
+        <div class="callout callout--info">
+          <h4>وضع القالب غير صالح للاستخدام بعد</h4>
+          <p>يعمل مفتاح عكس العمق لكنه لا ينتج بعد مخرجات ينبغي أن تقطعها. يُذكر هنا كي لا يكون عنصر التحكم في النموذج لغزًا.</p>
+        </div>
+
+        <h3 id="op-rotary-radial"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-rotary"></use></svg> دوار - شعاعي <span class="doc-badge doc-badge--dev">تجريبية</span></h3>
+        <p>تشغيل مستمر على المحور الرابع. تدور الخامة تحت أداة القطع بينما تتحرك الأداة على طولها، فيصبح السطح كله قابلًا للوصول في عملية واحدة - بالطريقة التي تبلغ بها المخرطة كل شيء، لكن بمقطع مُشكَّل بدلًا من مقطع دائري.</p>
+        <p>يعمل الدوار في إطاره الخاص: الصفر هو <strong>خط منتصف المحور الدوار</strong> لا ركن الطاولة، لذا فإن Z السالبة تحت المحور مخرجات صحيحة. لا ينطبق دوران مساحة العمل ولا الانعكاس ولا نقطة الأصل، ولا ينطبق كذلك فحص أقصى عمق - فهذا الفحص يفترض خامة مستوية. راجع <a href="guide.ar.html#rotary-frame" draggable="false">الإطار الدوار</a> قبل أول مهمة دوارة لك.</p>
+        <p>طريقة تركيب الوحدة الدوارة خيار في إعدادات الماكينة، تشترك فيه كل العمليات الدوارة: <em>محور الدوران في الماكينة</em> (X لكلمة A، وY لكلمة B) و<em>جهة الظرف</em> (أي طرف من المحور يمسكه الظرف). تغيير أي منهما يعلّم العمليات الدوارة لإعادة التوليد.</p>
+        <p>يأتي الاتجاه والموضع من تحويل الشكل. عندما يعرض العرض ثلاثي الأبعاد الإطار الدوار - مرحلة عملية دوارة، أو شبكة محددة تحت تبويب دوار - فإن دوراناته توجّه الشبكة على المحور؛ يضع <em>الظرف</em> الطرف الذي يمسكه الظرف على نقطة الأصل، و<em>المركز</em> منتصفها، و<em>إعادة ضبط</em> موضعها الأصلي في ملفها، ثم تحركها X وY وZ من هناك.</p>
+        <p>تحدد العملية الخامة التي تقطع منها وطريقة تثبيت القطعة. يحدد <strong>تثبيت القطعة</strong> وإعدادا الطرفين المسافة التي قد تتجاوز بها الأداة كل طرف من النموذج: تنطبق إعدادات طرف الظرف على الطرف الذي يمسكه الظرف، وإعدادات طرف الذيل على الطرف الآخر، ويمكن لكل طرف أن يتوقف عند النموذج، أو يلتف ليشكّل حافة، أو يستدق نزولًا حتى جذع الإدارة.</p>
+        <p>يرسم العرض ثلاثي الأبعاد الخامة والمحور وشبكة أرضية عند Z0 للبرنامج والظرف - مع الغراب المتحرك عندما تُمسك القطعة بين مركزين - بعيدًا عن كل طرف من القطع. يمكن إيقاف كليهما تحت المحور الرابع في إعدادات الماكينة.</p>
+        <p><strong>نصف القطر الأدنى</strong> هو جذع الإدارة الذي لا تقطع فيه الأداة أبدًا - ما يمسكه الظرف ويرتكز عليه مركز الغراب المتحرك. اترك منه ما يكفي.</p>
+        <p><strong>استخدمها لـ:</strong> أرجل الطاولات، وقطع الشطرنج، والأعمدة، وأي شيء مخروط أو دائري بالكامل.</p>
+        <p><strong>المعاملات الرئيسية:</strong> الحركية؛ شكل رأس الأداة ونصف قطر الركن؛ المقطع العرضي للخامة وقطرها؛ عمق الحفر؛ نصف القطر الأدنى؛ تثبيت القطعة وحدّا الطرفين مع إزاحاتهما؛ التمريرة، ونزول التخشين، والخطوة الجانبية، ومادة التشطيب، واتجاه التخشين ونمط التشطيب؛ حجم خلية الشبكة والدقة.</p>
+        <div class="callout callout--warning">
+          <h4>الالتفاف يحتاج طرفًا مستويًا على المحور</h4>
+          <p>تخرج الحافة غير منتظمة على طرف مائل أو مقبب أو لا مركزي أو خارج المحور - وهذه نتيجة للشكل، لا شيء يمكن ضبطه لإزالته. <em>التوقف</em> هو الافتراضي لسبب، وستتلقى تحذيرًا عندما يكون الطرف لديك مرشحًا ضعيفًا.</p>
+        </div>
+
+        <h3 id="op-rotary-indexed"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-rotary"></use></svg> دوار - مفهرس 3+1 <span class="doc-badge doc-badge--dev">تجريبية</span></h3>
+        <p>العملية نفسها مع ضبط الحركية على المفهرسة. بدلًا من الدوران أثناء القطع، تدور الخامة إلى زاوية ثابتة، وتُقفل، ويُشغَّل وجه مستوٍ واحد بحركة ثلاثية المحاور عادية. ثم تدور إلى الوجه التالي وتكرر.</p>
+        <p>يبلغ ذلك التجاويف السفلية والأسطح المستوية التي لا يبلغها الالتفاف المستمر، على حساب خامة ذات أوجه. <strong>عدد الأوجه</strong> مجموعة ثابتة - 2 أو 3 أو 4 أو 6 أو 8 - لأن الخامة يجب أن تكون منشورًا حقيقيًا. <strong>عرض الخامة</strong> هو المقاس بين الأسطح المتقابلة؛ اتركه 0 ليُحسب من الشبكة، أو أدخل قيمتك. وهو يعمل أيضًا كمرجع Z لديك، لذا لا يزيد إلا عند إعادة التوليد - فلا يمكن لتغيير صغير في النموذج أن يحرك صفرك بصمت.</p>
+        <p>يقطع <strong>القطع الزائد عند المحور</strong> أعمق قليلًا في الهالك خارج قلب الإدارة كي تتداخل الأوجه المتقابلة بدلًا من أن تلتقي تمامًا. وهو منفصل عن جذع الإدارة، ويمكن للمهمة - وغالبًا ينبغي لها - أن تحتوي على كليهما.</p>
+        <p><strong>استخدمها لـ:</strong> القطع ذات الأوجه والمتعددة الجوانب، والتجاويف السفلية التي لا يبلغها الالتفاف المستمر.</p>
+        <p><strong>المعاملات الرئيسية:</strong> عدد الأوجه، وزاوية البداية، وعرض الخامة، وعمق الحفر، والقطع الزائد عند المحور، ونزول التخشين، واتجاه المسح والتشطيب المتقاطع - إضافة إلى كل ما يشترك فيه مع الشعاعي.</p>
+        <div class="callout callout--warning">
+          <h4>المهام المفهرسة تعتمد على المعالج اللاحق</h4>
+          <p>يحتاج المفهرس 3+1 إلى معالج لاحق يعلن كلمة دوران حقيقية لمحور الدوران في الماكينة - A حول X، وB حول Y - ومسارًا ليس استبدالًا للمحور؛ ويظهر الخيار باهتًا، مع السبب، في أي حالة أخرى. تغيير المعالج اللاحق يُبطل كل عملية مفهرسة مولّدة، ويجب إعادة التوليد قبل التصدير.</p>
+        </div>
+      </section>
+
+      <section id="not-yet">
+        <h2>غير متاح بعد</h2>
+        <p>مدرجة هنا كي لا تصف هذه الصفحة شيئًا غير موجود:</p>
+        <ul>
+          <li><strong>مولّد الأنماط</strong> - لا يعمل، ومن المرجح أن يصبح أداة مستقلة بدلًا من عملية.</li>
+          <li><strong>استراتيجية المسح النقطي للجيب</strong> - غير متوفرة بعد؛ التمريرات نحو الداخل هي استراتيجية الجيب الوحيدة.</li>
+          <li><strong>حماية التصادم في المفهرس</strong> - ظاهرة في النموذج، لكنها غير مفعلة بعد.</li>
+          <li><strong>تعبئة النقش</strong> - مسارات فقط، بلا تظليل.</li>
+          <li><strong>وضع القالب للنقش البارز</strong> - العكس يعمل لكنه غير صالح للاستخدام.</li>
+          <li><strong>خرائط الارتفاع من صور التدرج الرمادي</strong> - مخطط لها إلى جانب STL. ملف STL هو مدخل الشبكة الوحيد حاليًا.</li>
+          <li><strong>تشغيل مسار الأداة كحركة</strong> - يرسم العرض ثلاثي الأبعاد المسارات والخامة لكنه لا يحركها.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="التذييل">
+      <p>
+        <a href="#doc-content" draggable="false">العودة إلى الأعلى</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">دعم التطوير</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">مرخص بموجب AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">من ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "ar", map = {"en":"operations","pt":"operations.pt.html","es":"operations.es.html","fr":"operations.fr.html","de":"operations.de.html","vi":"operations.vi.html","zh":"operations.zh.html","ar":"operations.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

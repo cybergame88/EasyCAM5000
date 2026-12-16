@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/accessibility.html
+    @description EasyShape5000 Accessibility Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+    
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 Doc - Guia de Acessibilidade</title>
+
+  <meta name="description" content="Informação de acessibilidade do EasyShape5000. Detalhes sobre navegação por teclado, gestão do foco, suporte a leitores de ecrã e conformidade com as WCAG 2.1.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/accessibility">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/accessibility">
+  <meta property="og:title" content="EasyShape5000 Doc - Guia de Acessibilidade">
+  <meta property="og:description" content="Controlos de teclado e conformidade de acessibilidade do EasyShape5000.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="pt_PT">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "pt",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "Documentação do EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/accessibility",
+        "name": "EasyShape5000 Doc - Guia de Acessibilidade",
+        "inLanguage": "pt",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#article",
+        "headline": "Guia de Acessibilidade do EasyShape5000",
+        "description": "Informação de acessibilidade do EasyShape5000. Detalhes sobre navegação por teclado, gestão do foco, suporte a leitores de ecrã e conformidade com as WCAG 2.1.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/accessibility",
+        "inLanguage": "pt",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-09-04",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentação", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Acessibilidade", "item": "https://cam.eltryus.design/easyshape5000/doc/accessibility" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#doc-content" class="skip-link">Saltar para o Conteúdo Principal</a>
+
+  <!-- Header -->
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Página inicial do EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Trilho de navegação">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.pt.html" draggable="false">Documentação</a></li>
+        <li><span aria-current="page">Acessibilidade</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Alternar Menu de Navegação" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navegação Principal">
+      <a href="guide.pt.html" draggable="false">Guia de Fluxo de Trabalho</a>
+      <a href="operations.pt.html" draggable="false">Operações</a>
+      <a href="parameters.pt.html" draggable="false">Parâmetros</a>
+      <a href="accessibility.pt.html" class="active" aria-current="page" draggable="false">Acessibilidade</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">Abrir a Aplicação</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositório GitHub (abre num novo separador)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt" selected>Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Alternar Tema" aria-label="Alternar Tema">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <!-- Sidebar TOC -->
+    <nav class="doc-sidebar" id="toc" aria-label="Índice">
+      <p class="doc-sidebar-title">Conteúdo</p>
+      <ol>
+        <li>
+          <a href="#keyboard-navigation-overview" draggable="false">Visão Geral da Navegação por Teclado</a>
+        </li>
+        <li>
+          <a href="#zone-specific-controls" draggable="false">Controlos Específicos de Cada Zona</a>
+        </li>
+        <li>
+          <a href="#the-3d-viewport" draggable="false">A Vista 3D</a>
+        </li>
+        <li>
+          <a href="#modals-dialogs" draggable="false">Janelas Modais e Diálogos</a>
+        </li>
+        <li>
+          <a href="#screen-reader-support" draggable="false">Suporte a Leitores de Ecrã</a>
+        </li>
+        <li>
+          <a href="#wcag-21-compliance" draggable="false">Conformidade com as WCAG 2.1</a>
+        </li>
+        <li>
+          <a href="#known-limitations" draggable="false">Limitações Conhecidas</a>
+        </li>
+        <li>
+          <a href="#reporting-issues" draggable="false">Comunicar Problemas</a>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="doc-content" class="doc-main">
+      <section class="hero">
+        <h1>Guia de Acessibilidade do EasyShape5000</h1>
+        <p class="tagline">Navegação por teclado, suporte a leitores de ecrã e conformidade com as WCAG</p>
+      </section>
+
+      <p>
+        O EasyShape5000 foi concebido para ser utilizável apenas com o teclado e compatível com tecnologias de apoio. Este documento detalha os controlos de teclado, a gestão do foco e o trabalho de conformidade com as WCAG 2.1.
+      </p>
+      <h2 id="keyboard-navigation-overview">
+        Visão Geral da Navegação por Teclado
+      </h2>
+      <p>
+        A interface foi concebida para ser totalmente operável por teclado através de uma estratégia de <strong>Zonas de Foco</strong>. Isto reduz o uso repetitivo do Tab, permitindo saltar entre as principais áreas do espaço de trabalho.
+      </p>
+      <h3 id="global-navigation">
+        Navegação Global
+      </h3>
+      <p>
+        Estes atalhos funcionam em toda a aplicação para navegar pela sua estrutura.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Tecla
+            </th>
+            <th align="left">
+              Ação
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>F6</code>
+            </td>
+            <td align="left">
+              Percorrer as zonas para a frente: <strong>Barra de Ferramentas</strong> → <strong>Cena e Operações</strong> → <strong>Tela</strong> → <strong>Definições</strong>
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>F6</code>
+            </td>
+            <td align="left">
+              Percorrer as zonas para trás
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Tab</code>
+            </td>
+            <td align="left">
+              Mover o foco para o elemento interativo seguinte na zona atual
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Mover o foco para o elemento interativo anterior
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F1</code>
+            </td>
+            <td align="left">
+              Abrir a janela de Ajuda e Atalhos
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              Alternar entre a tela 2D e a vista 3D
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>Alt</code> + <code>D</code>
+            </td>
+            <td align="left">
+              Ativar/desativar o registo de depuração detalhado
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Nota:</strong> Um <strong>Link de Salto</strong> fica disponível no primeiro toque em <code>Tab</code> após o carregamento da página, para saltar diretamente para a Tela. Cada toque em <code>F6</code> anuncia a zona de destino através da região de estado, o que importa aqui porque a barra lateral esquerda contém dois painéis independentes.
+        </p>
+      </blockquote>
+      <h3 id="editing-and-selection">
+        Edição e Seleção
+      </h3>
+      <p>
+        Aplicam-se onde quer que esteja o foco, exceto dentro de um campo de texto.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Tecla
+            </th>
+            <th align="left">
+              Ação
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>Z</code>
+            </td>
+            <td align="left">
+              Anular
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>Shift</code> + <code>Z</code> / <code>Ctrl</code> + <code>Y</code>
+            </td>
+            <td align="left">
+              Refazer
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>A</code>
+            </td>
+            <td align="left">
+              Selecionar todos os objetos de nível superior da cena
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>G</code>
+            </td>
+            <td align="left">
+              Agrupar a seleção
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>Shift</code> + <code>G</code>
+            </td>
+            <td align="left">
+              Desagrupar a seleção
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              Eliminar as formas selecionadas
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>I</code>
+            </td>
+            <td align="left">
+              Abrir o diálogo Adicionar Ficheiros
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>B</code> / <code>C</code>
+            </td>
+            <td align="left">
+              Colocar a origem no canto inferior esquerdo ou no centro da seleção, ou de tudo quando nada está selecionado
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Os atalhos de tecla única têm âmbito limitado. Na árvore da cena ou no painel de operações, <code>Delete</code> remove o nó com foco em vez da seleção da tela. Numa linha de propriedades da barra lateral direita, nenhum atalho de tecla única é acionado, pelo que uma tecla premida por engano ao percorrer um formulário com as setas não pode destruir trabalho.
+      </p>
+      <h2 id="zone-specific-controls">
+        Controlos Específicos de Cada Zona
+      </h2>
+      <p>
+        Cada zona tem interações próprias quando recebe o foco.
+      </p>
+      <h3 id="toolbar">
+        Barra de Ferramentas
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Tecla
+            </th>
+            <th align="left">
+              Ação
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code> / <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Mover entre os botões da barra de ferramentas
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Ativar o botão com foco, ou abrir o seu menu pendente no primeiro item
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Mover entre os itens de um menu pendente aberto (com retorno ao início)
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              Saltar para o primeiro ou último item de um menu pendente
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              Fechar o menu pendente e devolver o foco ao seu botão
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Tab</code> <em>(num menu pendente)</em>
+            </td>
+            <td align="left">
+              Fechá-lo e avançar
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        O texto de ajuda está associado a cada campo como sua descrição, e não a um botão separado, pelo que um leitor de ecrã o lê quando o campo recebe o foco. O ícone <code>?</code> junto a uma etiqueta é decorativo e não é uma paragem de Tab.
+      </p>
+      <h3 id="scene-tree-left-sidebar-lower-panel">
+        Árvore da Cena (Barra Lateral Esquerda, painel inferior)
+      </h3>
+      <p>
+        A árvore da cena é uma árvore ARIA com <strong>tabindex itinerante</strong>. Prima <code>Tab</code> para entrar nela e depois use as setas. Os grupos aninham-se a qualquer profundidade; a árvore indica o nível de cada item e a sua posição no ramo.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Tecla
+            </th>
+            <th align="left">
+              Ação
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Mover o foco para o item visível anterior ou seguinte
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>→</code>
+            </td>
+            <td align="left">
+              Expandir um grupo recolhido
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>←</code>
+            </td>
+            <td align="left">
+              Recolher um grupo expandido, ou mover o foco para o pai
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              Saltar para o primeiro ou último item da árvore
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              Selecionar o item com foco
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> / <code>Ctrl</code> + <code>Enter</code>
+            </td>
+            <td align="left">
+              Estender ou alternar a seleção
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              Remover o item com foco
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>V</code>
+            </td>
+            <td align="left">
+              Alternar a visibilidade do item com foco
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>L</code>
+            </td>
+            <td align="left">
+              Alternar o bloqueio do item com foco
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Os botões de cada linha são acessíveis pela sua tecla de atalho e não por <code>Tab</code>, pelo que um ficheiro com cem formas não acrescenta trezentas paragens de Tab à barra lateral.
+      </p>
+      <h3 id="operations-panel-left-sidebar-upper-panel">
+        Painel de Operações (Barra Lateral Esquerda, painel superior)
+      </h3>
+      <p>
+        Cada operação é um contentor. O seu cabeçalho é um item da árvore, e cada artefacto que produziu - Desvios, Pré-visualização, Percursos de Ferramenta - é um item filho com o seu próprio controlo de visibilidade.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Tecla
+            </th>
+            <th align="left">
+              Ação
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Mover o foco pelos cabeçalhos dos contentores e pelos nós de etapa
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>→</code>
+            </td>
+            <td align="left">
+              Mover o foco de um cabeçalho de contentor para o seu primeiro nó de etapa
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>←</code>
+            </td>
+            <td align="left">
+              Mover o foco de um nó de etapa de volta ao cabeçalho do seu contentor
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              Saltar para o primeiro ou último item do painel
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              Selecionar o contentor ou a etapa com foco e abrir as suas propriedades
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              Eliminar o contentor com foco, ou limpar a etapa com foco
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>V</code>
+            </td>
+            <td align="left">
+              Alternar a visibilidade do contentor ou da etapa com foco
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Uma etapa invalidada é marcada visualmente com rasurado e anunciada como invalidada, pelo que o estado não depende apenas da cor.
+      </p>
+      <h3 id="canvas-controls">
+        Controlos da Tela
+      </h3>
+      <p>
+        Estes controlos estão ativos quando a zona <strong>Tela</strong> tem o foco.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Tecla
+            </th>
+            <th align="left">
+              Ação
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> / <code>←</code> / <code>→</code>
+            </td>
+            <td align="left">
+              Deslocar a vista
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Arrow</code>
+            </td>
+            <td align="left">
+              Deslocar mais depressa
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>+</code> / <code>-</code>
+            </td>
+            <td align="left">
+              Ampliar / Reduzir
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>F</code> / <code>=</code>
+            </td>
+            <td align="left">
+              Ajustar toda a geometria à vista
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>G</code>
+            </td>
+            <td align="left">
+              Alternar a visibilidade da Grelha
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              Alternar entre a tela 2D e a vista 3D
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="property-panel-right-sidebar">
+        Painel de Propriedades (Barra Lateral Direita)
+      </h3>
+      <p>
+        Este painel trata da introdução de parâmetros do nó de etapa selecionado. Os campos apresentados mudam com a etapa, mas as mesmas teclas aplicam-se em todo o lado.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Tecla
+            </th>
+            <th align="left">
+              Ação
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code> / <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Mover para o campo seguinte ou anterior
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↓</code> / <code>↑</code>
+            </td>
+            <td align="left">
+              Mover entre linhas de propriedades
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              Editar o controlo da linha com foco
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↓</code> / <code>↑</code> <em>(num campo numérico ou menu pendente)</em>
+            </td>
+            <td align="left">
+              Incrementar o valor, como o controlo faria normalmente
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> <em>(durante a edição)</em>
+            </td>
+            <td align="left">
+              Confirmar o valor e passar para a linha seguinte
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code> <em>(durante a edição)</em>
+            </td>
+            <td align="left">
+              Devolver o foco à linha; o valor escrito continua a aplicar-se
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <em>(Transformação da Forma)</em>
+            </td>
+            <td align="left">
+              Um campo que não se aplica à seleção - Z e as rotações X/Y para tudo o que não seja uma única malha - mantém-se no lugar, desativado
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="the-3d-viewport">
+        A Vista 3D
+      </h2>
+      <p>
+        Ao contrário do EasyTrace5000, onde o 3D é uma pré-visualização opcional, três operações do EasyShape são tridimensionais por definição: <strong>Gravação em V</strong>, <strong>Relevo</strong> e <strong>Rotativo</strong>. Gerar uma delas muda automaticamente o espaço de trabalho para a vista 3D, porque não existe nenhum contorno 2D que represente o seu resultado.
+      </p>
+      <p>
+        A câmara é totalmente operável por teclado quando a vista tem o foco. Prima <code>F2</code> para entrar no 3D e depois <code>F6</code> até o foco chegar à vista.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Tecla
+            </th>
+            <th align="left">
+              Ação
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> / <code>←</code> / <code>→</code>
+            </td>
+            <td align="left">
+              Orbitar a câmara
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + setas
+            </td>
+            <td align="left">
+              Deslocar o alvo da câmara
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>+</code> / <code>-</code>
+            </td>
+            <td align="left">
+              Ampliar / Reduzir
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Page Up</code> / <code>Page Down</code>
+            </td>
+            <td align="left">
+              Ampliar / Reduzir
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>F</code>
+            </td>
+            <td align="left">
+              Ajustar o modelo à vista
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              Regressar à tela 2D
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        A vista é exposta como uma região com etiqueta, pelo que o seu propósito e as suas teclas são anunciados à entrada. O que ainda não tem é um equivalente textual do que desenha - ver <a href="#known-limitations">Limitações Conhecidas</a>.
+      </p>
+      <h2 id="modals-dialogs">
+        Janelas Modais e Diálogos
+      </h2>
+      <p>
+        Quando uma janela modal está aberta, o foco fica retido nela até fechar, e as teclas de navegação global (<code>F6</code>) ficam desativadas. Fechar uma janela modal devolve o foco ao elemento que a abriu. Quando o corpo de uma janela modal tem deslocamento, o foco vai para esse corpo, para que as setas e <code>Page Up</code> / <code>Page Down</code> funcionem de imediato.
+      </p>
+      <h3 id="general-navigation">
+        Navegação Geral
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Tecla
+            </th>
+            <th align="left">
+              Ação
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code>
+            </td>
+            <td align="left">
+              Percorrer campos e botões para a frente
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Percorrer campos e botões para trás
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Deslocar o corpo de uma janela modal longa
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              Fechar a janela modal ou cancelar a ação atual
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="confirmations">
+        Confirmações
+      </h3>
+      <p>
+        Eliminar uma forma pode ser anulado com <code>Ctrl</code> + <code>Z</code> e acontece de imediato. Eliminar uma <strong>operação</strong> não pode ser anulado, por isso é pedida confirmação. A confirmação é um diálogo de alerta, os seus botões são acessíveis com <code>Tab</code>, <code>Escape</code> cancela, e o foco regressa ao nó em que estava em qualquer dos casos.
+      </p>
+      <h3 id="sortable-lists-export-manager">
+        Listas Ordenáveis (Gestor de Exportação)
+      </h3>
+      <p>
+        A lista de operações do Gestor de Exportação funciona por arrastar e largar, com um equivalente completo por teclado:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Tecla
+            </th>
+            <th align="left">
+              Ação
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Space</code>
+            </td>
+            <td align="left">
+              <strong>Agarrar</strong> o item com foco para o reordenar
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Mover o item agarrado para cima ou para baixo na lista
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Space</code>
+            </td>
+            <td align="left">
+              <strong>Largar</strong> o item na nova posição
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              Cancelar a ação de agarrar e repor a posição
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="drill-tooling-table">
+        Tabela de Ferramentas de Furação
+      </h3>
+      <p>
+        A tabela de furação por diâmetro é uma grelha numa janela modal. <code>Tab</code> move entre células e <code>Escape</code> fecha a janela. Cada campo e menu pendente tem um nome acessível que indica o diâmetro do furo e a coluna, pelo que uma célula nunca é anunciada como um simples número.
+      </p>
+      <h2 id="screen-reader-support">
+        Suporte a Leitores de Ecrã
+      </h2>
+      <h3 id="live-regions">
+        Regiões Dinâmicas
+      </h3>
+      <ul>
+        <li>
+          <strong>Região de estado</strong>: uma região educada (polite) transmite as mensagens normais de progresso e conclusão; uma região assertiva separada transmite os erros, para que a urgência não se perca.
+        </li>
+        <li>
+          O texto de estado visível não é, ele próprio, uma região dinâmica. O seu estado de repouso, reposto alguns segundos após cada mensagem, é por isso silencioso em vez de ser anunciado de novo.
+        </li>
+        <li>
+          As mensagens de estado anunciam o carregamento de ficheiros, o progresso da geração, a conclusão de etapas e os erros.
+        </li>
+        <li>
+          Enquanto decorre uma tarefa longa, uma sobreposição de progresso retém a página: nada mais pode ser editado, largado ou iniciado, <code>Escape</code> ou o botão Cancelar interrompe a tarefa, o progresso é anunciado através de uma região de estado educada, e o foco regressa onde estava quando a tarefa termina.
+        </li>
+        <li>
+          O registo de estado guarda o histórico completo e é acessível por teclado: use <code>Tab</code> até à divisa à esquerda da barra de estado e prima <code>Enter</code>.
+        </li>
+      </ul>
+      <h3 id="semantic-structure">
+        Estrutura Semântica
+      </h3>
+      <ul>
+        <li>
+          Pontos de referência principais: <code>&lt;header&gt;</code> (barra de ferramentas), <code>&lt;main&gt;</code> (tela), <code>&lt;aside&gt;</code> (barras laterais), <code>&lt;footer&gt;</code> (barra de estado)
+        </li>
+        <li>
+          Ambos os painéis da esquerda são árvores ARIA, cada um com a sua etiqueta, e o papel de árvore é removido enquanto um painel está vazio, para nunca declarar filhos que não tem
+        </li>
+        <li>
+          Hierarquia de títulos mantida dentro das secções
+        </li>
+        <li>
+          Etiquetas de formulário associadas aos campos via <code>for</code>/<code>id</code>, e texto de ajuda via <code>aria-describedby</code>
+        </li>
+      </ul>
+      <h3 id="button-labels">
+        Etiquetas dos Botões
+      </h3>
+      <p>
+        Todos os botões só com ícone incluem atributos <code>aria-label</code> que descrevem a sua função:
+      </p>
+      <ul>
+        <li>
+          &quot;Ajustar à Vista&quot;, &quot;Ampliar&quot;, &quot;Reduzir&quot;
+        </li>
+        <li>
+          &quot;Alternar Visibilidade&quot;, &quot;Eliminar&quot;, etc.
+        </li>
+      </ul>
+      <h3 id="svg-icons">
+        Ícones SVG
+      </h3>
+      <p>
+        Os ícones decorativos são marcados com <code>aria-hidden=&quot;true&quot;</code> ao entrarem na página, incluindo ícones injetados nas linhas da árvore e nos nós de etapa após o carregamento. Os ícones com significado próprio recebem, em vez disso, um nome acessível.
+      </p>
+      <h2 id="wcag-21-compliance">
+        Conformidade com as WCAG 2.1
+      </h2>
+      <p>
+        O EasyShape5000 visa a conformidade com as <strong>WCAG 2.1 Nível AA</strong>. Embora a aplicação seja totalmente funcional para utilizadores de teclado, alguns aspetos visuais (como a vista 3D) têm limitações inerentes.
+      </p>
+      <h3 id="implemented-guidelines">
+        Diretrizes Implementadas
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              Diretriz
+            </th>
+            <th>
+              Descrição
+            </th>
+            <th>
+              Estado
+            </th>
+            <th>
+              Notas de Implementação
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>1.1.1</strong>
+            </td>
+            <td>
+              Conteúdo Não Textual
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Os botões só com ícone incluem atributos <code>aria-label</code>; os ícones decorativos usam <code>aria-hidden=&quot;true&quot;</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.3.1</strong>
+            </td>
+            <td>
+              Informação e Relações
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Pontos de referência HTML5 semânticos e papéis de árvore ARIA em ambos os painéis da esquerda, incluindo aninhamento de grupos, nível e posição no conjunto.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.3.2</strong>
+            </td>
+            <td>
+              Sequência com Significado
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              A ordem do DOM corresponde à disposição visual; a ordem do foco segue logicamente pelas barras laterais e pela tela.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.1</strong>
+            </td>
+            <td>
+              Utilização da Cor
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              As etapas invalidadas têm rasurado e texto oculto além da mudança de cor; as mensagens de estado usam etiquetas de texto além da cor.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.13</strong>
+            </td>
+            <td>
+              Conteúdo ao Passar o Cursor/Foco
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              As dicas mantêm-se com o foco, podem ser sobrevoadas, dispensam-se com <code>Escape</code> e não ocultam conteúdo ativo.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.1</strong>
+            </td>
+            <td>
+              Teclado
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Todos os elementos interativos - botões, campos, ambas as árvores, a tela 2D e a câmara 3D - são acessíveis por teclado.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.2</strong>
+            </td>
+            <td>
+              Sem Bloqueio do Teclado
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Os diálogos modais retêm o foco intencionalmente enquanto estão abertos, mas libertam-no corretamente ao fechar.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.4</strong>
+            </td>
+            <td>
+              Atalhos de Tecla de Caráter
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Os atalhos de tecla única estão limitados à região a que pertencem e ficam totalmente desativados em formulários e na introdução de texto.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.2.2</strong>
+            </td>
+            <td>
+              Pausar, Parar, Ocultar
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Nenhum conteúdo se move ou atualiza automaticamente de forma indefinida; o movimento é suprimido com <code>prefers-reduced-motion</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.1</strong>
+            </td>
+            <td>
+              Ignorar Blocos
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Um link &quot;Saltar para a Tela&quot; aparece no primeiro toque em Tab.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.3</strong>
+            </td>
+            <td>
+              Ordem do Foco
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Os painéis mantêm um tabindex itinerante que acompanha a seleção e sobrevive à reconstrução da árvore; fechar uma janela modal devolve o foco ao elemento que a abriu.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.6</strong>
+            </td>
+            <td>
+              Títulos e Etiquetas
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Títulos descritivos identificam todas as secções principais do espaço de trabalho; os campos têm elementos <code>&lt;label&gt;</code> associados.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.7</strong>
+            </td>
+            <td>
+              Foco Visível
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Anéis de foco CSS de alto contraste (<code>:focus-visible</code>) aparecem em todos os elementos interativos.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.5.3</strong>
+            </td>
+            <td>
+              Etiqueta no Nome
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Os nomes acessíveis correspondem ao texto visível; <code>aria-label</code> é usado apenas em controlos só com ícone, onde corresponde à dica visual.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.5.8</strong>
+            </td>
+            <td>
+              Tamanho do Alvo (Mínimo)
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Os botões de ícone têm pelo menos 28 por 28 píxeis CSS.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.2.1</strong>
+            </td>
+            <td>
+              Ao Receber Foco
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Dar foco a um campo ou item da árvore nunca provoca uma mudança de contexto.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.2.2</strong>
+            </td>
+            <td>
+              Ao Introduzir Dados
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              As alterações de parâmetros atualizam a pré-visualização ou exigem confirmação explícita; não há recarregamentos inesperados da página.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.3.1</strong>
+            </td>
+            <td>
+              Identificação de Erros
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Os parâmetros inválidos são marcados com <code>aria-invalid</code> e descritos na região de estado.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.3.4</strong>
+            </td>
+            <td>
+              Prevenção de Erros
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              As edições de formas podem ser anuladas; eliminar uma operação, que não pode, exige confirmação.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>4.1.2</strong>
+            </td>
+            <td>
+              Nome, Papel, Valor
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Os controlos personalizados usam os papéis ARIA corretos, e os estados de expansão, seleção e nível mantêm-se sincronizados com o DOM.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>4.1.3</strong>
+            </td>
+            <td>
+              Mensagens de Estado
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              As atualizações dinâmicas são anunciadas através de regiões dinâmicas educadas e assertivas.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="partial-or-planned-support">
+        Suporte Parcial ou Planeado
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              Diretriz
+            </th>
+            <th>
+              Descrição
+            </th>
+            <th>
+              Estado
+            </th>
+            <th>
+              Notas
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>1.1.1</strong>
+            </td>
+            <td>
+              Conteúdo Não Textual (vista 3D)
+            </td>
+            <td>
+              Parcial
+            </td>
+            <td>
+              A vista 3D é uma tela WebGPU sem equivalente não visual. Está planeada uma leitura textual das métricas dos percursos de ferramenta em cada nó de etapa - intervalo de profundidade, caixa delimitadora, número de passagens, distância percorrida, tempo estimado - o que importa mais aqui do que no EasyTrace5000, porque três tipos de operação só são apresentados em 3D.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.3</strong>
+            </td>
+            <td>
+              Contraste (Mínimo)
+            </td>
+            <td>
+              Parcial
+            </td>
+            <td>
+              A maior parte do texto predefinido cumpre 4.5:1, mas algum texto secundário e de dica nos temas escuro e claro predefinidos não cumpre. Estão incluídos temas escuro e claro de alto contraste, escolhidos no ecrã de boas-vindas.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.10</strong>
+            </td>
+            <td>
+              Reajuste
+            </td>
+            <td>
+              Parcial
+            </td>
+            <td>
+              O espaço de trabalho está disposto para uma janela em paisagem e não se reajusta a uma única coluna; abaixo de cerca de 768 píxeis CSS aparece, em vez disso, uma barra de aviso. Como o zoom do navegador estreita a janela à medida que amplia, isto acontece com zoom elevado num ecrã largo. Estão planeados painéis laterais recolhíveis. Entretanto, o zoom apenas de texto ou a escala de ecrã do sistema operativo ampliam sem estreitar a janela.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.11</strong>
+            </td>
+            <td>
+              Contraste Não Textual
+            </td>
+            <td>
+              Parcial
+            </td>
+            <td>
+              Alguns contornos da interface e estados desativados nos temas predefinidos podem ficar abaixo de 3:1; os temas de alto contraste são a alternativa.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.2.x</strong>
+            </td>
+            <td>
+              Multimédia Temporizada
+            </td>
+            <td>
+              N/D
+            </td>
+            <td>
+              A aplicação não contém conteúdo de áudio ou vídeo.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="known-limitations">
+        Limitações Conhecidas
+      </h2>
+      <ol>
+        <li>
+          <p>
+            <strong>Vista 3D</strong>: Gravação em V, Relevo e Rotativo só são apresentados em 3D. A câmara é operável por teclado, mas a geometria que desenha ainda não tem equivalente textual, pelo que um utilizador não visual pode gerar e exportar estas operações sem as poder inspecionar. Esta é a maior lacuna em aberto e está registada como trabalho planeado.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Interação com a tela</strong>: A pré-visualização na tela 2D é apenas visual. Os dados dos objetos estão disponíveis através da árvore da cena e do painel de propriedades, mas as relações espaciais exigem inspeção visual.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Janelas estreitas e zoom elevado</strong>: Ver a diretriz 1.4.10 acima. Rodar um tablet para paisagem, ou alargar a janela, repõe o espaço de trabalho completo.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Anúncios por operação</strong>: As mensagens de geração indicam a etapa, mas ainda não a operação que as produziu, o que é ambíguo quando várias estão em fila.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Carregamento de ficheiros por arrastar e largar</strong>: Requer um ponteiro. Alternativa: ative as zonas de largada com <code>Enter</code>, ou use o botão de importação e o atalho <code>I</code>.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Mover formas na tela</strong>: Arrastar requer um ponteiro. Os campos de Transformação da Forma na barra lateral direita são o equivalente por teclado.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Dispositivos táteis</strong>: O zoom, a deslocação e a órbita por toque funcionam, mas a navegação por teclado é a principal via de acessibilidade.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Áudio</strong>: O EasyShape5000 não produz som. Todas as mudanças de estado são comunicadas em texto, pelo que nenhuma informação é transmitida apenas por áudio.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>EasyTrace5000</strong>: Este guia abrange apenas o EasyShape5000.
+          </p>
+        </li>
+      </ol>
+      <h2 id="reporting-issues">
+        Comunicar Problemas
+      </h2>
+      <p>
+        Se encontrar barreiras de acessibilidade, comunique-as através das <strong>GitHub Issues</strong>.
+      </p>
+      <p>
+        Existe um modelo próprio para estes relatórios, que garante a inclusão dos detalhes técnicos necessários.
+      </p>
+      <ol>
+        <li>
+          Aceda à <a href="https://github.com/RicardoJCMarques/EasyCAM5000/issues/new/choose">página de Nova Issue</a>
+        </li>
+        <li>
+          Selecione o modelo <strong>Accessibility Report</strong>
+        </li>
+        <li>
+          Preencha os detalhes obrigatórios (Navegador, SO, Tecnologia de Apoio)
+        </li>
+      </ol>
+      <h2 id="resources">
+        Recursos
+      </h2>
+      <ul>
+        <li>
+          <a href="https://www.w3.org/WAI/WCAG21/quickref/">Diretrizes WCAG 2.1</a>
+        </li>
+        <li>
+          <a href="https://www.w3.org/WAI/ARIA/apg/">WAI-ARIA Authoring Practices</a>
+        </li>
+        <li>
+          <a href="https://webaim.org/techniques/keyboard/">Testes de Teclado da WebAIM</a>
+        </li>
+      </ul>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Rodapé">
+      <p>
+        <a href="#doc-content" draggable="false" aria-label="Voltar ao topo da página">Voltar ao Topo</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositório GitHub (abre num novo separador)">GitHub</a> |
+        <a href="/#support" draggable="false" aria-label="Apoiar o Desenvolvimento através de Patrocínio">Apoiar o Desenvolvimento</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false" aria-label="Licença AGPLv3 (abre num novo separador)">Licença AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false" aria-label="Eltryus, programador do EasyCAM5000">por ELTRYUS</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile Menu Logic
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "pt", map = {"en":"accessibility","pt":"accessibility.pt.html","es":"accessibility.es.html","fr":"accessibility.fr.html","de":"accessibility.de.html","vi":"accessibility.vi.html","zh":"accessibility.zh.html","ar":"accessibility.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

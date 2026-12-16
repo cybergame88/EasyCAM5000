@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/cnc.html
+    @description CNC Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doku - Leitfaden zum CNC-Fräsen von Leiterplatten</title>
+
+  <meta name="description" content="Vollständiger Leitfaden zum Isolationsfräsen von Leiterplatten: Gerber zu G-Code, Bohrstrategie, Werkzeuge pro Durchmesser, automatische Werkzeugwechsel und alle zehn Postprozessoren.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/cnc">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/cnc">
+  <meta property="og:title" content="EasyTrace5000 Doku - Leitfaden zum CNC-Fräsen von Leiterplatten">
+  <meta property="og:description" content="Vollständiger Leitfaden zum Isolationsfräsen von Leiterplatten: Gerber zu G-Code, Bohrstrategie, Werkzeuge pro Durchmesser, automatische Werkzeugwechsel und alle zehn Postprozessoren.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="de_DE">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Dokumentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc",
+        "name": "EasyTrace5000 Doku - Leitfaden zum CNC-Fräsen von Leiterplatten",
+        "inLanguage": "de",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article",
+        "headline": "EasyTrace5000 Leitfaden zum CNC-Fräsen",
+        "description": "So erzeugen Sie G-Code für mehrstufiges Isolationsfräsen, Tieflochbohren und helikales Fräsen, Kupferfreifräsen und Platinenausschnitte.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc",
+        "inLanguage": "de",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Doku", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "CNC-Leitfaden", "item": "https://cam.eltryus.design/easytrace5000/doc/cnc" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 Startseite">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Brotkrümelnavigation">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.de.html" draggable="false">Doku</a></li>
+        <li><span aria-current="page">CNC-Leitfaden</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Navigationsmenü umschalten" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Hauptnavigation">
+      <a href="cnc.de.html" class="active" aria-current="page" draggable="false">CNC-Leitfaden</a>
+      <a href="laser.de.html" draggable="false">Laser-Leitfaden</a>
+      <a href="operations.de.html" draggable="false">Operationen</a>
+      <a href="parameters.de.html" draggable="false">Parameter</a>
+      <a href="accessibility.de.html" draggable="false">Barrierefreiheit</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">App starten</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub-Repository (öffnet in einem neuen Tab)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de" selected>Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Design umschalten" aria-label="Design umschalten">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Inhaltsverzeichnis">
+      <p class="doc-sidebar-title">Inhalt</p>
+      <ol>
+        <li><a href="#safety" draggable="false">Sicherheit &amp; Material</a></li>
+        <li><a href="#interface" draggable="false">Überblick über die Oberfläche</a></li>
+        <li><a href="#how-a-job-works" draggable="false">Stufen</a></li>
+        <li>
+          <a href="#workflow" draggable="false">Der Arbeitsablauf</a>
+          <ol>
+            <li><a href="#workflow-load" draggable="false">1. Dateien laden</a></li>
+            <li><a href="#workflow-coords" draggable="false">2. Platine platzieren</a></li>
+            <li><a href="#workflow-machine" draggable="false">3. Maschineneinstellungen</a></li>
+            <li><a href="#workflow-offsets" draggable="false">4. Offsets</a></li>
+            <li><a href="#workflow-preview" draggable="false">5. Vorschau</a></li>
+            <li><a href="#workflow-toolpaths" draggable="false">6. Werkzeugbahnen</a></li>
+            <li><a href="#workflow-export" draggable="false">7. Export</a></li>
+          </ol>
+        </li>
+        <li><a href="#double-sided" draggable="false">Doppelseitige Leiterplatte</a></li>
+        <li>
+          <a href="#operations" draggable="false">Operationseinstellungen</a>
+          <ol>
+            <li><a href="#op-isolation" draggable="false">Kupferisolation</a></li>
+            <li><a href="#op-drill" draggable="false">Bohren</a></li>
+            <li><a href="#op-clearing" draggable="false">Kupferfreifräsen</a></li>
+            <li><a href="#op-cutout" draggable="false">Platinenausschnitt</a></li>
+            <li><a href="#op-stencil" draggable="false">Schablone</a></li>
+          </ol>
+        </li>
+        <li><a href="#machine-reference" draggable="false">Referenz der Maschineneinstellungen</a></li>
+        <li><a href="#posts" draggable="false">Postprozessoren</a></li>
+        <li><a href="#visualization" draggable="false">Visualisierungsoptionen</a></li>
+        <li><a href="#tips" draggable="false">Tipps &amp; Fehlerbehebung</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>Die Entwicklung schreitet schnell voran, die Dokumentation kann veraltet sein. Gehen Sie mit etwas Vorsicht vor.</p>
+      </div>
+
+      <section class="hero">
+        <h1>EasyTrace5000 Leitfaden zum CNC-Fräsen</h1>
+        <p class="tagline">Von Gerber und Excellon zu G-Code, von Anfang bis Ende</p>
+      </section>
+
+      <section id="safety">
+        <h2>Sicherheit &amp; Material</h2>
+        <div class="callout callout--warning">
+          <h3>Vor dem Fräsen der ersten Platine lesen</h3>
+          <p><strong>Vermeiden Sie FR4 beim Fräsen zu Hause.</strong> Standard-FR4 ist glasfaserverstärktes Epoxidharz. Beim Fräsen entsteht feiner Glasstaub, der beim Einatmen gesundheitsschädlich ist und so abrasiv, dass er sowohl Ihre Werkzeuge als auch die Linearführungen Ihrer Maschine verschleißt.</p>
+          <p><strong>FR1 (Phenolharz-Hartpapier) wird dringend empfohlen.</strong> Keine Glasfasern, sicherer zu bearbeiten, und die Werkzeugstandzeit verlängert sich deutlich.</p>
+          <p><strong>Immer absaugen.</strong> Ein Sauger oder eine Einhausung, jedes Mal. Auch FR1-Staub sollte nicht eingeatmet werden. Sinnvolle Vorschübe und Drehzahlen helfen ebenfalls - sie erzeugen Späne statt Pulver.</p>
+        </div>
+      </section>
+
+      <section id="interface">
+        <h2>Überblick über die Oberfläche</h2>
+        <p>Eine zentrale Zeichenfläche mit je einer Seitenleiste links und rechts. Links liegen Ihre Dateien, rechts die Platinenplatzierung, die Maschineneinstellungen und die Parameter für die aktuelle Auswahl. Die Fußzeile enthält Status, Protokoll und Anzeigeoptionen.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-interface.svg"></div>
+          <figcaption>(1) Werkzeugleiste, (2) Operationsbaum, (3) Zeichenfläche, (4) Eigenschaftenbereich, (5) Statusleiste</figcaption>
+        </figure>
+
+        <h3>Obere Werkzeugleiste</h3>
+        <p>Links das Menü Aktionen: <em>Dateien importieren…</em>, <em>Dateien exportieren…</em> (der Export-Manager) und <em>Zeichenfläche als SVG exportieren</em>. Rechts die Zoom-Steuerung, der 2D/3D-Umschalter (<kbd>F2</kbd>) und der Design-Schalter.</p>
+
+        <h3>Linke Seitenleiste: Operationsbaum</h3>
+        <p>Fünf Operationskategorien, jede mit den Quelldateien, die Sie ihr zuweisen:</p>
+        <dl>
+          <dt>Kupferisolation</dt><dd>Gerber-Dateien der Kupferlagen, um Leiterbahnen und Pads voneinander zu trennen.</dd>
+          <dt>Bohren</dt><dd>Excellon-Dateien oder SVGs, deren Kreise und Langlöcher als Bohrungen behandelt werden sollen.</dd>
+          <dt>Kupferfreifräsen</dt><dd>Gerber-Dateien zum Entfernen von Kupferflächen oder Sperrbereichen.</dd>
+          <dt>Platinenausschnitt</dt><dd>Umrissdateien für die endgültige Platinenform.</dd>
+          <dt>Schablone</dt><dd>Lötstopp- oder Pastenlagen-Gerber für Pastenöffnungen.</dd>
+        </dl>
+        <p>Klicken Sie auf eine Kategorieüberschrift, um einen Dateibrowser zu öffnen, der auf die von dieser Operation akzeptierten Typen gefiltert ist. Klicken Sie auf eine geladene Datei, um sie auszuwählen; ihre Parameter erscheinen rechts. Alles, was Sie erzeugen, erscheint unter der Datei, jeweils mit eigenem Sichtbarkeitsschalter.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-tree.svg"></div>
+          <figcaption>Der Operationsbaum mit einer aufgeklappten Isolationsdatei und dem, was daraus erzeugt wurde</figcaption>
+        </figure>
+
+        <h3>Zeichenfläche in der Mitte</h3>
+        <p>Ziehen zum Verschieben, Scrollen zum Zoomen, und mit der Zoom-Steuerung in der Werkzeugleiste passen Sie die Ansicht ein. Die Anzeige unten links zeigt die Cursorposition in Millimetern und den aktuellen Zoom.</p>
+
+        <h3>2D und 3D</h3>
+        <p>Die Zeichenfläche startet in 2D. Sobald Sie die Stufe <strong>Werkzeugbahnen</strong> erreichen, wechselt sie von selbst in die 3D-Ansicht, denn dort lohnt sich der Blick auf eine Werkzeugbahn.</p>
+        <p>Sie sind dort nicht festgelegt. Die Ansichtsschaltfläche rechts in der Werkzeugleiste - oder <kbd>F2</kbd> - wechselt jederzeit zwischen 2D und 3D, vor oder nach dem Erzeugen.</p>
+
+        <h3>Rechte Seitenleiste</h3>
+        <p>Drei einklappbare Abschnitte. <strong>Platinenplatzierung</strong> legt den Maschinennullpunkt fest und dreht oder spiegelt die Platine. <strong>Maschineneinstellungen</strong> enthält alles, was jede Ausgabedatei betrifft. <strong>Operationseinstellungen</strong> ändert sich mit Ihrer Auswahl und zeigt die Parameter für den aktuellen Schritt.</p>
+
+        <h3>Fußzeile</h3>
+        <p>Klicken Sie auf das Augensymbol für die Visualisierungseinstellungen - was gezeichnet wird, welche Ebenen sichtbar sind, und die Protokolloptionen. Klicken Sie auf die Statusleiste, um das Protokoll aufzuklappen; dort sollten Sie zuerst nachsehen, wenn etwas nicht wie erwartet funktioniert hat.</p>
+      </section>
+
+      <section id="how-a-job-works">
+        <h2>Stufen</h2>
+        <p>Jede Operation wird in <strong>Stufen</strong> erzeugt. Eine Stufe ist das, worauf die große Erzeugen-Schaltfläche wirkt: Sie stellen die Parameter dieser Stufe ein, erzeugen, und erhalten eine Ebene, die Sie einzeln ein- und ausblenden und neu erzeugen können. Eine Stufe erneut auszuführen ersetzt ihre eigene Ebene und löscht die nachfolgenden, nie die vorherigen - wenn Sie Ihre Meinung über die Tiefe ändern, verlieren Sie also nie die bereits erzeugten Offsets.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-steps.svg"></div>
+          <figcaption>Eine Fräsoperation durchläuft vier Stufen. Laser und Messer durchlaufen zwei - dieser Leitfaden behandelt die Fräse.</figcaption>
+        </figure>
+
+        <p>Ändern Sie etwas, wovon eine frühere Stufe abhängt - den Werkzeugdurchmesser, die Platinenplatzierung -, wird das daraus Erzeugte durchgestrichen, bis Sie neu erzeugen. Die Meldung nennt die Stufe, zu der Sie zurückkehren müssen.</p>
+        <p>Eine Maschineneinstellung ändert keine Geometrie. Sie macht stattdessen berechnete Werkzeugbahnen veraltet: Die Operation verschwindet aus dem Export-Manager, bis Sie ihre Werkzeugbahnen erneut berechnen.</p>
+
+        <div class="callout callout--info">
+          <h4>Die Stufe Werkzeugbahnen ist eine Vorschau des Programms</h4>
+          <p>Was sie zeichnet, wird exportiert: dieselbe Bewegung, dieselbe Reihenfolge, dieselben Tiefen. Nur Präambel, Postambel und die Bewegungen zwischen Operationen kommen später hinzu, wenn der Export-Manager den Auftrag zusammensetzt.</p>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <h2>Der Arbeitsablauf</h2>
+        <p>Sieben Schritte. Die Schritte 4 bis 7 sind die vier Stufen der Operation - der Rest ist Einrichtung, die Sie einmal erledigen.</p>
+
+        <h3 id="workflow-load">1. Dateien laden</h3>
+        <p>Vier gleichwertige Wege:</p>
+        <ul>
+          <li><strong>Willkommensdialog</strong> - ein integriertes Beispiel laden, den Dateidialog öffnen oder leer beginnen.</li>
+          <li><strong>Datei-Upload-Dialog</strong> - Aktionen &rarr; Dateien importieren… (oder <kbd>I</kbd>). Ablagebereiche für Isolation, Bohren, Freifräsen und Ausschnitt. Schablonen werden stattdessen über den Baum hinzugefügt.</li>
+          <li><strong>Drag-and-drop</strong> an beliebiger Stelle im Fenster. Dateien werden anhand der Endung einer Operation zugeordnet, sodass mit Protel-Endungen exportierte Gerber-Dateien von selbst in der richtigen Kategorie landen.</li>
+          <li><strong>Kategorieüberschriften</strong> im Operationsbaum, die einen auf die Typen dieser Operation gefilterten Browser öffnen.</li>
+        </ul>
+        <p>Jede Operation enthält eine Datei. Wird eine zweite Datei in dieselbe Kategorie geladen, entsteht eine zweite Operation desselben Typs.</p>
+
+        <h3 id="workflow-coords">2. Platine platzieren</h3>
+        <p>Der hier festgelegte Nullpunkt wird in Ihrem G-Code zu (0,0). Er muss mit der Stelle übereinstimmen, an der Sie die Maschine auf dem realen Rohteil nullen, also wählen Sie etwas, das Sie wiederfinden: eine Platinenecke oder die Platinenmitte.</p>
+        <dl>
+          <dt>Nullpunktversatz</dt>
+          <dd>Verschiebt, wo (0,0) relativ zur Geometrie liegt. Standardmäßig ist es die untere linke Ecke aller geladenen Inhalte, und die Schaltflächen <em>Zentriert</em> und <em>Unten-Links</em> springen zu diesen beiden Positionen. (Auf der Zeichenfläche zeigen <kbd>C</kbd> und <kbd>B</kbd> dieselben beiden Positionen in der Vorschau, und <kbd>O</kbd> übernimmt eine davon.)</dd>
+          <dt>Platinendrehung</dt>
+          <dd>Dreht die gesamte Geometrie um ihren Mittelpunkt, in Grad - nützlich, wenn Ihr Rohteil anders ausgerichtet ist als Ihre Platine.</dd>
+          <dt>Spiegeln</dt>
+          <dd>Spiegelt horizontal oder vertikal, unabhängig voneinander. Wird für die Bearbeitung der unteren Kupferlage verwendet. Die Schnittrichtung wird automatisch korrigiert, sodass eine gespiegelte Platine weiterhin im Gleich- bzw. Gegenlauf gefräst wird.</dd>
+        </dl>
+        <figure>
+          <div class="doc-figure" data-figure="fig-origin-placement.svg"></div>
+          <figcaption>Der Nullpunkt ist die Stelle, an der Sie die Maschine nullen. Die Drehung dreht die Geometrie um ihn.</figcaption>
+        </figure>
+
+        <div class="callout callout--warning">
+          <h4>Platzierungsänderungen machen erzeugte Arbeit ungültig</h4>
+          <p>Nullpunkt, Drehung und Spiegelung werden in die Werkzeugbahnen eingerechnet; wenn Sie eines davon nachträglich ändern, werden die Operationen ungültig, die sie verwendet haben. Platzieren Sie die Platine vor dem Erzeugen, und erzeugen Sie neu, wenn Sie es sich anders überlegen.</p>
+        </div>
+
+        <h3 id="workflow-machine">3. Maschineneinstellungen</h3>
+        <p>Globale Einstellungen, die jede Ausgabedatei betreffen - Feld für Feld beschrieben in der <a href="#machine-reference" draggable="false">Referenz der Maschineneinstellungen</a> weiter unten. Stellen Sie zuerst den Postprozessor ein, denn er bestimmt, welche der anderen Optionen es gibt.</p>
+
+        <h3 id="workflow-offsets">4. Offsets generieren</h3>
+        <p>Wählen Sie eine Quelldatei und stellen Sie die Geometrieparameter ein: das Werkzeug und seine Werkzeugnummer, dann Durchläufe für Isolation und Freifräsen, die Schnittseite beim Ausschnitt, die Bohrungsbehandlung beim Bohren, die Öffnungseinstellungen bei einer Schablone.</p>
+        <p>Klicken Sie auf <em>Offsets generieren</em>. Das Ergebnis erscheint als Ebene <strong>Offsets</strong> - dünne Mittellinien, die zeigen, wo das Werkzeug in X und Y verfährt. Gekrümmte Geometrie bleibt gekrümmt, sodass ein versetztes Pad als echter Bogen exportiert wird statt als Kette winziger Liniensegmente.</p>
+        <p>Eine Tiefe gibt es noch nicht. Diese Stufe ist rein die Form der Bahn.</p>
+
+        <h3 id="workflow-preview">5. Vorschau generieren</h3>
+        <p>Wählen Sie die Ebene Offsets und stellen Sie die Tiefenparameter ein: Schnitttiefe, Mehrfachzustellung und Tiefe pro Durchlauf, Eintauchart, dazu Haltestege bei einem Ausschnitt oder Bohrzyklus-Einstellungen beim Bohren.</p>
+        <p>Klicken Sie auf <em>Vorschau generieren</em>. Die Offset-Bahnen werden mit dem echten Werkzeugdurchmesser neu gezeichnet, sodass Sie das Kupfer sehen, das tatsächlich entfernt wird, statt der Linie, der die Spindelmitte folgt.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-offset-vs-preview.svg"></div>
+          <figcaption>Offsets (Mittellinie) gegenüber Vorschau (volle Werkzeugbreite)</figcaption>
+        </figure>
+
+        <p>Die Vorschau ist eine Sichtprüfung - die letzte Gelegenheit, ein Werkzeug zu erkennen, das für die Abstände auf Ihrer Platine zu breit ist.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>Die Schnitttiefe wird auf so viele Durchläufe wie nötig aufgeteilt; der letzte nimmt den Rest</figcaption>
+        </figure>
+
+        <h3 id="workflow-toolpaths">6. Werkzeugbahnen generieren</h3>
+        <p>Wählen Sie die Ebene Vorschau und stellen Sie die Maschinenparameter ein: Vorschub, Eintauchvorschub, Spindeldrehzahl und Verweilzeit, und ob optimiert werden soll.</p>
+        <p>Klicken Sie auf <em>Werkzeugbahnen berechnen</em>. Die Zeichenfläche wechselt in die 3D-Ansicht, damit Sie das Ergebnis begutachten können - Tiefendurchläufe, Eintauchbewegungen, Rückzüge und Eilgänge. Die Ansichtsschaltfläche in der Werkzeugleiste oder <kbd>F2</kbd> bringt Sie zurück zu 2D.</p>
+
+        <h3 id="workflow-export">7. G-Code exportieren</h3>
+        <p>Öffnen Sie den Export-Manager über den Ausgabe-Knoten einer beliebigen Operation oder über Aktionen &rarr; Dateien exportieren…. Nur Operationen mit berechneten und aktuellen Werkzeugbahnen erscheinen.</p>
+        <ol>
+          <li><strong>Auswählen und ordnen.</strong> Haken Sie die gewünschten Operationen an und ziehen Sie sie in die Reihenfolge, in der sie laufen sollen - typischerweise Isolation, Freifräsen, Bohren und zuletzt der Ausschnitt, damit die Platine befestigt bleibt. (Die Liste lässt sich auch per Tastatur umsortieren: <kbd>Space</kbd> zum Greifen, Pfeiltasten zum Verschieben, <kbd>Space</kbd> zum Ablegen.)</li>
+          <li><strong>Ausgabeoptionen einstellen</strong> (siehe unten).</li>
+          <li><strong>Prüfen</strong>: <em>Werkzeugbahnen berechnen</em> füllt die G-Code-Vorschau, mit Zeilenzahl, Anzahl der Operationen, geschätzter Zeit und gesamtem Verfahrweg.</li>
+          <li><strong>Dateien exportieren</strong> zum Herunterladen. Die Dateiendung kommt vom Postprozessor.</li>
+        </ol>
+
+        <h4>Ausgabeoptionen</h4>
+        <p>Eine Option, die für diesen Auftrag nicht gelten kann, ist ausgegraut und nennt den Grund.</p>
+        <dl>
+          <dt>Basisname</dt>
+          <dd>Der Name, mit dem jede Datei beginnt. Bleibt er leer, wird der Dateiname der ersten Operation verwendet. Die Endung richtet sich nach dem Postprozessor.</dd>
+          <dt>Als einzelne Datei exportieren</dt>
+          <dd>Fasst alle ausgewählten Operationen zu einem Programm zusammen. Erforderlich, wenn Werkzeugwechsel über Operationen hinweg behandelt werden sollen. Eine Schablone ist immer eine eigene Datei: Sie wird aus anderem Material geschnitten.</dd>
+          <dt>Bohrdateien nach Bohrer aufteilen</dt>
+          <dd>Nur im Mehrdateimodus. Schreibt ein Programm pro Bohrer, sodass jede Datei genau ein Werkzeug lädt.</dd>
+          <dt>Dateien in einer .zip bündeln</dt>
+          <dd>Ein Download statt einem pro Datei.</dd>
+          <dt>Operationskommentare einfügen</dt>
+          <dd>Fügt der Ausgabe Kommentare hinzu, die jede Operation kennzeichnen. G-Code-Kommentare werden immer auf Englisch geschrieben.</dd>
+          <dt>Ausführliche Kommentare</dt>
+          <dd>Fügt Werkzeug, Vorschübe, Tiefen und tiefstes Z jeder Operation in den Programmkopf ein, sodass eine alte Datei auch ohne das Projekt lesbar bleibt.</dd>
+          <dt>Werkzeugwechselbefehle einfügen</dt>
+          <dd>Gibt bei jeder Änderung der Werkzeugnummer einen Werkzeugwechsel aus, mit Rückzug und Spindelstopp davor und danach. Ausgegraut bei Postprozessoren, die keine Werkzeugwechsel unterstützen.</dd>
+          <dt>Operationen nach Werkzeug gruppieren</dt>
+          <dd>Nur im Einzeldateimodus. Ordnet die Operationen so um, dass jedes Werkzeug nur einmal verwendet wird. Dies überschreibt die von Ihnen gezogene Reihenfolge und wird daher nur angewendet, wenn Sie es verlangen.</dd>
+          <dt>Bahnenreihenfolge optimieren</dt>
+          <dd>Ordnet die Bahnen des gesamten Auftrags um, um die Verfahrzeit zu verkürzen. Standardmäßig aktiviert.</dd>
+        </dl>
+
+        <div class="callout callout--warning">
+          <h4>Die Werkzeugnummern verwalten Sie selbst</h4>
+          <p>Die Software kann nicht wissen, in welchem Platz ein Fräser physisch steckt, und tut auch nicht so. Vergeben Sie die Nummern, halten Sie sie mit der Maschine abgeglichen und prüfen Sie sie vor dem Start. Eine Operation, die eine Werkzeugnummer braucht und keine hat, verweigert das Erzeugen, statt eine für Sie auszuwählen.</p>
+        </div>
+      </section>
+
+      <section id="double-sided">
+        <h2>Doppelseitiges Leiterplattenfräsen</h2>
+        <p>Beim Fräsen von Kupfer auf beiden Seiten einer Platine müssen beide Seiten exakt dieselbe physische Referenz auf dem Maschinentisch teilen. EasyTrace5000 automatisiert dies mit selektiver Spiegelung pro Seite, Passstiften auf der Spiegelachse und getrenntem G-Code-Export in zwei Stufen.</p>
+        <ol>
+          <li><strong>Aktivieren Sie Double-Sided PCB</strong> in der <em>Platinenplatzierung</em> und wählen Sie <strong>Horizontal (Mirror X)</strong> oder <strong>Vertical (Mirror Y)</strong> als Wendeachse.</li>
+          <li><strong>Prüfen Sie die Kennzeichen <code>TOP</code> / <code>BOT</code></strong> im Operationsbaum. Das obere Kupfer läuft auf Seite 1; unteres Kupfer, Durchgangsbohrungen und Platinenausschnitt sind standardmäßig Seite 2 (<code>BOT</code>).</li>
+          <li><strong>Wählen Sie eine Ausrichtungsmethode (Alignment Method):</strong>
+            <ul>
+              <li><em>Alignment Pins (Drill Holes):</em> Klicken Sie auf <em>Create Alignment Pins</em>, um zwei Passstiftbohrungen direkt auf der Wendeachse außerhalb der Platinengrenzen zu setzen. Da sie auf der Symmetrieachse liegen, bildet das Wenden der Platine jede Bohrung auf sich selbst ab. Aktivieren Sie <em>Asymmetric (+5mm anti-rotation)</em>, damit die Platine nicht verkehrt herum eingelegt werden kann.</li>
+              <li><em>Feste Vorrichtung / Anschläge:</em> Verwenden Sie einen festen Winkelanschlag oder eine Anlage auf dem Tisch, ohne Passbohrungen. Stellen Sie <em>Side 1 Corner</em> (z. B. <code>(0, 0)</code>) für die erste Seite ein und wenden Sie die Leiterplatte dann gegen den gegenüberliegenden Anschlag bei <em>Side 2 Corner</em> (z. B. <code>(200, 0)</code>).</li>
+            </ul>
+          </li>
+          <li><strong>Seite 1 ausführen (<code>side1-top</code>):</strong> Bohren Sie die Passstiftbohrungen in die Leiterplatte und die darunterliegende Opferplatte, dann fräsen Sie das obere Kupfer.</li>
+          <li><strong>Leiterplatte wenden:</strong> Setzen Sie Präzisions-Passstifte in die Bohrungen der Opferplatte, wenden Sie die Leiterplatte entlang der gewählten Achse auf die Stifte und spannen Sie sie fest. X und Y nicht neu nullen.</li>
+          <li><strong>Seite 2 ausführen (<code>side2-bottom-flipped</code>):</strong> Fräsen Sie das gespiegelte untere Kupfer, bohren Sie die Bauteillöcher und führen Sie den Ausschnitt zuletzt aus.</li>
+        </ol>
+
+        <h3>Vorschau der Einrichtung</h3>
+        <p>Bei aktivierter Option Double-Sided PCB zeichnet EasyTrace5000 die Vorrichtung, damit Sie die Einrichtung vor dem Fräsen prüfen können:</p>
+        <ul>
+          <li><strong>Skizze im Platzierungsbereich:</strong> Ein Live-Diagramm unter <em>Alignment Method</em> zeigt, wo die Platine für Seite 1 und Seite 2 liegt, die Anschlagecken <code>A1</code> / <code>A2</code> oder die Stifte und die Wendeachse, mit Maschinenkoordinaten. Es warnt, wenn die Platine größer als der Anschlagabstand ist oder Seite 2 negative Koordinaten erreicht, und wenn die Stifte symmetrisch sind (die Platine könnte um 180&deg; gedreht passen).</li>
+          <li><strong>2D- und 3D-Ansicht:</strong> Die Vorrichtung (oder die Stifte und die rot gestrichelte Wendeachse) wird auf der Zeichenfläche dargestellt. Zwei Anschläge auf einer Linie mit Seite 2 rechts werden als <strong>U-förmige Vorrichtung</strong> gezeichnet: eine Basis, die beide Ecken verbindet, und ein Arm an jedem Ende; andernfalls zwei L-Anschläge. Die Stifte werden in der Vorschau gezeigt, bevor Sie auf <em>Create Alignment Pins</em> klicken.</li>
+          <li><strong>View Side:</strong> <em>Top</em> / <em>Bottom (Flipped)</em> halten die Maschinenkoordinaten fest, sodass sich die Platine im Vorrichtungsmodus sichtbar von Anschlag 1 zu Anschlag 2 bewegt (z. B. von <code>(0, 0)</code> nach <code>(160, 0)</code>). In 3D werden nur die Werkzeugbahnen der angezeigten Seite dargestellt. Das Umschalten der Ansichtsseite ändert nie den G-Code: Jede Operation wird immer mit der Transformation ihrer eigenen Seite <code>TOP</code> / <code>BOT</code> exportiert.</li>
+        </ul>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
+          <figcaption>Passstifte auf der Wende-Symmetrieachse mit asymmetrischem +5mm-Versatz gegen 180&deg;-Verdrehfehler.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-jig.svg"></div>
+          <figcaption>Feste Anschläge: Seite 1 liegt bei (0, 0), Seite 2 bringt dieselbe physische Ecke gewendet nach (200, 0).</figcaption>
+        </figure>
+      </section>
+
+      <section id="operations">
+        <h2>Operationseinstellungen</h2>
+        <p>Was für jede Operation einzustellen ist und warum. Vollständige Bereiche und Standardwerte stehen im <a href="parameters.de.html" draggable="false">Parameter-Leitfaden</a>; wofür jede Operation gedacht ist, im <a href="operations.de.html" draggable="false">Operations-Leitfaden</a>.</p>
+
+        <h3 id="op-isolation">Kupferisolation</h3>
+        <p>Fräst einen Trennkanal um das Kupfer, sodass Leiterbahnen und Pads elektrisch getrennt sind. Die Durchläufe laufen von der Kupferkante nach außen; jeder zusätzliche Durchlauf verbreitert den freigeräumten Streifen.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+          <figcaption>Isolationsdurchläufe wandern von der Kupferkante nach außen</figcaption>
+        </figure>
+
+        <p><strong>Geometrie:</strong> Werkzeug und Werkzeugdurchmesser - kleinere Werkzeuge (0.1-0.2 mm) erlauben engere Leiterbahnabstände, brechen aber leicht; Anzahl der Durchläufe; Überlappung (Step-over); Durchläufe zusammenfassen.</p>
+        <p><strong>Tiefe:</strong> 0.1 bis 0.15 mm ist typisch für 35 µm Kupfer, dazu Mehrfachzustellung und Tiefe pro Durchlauf für dickeres Kupfer.</p>
+        <p><strong>Maschine:</strong> Vorschub 100-400 mm/min, Eintauchen 25-50% des Vorschubs, Spindel 10,000-24,000 RPM.</p>
+        <p>Bei einem V-Stichel hängt die Schnittbreite von der Tiefe ab, daher werden die Offsets aus der Breite berechnet, die er bei Ihrer Schnitttiefe tatsächlich erzeugt, und nicht aus der Angabe auf der Verpackung.</p>
+
+        <h3 id="op-drill">Bohren</h3>
+        <p>Verarbeitet Bohrungen aus Excellon-Dateien sowie aus SVG-Kreisen und -Langlöchern. Jede Bohrung wird mit dem Werkzeug verglichen und erhält automatisch eine Strategie.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+          <figcaption>Die Strategie wird pro Bohrung anhand ihres Durchmessers im Vergleich zum Werkzeug gewählt</figcaption>
+        </figure>
+
+        <h4>Bohrungen und Langlöcher fräsen</h4>
+        <p>Schalten Sie <em>Bohrungen fräsen</em> ein, und jede Bohrung, die breiter als das Werkzeug ist, wird ausgefräst statt gebohrt: Das Werkzeug taucht innerhalb der Bohrung ein und fährt einen um seinen eigenen Radius nach innen versetzten Kreis ab, mit so vielen Durchläufen, wie die Überlappung zum Ausräumen der Mitte braucht. So bekommen Sie mit einem 1-mm-Fräser ein 3-mm-Loch, und es ist langsamer als Bohren - deshalb ist es eine Wahl und nicht der Standard.</p>
+        <p>Langlöcher funktionieren genauso, entlang einer Linie statt eines Kreises. Das Werkzeug fährt die Mittellinie des Langlochs ab und hält an jedem Ende einen Radius vorher an, sodass das fertige Langloch der gezeichneten Breite und Länge entspricht.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-mill-holes.svg"></div>
+          <figcaption>Fräsen einer übergroßen Bohrung und Fräsen eines Langlochs</figcaption>
+        </figure>
+
+        <p><strong>Mehrwerkzeug-Bohren.</strong> Schalten Sie <em>Mehrwerkzeug-Bohren</em> ein, um eine Tabelle mit einer Zeile pro Bohrungsgröße zu öffnen. Jede Zeile erhält ihre eigene Strategie (Tieflochbohren, Fräsen oder Überspringen), ihren eigenen Fräserdurchmesser und ihre eigene Werkzeugnummer. <em>Autom. mit Werkzeugbibliothek abgleichen</em> füllt Strategie und Fräser für Sie aus. <em>Copy Excellon T numbers</em> übernimmt die Nummern aus dem Dateikopf - das sind die eigenen Indizes der Datei, nicht die Plätze Ihrer Maschine, also prüfen Sie sie vor dem Fräsen. Jede nicht übersprungene Zeile braucht ihren eigenen Fräser und ihre eigene Werkzeugnummer: Die Tabelle verweigert das Erzeugen, bis jede Zeile beides hat.</p>
+        <p>Beim Export enthält eine einzelne Datei die Werkzeugwechsel direkt, wenn <em>Werkzeugwechselbefehle einfügen</em> aktiviert ist und der Postprozessor sie unterstützt. Andernfalls schreibt <em>Bohrdateien nach Bohrer aufteilen</em> ein Programm pro Bohrer - so führen Sie einen Mehrwerkzeug-Bohrauftrag auf einer Maschine ohne Wechsler aus.</p>
+        <p><strong>Wichtige Parameter:</strong> Bohrungen fräsen und Fräs-Überlappung; Bohrzyklus (G81/G82/G83/G73), Zustelltiefe, Verweilzeit, Rückzugshöhe; Eintauchart und Mehrfachzustellung für gefräste Bohrungen.</p>
+
+        <h3 id="op-clearing">Kupferfreifräsen</h3>
+        <p>Entfernt große Kupferflächen - Masseflächen, Füllungen - statt sie nur zu isolieren. Die Durchläufe arbeiten sich nach innen, bis die Fläche weg ist. Inseln innerhalb einer Fläche werden erkannt und stehen gelassen.</p>
+        <p>Dass kein Material mehr zu entfernen ist, ist hier der beabsichtigte Endzustand; eine Meldung, dass die Geometrie bei einem Durchlauf kollabiert ist, bedeutet also, dass diese Operation normal endet, nicht dass sie fehlschlägt.</p>
+        <p><strong>Wichtige Parameter:</strong> Werkzeugdurchmesser und Überlappung, dann dieselben Tiefeneinstellungen wie bei der Isolation. Größere Werkzeuge räumen viel schneller und sind die richtige Wahl, sofern die Fläche keine feinen Details hat.</p>
+
+        <h3 id="op-cutout">Platinenausschnitt</h3>
+        <p>Schneidet die Platine entlang ihres Umrisses aus dem Rohteil, mit Haltestegen, damit sie sich beim letzten Durchlauf nicht verschiebt.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+          <figcaption>Haltestege unterbrechen den Schnitt; die Steghöhe wird vom Schnittboden aus gemessen</figcaption>
+        </figure>
+
+        <p>Hat Ihr Umriss kleine Lücken, wo Segmente nicht ganz zusammentreffen, erhalten Sie eine Abfrage, die anbietet, sie zu schließen, statt einer offenen Bahn, die eine unsinnige Werkzeugbahn ergäbe. Mehrere Platinen in einer Datei werden als getrennte Umrisse behandelt.</p>
+        <p><strong>Wichtige Parameter:</strong> Schnittseite - außen ergibt eine Platine, die dem Umriss entspricht, innen ein Fenster, auf der Linie zentriert das Werkzeug auf der Linie; Anzahl der Haltestege (4-6 bei einer kleinen Platine), Stegbreite (die Brückenlänge entlang des Umrisses) und Steghöhe. 2-3 mm breit und 0.3-0.5 mm hoch ist ein guter Ausgangspunkt.</p>
+        <p><strong>Tiefe:</strong> die volle Rohteildicke, mit aktivierter Mehrfachzustellung. Schneiden Sie die Platine zuletzt aus.</p>
+
+        <h3 id="op-stencil">Schablone</h3>
+        <p>Erzeugt Lotpastenöffnungen aus Ihrer Pad-Geometrie, bereit zum Schneiden. Auf dem CNC-Weg wählen Sie, womit geschnitten wird.</p>
+        <p><strong>Schablonenausgabe</strong> wählt zwischen <em>Router</em>, das die Öffnungen aus dünnem Schablonenmaterial fräst und G-Code exportiert, und <em>Knife</em>, das eine Vektordatei mit angewendetem Messerversatz für ein Schleppmesser oder einen Schneideplotter erzeugt. Die Wahl ändert den Rest des Formulars, denn eine gefräste Schablone braucht Tiefe und Vorschübe, eine geschnittene nicht.</p>
+        <p><strong>Eckenradius</strong> gibt es, weil ein runder Fräser keine Ecke enger als sich selbst fahren kann. Bei einem Schleppmesser/Schneideplotter bedeutet eine eckige Öffnungsecke, dass die Klinge überschießen oder die Öffnung verzerren kann; eine Rundung gibt der Klinge etwas, dem sie leichter folgen kann.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-stencil-corners.svg"></div>
+          <figcaption>Ist der Radius kleiner als der Fräser, bleibt die Ecke eckig - Sie erhalten eine Warnung statt einer stillen Überraschung</figcaption>
+        </figure>
+        <p><strong>Öffnungsversatz</strong> verkleinert oder vergrößert jede Öffnung. Ein kleiner negativer Wert wie -0.05 mm ist der übliche Ausgangspunkt; er verhindert Pastenbrücken zwischen eng liegenden Pads.</p>
+        <p><strong>Passbohrungen</strong> sind optionale Ausrichtungsbohrungen außerhalb der Platine, um die Schablone über der Leiterplatte zu fixieren. Sie ignorieren Öffnungsversatz und Eckenradius - sie müssen zu Ihren Passstiften passen, nicht zu Ihrer Paste.</p>
+        <p>Schablone lieber lasern? Das steht im <a href="laser.de.html#stencil" draggable="false">Laser-Leitfaden</a>.</p>
+      </section>
+
+      <section id="machine-reference">
+        <h2>Referenz der Maschineneinstellungen</h2>
+        <p>Diese gelten für jede Operation im Auftrag. Jedes Feld, seine Werte und sein Standardwert sind im <a href="parameters.de.html#machine-settings" draggable="false">Parameter-Leitfaden</a> aufgeführt; hier steht, wofür sie da sind.</p>
+        <dl>
+          <dt>Postprozessor</dt>
+          <dd>Der G-Code-Dialekt, den Ihre Steuerung erwartet. Stellen Sie ihn zuerst ein: Er bestimmt, welche anderen Einstellungen erscheinen, darunter Werkzeugwechsel, Werkzeuglängenkorrektur, Rundachsen-Wege und zusätzliche Felder, die dieser Postprozessor braucht.</dd>
+          <dt>Start-G-Code / End-G-Code</dt>
+          <dd>Freitextblöcke, die ganz am Anfang und Ende des Programms ausgegeben werden. Nutzen Sie sie für Absaugung, Kühlmittel, eine Referenzfahrt, alles, was Ihre Maschine rund um den Auftrag braucht.</dd>
+          <dt>G-Code-Einheiten</dt>
+          <dd>Millimeter oder Zoll. Die Wahl von Zoll skaliert die Ausgabe; sie ändert nicht, wie Sie Parameter eingeben.</dd>
+          <dt>Leiterplattendicke</dt>
+          <dd>Wird für Tiefenprüfungen und für die Volltiefen-Vorgabe des Ausschnitts verwendet.</dd>
+          <dt>Sicherheits-Z (typisch 5-15 mm)</dt>
+          <dd>Maximale Freifahrhöhe, verwendet an Programmanfang und -ende. Muss jede Spannpratze, Vorrichtung und jeden hohen Punkt überragen.</dd>
+          <dt>Verfahrhöhe Z (typisch 2-5 mm)</dt>
+          <dd>Niedrigerer Rückzug für Bewegungen zwischen nahe beieinanderliegenden Schnitten. Schneller als jedes Mal auf Sicherheits-Z zu fahren, muss aber trotzdem Werkstück und Späne überragen.</dd>
+          <dt>Eilgang-Vorschub (typisch 1000-3000 mm/min)</dt>
+          <dd>Geschwindigkeit für Positionierbewegungen. Manche Steuerungen ignorieren ihn und fahren mit Maximalgeschwindigkeit; andere beachten ihn.</dd>
+          <dt>Kühlmittel und Absaugung</dt>
+          <dd>Nur bei Postprozessoren sichtbar, die sie unterstützen. Werden am Programmanfang ein- und am Ende ausgeschaltet, mit den eigenen Codes des Postprozessors. Ein Start- oder Endblock, der sie bereits schaltet, bleibt unverändert.</dd>
+          <dt>Zeilennummern (N)</dt>
+          <dd>Jedes Programm kann <code>N</code>-Zeilennummern tragen, mit einer Schrittweite Ihrer Wahl. Jeder Postprozessor hat seinen eigenen Standard, aber die Entscheidung liegt bei Ihnen - manche Steuerungen und Datei-Sender wollen sie, den meisten ist es egal.</dd>
+          <dt>Werkzeuglängenkorrektur</dt>
+          <dd>Nur bei Postprozessoren sichtbar, die sie unterstützen. <em>Table</em> teilt der Steuerung nach jedem Wechsel mit, welchen Korrekturwert sie verwenden soll. <em>Table (implicit)</em> lässt die Steuerung den Korrekturwert aus der Werkzeugnummer selbst nehmen. <em>Probe</em> lässt sie unangetastet, weil die Maschine das Werkzeug beim Wechsel vermisst. Wählen Sie, wofür Ihre Steuerung eingerichtet ist.</dd>
+          <dt>4. Achse</dt>
+          <dd>Die Rundachsen-Einstellungen werden mit EasyShape5000 geteilt. EasyTrace5000 hat keine Rundachsen-Operationen und ignoriert sie.</dd>
+          <dt>Zusätzliche Postprozessor-Felder</dt>
+          <dd>Manche Postprozessoren brauchen Einstellungen, die kein anderer braucht - die Roland-Profile sind das größte Beispiel. Sie erscheinen hier, wenn dieser Postprozessor ausgewählt ist.</dd>
+        </dl>
+        <div class="callout callout--warning">
+          <h4>Maschineneinstellungen machen Werkzeugbahnen veraltet</h4>
+          <p>Höhen, Einheiten, Dicke und der Postprozessor gehen direkt in die Werkzeugbahnen ein; wenn Sie eines davon nachträglich ändern, verschwinden die Operationen aus dem Export-Manager, bis Sie ihre Werkzeugbahnen erneut berechnen. Erzeugte Offsets und Vorschauen bleiben erhalten.</p>
+        </div>
+      </section>
+
+      <section id="posts">
+        <h2>Postprozessoren</h2>
+        <p>Zehn Dialekte werden mit der Suite ausgeliefert, gemeinsam mit EasyShape5000:</p>
+        <p>GRBL &middot; grblHAL &middot; UCCNC &middot; Mach3 &middot; LinuxCNC &middot; Fanuc &middot; WinPC-NC &middot; Makera (Carvera) &middot; Marlin &middot; Roland RML</p>
+        <p>Jeder legt seine eigene Dateiendung, sein Bogenformat und seinen Werkzeugwechsel-Dialekt fest.</p>
+
+        <div class="callout callout--warning">
+          <h4>Prüfen Sie einen neuen Postprozessor, bevor Sie sich darauf verlassen</h4>
+          <p>Sie sind im Einsatz und funktionieren, aber „Steuerung X, Firmware Y“ deckt viel ab, und niemand allein kann alles testen. Lesen Sie das erste Programm, das ein neuer Postprozessor erzeugt, oder lassen Sie es in der Luft laufen, und <a href="https://github.com/RicardoJCMarques/EasyCAM5000/discussions" target="_blank" draggable="false">berichten Sie, wie es lief</a> - was funktioniert, ist ebenso hilfreich zu hören wie das, was nicht funktioniert.</p>
+          <p>Ausnahmen sind <strong>Fanuc</strong> und <strong>WinPC-NC</strong>, in der Postprozessor-Auswahl als <em>Radioaktiv</em> markiert: bisher kaum bis gar nicht getestet, behandeln Sie sie also als unfertig. Die Auswahl kennzeichnet jeden Postprozessor, der noch überprüft wird, und gibt an, wie weit er ist.</p>
+        </div>
+      </section>
+
+      <section id="visualization">
+        <h2>Visualisierungsoptionen</h2>
+        <p>Öffnen Sie sie mit dem Augensymbol in der Fußzeile. Einiges davon dient der Fehlersuche, aber mehrere Schalter sind im Alltag nützlich.</p>
+
+        <h3>Anzeige</h3>
+        <dl>
+          <dt>Gitter</dt><dd>Referenzgitter, der Abstand passt sich dem Zoom an.</dd>
+          <dt>Drahtgitter</dt><dd>Nur Bahnen, keine Füllung. Der schnellste Weg zu sehen, was eine Datei tatsächlich enthält.</dd>
+          <dt>Platinengrenzen</dt><dd>Rechteck um die gesamte geladene Geometrie.</dd>
+          <dt>Lineale</dt><dd>Millimeterlineale entlang der Ränder der Zeichenfläche.</dd>
+        </dl>
+
+        <h3>Ebenensichtbarkeit</h3>
+        <p>Die Quellgeometrie gliedert sich in Flächen, Leiterbahnen, Pads, Bohrungen und Ausschnitte; das Erzeugte in Offsets und Vorschauen. Jedes wird unabhängig geschaltet. Das Auge neben jedem Knoten im Operationsbaum blendet genau diese Ebene aus und bleibt pro Operation erhalten, statt beim Neuerzeugen zurückgesetzt zu werden.</p>
+
+        <h3>Erweitert</h3>
+        <p>Der Rest sind Diagnose-Overlays - Fusionsmodus, vorverarbeitete Geometrie, Bogenrekonstruktion, Debug-Punkte und -Bögen, Schwarz-Weiß-Darstellung. Sie dienen dazu herauszufinden, warum eine Datei falsch aussieht, und können bedenkenlos ausgeschaltet bleiben.</p>
+
+        <h3>Protokoll</h3>
+        <p><strong>Ausführliches Debugging</strong> (oder <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd>) schreibt detaillierte Protokolle in die Browserkonsole und das Statusprotokoll. Wenn Sie diese Ausgabe einem Fehlerbericht beifügen, wird der Fehler weit eher behoben.</p>
+      </section>
+
+      <section id="tips">
+        <h2>Tipps &amp; Fehlerbehebung</h2>
+
+        <h3>Bewährte Vorgehensweisen</h3>
+        <h4>Mit einem Beispiel beginnen</h4>
+        <p>Laden Sie ein integriertes Beispiel und führen Sie es komplett durch, bevor Sie Ihre eigene Platine verarbeiten. So lernen Sie am schnellsten, wie jeder Schritt aussehen sollte.</p>
+
+        <h4>Nullpunkt vor dem Export prüfen</h4>
+        <p>Ihr Nullpunkt muss mit der Stelle übereinstimmen, an der Sie die Maschine auf dem Rohteil nullen. Prüfen Sie ihn vor dem endgültigen Export noch einmal - er ist die häufigste Ursache für eine verdorbene Platine.</p>
+
+        <h4>Operationen für den Auftrag ordnen</h4>
+        <p>Isolation, dann Freifräsen, dann Bohren, dann zuletzt der Ausschnitt, damit die Platine befestigt bleibt, während alles andere geschieht. Bohren und Ausschnitt nutzen oft dasselbe Werkzeug, was sich einzuplanen lohnt, wenn Ihr Postprozessor keinen Werkzeugwechsel hat.</p>
+
+        <h3>Häufige Probleme</h3>
+        <h4>Zeichenfläche ist leer oder schwarz</h4>
+        <p><strong>Ursache:</strong> Grafik-Compositing des Browsers, häufig bei Laptops mit zwei GPUs. <strong>Lösung:</strong> Browser neu starten; nach dem Neuladen wird korrekt dargestellt.</p>
+
+        <h4>Dateien lassen sich nicht laden</h4>
+        <p><strong>Ursache:</strong> eine Endung, die die Operation nicht akzeptiert, oder eine Dateivariante, die sich nicht parsen lässt. <strong>Lösung:</strong> Prüfen Sie das Protokoll in der Statusleiste - Fehler werden dort mit Zeilennummer gemeldet. Exportieren Sie aus Ihrem EDA-Werkzeug erneut mit Protel-Endungen, falls Drag-and-drop Dateien in die falsche Kategorie legt.</p>
+
+        <h4>Geometrie erscheint gedreht oder gespiegelt</h4>
+        <p><strong>Ursache:</strong> Platinendrehung oder Spiegelung ist noch von früher gesetzt. <strong>Lösung:</strong> Setzen Sie beides in der Platinenplatzierung zurück und erzeugen Sie alles bereits Erzeugte neu.</p>
+
+        <h4>Bohrungen haben die falsche Größe</h4>
+        <p><strong>Ursache:</strong> Das Werkzeug ist größer als die Bohrung, also bohrt es in der Mitte und die Bohrung weitet sich auf Werkzeuggröße. <strong>Lösung:</strong> Verwenden Sie einen kleineren Bohrer, oder schalten Sie Bohrungen fräsen ein und lassen Sie die Bohrung auf Maß fräsen.</p>
+
+        <h4>Offset-Erzeugung dauert lange</h4>
+        <p><strong>Ursache:</strong> viel Geometrie. Isolation auf einer dichten Platine ist der übliche Verdächtige. <strong>Lösung:</strong> weniger Durchläufe, eine größere Überlappung, oder räumen Sie die Fläche mit einer Freifräs-Operation, statt die Isolation zu verbreitern.</p>
+
+        <h4>Eine Operation ist ungültig geworden</h4>
+        <p><strong>Ursache:</strong> Eine Platinentransformation oder ein Parameter, von dem eine frühere Stufe abhängt, wurde geändert. <strong>Lösung:</strong> Erzeugen Sie ab der in der Meldung genannten Stufe neu. Nur die Ebenen nach Ihrer Änderung werden gelöscht.</p>
+
+        <h4>Eine Operation fehlt im Export-Manager</h4>
+        <p><strong>Ursache:</strong> Ihre Werkzeugbahnen sind nicht berechnet, oder eine Maschineneinstellung wurde danach geändert. <strong>Lösung:</strong> Wählen Sie ihren Vorschau-Knoten und führen Sie <em>Werkzeugbahnen berechnen</em> erneut aus.</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Fußzeile">
+      <p>
+        <a href="#doc-content" draggable="false">Nach oben</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Entwicklung unterstützen</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Lizenziert unter AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">von ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "de", map = {"en":"cnc","pt":"cnc.pt.html","es":"cnc.es.html","fr":"cnc.fr.html","de":"cnc.de.html","vi":"cnc.vi.html","zh":"cnc.zh.html","ar":"cnc.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+  @file        easytrace5000/doc/index.html
+  @description EasyTrace5000 Documentation
+  @author      Eltryus - Ricardo Marques
+  @copyright   2025-2026 Eltryus - Ricardo Marques
+  @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+  SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+  SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doc - Guías y referencia de CAM para PCB</title>
+
+  <meta name="description" content="Documentación de EasyTrace5000: fresado de aislamiento de PCB, taladrado con herramientas por diámetro, vaciado de cobre, recorte de placa, plantillas de soldadura y salida láser.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/">
+  <meta property="og:title" content="EasyTrace5000 Doc - Guías y referencia de CAM para PCB">
+  <meta property="og:description" content="Documentación de EasyTrace5000: fresado de aislamiento de PCB, taladrado con herramientas por diámetro, vaciado de cobre, recorte de placa, plantillas de soldadura y salida láser.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="es_ES">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="preload" as="image" href="../../images/EasyTrace5000_workspace.webp" type="image/webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "es",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "Documentación de EasyTrace5000",
+        "headline": "Documentación de EasyTrace5000",
+        "description": "Guías y referencia técnica de los flujos de CAM para PCB de EasyTrace5000: fresado de aislamiento, taladrado por picoteo/fresado, vaciado de cobre y salida láser.",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/",
+        "inLanguage": "es",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg",
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10",
+        "hasPart": [
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article",
+        "headline": "Guía de fresado CNC de EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article",
+        "headline": "Guía de procesado láser de EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article",
+        "headline": "Guía de operaciones de EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article",
+        "headline": "Guía de parámetros de EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article",
+        "headline": "Guía de accesibilidad de EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/accessibility"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentación", "item": "https://cam.eltryus.design/easytrace5000/doc/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Página de inicio de EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><span aria-current="page">Documentación</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Mostrar u ocultar el menú de navegación" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navegación principal">
+      <a href="cnc.es.html" draggable="false">Guía CNC</a>
+      <a href="laser.es.html" draggable="false">Guía láser</a>
+      <a href="operations.es.html" draggable="false">Operaciones</a>
+      <a href="parameters.es.html" draggable="false">Parámetros</a>
+      <a href="accessibility.es.html" draggable="false">Accesibilidad</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Abrir la aplicación</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositorio de GitHub (se abre en una pestaña nueva)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Cambiar tema" aria-label="Cambiar tema">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper">
+    <main id="doc-content" class="doc-main doc-main--wide">
+      <div class="callout callout--warning">
+        <p>El desarrollo avanza rápido y la documentación puede estar desactualizada. Procede con cierta cautela.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Documentación de EasyTrace5000</h1>
+        <p class="tagline">De Gerber, Excellon y SVG a G-code de fresado de aislamiento, vectores y rásteres listos para láser, o plantillas de pasta para cuchilla de arrastre</p>
+
+        <figure>
+          <img src="../../images/EasyTrace5000_workspace.webp" width="1152" height="648" alt="Espacio de trabajo de EasyTrace5000 con un archivo Gerber cargado y trayectorias de aislamiento generadas">
+          <figcaption>El espacio de trabajo de EasyTrace5000 con la geometría de una PCB cargada</figcaption>
+        </figure>
+
+        <div class="hero-actions">
+          <a href="../" class="btn btn--primary" draggable="false">Abrir la aplicación</a>
+          <a href="cnc.es.html" class="btn btn--secondary" draggable="false">Guía de fresado CNC</a>
+        </div>
+      </section>
+
+      <section id="introduction">
+        <h2>¿Qué es EasyTrace5000?</h2>
+        <p>EasyTrace5000 es una herramienta CAM de código abierto, basada en el navegador, para prototipado de PCB. Lee los archivos que tu software EDA ya exporta - capas de cobre Gerber RS-274X, archivos de taladro Excellon, contornos SVG - y produce lo que tu máquina necesita: G-code para una fresadora CNC, SVG con código de colores o PNG de alta resolución para un láser, o un archivo de corte vectorial para un plotter de vinilo/cuchilla de arrastre.</p>
+        <p>Todo se ejecuta localmente en tu navegador. Sin instalación, sin subidas a la nube, sin cuentas. Tus archivos se quedan en tu equipo.</p>
+        <div class="callout callout--info">
+          <h3>Eliges la máquina una sola vez</h3>
+          <p>La pantalla de bienvenida pregunta qué flujo utilizas: <strong>CNC</strong>, <strong>Láser UV</strong> o <strong>Láser de fibra + CNC</strong>, donde el láser elimina el cobre mientras la fresadora taladra y recorta la placa - mismo proyecto, mismos archivos de origen, una sola exportación.</p>
+        </div>
+      </section>
+
+      <section id="pipelines">
+        <h2>Elige una guía</h2>
+        <div class="pipeline-grid">
+
+          <a href="cnc.es.html" class="pipeline-card pipeline-card--stable" draggable="false" aria-label="Leer la guía de fresado CNC">
+            <h3>
+              <svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-cnc"></use></svg>
+              Fresado CNC
+              <span class="doc-badge doc-badge--stable">Estable</span>
+            </h3>
+            <p>Aislamiento de cobre en varias pasadas, vaciado de cobre, taladrado con tabla de herramientas por diámetro, recorte de placa con pestañas de sujeción y plantillas fresadas. Diez postprocesadores, cambios de herramienta automáticos y una vista 3D de las trayectorias antes de exportar.</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">Leer la guía CNC &rarr;</span>
+          </a>
+
+          <a href="laser.es.html" class="pipeline-card pipeline-card--dev" draggable="false" aria-label="Leer la guía de procesado láser">
+            <h3>
+              <svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-laser"></use></svg>
+              Procesado láser
+              <span class="doc-badge doc-badge--dev">Beta</span>
+            </h3>
+            <p>Vectores con compensación de corte (kerf) y rásteres de alta resolución para ablación de cobre, exposición de fotorresina y plantillas de pasta. Vaciado concéntrico, relleno y rayado, con capas codificadas por colores para LightBurn o EZCAD.</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">Leer la guía láser &rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="operations">
+        <h2>Qué puedes fabricar</h2>
+        <p>Cinco operaciones cubren una placa desde el cobre hasta el contorno terminado, además de su plantilla de pasta. Cada una toma un archivo de origen y unos pocos parámetros, y produce su propia capa que puedes revisar antes de continuar.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Operación</th>
+              <th scope="col">Qué hace</th>
+              <th scope="col">Fresadora CNC</th>
+              <th scope="col">Láser</th>
+              <th scope="col">Vinilo/Cuchilla de arrastre</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Aislamiento</strong></td>
+              <td>Corta un canal de separación alrededor de pistas y pads para que queden aislados</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>Vaciado de cobre</strong></td>
+              <td>Elimina zonas de cobre completas en lugar de solo aislarlas</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>Taladro</strong></td>
+              <td>Agujeros y ranuras, con una estrategia elegida para cada agujero según su tamaño</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>Recorte de placa</strong></td>
+              <td>Libera la placa con un corte, con pestañas de sujeción para que no se desplace</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>Plantilla</strong></td>
+              <td>Aperturas para pasta de soldadura a partir de la geometría de tus pads</td>
+              <td>&#10003;</td><td>&#10003;</td><td>&#10003;</td>
+            </tr>
+            <tr>
+              <td><strong>Máscara de soldadura</strong></td>
+              <td>Abre las ventanas de la máscara de soldadura UV (<code>.gts</code> / <code>.gbs</code>) para dejar al descubierto los pads de cobre</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>Serigrafía</strong></td>
+              <td>Graba las leyendas y contornos de los componentes (<code>.gto</code> / <code>.gbo</code>) en la superficie de la placa</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Las descripciones completas y los parámetros que usa cada una están en la <a href="operations.es.html" draggable="false">Guía de operaciones</a> y la <a href="parameters.es.html" draggable="false">Guía de parámetros</a>.</p>
+      </section>
+
+      <section id="supported-formats">
+        <h2>Formatos de archivo compatibles</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Gerber (RS-274X)</h3>
+            <p>Capas de cobre, máscara de soldadura, pasta y contorno de placa. Acepta <code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.gts</code> <code>.gbs</code> <code>.gtp</code> <code>.gbp</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code>, incluidas macros, rellenos de cobre y formas de pad flasheadas.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Excellon</h3>
+            <p>Archivos de taladro con posiciones de agujeros, tamaños y definiciones de ranuras. Acepta <code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code>. Se admiten tanto los formatos con ceros iniciales como con ceros finales.</p>
+          </div>
+          <div class="feature-card">
+            <h3>SVG</h3>
+            <p>Compatibilidad completa con trazados, incluidos arcos y curvas Bézier, para contornos personalizados o diseños dibujados a mano. Los círculos y óvalos pueden convertirse en geometría de taladro al importar, de modo que una placa en SVG puede taladrarse sin archivo Excellon.</p>
+          </div>
+        </div>
+        <p>Desarrollado y probado con la salida de KiCad y EasyEDA. Exportar Gerber con extensiones de archivo Protel permite que arrastrar y soltar asigne cada archivo a la operación que lo espera.</p>
+      </section>
+
+      <section id="quick-start">
+        <h2>Inicio rápido</h2>
+        <p>Ambas rutas empiezan igual. La diferencia está en cuánto tienes que decirle a la máquina.</p>
+
+        <div class="workflow-split">
+          <div class="workflow-column workflow-column--cnc">
+            <h3><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-cnc"></use></svg> Fresado CNC</h3>
+            <ol>
+              <li><strong>Carga</strong> tus archivos Gerber y Excellon en el espacio de trabajo.</li>
+              <li><strong>Posiciona</strong> la placa: origen, rotación, reflejo.</li>
+              <li><strong>Configura la máquina:</strong> postprocesador, alturas de seguridad, velocidades.</li>
+              <li><strong>Equidistancias:</strong> define la herramienta, su número de herramienta y las pasadas, y luego <em>Generar equidistancias</em>.</li>
+              <li><strong>Vista previa:</strong> define la profundidad y la entrada, y luego <em>Generar vista previa</em>.</li>
+              <li><strong>Trayectorias:</strong> define los avances, y luego <em>Calcular trayectorias</em>. El lienzo cambia a 3D.</li>
+              <li><strong>Exportar:</strong> ordena tus operaciones y descarga el G-code.</li>
+            </ol>
+            <p>Recorrido completo en la <a href="cnc.es.html" draggable="false">guía CNC</a>.</p>
+          </div>
+          <div class="workflow-column workflow-column--laser">
+            <h3><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-laser"></use></svg> Procesado láser</h3>
+            <ol>
+              <li><strong>Carga</strong> tus archivos Gerber o SVG en el espacio de trabajo.</li>
+              <li><strong>Posiciona</strong> la placa: origen, rotación, reflejo.</li>
+              <li><strong>Configura la máquina:</strong> software láser, tamaño del punto, salida SVG o PNG.</li>
+              <li><strong>Generar:</strong> elige una estrategia de vaciado, y luego <em>Generar geometría láser</em>.</li>
+              <li><strong>Exportar:</strong> abre el Gestor de exportación y descarga. Los colores de capa vienen de los ajustes del software láser.</li>
+            </ol>
+            <p>No hay profundidad que definir ni paso de trayectorias - lo que generas es lo que exportas. Recorrido completo en la <a href="laser.es.html" draggable="false">guía láser</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="double-sided-pcb">
+        <h2>Flujo de fresado de PCB de doble cara</h2>
+        <p>EasyTrace5000 admite el fresado de PCB por las dos caras con detección automática de la cara de cada capa, generación de pines de alineación, reflejo por cara y exportación de G-code separada en dos etapas.</p>
+
+        <div class="callout callout--info">
+          <h3>Cómo funciona el volteo en dos etapas</h3>
+          <p>Las herramientas EDA exportan las capas Gerber superior (<code>.gtl</code>) e inferior (<code>.gbl</code>) vistas desde la parte superior de la placa. En el modo <strong>PCB de doble cara</strong>, las operaciones de la <strong>Cara 1 (superior)</strong> se exportan sin voltear, mientras que las de la <strong>Cara 2 (inferior)</strong> se reflejan automáticamente respecto al eje de volteo elegido, alrededor del centro de la placa.</p>
+        </div>
+
+        <ol>
+          <li><strong>Carga los archivos de la placa:</strong> importa el cobre superior (<code>.gtl</code>), el cobre inferior (<code>.gbl</code>), el taladro (<code>.drl</code>) y el recorte de placa (<code>.gko</code>). Los archivos de cobre se etiquetan automáticamente como <code>TOP</code> o <code>BOT</code> a partir de los atributos Gerber X2, las extensiones o los nombres de archivo.</li>
+          <li><strong>Activa el modo PCB de doble cara:</strong> en <em>Posicionamiento de la placa</em>, marca <strong>PCB de doble cara</strong> y elige el <strong>eje de volteo</strong>:
+            <ul>
+              <li><strong>Horizontal (reflejo X):</strong> voltea la placa física de izquierda a derecha, como al pasar una página.</li>
+              <li><strong>Vertical (reflejo Y):</strong> voltea la placa física de arriba abajo.</li>
+            </ul>
+          </li>
+          <li><strong>Comprueba las caras de las operaciones:</strong> haz clic en la etiqueta <code>TOP</code> / <code>BOT</code> de cualquier archivo en el árbol de Operaciones para cambiar su etapa de mecanizado. Deja <em>Taladro</em> y <em>Recorte de placa</em> en <strong>BOT (Cara 2)</strong> para que la placa siga rígida hasta el corte final.</li>
+          <li><strong>Elige un método de alineación:</strong>
+            <ul>
+              <li><strong>Pines de alineación (agujeros taladrados):</strong> define el diámetro del pin (p. ej. <code>3.0 mm</code>), el margen fuera de la placa y la profundidad en el tablero de sacrificio (p. ej. <code>3.5 mm</code>), y haz clic en <strong>Crear pines de alineación</strong>. Se colocan dos pines directamente sobre el eje de simetría del volteo (con un desplazamiento asimétrico opcional de <code>+5 mm</code> para evitar errores de rotación de 180&deg;) y se asignan a la <strong>Cara 1 (superior)</strong>.</li>
+              <li><strong>Plantilla fija / topes:</strong> no hace falta taladrar el tablero de sacrificio. Define la <strong>Esquina de la Cara 1</strong> (p. ej. <code>(0, 0)</code>), donde se apoya la esquina inferior izquierda de la placa al fresar la Cara 1, y la <strong>Esquina de la Cara 2</strong> (p. ej. <code>(200, 0)</code>), donde esa misma esquina física se apoya contra el tope opuesto tras el volteo.</li>
+            </ul>
+          </li>
+          <li><strong>Revisa ambas vistas:</strong> usa <strong>Cara visible</strong> (<em>Superior</em> / <em>Inferior (volteada)</em>) para verificar la alineación de las pistas antes de generar equidistancias, vistas previas y trayectorias.</li>
+          <li><strong>Exporta y mecaniza en dos etapas:</strong> abre el <em>Gestor de exportación</em>. Los archivos se separan automáticamente en <code>side1-top</code> (pines de alineación + cobre superior) y <code>side2-bottom-flipped</code> (cobre inferior + taladro + recorte). Ejecuta la Cara 1, voltea la placa sobre los pasadores del tablero de sacrificio y ejecuta la Cara 2 sin volver a poner a cero X/Y.</li>
+        </ol>
+
+        <p>Consulta la <a href="cnc.es.html#double-sided" draggable="false">sección de doble cara de la guía CNC</a> para consejos sobre el tablero de sacrificio y la alineación con pines.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
+          <figcaption>Método 1: los pines de alineación colocados sobre el eje de simetría del volteo coinciden consigo mismos al voltear.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-jig.svg"></div>
+          <figcaption>Método 2: los topes de una plantilla fija alinean la misma esquina física de la placa en (0, 0) en la Cara 1 y en (200, 0) en la Cara 2.</figcaption>
+        </figure>
+      </section>
+
+      <section id="extended-tools">
+        <h2>Herramientas ampliadas para PCB</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Vaciado del cobre no usado</h3>
+            <p>Usa <strong>Acciones &rarr; Vaciar cobre no usado</strong> para restar el cobre aislado del contorno de la placa y generar automáticamente una operación de vaciado de toda la placa.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Panelizado de placas</h3>
+            <p>Repite una placa en una cuadrícula de <code>M &times; N</code> con separaciones X/Y personalizadas en <em>Posicionamiento de la placa &rarr; Panelizado</em>, o vuelve a <code>1 &times; 1</code> en cualquier momento.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Guardar/cargar proyecto y deshacer/rehacer</h3>
+            <p>Guarda tu espacio de trabajo (archivos, parámetros, configuración de doble cara, configuración del panel) como <code>.easytrace.json</code> desde <strong>Acciones</strong>, y usa <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> para deshacer o rehacer cambios.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Simulador 3D y cobre en dos capas</h3>
+            <p>En la vista 3D (<kbd>F2</kbd>), reproduce las trayectorias con controles de velocidad y desplazamiento. Los proyectos de doble cara muestran el cobre superior e inferior en caras opuestas del material de PCB en 3D.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Comprobación DRC de CAM</h3>
+            <p>Ejecuta <strong>Acciones &rarr; Ejecutar comprobación DRC de CAM</strong> para marcar directamente en el lienzo 2D las separaciones entre pads menores que la fresa, las pistas finas, los cortes pasantes poco profundos y las equidistancias invalidadas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="accessibility">
+        <h2>Controles y accesibilidad</h2>
+        <p>Todo en EasyTrace5000 se hace con botones, menús y el árbol - los atajos de abajo están ahí para cuando ya conoces la aplicación, y para quien no puede usar un dispositivo apuntador. La aplicación está pensada para manejarse por completo con el teclado y apunta al nivel AA de WCAG 2.1. <kbd>F6</kbd> recorre las cuatro zonas del espacio de trabajo para que nunca tengas que tabular por toda una barra lateral, los diálogos modales retienen el foco y lo liberan correctamente, y las actualizaciones de estado se anuncian mediante regiones activas. La <a href="accessibility.es.html" draggable="false">Guía de accesibilidad</a> contiene la lista completa y el estado actual de cada pauta.</p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Desplazarse</h3>
+            <ul class="key-list">
+              <li><kbd>F6</kbd> Recorrer las zonas de foco</li>
+              <li><kbd data-i18n="keys.shift">Shift</kbd>+<kbd>F6</kbd> Recorrer hacia atrás</li>
+              <li><kbd>1</kbd>-<kbd>5</kbd> Recorrer las operaciones</li>
+              <li><kbd>F1</kbd> Ayuda y atajos</li>
+              <li><kbd data-i18n="keys.escape">Esc</kbd> Cerrar / deseleccionar</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>Vista</h3>
+            <ul class="key-list">
+              <li><kbd>F</kbd> / <kbd>=</kbd> / <kbd data-i18n="keys.home">Home</kbd> Ajustar a la vista</li>
+              <li><kbd>+</kbd> / <kbd>-</kbd> Acercar / alejar</li>
+              <li>Flechas: desplazar (<kbd data-i18n="keys.shift">Shift</kbd> para ir más rápido)</li>
+              <li><kbd>F2</kbd> Alternar 2D / 3D</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>Visualización</h3>
+            <ul class="key-list">
+              <li><kbd>W</kbd> Alambre</li>
+              <li><kbd>G</kbd> Cuadrícula</li>
+              <li><kbd>V</kbd> Mostrar/ocultar capas</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>Origen</h3>
+            <ul class="key-list">
+              <li><kbd>B</kbd> Previsualizar inferior izquierda</li>
+              <li><kbd>C</kbd> Previsualizar centro</li>
+              <li><kbd>O</kbd> Guardar el origen actual</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>Árbol de operaciones</h3>
+            <ul class="key-list">
+              <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> Moverse</li>
+              <li><kbd>&rarr;</kbd> / <kbd>&larr;</kbd> Expandir / contraer</li>
+              <li><kbd>Enter</kbd> / <kbd>Space</kbd> Seleccionar</li>
+              <li><kbd data-i18n="keys.delete">Delete</kbd> Eliminar</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>Reordenar la exportación</h3>
+            <ul class="key-list">
+              <li><kbd>Space</kbd> Tomar un elemento</li>
+              <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> Moverlo</li>
+              <li><kbd>Space</kbd> Soltarlo</li>
+              <li><kbd data-i18n="keys.escape">Esc</kbd> Cancelar</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="other-app">
+        <h2>¿Haces algo que no sean PCB?</h2>
+        <p><a href="/easyshape5000/doc/index.es.html" draggable="false">EasyShape5000</a> es la parte de fresado de la suite: SVG y STL en un grafo de escena que puedes mover, agrupar y transformar, con perfilado, cajeado, taladrado y grabado, además de tallado en V, relieve 3D y cuarto eje rotativo. Mismos formatos de archivo, mismos postprocesadores, otra interfaz y otro conjunto de operaciones.</p>
+      </section>
+
+      <section id="sponsors" class="sponsors-section">
+        <h2>Patrocinadores del proyecto</h2>
+        <p>EasyTrace5000 es software de código abierto apoyado por patrocinadores de la comunidad.</p>
+
+        <div class="sponsor-grid">
+          <a href="https://fablabbenfica.pt/fabacademyLisboa/" class="sponsor-slot sponsor-slot--filled" target="_blank" rel="noopener noreferrer" title="Fab Academy @ Fab Lab Benfica" draggable="false" aria-label="Visitar la página de la Fab Academy de Fab Lab Benfica.">
+            <img src="../../images/sponsors/sponsor-FabAcademy@FabLabBenfica.webp" alt="Patrocinador - Fab Academy @ Fab Lab Benfica" width="378" height="180" loading="lazy" decoding="async">
+          </a>
+
+          <a href="/#support" class="sponsor-slot sponsor-slot--empty" title="Hazte patrocinador" draggable="false" aria-label="Espacio de patrocinio 2 disponible. Haz clic para ver las opciones de apoyo y patrocinio.">
+            <div class="slot-content" aria-hidden="true">
+              <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+              <span>Tu logotipo</span>
+            </div>
+          </a>
+
+          <a href="/#support" class="sponsor-slot sponsor-slot--empty" title="Hazte patrocinador" draggable="false" aria-label="Espacio de patrocinio 3 disponible. Haz clic para ver las opciones de apoyo y patrocinio.">
+            <div class="slot-content" aria-hidden="true">
+              <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+              <span>Tu logotipo</span>
+            </div>
+          </a>
+        </div>
+
+        <p><a href="/#support" draggable="false" aria-label="Más información sobre cómo patrocinar">Hazte patrocinador &rarr;</a></p>
+        <p class="sponsor-note">Tu logotipo, aquí y en la documentación</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Pie de página">
+      <p>
+        <a href="#doc-content" draggable="false">Volver arriba</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Apoyar el desarrollo</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Licencia AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">por ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "es", map = {"en":"./","pt":"index.pt.html","es":"index.es.html","fr":"index.fr.html","de":"index.de.html","vi":"index.vi.html","zh":"index.zh.html","ar":"index.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

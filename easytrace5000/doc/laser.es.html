@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/laser.html
+    @description Laser Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doc - Guía de procesado láser de PCB</title>
+  
+  <meta name="description" content="Guía de fabricación de PCB con láser: salida SVG con compensación de corte y PNG de alta resolución para ablación de cobre, plantillas de pasta de soldadura y apertura de máscara de soldadura.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/laser">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/laser">
+  <meta property="og:title" content="EasyTrace5000 Doc - Guía de procesado láser de PCB">
+  <meta property="og:description" content="Guía de fabricación de PCB con láser: salida SVG con compensación de corte y PNG de alta resolución para ablación de cobre, plantillas de pasta de soldadura y apertura de máscara de soldadura.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="es_ES">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "es",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "Documentación de EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser",
+        "name": "EasyTrace5000 Doc - Guía de procesado láser de PCB",
+        "inLanguage": "es",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article",
+        "headline": "Guía de procesado láser de EasyTrace5000",
+        "description": "Fabricación de PCB con láser en EasyTrace5000: los flujos UV y Fibra + CNC, salida SVG con compensación de corte y PNG de alta resolución, perfiles de software láser y plantillas.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser",
+        "inLanguage": "es",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentación", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Guía láser", "item": "https://cam.eltryus.design/easytrace5000/doc/laser" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<body>
+  <a href="#doc-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Página de inicio de EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.es.html" draggable="false">Documentación</a></li>
+        <li><span aria-current="page">Guía láser</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Mostrar u ocultar el menú de navegación" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navegación principal">
+      <a href="cnc.es.html" draggable="false">Guía CNC</a>
+      <a href="laser.es.html" class="active" aria-current="page" draggable="false">Guía láser</a>
+      <a href="operations.es.html" draggable="false">Operaciones</a>
+      <a href="parameters.es.html" draggable="false">Parámetros</a>
+      <a href="accessibility.es.html" draggable="false">Accesibilidad</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Abrir la aplicación</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositorio de GitHub (se abre en una pestaña nueva)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Cambiar tema" aria-label="Cambiar tema">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Índice">
+      <p class="doc-sidebar-title">Contenido</p>
+      <ol>
+        <li><a href="#safety" draggable="false">Peligro por humos</a></li>
+        <li><a href="#overview" draggable="false">Cómo funciona la ruta láser</a></li>
+        <li>
+          <a href="#workflow" draggable="false">El flujo de trabajo</a>
+          <ol>
+            <li><a href="#workflow-machine" draggable="false">1. Elegir la máquina</a></li>
+            <li><a href="#workflow-load" draggable="false">2. Carga y posicionamiento</a></li>
+            <li><a href="#workflow-settings" draggable="false">3. Ajustes del láser</a></li>
+            <li><a href="#workflow-generate" draggable="false">4. Generar</a></li>
+            <li><a href="#workflow-export" draggable="false">5. Exportar</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#strategies" draggable="false">Estrategias de vaciado</a>
+          <ol>
+            <li><a href="#strategy-offset" draggable="false">Trayectorias equidistantes</a></li>
+            <li><a href="#strategy-filled" draggable="false">Polígono relleno</a></li>
+            <li><a href="#strategy-hatch" draggable="false">Relleno rayado</a></li>
+            <li><a href="#spacing" draggable="false">Espaciado de líneas</a></li>
+          </ol>
+        </li>
+        <li><a href="#cut-ops" draggable="false">Taladro y recorte</a></li>
+        <li><a href="#stencil" draggable="false">Plantillas</a></li>
+        <li><a href="#export-formats" draggable="false">Formatos de exportación</a></li>
+        <li><a href="#controllers" draggable="false">Notas sobre controladores</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>El desarrollo avanza rápido y la documentación puede estar desactualizada. Procede con cierta cautela.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Guía de procesado láser de EasyTrace5000</h1>
+        <p class="tagline">Vectores con compensación de corte (kerf) y rásteres de alta resolución para ablación de cobre y plantillas</p>
+      </section>
+
+      <section id="safety">
+        <h2>Peligro por humos</h2>
+        <div class="callout callout--warning">
+          <h3>La ventilación activa es obligatoria</h3>
+          <p>El procesado láser vaporiza el epoxi, la resina fenólica y la fibra de vidrio de una PCB, liberando humos muy tóxicos, entre ellos monóxido de carbono, formaldehído y diversos cancerígenos.</p>
+          <ul>
+            <li><strong>Los láseres de fibra y de diodo</strong> deben ventilarse al exterior o pasar por filtración HEPA y de carbón de grado industrial.</li>
+            <li><strong>Los láseres UV</strong> merecen la misma precaución. La ablación sigue produciendo partículas microscópicas y humos químicos, más discretos y menos visibles que la columna de un diodo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="overview">
+        <h2>Cómo funciona la ruta láser</h2>
+        <p>La máquina se elige una sola vez, en la pantalla de bienvenida, y se conserva para tu próxima visita:</p>
+        <ul>
+          <li><strong>Láser UV</strong> - todas las operaciones se hacen con el láser: aislamiento, vaciado, taladro, recorte y plantilla.</li>
+          <li><strong>Láser de fibra + CNC</strong> - el láser elimina el cobre (aislamiento y vaciado) y la fresadora taladra y recorta la placa.</li>
+          <li><strong>CNC</strong> - todo en la fresadora; consulta la <a href="cnc.es.html" draggable="false">Guía CNC</a>.</li>
+        </ul>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-steps.svg"></div>
+          <figcaption>Una operación láser tiene dos etapas. Con Láser de fibra + CNC, un mismo trabajo combina láser y fresadora.</figcaption>
+        </figure>
+
+        <p>Una operación láser tiene dos <strong>etapas</strong> en lugar de cuatro: no hay profundidad que definir ni trayectoria que planificar, así que lo que generas es lo que exportas. Por eso esta página es más corta que la de CNC.</p>
+        <p>El flujo mixto es la parte útil. Una placa puede tener su aislamiento de cobre eliminado por un láser de fibra mientras sus agujeros y su contorno se fresan en la fresadora - mismo proyecto, mismos archivos de origen, mismo origen, dos formatos de salida en una sola exportación.</p>
+        <p>La aplicación no controla tu láser. Se encarga de la geometría - compensación de corte, límites reales, generación de rellenos y ordenación de trayectorias - y te entrega un archivo para que lo ejecute LightBurn, EZCAD, RDWorks o xTool Studio.</p>
+      </section>
+
+      <section id="workflow">
+        <h2>El flujo de trabajo</h2>
+
+        <h3 id="workflow-machine">1. Elegir la máquina</h3>
+        <p>Elige <em>Láser UV</em> o <em>Láser de fibra + CNC</em> en la pantalla de bienvenida antes de cargar nada. El flujo decide qué operaciones se hacen con el láser, qué parámetros muestran y cuántas etapas tienen; cada operación conserva la máquina con la que se creó.</p>
+        <p>Una operación láser muestra el ancho de aislamiento, la estrategia de vaciado, el tamaño del punto y el lado de corte. No muestra pasadas, profundidad ni avances, porque nada de eso tiene sentido para un haz.</p>
+
+        <h3 id="workflow-load">2. Carga y posicionamiento</h3>
+        <p>Idéntico a la ruta CNC. El aislamiento y el vaciado usan Gerber, el taladrado usa Excellon, el recorte usa Gerber o SVG y las plantillas usan una capa de pasta o de máscara de soldadura. Define el origen, la rotación y el reflejo exactamente como lo harías para fresar - consulta <a href="cnc.es.html#workflow-coords" draggable="false">Posicionar la placa</a>.</p>
+        <p>Una placa rotada o reflejada se exporta con su tamaño y posición reales, así que nada queda recortado y nada cae sobre un lienzo vacío.</p>
+
+        <h3 id="workflow-settings">3. Ajustes del láser</h3>
+        <p>Todos están en Ajustes de máquina, en la sección del láser, y se aplican a todas las operaciones láser.</p>
+        <dl>
+          <dt>Software láser</dt>
+          <dd>El programa que ejecutará el archivo: LightBurn, LaserGRBL, xTool Studio, RDWorks / Ruida o Genérico. Cada uno trae sus propias opciones debajo - <em>Agrupación SVG</em>, <em>Invertir orden de corte</em>, gestión térmica, un color único por pasada de aislamiento y vaciado, y los colores de capa - ajustadas a lo que mejor lee ese programa.</dd>
+          <dt>Tamaño del punto láser</dt>
+          <dd>El diámetro focal efectivo de tu haz, en milímetros. Cumple la misma función que el diámetro de la herramienta en la fresadora, así que cada equidistancia se compensa respecto a él. Se define en Ajustes de máquina; la operación lo muestra como solo lectura.</dd>
+          <dt>Formato de exportación</dt>
+          <dd>SVG para vectores, PNG para un ráster de alta resolución. Al elegir PNG se ocultan las opciones de estrategia de relleno, porque será tu software láser quien haga el relleno.</dd>
+          <dt>PPP de exportación</dt>
+          <dd>Solo PNG, hasta 4000 PPP. La imagen es dimensionalmente exacta, así que se importa al tamaño físico correcto.</dd>
+        </dl>
+        <p>Mide el tamaño de tu punto en lugar de fiarte de la ficha técnica. Es el único valor del que se deriva todo lo demás, y un error en él se nota en pistas sistemáticamente demasiado finas o demasiado gruesas.</p>
+
+        <h3 id="workflow-generate">4. Generar</h3>
+        <p>Define los parámetros de la operación y haz clic en su botón de generar - <em>Generar trayectorias láser</em> para aislamiento y vaciado. Al terminar, la operación queda lista para exportar - no hay etapa de vista previa ni de trayectorias que atravesar. Si después cambias el tamaño del punto, o cualquier otro ajuste de máquina, la operación sale del Gestor de exportación hasta que la vuelvas a generar.</p>
+
+        <h3 id="workflow-export">5. Exportar</h3>
+        <p>Abre el Gestor de exportación (Acciones &rarr; Exportar archivos…). Las operaciones láser se empaquetan en lugar de compilarse: el Gestor de exportación indica el software láser en uso y toma el margen de exportación, además de las opciones de archivo que tiene toda exportación - <em>Nombre base</em>, <em>Exportar como archivo único</em> y <em>Empaquetar archivos en un único .zip</em>.</p>
+        <dl>
+          <dt>Margen de exportación</dt>
+          <dd>Un margen en milímetros alrededor del diseño, para que el cabezal tenga espacio de sobrebarrido y nada quede pegado al borde.</dd>
+        </dl>
+        <p>Cómo lee tu software el archivo se define en Ajustes de máquina, en <em>Software láser</em>:</p>
+        <dl>
+          <dt>Colores de capas</dt>
+          <dd>Un color por operación - rojo para aislamiento, azul para taladro, lo que use tu flujo de trabajo. El software láser asigna potencia, velocidad y frecuencia a esos colores.</dd>
+          <dt>Color único por pasada de aislamiento/vaciado</dt>
+          <dd>Da a cada pasada su propio color en lugar de un color por capa, para software que asigna los ajustes por color y no por grupo.</dd>
+          <dt>Agrupación SVG</dt>
+          <dd>Cómo se agrupa el SVG - por capa, por grupo, por color o plano - para que coincida con la forma en que tu software divide un archivo en trabajos.</dd>
+          <dt>Invertir orden de corte</dt>
+          <dd>Invierte el orden en que se escribe la geometría, para software que procesa el archivo desde el extremo equivocado.</dd>
+          <dt>Activar gestión térmica</dt>
+          <dd>Ordena las pasadas para que el cabezal se aleje de lo que acaba de cortar (consulta las <a href="#controllers" draggable="false">Notas sobre controladores</a>).</dd>
+        </dl>
+      </section>
+
+      <section id="strategies">
+        <h2>Estrategias de vaciado</h2>
+        <p>Todo parte de la zona que hay que eliminar. En una operación de vaciado es el propio cobre. En una operación de aislamiento es una franja alrededor de cada pista y pad, tan ancha como el ancho de aislamiento que definas.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-laser-halo.svg"></div>
+          <figcaption>El ancho de aislamiento define una franja alrededor del cobre, y esa franja es lo que se elimina</figcaption>
+        </figure>
+
+        <p>Una vez existe la zona, la estrategia decide cómo la recorre el haz.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-laser-strategies.svg"></div>
+          <figcaption>Las tres formas de cubrir una zona</figcaption>
+        </figure>
+
+        <h3 id="strategy-offset">Trayectorias equidistantes (concéntricas)</h3>
+        <p>Líneas concéntricas que se contraen hacia dentro desde el contorno. El número de pasadas se deriva del ancho de aislamiento, el tamaño del punto y tu ajuste de espaciado - no lo defines directamente.</p>
+        <p><strong>Recomendado.</strong> Las trayectorias concéntricas siguen la forma de la zona, así que no dejan las marcas en las esquinas que aparecen donde una línea de rayado recta termina contra una curva.</p>
+
+        <h3 id="strategy-filled">Polígono relleno</h3>
+        <p>Exporta la zona como una única forma sólida y deja que tu software láser genere su propio relleno. Úsalo cuando confíes más en el rayado nativo de LightBurn o EZCAD que en un archivo lleno de líneas individuales, o cuando el archivo resultaría demasiado grande para manejarlo.</p>
+
+        <h3 id="strategy-hatch">Relleno rayado</h3>
+        <p>Líneas direccionales densas sobre la zona con el ángulo que elijas. 45° cruza por igual las pistas horizontales y las verticales, por eso es el valor predeterminado. Las <strong>pasadas de rayado</strong> adicionales se giran respecto a ese ángulo base para que la cobertura se uniformice en lugar de dejar marcas en una dirección.</p>
+        <p>Los trazos colineales se fusionan en todo el trabajo, aunque procedan de operaciones distintas. En una placa densa esto elimina una gran parte de las líneas y una parte equivalente del tiempo de desplazamiento del cabezal.</p>
+
+        <h3 id="spacing">Espaciado de líneas</h3>
+        <p>Equidistancia y rayado comparten un mismo control de espaciado con tres formas de expresar lo mismo. Elige la unidad que use tu software láser para no tener que convertir de cabeza:</p>
+        <dl>
+          <dt>Paso lateral (%)</dt>
+          <dd>Solape entre líneas adyacentes como porcentaje del tamaño del punto. 50% es un valor predeterminado sensato; baja a alrededor del 30% si ves franjas de cobre sin eliminar entre líneas.</dd>
+          <dt>Líneas por cm</dt>
+          <dd>Densidad absoluta de líneas en sistema métrico. Lo que espera la mayoría del software de fibra europeo.</dd>
+          <dt>Líneas por pulgada</dt>
+          <dd>Lo mismo en sistema imperial. Lo que espera la mayoría del software galvo.</dd>
+        </dl>
+        <p>Las operaciones de vaciado también tienen un valor de <strong>margen de vaciado</strong> - margen adicional eliminado más allá del propio contorno del cobre, para dar espacio al haz en los bordes de un relleno.</p>
+      </section>
+
+      <section id="cut-ops">
+        <h2>Taladro y recorte de placa</h2>
+        <p>Los agujeros y los contornos son cortes de una sola línea, no zonas que eliminar, así que no tienen estrategia de relleno. Lo que tienen es el <strong>lado de corte</strong>, que decide dónde cae el ancho de corte:</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+          <figcaption>El lado de corte decide qué borde del haz cae sobre tu línea</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Exterior</strong> - la trayectoria queda medio punto por fuera de la línea, así que la placa sale con su tamaño de diseño.</li>
+          <li><strong>Interior</strong> - medio punto por dentro, para aberturas que deben conservar su tamaño.</li>
+          <li><strong>Sobre la línea</strong> - justo sobre la línea, sin compensación, quitando medio ancho de corte a cada lado.</li>
+        </ul>
+        <p>Las mismas tres opciones que en la fresadora, con el tamaño del punto en lugar del diámetro de la herramienta.</p>
+      </section>
+
+      <section id="stencil">
+        <h2>Plantillas</h2>
+        <p>Una plantilla de pasta de soldadura es un trabajo láser normal. Las aperturas se cortan directamente en el material de la plantilla, y la geometría es la misma que seguiría un plotter de vinilo/cuchilla de arrastre.</p>
+        <p>En un flujo láser, una plantilla empieza como un corte vectorial simple - el mismo archivo que usa una cuchilla de arrastre - que tu software láser corta como cualquier otro contorno. <em>Fabricación de plantilla</em> puede pasarla igualmente a la fresadora si prefieres fresarla.</p>
+        <dl>
+          <dt>Equidistancia de aperturas</dt>
+          <dd>Reduce o amplía cada apertura. Un valor negativo pequeño, como -0.05 mm, es el punto de partida habitual; evita que la pasta forme puentes entre pads cercanos. En un láser, recuerda que el haz tiene su propio ancho - el tamaño del punto ya está compensado, así que esto es tu margen de pasta, no tu ancho de corte.</dd>
+          <dt>Radio de esquina</dt>
+          <dd>Redondea las esquinas de las aperturas. Un haz no tiene cuchilla que arrastrar, así que un láser no lo necesita como un plotter de cuchilla - déjalo en 0 salvo que quieras aperturas redondeadas por sí mismas, que liberan la pasta algo más limpiamente en componentes de paso fino.</dd>
+          <dt>Excluir pads con orificio</dt>
+          <dd>Descarta las aperturas situadas sobre un agujero, para no aplicar pasta dentro de una vía.</dd>
+          <dt>Orificios de registro</dt>
+          <dd>Agujeros de alineación opcionales fuera de la placa, para fijar la plantilla sobre la PCB. Ignoran la equidistancia de aperturas y el radio de esquina - deben coincidir con tus pasadores, no con tu pasta.</dd>
+        </dl>
+        <p>La película de poliimida y la chapa fina de acero son los materiales habituales. Ambos cortan limpiamente, y ambos necesitan la misma ventilación que una placa - consulta la <a href="#safety" draggable="false">advertencia sobre humos</a> de arriba.</p>
+      </section>
+
+      <section id="export-formats">
+        <h2>Formatos de exportación</h2>
+
+        <h3>SVG (vectorial)</h3>
+        <p>Los trazos exportados son líneas finísimas: se ven como líneas visibles en un navegador y se importan en el software CAM como vectores de corte de ancho cero. Obtienes algo que puedes mirar y algo que tu máquina puede seguir, en el mismo archivo.</p>
+        <p>Las curvas se exportan como comandos de arco reales en lugar de muchos segmentos cortos, lo que mantiene el archivo pequeño y da al cabezal una curva suave que seguir.</p>
+
+        <h3>PNG (ráster)</h3>
+        <p>Rasterizar es la opción adecuada para los modos de grabado directo de imagen y para la exposición de fotorresina. Pero los agujeros y contornos son cortes de una sola línea que pierden su sentido como píxeles, así que una exportación PNG te da <strong>dos archivos</strong>: el PNG de alta resolución para el cobre y un <code>-vectors.svg</code> a juego con las trayectorias de taladro y recorte. Carga ambos en tu software de control y coincidirán exactamente.</p>
+      </section>
+
+      <section id="controllers">
+        <h2>Notas sobre controladores</h2>
+        <div class="callout callout--warning">
+          <h4>Tu software láser puede deshacer el orden de las trayectorias</h4>
+          <p>Los archivos exportados se ordenan deliberadamente para controlar la acumulación de calor: cada pasada termina antes de que empiece la siguiente, y el cabezal se aleja de lo que acaba de cortar en lugar de quedarse en una zona. La mayoría del software de control - LightBurn, RDWorks, EZCAD, xTool Studio - reordena las trayectorias al importar y descarta ese orden.</p>
+          <p>Para conservarlo, desactiva la optimización u ordenación de trayectorias en tu software láser para que respete el orden del archivo. En el momento de escribir esto, xTool Studio no ofrece forma de desactivarla y solo divide por capa, color o número de pasadas - si usas xTool, pedirles una opción para respetar el orden ayudaría.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Pie de página">
+      <p>
+        <a href="#doc-content" draggable="false">Volver arriba</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Apoyar el desarrollo</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Licencia AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">por ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "es", map = {"en":"laser","pt":"laser.pt.html","es":"laser.es.html","fr":"laser.fr.html","de":"laser.de.html","vi":"laser.vi.html","zh":"laser.zh.html","ar":"laser.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

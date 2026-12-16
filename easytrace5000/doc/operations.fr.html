@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/operations.html
+    @description EasyTrace5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doc - Guide des opérations</title>
+
+  <meta name="description" content="Ce que fait chaque opération d'EasyTrace5000 et quand l'utiliser : usinage d'isolation, perçage, évidement du cuivre, découpe de carte et pochoir de soudure.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/operations">
+  <meta property="og:title" content="EasyTrace5000 Doc - Guide des opérations">
+  <meta property="og:description" content="Ce que fait chaque opération d'EasyTrace5000 : isolation, perçage, évidement du cuivre, découpe de carte et pochoir de soudure.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="en_US">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "Documentation EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "name": "Doc EasyTrace5000 - Guide des opérations",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article",
+        "headline": "Guide des opérations EasyTrace5000",
+        "description": "Ce que fait chaque opération d'EasyTrace5000 et quand l'utiliser : usinage d'isolation, perçage, évidement du cuivre, découpe de carte et pochoir de soudure.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentation", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Opérations", "item": "https://cam.eltryus.design/easytrace5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Aller au contenu principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Page d'accueil EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Fil d'Ariane">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.fr.html" draggable="false">Docs</a></li>
+        <li><span aria-current="page">Opérations</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Afficher/masquer le menu de navigation" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navigation principale">
+      <a href="cnc.fr.html" draggable="false">Guide CNC</a>
+      <a href="laser.fr.html" draggable="false">Guide laser</a>
+      <a href="operations.fr.html" class="active" aria-current="page" draggable="false">Opérations</a>
+      <a href="parameters.fr.html" draggable="false">Paramètres</a>
+      <a href="accessibility.fr.html" draggable="false">Accessibilité</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Lancer l'application</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Dépôt GitHub (s'ouvre dans un nouvel onglet)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Changer de thème" aria-label="Changer de thème">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Table des matières">
+      <p class="doc-sidebar-title">Sommaire</p>
+      <ol>
+        <li><a href="#overview" draggable="false">Vue d'ensemble</a></li>
+        <li><a href="#op-isolation" draggable="false">Isolation du cuivre</a></li>
+        <li><a href="#op-drill" draggable="false">Perçage</a></li>
+        <li><a href="#op-clearing" draggable="false">Évidement du cuivre</a></li>
+        <li><a href="#op-cutout" draggable="false">Découpe de carte</a></li>
+        <li><a href="#op-stencil" draggable="false">Pochoir</a></li>
+        <li><a href="#ordering" draggable="false">Ordre d'exécution</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+        <div class="callout callout--warning">
+            <p>Le développement avance vite, la documentation peut être obsolète. Procédez avec une certaine prudence.</p>
+        </div>
+
+        <section class="hero">
+            <h1>Guide des opérations EasyTrace5000</h1>
+            <p class="tagline">Ce que fait chaque opération, et quand y recourir</p>
+        </section>
+
+        <section id="overview">
+          <h2>Vue d'ensemble</h2>
+          <p>Chaque opération est une entrée distincte de l'arborescence. Vous lui donnez un fichier source, réglez ses paramètres et générez. Les opérations sont indépendantes : en générer une ne touche jamais aux autres. Chaque paramètre cité ci-dessous est documenté en détail dans le <a href="parameters.fr.html" draggable="false">Guide des paramètres</a>.</p>
+
+          <p>Cinq opérations couvrent une carte. Chacune prend en charge un ensemble de machines, et la machine choisie change ce que vous avez à renseigner : un travail à la fraiseuse demande profondeur, avances et trajectoires, alors qu'un travail au laser ou au couteau n'en demande aucune.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Opération</th>
+                <th scope="col">Fichiers source</th>
+                <th scope="col">Machines</th>
+                <th scope="col">Outil suggéré</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Isolation du cuivre</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>Fraiseuse, Laser</td>
+                <td>Fraise en V 45°, pointe 0.2 mm</td>
+              </tr>
+              <tr>
+                <td>Perçage</td>
+                <td><code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code> <code>.svg</code></td>
+                <td>Fraiseuse, Laser</td>
+                <td>Fraise 1.0 mm</td>
+              </tr>
+              <tr>
+                <td>Évidement du cuivre</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>Fraiseuse, Laser</td>
+                <td>Fraise 0.8 mm</td>
+              </tr>
+              <tr>
+                <td>Découpe de carte</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code> <code>.svg</code></td>
+                <td>Fraiseuse, Laser</td>
+                <td>Fraise 1.0 mm</td>
+              </tr>
+              <tr>
+                <td>Pochoir</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtp</code> <code>.gbp</code> <code>.gts</code> <code>.gbs</code> <code>.svg</code></td>
+                <td>Fraiseuse, Laser, Plotter de découpe vinyle/couteau traînant</td>
+                <td>Fraise 0.5 mm</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Les géométries courbes restent courbes jusqu'au fichier : un pad décalé est exporté comme un véritable arc et non comme une suite de minuscules segments. Les programmes sont plus petits, et la machine ne saccade pas en avalant une approximation polygonale.</p>
+        </section>
+
+        <section id="op-isolation">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-isolation"></use></svg> Isolation du cuivre</h2>
+          <p>Usine un canal de dégagement autour du cuivre afin que pistes et pads soient séparés électriquement. Les passes partent du bord du cuivre vers l'extérieur ; chaque passe supplémentaire élargit la bande dégagée.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+            <figcaption>Les passes progressent vers l'extérieur ; la première se trouve à un rayon d'outil du bord du cuivre</figcaption>
+          </figure>
+
+          <p><strong>À utiliser pour :</strong> la passe principale de séparation du cuivre sur toute carte simple face.</p>
+          <p><strong>Paramètres clés :</strong> diamètre de l'outil, nombre de passes, recouvrement, combinaison des passes. Plus de passes dégagent davantage de cuivre entre les pistes, mais l'usinage est plus long.</p>
+          <p>Les fraises en V sont le choix habituel ici, et la largeur qu'elles coupent dépend de la profondeur : les décalages sont donc calculés à partir de la largeur réellement obtenue à votre profondeur de découpe, et non du chiffre imprimé sur l'emballage. Modifiez la profondeur et la largeur d'isolation change avec elle.</p>
+          <p><strong>Sur un laser</strong>, la même largeur d'isolation définit une bande à ablater autour du cuivre, remplie selon la stratégie choisie. Voir le <a href="laser.fr.html#strategies" draggable="false">Guide laser</a>.</p>
+        </section>
+
+        <section id="op-drill">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> Perçage</h2>
+          <p>Traite les trous issus des fichiers Excellon ainsi que les cercles et oblongs SVG. Chaque trou est comparé à votre outil et reçoit automatiquement une stratégie : percé droit quand l'outil correspond, fraisé en cercle quand le trou est plus grand.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+            <figcaption>Le vert, le jaune et le rouge dans l'application suivent ces trois mêmes cas</figcaption>
+          </figure>
+
+          <p>Un trou trop petit pour l'outil est tout de même marqué, rien n'est donc ignoré en silence : il sort surdimensionné et vous savez exactement où il se trouve. Les fentes oblongues deviennent des rainures fraisées le long de leur axe. Tout le reste du fichier est ignoré avec un avertissement plutôt que deviné.</p>
+          <p><strong>Les sources SVG</strong> disposent d'une option supplémentaire : les cercles et les tracés oblongs peuvent être traités comme des trous à l'import, de sorte qu'une carte dessinée à la main peut être percée sans fichier Excellon.</p>
+
+          <h3>Perçage multi-outils</h3>
+          <p>Activez <em>Perçage multi-outils</em> pour obtenir un tableau avec une ligne par taille de trou. Chaque ligne a sa propre stratégie (débourrage, fraisage ou ignorer), son propre diamètre de fraise et son propre numéro d'outil. Les champs mono-outil disparaissent tant que l'option est active, car c'est le tableau qui prend ces décisions.</p>
+          <ul>
+            <li><strong>Correspondance auto. avec la bibliothèque</strong> remplit la stratégie et la fraise à partir de votre bibliothèque d'outils.</li>
+            <li><strong>Copier les numéros T Excellon</strong> reprend les numéros de l'en-tête du fichier. Ce sont les indices propres au fichier, pas les emplacements de votre machine : vérifiez-les avant d'usiner.</li>
+            <li>Chaque ligne non ignorée a besoin de sa propre fraise et de son propre numéro d'outil : le tableau refuse de générer tant que chacune n'a pas les deux.</li>
+          </ul>
+          <p>À l'export, un fichier unique contient les changements d'outil en ligne lorsque <em>Insérer les commandes de changement d'outil</em> est activé et que le post-processeur les prend en charge. Sinon, <em>Diviser les fichiers de perçage par mèche</em> écrit un programme par mèche : c'est ainsi que l'on exécute un perçage multi-outils sur une machine sans changeur.</p>
+          <p><strong>À utiliser pour :</strong> trous traversants, vias et trous de fixation oblongs.</p>
+          <p><strong>Paramètres clés :</strong> fraisage des trous et recouvrement de fraisage ; cycle de perçage (G81/G82/G83/G73), profondeur de débourrage, temporisation, hauteur de retrait ; type d'entrée et multi-profondeur pour les trous fraisés.</p>
+        </section>
+
+        <section id="op-clearing">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-clearing"></use></svg> Évidement du cuivre</h2>
+          <p>Enlève de grandes zones de cuivre (plans de masse, remplissages) au lieu de simplement les isoler. Les passes progressent vers l'intérieur jusqu'à ce que la zone ait disparu, et les îlots à l'intérieur d'un plan sont reconnus et laissés en place.</p>
+          <p>Épuiser la matière est l'état final voulu : un message indiquant que la géométrie s'est effondrée à une certaine passe signifie simplement que l'opération s'est terminée normalement.</p>
+          <p><strong>À utiliser pour :</strong> les cartes où l'isolation seule laisserait trop de cuivre conducteur : masses RF, plans exposés, tout ce près de quoi vous comptez souder.</p>
+          <p><strong>Paramètres clés :</strong> diamètre de l'outil et recouvrement. Un outil plus gros évide bien plus vite et c'est le bon choix, sauf si la zone comporte des détails fins.</p>
+          <p><strong>Sur un laser</strong>, le cuivre lui-même est la zone à ablater et la stratégie choisie la remplit.</p>
+        </section>
+
+        <section id="op-cutout">
+            <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-cutout"></use></svg> Découpe de carte</h2>
+            <p>Détache la carte du brut le long de son contour, et découpe toutes les ouvertures internes.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+              <figcaption>Le côté de découpe détermine quel bord de l'outil tombe sur votre contour</figcaption>
+            </figure>
+
+            <p><strong>Les attaches de maintien</strong> laissent de petits ponts non découpés pour que la carte ne bouge pas lors de la dernière passe. La hauteur d'attache se mesure depuis le fond de coupe : une attache de 0.5 mm sur une découpe de 1.8 mm laisse 0.5 mm de matière pour retenir la carte.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+              <figcaption>Les attaches interrompent la découpe à intervalles réguliers</figcaption>
+            </figure>
+
+            <p>Si votre contour présente de petits écarts là où les segments ne se rejoignent pas tout à fait, une invite vous propose de les fermer plutôt que de laisser un tracé ouvert qui produirait une trajectoire absurde. Plusieurs cartes dans un même fichier, y compris des ouvertures imbriquées, sont traitées comme des contours distincts.</p>
+            <p><strong>À utiliser pour :</strong> la découpe finale du périmètre et toutes les découpes internes : fenêtres, grandes rainures, séparations de panneau.</p>
+            <p><strong>Paramètres clés :</strong> côté de découpe ; nombre d'attaches, largeur d'attache, hauteur d'attache.</p>
+        </section>
+
+        <section id="op-stencil">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-stencil"></use></svg> Pochoir</h2>
+          <p>Génère les ouvertures de pâte à braser à partir de la géométrie de vos pads. La source est filtrée pour ne garder que les pads, chaque ouverture est réduite ou agrandie selon votre pâte, et une couche prête à découper dans le matériau du pochoir est produite.</p>
+          <p>Toutes les machines peuvent en fabriquer un, et la même géométrie sert aux trois :</p>
+          <dl>
+            <dt>Laser</dt>
+            <dd>Découpe directement les ouvertures. Rien de plus à configurer : voir le <a href="laser.fr.html#stencil" draggable="false">Guide laser</a>.</dd>
+            <dt>Vinyle/couteau traînant</dt>
+            <dd>Produit un fichier vectoriel avec le décalage de lame appliqué, pour un traceur à couteau ou un plotter de découpe vinyle.</dd>
+            <dt>Fraiseuse</dt>
+            <dd>Fraise les ouvertures dans un matériau fin, avec profondeur et avances comme toute autre opération de fraisage.</dd>
+          </dl>
+          <p>Sur la voie CNC, vous choisissez entre fraiseuse et couteau avec le réglage <strong>Sortie pochoir</strong>, qui adapte le reste du formulaire. Sur un laser, il n'y a rien à choisir.</p>
+
+          <h3>Décalage d'ouverture</h3>
+          <p>Réduit ou agrandit toutes les ouvertures d'un coup. Une petite valeur négative comme -0.05 mm est le point de départ habituel : des ouvertures légèrement plus petites déposent légèrement moins de pâte, ce qui évite les ponts entre pads rapprochés sur les composants à pas fin.</p>
+
+          <h3>Rayon de coin</h3>
+          <p>Arrondit les coins de chaque ouverture. Un plotter de découpe vinyle ou un couteau traînant en a besoin, car leur lame ne peut physiquement pas tourner à angle vif : sans rayon, elle risque de traîner et de déformer le matériau. Si vous réglez un rayon plus petit que ce que la lame peut produire, les coins sortent de toute façon carrés.</p>
+          <p>Sur un laser ou une fraiseuse, le rayon est facultatif. Les ouvertures arrondies libèrent la pâte un peu plus proprement, cela vaut donc la peine d'essayer sur du pas fin, mais des coins carrés conviennent.</p>
+
+          <h3>Trous d'alignement</h3>
+          <p>Trous d'alignement facultatifs hors de la carte, pour positionner le pochoir sur le PCB à l'aide de goupilles. Ils ignorent le décalage d'ouverture et le rayon de coin : ils doivent correspondre à vos goupilles, pas à votre pâte.</p>
+
+          <p><strong>À utiliser pour :</strong> les pochoirs de pâte pour l'assemblage CMS, découpés au laser, au traceur à couteau ou fraisés à la fraiseuse.</p>
+          <p><strong>Paramètres clés :</strong> sortie pochoir (voie CNC uniquement) ; décalage d'ouverture ; ignorer les régions pleines ; exclure les pads au-dessus des trous de perçage ; rayon de coin ; trous d'alignement avec diamètre et marge.</p>
+        </section>
+
+        <section id="ordering">
+          <h2>Ordre d'exécution</h2>
+          <p>Les opérations sont indépendantes, mais l'ordre dans lequel vous les exportez ne l'est pas. Un ordre par défaut raisonnable :</p>
+          <ol>
+            <li><strong>Isolation du cuivre</strong> : définit les limites des pistes tant que la carte est encore entièrement soutenue.</li>
+            <li><strong>Évidement du cuivre</strong> : enlève le gros de la matière, une fois les limites établies.</li>
+            <li><strong>Perçage</strong> : partage souvent un outil avec la découpe, ce qui mérite d'être anticipé sur une machine sans changeur d'outil.</li>
+            <li><strong>Découpe de carte</strong> : en dernier, pour que la carte reste attachée pendant tout ce qui précède.</li>
+          </ol>
+          <p>Le pochoir est une pièce de matériau à part et peut être découpé à tout moment. Définissez l'ordre dans le Gestionnaire d'exportation ; l'ordre dans l'arborescence n'affecte pas la sortie.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Pied de page">
+      <p>
+        <a href="#doc-content" draggable="false">Retour en haut</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Soutenir le développement</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Sous licence AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">par ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);  
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "fr", map = {"en":"operations","pt":"operations.pt.html","es":"operations.es.html","fr":"operations.fr.html","de":"operations.de.html","vi":"operations.vi.html","zh":"operations.zh.html","ar":"operations.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

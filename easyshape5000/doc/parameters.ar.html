@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/parameters.html
+    @description EasyShape5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>توثيق EasyShape5000 - دليل المعاملات</title>
+  <meta name="description" content="كل معاملات EasyShape5000 مع نطاقاتها وقيمها الافتراضية - الأداة والعمق والتغذية، إضافة إلى إعدادات حفر V والنقش البارز والتشغيل الدوار، مجمّعة حسب العملية والمرحلة.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/parameters">
+  <meta property="og:title" content="توثيق EasyShape5000 - دليل المعاملات">
+  <meta property="og:description" content="كل معاملات EasyShape5000 مع نطاقاتها وقيمها الافتراضية - الأداة والعمق والتغذية، إضافة إلى إعدادات حفر V والنقش البارز والتشغيل الدوار، مجمّعة حسب العملية والمرحلة.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="ar_AR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Documentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "name": "EasyShape5000 Doc - Parameter Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article",
+        "headline": "EasyShape5000 Parameter Guide",
+        "description": "كل معاملات EasyShape5000: النطاقات والقيم الافتراضية ووظيفة كل منها عبر العمليات وإعدادات الماكينة.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Parameters", "item": "https://cam.eltryus.design/easyshape5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="الصفحة الرئيسية لـ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.ar.html" draggable="false">التوثيق</a></li>
+        <li><span aria-current="page">المعاملات</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="إظهار/إخفاء قائمة التنقل" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="التنقل الرئيسي">
+      <a href="guide.ar.html" draggable="false">دليل سير العمل</a>
+      <a href="operations.ar.html" draggable="false">العمليات</a>
+      <a href="parameters.ar.html" class="active" aria-current="page" draggable="false">المعاملات</a>
+      <a href="accessibility.ar.html" draggable="false">إمكانية الوصول</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">تشغيل التطبيق</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="مستودع GitHub (يفتح في علامة تبويب جديدة)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar" selected>العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="تبديل السمة" aria-label="تبديل السمة">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="جدول المحتويات">
+      <p class="doc-sidebar-title">المحتويات</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">كيفية قراءة هذه الصفحة</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">إعدادات الماكينة</a></li>
+        <li><a href="#stage-geometry" draggable="false">هندسة XY</a></li>
+        <li><a href="#stage-strategy" draggable="false">استراتيجية Z</a></li>
+        <li><a href="#stage-machine" draggable="false">التغذية والمسارات</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+      </nav>
+
+      <main id="doc-content" class="doc-main">
+        <div class="callout callout--warning">
+          <p>يتقدم التطوير بسرعة، وقد يكون التوثيق قديمًا. تابع بشيء من الحذر.</p>
+        </div>
+
+        <section class="hero">
+          <h1>دليل معاملات EasyShape5000</h1>
+          <p class="tagline">كل حقل، ونطاقه، وقيمته الافتراضية، وما الذي يغيّره</p>
+        </section>
+
+        <section id="reading-this-page">
+          <h2>كيفية قراءة هذه الصفحة</h2>
+          <p>المعاملات مجمّعة حسب <strong>المرحلة</strong> التي تظهر فيها، ثم حسب عنوان القسم الذي تقع تحته في اللوحة. هذا هو الترتيب الذي تصادفها به في التطبيق: هندسة XY قبل التوليد، واستراتيجية Z قبل المعاينة، والتغذية والمسارات قبل مسارات الأداة.</p>
+
+          <p>أربعة أعمدة تستحق الشرح:</p>
+          <dl>
+            <dt>القيم</dt>
+            <dd>النطاق الذي يقبله الحقل، أو الخيارات في القائمة المنسدلة. الإدخالات خارج النطاق يرفضها النموذج بدلًا من تقييدها بصمت.</dd>
+            <dt>الافتراضي</dt>
+            <dd>القيمة التي تبدأ بها عملية جديدة. الحقول المشتقة من الأداة ليس لها قيمة افتراضية - تُملأ من الأداة التي تختارها.</dd>
+            <dt>ينطبق على</dt>
+            <dd>العمليات التي يظهر فيها الحقل. الحقل الذي لا تجده يكون عادةً تابعًا لنوع عملية آخر.</dd>
+            <dt>يظهر عندما</dt>
+            <dd>عدة حقول شرطية ولا تظهر إلا بعد تفعيل إعداد آخر، أو ضبطه على قيمة معينة. إذا كان معامل موثقًا هنا لكنه غائب عن لوحتك، فهذا هو السبب.</dd>
+          </dl>
+
+          <div class="callout callout--info">
+            <h4>النص نفسه موجود في التطبيق</h4>
+            <p>كل وصف أدناه هو نص التلميح لذلك الحقل - مرّر المؤشر فوق <strong>?</strong> بجانب أي تسمية لتراه في مكانه. هذه الصفحة والتطبيق يقرآن من حزمة النصوص نفسها، فلا يمكن أن يختلفا.</p>
+          </div>
+
+          <p>لمعرفة ما <em>تفعله</em> كل عملية، راجع <a href="operations.ar.html" draggable="false">دليل العمليات</a>. ولمعرفة كيف تترابط المراحل، راجع <a href="guide.ar.html#how-a-job-works" draggable="false">كيف تعمل المهمة</a>.</p>
+
+          <div class="callout callout--warning">
+            <h4>إعدادات الماكينة ليست في هذه الصفحة</h4>
+            <p>ارتفاع Z الآمن، وارتفاع الانتقال Z، وسماكة الخامة، ومرجع نقطة أصل Z، ومعالج ما بعد التشغيل، وأرقام الأسطر، وتعويض طول الأداة تخص المهمة كلها لا كل عملية على حدة. وهي مشروحة في <a href="guide.ar.html#machine-settings" draggable="false">دليل سير العمل</a>.</p>
+          </div>
+        </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>إعدادات الماكينة</h2>
+        <p>تنطبق هذه على كل عملية. القيم الافتراضية هي قيم التطبيق: يمكن لإعداد معالج ما بعد التشغيل أن يبدأ حقلًا بقيمته الخاصة، أو أن يقفله ما دام محددًا. أما حقول معالج ما بعد التشغيل الخاصة، مثل كتل البداية والنهاية، فتظهر تحته.</p>
+        <h3>معالج ما بعد التشغيل</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">الإعداد</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>معالج ما بعد التشغيل</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>يحدد الإعداد الخاص بوحدة تحكم CNC لديك: كود G الذي يكتبه والقيم التي تبدأ منها هذه الإعدادات. ويمكن للإعداد أيضًا أن يقفل بعضها.</td>
+            </tr>
+            <tr>
+              <td><strong>وحدات كود G</strong><br><span class="param-condition">يظهر عندما يدعمه معالج ما بعد التشغيل</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>مليمتر (G21) / بوصة (G20)</td>
+              <td>مليمتر (G21)</td>
+              <td>يضبط وحدات ملف كود G المُصدَّر (G21 للمليمتر، G20 للبوصة).</td>
+            </tr>
+            <tr>
+              <td><strong>أرقام الأسطر (N)</strong><br><span class="param-condition">يظهر عندما يدعمه معالج ما بعد التشغيل</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>مفعّل / معطّل</td>
+              <td>معطّل</td>
+              <td>يسبق كتل كود G بأرقام أسطر (N10, N20…). لا يظهر إلا إذا كانت وحدة التحكم الخاصة بمعالج ما بعد التشغيل تقبلها.</td>
+            </tr>
+            <tr>
+              <td><strong>خطوة أرقام الأسطر</strong><br><span class="param-condition">يظهر عندما يكون أرقام الأسطر (N) مفعّلًا</span><br><span class="param-condition">يظهر عندما يدعمه معالج ما بعد التشغيل</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>مقدار الزيادة بين أرقام الأسطر المتتالية (كلمات N). خطوة 10 تُخرج N10, N20, N30… تاركةً مجالًا لإدراج كتل يدوية عند وحدة تحكم الماكينة.</td>
+            </tr>
+            <tr>
+              <td><strong>تعويض طول الأداة</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>بدون / جدول أدوات وحدة التحكم (G43 Hn) / جدول وحدة التحكم، H من T (Tn M06 G43) / مقاس عند التبديل (ماكرو وحدة التحكم) (حسب ما يتيحه معالج ما بعد التشغيل)</td>
+              <td>يحدده معالج ما بعد التشغيل</td>
+              <td>من أين تحصل وحدة التحكم على طول Z للأداة الجديدة بعد التبديل. 'جدول أدوات وحدة التحكم' يفترض أنك قست كل أداة وأدخلتها في جدول الإزاحات بوحدة التحكم. 'H من T': تأخذ وحدة التحكم سجل الإزاحة من كلمة T. 'مقاس عند التبديل' يعني أن ماكرو في وحدة التحكم يقيس الأداة ويتولى Z، فلا يُصدَر G43. 'بدون' لا يُصدر شيئًا وعليك إعادة تصفير Z على الريشة الجديدة بنفسك.</td>
+            </tr>
+            <tr>
+              <td><strong>نقطة Z0 المطلقة</strong><br><span class="param-condition">يظهر عندما يدعمه معالج ما بعد التشغيل</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>مفعّل / معطّل</td>
+              <td>معطّل</td>
+              <td>تكون Z0 ثابتة على الماكينة - السرير - بدلًا من تحديدها باللمس على الخامة. لا يجوز أن يعمل شيء تحتها، لذا اضبط صفر Z للخامة على السرير. تُرفع برامج المحور الرابع بمقدار ارتفاع المحور الدوار. البرامج التي تمزج عمليات مسطحة وعمليات محور رابع، ومسار استبدال المحور، مرفوضة حاليًا.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>الخامة</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">الإعداد</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>سماكة الخامة</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>18</td>
+              <td>السماكة الكلية لمادة الخامة. تُستخدم في حسابات عمق القطع الخارجي.</td>
+            </tr>
+            <tr>
+              <td><strong>العرض</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>600</td>
+              <td>عرض الخامة على طول X.</td>
+            </tr>
+            <tr>
+              <td><strong>الطول</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>400</td>
+              <td>طول الخامة على طول Y.</td>
+            </tr>
+            <tr>
+              <td><strong>هامش الملاءمة</strong></td>
+              <td>&ge; 0 mm</td>
+              <td>0</td>
+              <td>الخلوص المضاف حول الهندسة عند استخدام ملاءمة مع الكائن.</td>
+            </tr>
+            <tr>
+              <td><strong>المادة</strong></td>
+              <td>FR / خشب رقائقي (أبلاكاش) / MDF / خشب صلب / خشب لين / أكريليك / ألومنيوم (لين) / فوم / لوح نمذجة / مخصص</td>
+              <td>خشب رقائقي (أبلاكاش)</td>
+              <td>مادة الخامة. تُستخدم لاقتراحات التغذية والسرعة؛ ولا تغيّر أي إحداثي مولَّد.</td>
+            </tr>
+            <tr>
+              <td><strong>مرجع نقطة أصل Z</strong></td>
+              <td>سطح المادة (الأعلى) / سرير الماكينة (لوح التضحية)</td>
+              <td>سرير الماكينة (لوح التضحية)</td>
+              <td>موضع Z0. 'سطح المادة' يعني أنك تصفّر على سطح الخامة العلوي؛ 'سرير الماكينة' يعني أنك تصفّر على لوح التضحية وتُقاس الأعماق من هناك.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>الارتفاعات والتغذية</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">الإعداد</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ارتفاع Z الآمن</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>&mdash;</td>
+              <td>25</td>
+              <td>أقصى ارتفاع آمن للحركات السريعة وتبديل الأدوات (G0). يجب أن يتجاوز كل المشابك والتجهيزات.</td>
+            </tr>
+            <tr>
+              <td><strong>ارتفاع الانتقال Z</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>&mdash;</td>
+              <td>10</td>
+              <td>الارتفاع فوق اللوح (Z=0) الذي تنتقل عنده الأداة بين مسارات القطع.</td>
+            </tr>
+            <tr>
+              <td><strong>التغذية السريعة</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>&mdash;</td>
+              <td>2000</td>
+              <td>معدل التغذية (mm/min) لحركات G0 السريعة (حركات الانتقال وارتفاع Z الآمن).</td>
+            </tr>
+            <tr>
+              <td><strong>سائل التبريد</strong><br><span class="param-condition">يظهر عندما يدعمه معالج ما بعد التشغيل</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>بدون / رذاذ / غمر</td>
+              <td>بدون</td>
+              <td>سائل التبريد الذي يشغّله البرنامج في بدايته ويوقفه في نهايته: رذاذ أو غمر، بأكواد معالج ما بعد التشغيل نفسه (M7/M8 وM9 في معظم المعالجات). 'بدون' يترك التبريد للمشغّل.</td>
+            </tr>
+            <tr>
+              <td><strong>الشفاط</strong><br><span class="param-condition">يظهر عندما يدعمه معالج ما بعد التشغيل</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>مفعّل / معطّل</td>
+              <td>معطّل</td>
+              <td>يشغّل الشفاط أو شفط الغبار في بداية البرنامج ويوقفه في نهايته، بأكواد معالج ما بعد التشغيل نفسه (M10/M11 في معظم المعالجات، وM331/M332 في Makera، ومخرج مساعد في WinPC-NC).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>المحور الرابع</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">الإعداد</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>محور الدوران في الماكينة</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>A - على طول X لمساحة العمل / B - على طول Y لمساحة العمل</td>
+              <td>A - على طول X لمساحة العمل</td>
+              <td>محور الماكينة الذي يدور حوله المحور الدوار: X يعطي كلمة A، وY يعطي كلمة B. إنه طريقة تركيب المحور الدوار، لذا تستخدمه كل عمليات المحور الرابع، وتغييره يعلّمها لإعادة التوليد. لا يمكن تصدير إلا الكلمات التي يعلنها معالج ما بعد التشغيل.</td>
+            </tr>
+            <tr>
+              <td><strong>جهة الظرف</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>الطرف الأدنى (باتجاه -X / -Y) / الطرف الأعلى (باتجاه +X / +Y)</td>
+              <td>الطرف الأدنى (باتجاه -X / -Y)</td>
+              <td>أي طرف من المحور الدوار يمسكه الظرف. تنطبق إعدادات حدود طرف الظرف لكل عملية عند ذلك الطرف، وإعدادات طرف الذيل عند الطرف الآخر.</td>
+            </tr>
+            <tr>
+              <td><strong>مسار المحور الرابع</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>كلمة دوارة (A/B بالدرجات) / كلمة دوارة (A/B بميليمترات القوس) / استبدال المحور (Y يحمل طول القوس) (حسب ما يتيحه معالج ما بعد التشغيل)</td>
+              <td>يحدده معالج ما بعد التشغيل</td>
+              <td>كيف يصل المحور الرابع إلى الماكينة. 'كلمة دوارة' ترسل A أو B وتُسقط Y - حيث يتولى CAM الالتفاف - بالدرجات، أو بميليمترات القوس لمحور دوار معايَر بوحدات خطية. 'استبدال المحور' يُبقي Y حاملًا لميليمترات القوس عند نصف القطر المرجعي، لمحور دوار موصول بمشغّل Y مع معايرة الخطوات/مم. لا تُعرض إلا المسارات التي يعلنها معالج ما بعد التشغيل لديك.</td>
+            </tr>
+            <tr>
+              <td><strong>توقف استقرار الفهرسة</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>توقف بعد كل دوران فهرسة، قبل أن تعود الأداة إلى المادة، ليستقر المحور الدوار الذي يعمل بالسير. يبدأ بقيمة معالج ما بعد التشغيل؛ المحاور الدوارة ذات المحركات المؤازرة أو التروس لا تحتاجه عمومًا.</td>
+            </tr>
+            <tr>
+              <td><strong>ارتفاع المحور الدوار</strong><br><span class="param-condition">يظهر عندما يكون نقطة Z0 المطلقة مفعّلًا</span><br><span class="param-condition">يظهر عندما يدعمه معالج ما بعد التشغيل</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>&ge; 0 mm</td>
+              <td>&mdash;</td>
+              <td>المسافة التي يقع بها خط مركز الدوران فوق Z0 للماكينة. كل Z في برنامج المحور الرابع يُقاس من ذلك الخط، لذا يرفعه هذا إلى إطار الماكينة. يُرفض تصدير المحور الرابع مع نقطة Z0 المطلقة ما دام هذا الحقل فارغًا.</td>
+            </tr>
+            <tr>
+              <td><strong>الشبكة في عرض المحور الرابع</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>مفعّل / معطّل</td>
+              <td>مفعّل</td>
+              <td>يرسم الشبكة الأرضية في مشهد المحور الرابع بالعرض ثلاثي الأبعاد عند Z0 للبرنامج: خط مركز الدوران، ومع نقطة Z0 المطلقة السرير (ارتفاع المحور الدوار أسفل خط المركز)، وفي مسار استبدال المحور سطح الخامة العلوي. للعرض فقط.</td>
+            </tr>
+            <tr>
+              <td><strong>الظرف وغراب الذيل</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>مفعّل / معطّل</td>
+              <td>مفعّل</td>
+              <td>يرسم ظرفًا مبسطًا في مشهد المحور الرابع بالعرض ثلاثي الأبعاد عند طرف القطعة الذي يمسكه الظرف، وغراب ذيل عند الطرف الآخر عندما تُثبَّت القطعة بين ذنبين. للعرض فقط.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+
+      <section id="stage-geometry">
+        <h2>هندسة XY</h2>
+        <h3>اختيار الأداة</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الأداة</strong><br><span class="param-condition">يظهر عندما يكون «الثقب بأدوات متعددة» متوقفًا</span></td>
+              <td>مكتبة الأدوات</td>
+              <td>&mdash;</td>
+              <td>قطع المحيط، تفريغ الجيب، الثقب، نقش، حفر V، نقش بارز / نحت 2.5D، تشغيل دوار / المحور الرابع</td>
+              <td>اختر أداة من مكتبتك. سيتم استخدام قطر الأداة في جميع الحسابات.</td>
+            </tr>
+            <tr>
+              <td><strong>رقم الأداة</strong><br><span class="param-condition">يظهر عندما يكون «الثقب بأدوات متعددة» متوقفًا</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>قطع المحيط، تفريغ الجيب، الثقب، نقش، حفر V، نقش بارز / نحت 2.5D، تشغيل دوار / المحور الرابع</td>
+              <td>منفذ المخزن أو جيب البرج أو الظرف الذي تستقر فيه أداة هذه العملية - كلمة T التي ستتلقاها وحدة التحكم. إذا كانت ماكينتك بدون مبدل أدوات، فإن ترك 1 في كل العمليات آمن.</td>
+            </tr>
+            <tr>
+              <td><strong>قطر الأداة</strong><br><span class="param-condition">يظهر عندما يكون «الثقب بأدوات متعددة» متوقفًا</span></td>
+              <td>0.01 - 25.4 mm</td>
+              <td>&mdash;</td>
+              <td>قطع المحيط، تفريغ الجيب، الثقب، نقش، حفر V، نقش بارز / نحت 2.5D، تشغيل دوار / المحور الرابع</td>
+              <td>قطر قطع الأداة - أوسع دائرة تقطعها. في عزل النحاس والنقش يتم استنتاجه من العرض الفعلي لريشة V عند العمق المطلوب، لأن الإزاحة تعتمد عليه.</td>
+            </tr>
+            <tr>
+              <td><strong>الثقب بأدوات متعددة</strong></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>الثقب</td>
+              <td>يعين استراتيجية وقاطعة ورقم أداة لكل صف من جدول الثقب. يحصل كل حجم ثقب وحجم مجرى على صف خاص به.</td>
+            </tr>
+            <tr>
+              <td><strong>زاوية ريشة V</strong></td>
+              <td>10 - 150 °</td>
+              <td>90</td>
+              <td>حفر V</td>
+              <td>الزاوية الشاملة لريشة V. القيم الشائعة هي 60 و 90 و 120 درجة. تحدد عرض القطع عند عمق معين.</td>
+            </tr>
+            <tr>
+              <td><strong>نصف قطر رأس الريشة</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>حفر V</td>
+              <td>نصف القطر عند طرف الريشة تمامًا. 0 نقطة حادة تامة؛ عادة ما تحتوي الريشة الحقيقية على نصف قطر ركن صغير أو شطب مسطح.</td>
+            </tr>
+            <tr>
+              <td><strong>شكل رأس الأداة</strong></td>
+              <td>نصف كروية (Ball Nose) / مفرزة مسطحة (Flat Endmill) / كروية الحواف (Bull Nose)</td>
+              <td>نصف كروية (Ball Nose)</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>هندسة الرأس التي يحاكيها نظام التعويض. الكروي يتبع المنحنيات بشكل أفضل، والمسطح أسرع في النقوش الضحلة، وكروي الحواف هو مسطح بزوايا مستديرة.</td>
+            </tr>
+            <tr>
+              <td><strong>نصف قطر الركن</strong><br><span class="param-condition">يظهر عندما يكون «شكل رأس الأداة» هو «كروية الحواف (Bull Nose)»</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>نصف قطر ركن الأداة كروية الحواف (Bull nose). يتم تجاهله مع الرؤوس الكروية والمسطحة.</td>
+            </tr>
+            <tr>
+              <td><strong>شكل رأس الأداة</strong></td>
+              <td>نصف كروية (Ball Nose) / مفرزة مسطحة (Flat Endmill) / كروية الحواف (Bull Nose)</td>
+              <td>نصف كروية (Ball Nose)</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>شكل طرف القطع. الرأس نصف الكروي يعطي أنعم أسطح منحنية. والمسطح يترك درجات على المنحنيات لكنه يقطع الأسطح المستوية بنظافة. وكروي الحواف هو مفرزة مسطحة بأركان مستديرة.</td>
+            </tr>
+            <tr>
+              <td><strong>نصف قطر الركن</strong><br><span class="param-condition">يظهر عندما يكون «شكل رأس الأداة» هو «كروية الحواف (Bull Nose)»</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>نصف قطر ركن أداة كروية الحواف (Bull nose). يُستخدم فقط عندما يكون شكل الرأس كروي الحواف. يجب أن يكون أقل من نصف قطر الأداة.</td>
+            </tr>
+            <tr>
+              <td><strong>حماية من التصادم</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «مفهرس 3+1 (أوجه مسطحة بزوايا ثابتة)»</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>يحد من عمق الرأس حتى لا يلمس الساق والحامل السطح. يتطلب cuttingLength و shankDiameter و holderDiameter و holderStickout في سجل الأداة؛ يتم تخطيه تلقائيًا بدونها.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>الخام والمحور</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>حركية المحور الدوار (Kinematics)</strong></td>
+              <td>قطري (تشغيل سطحي مستمر) / مفهرس 3+1 (أوجه مسطحة بزوايا ثابتة)</td>
+              <td>قطري (تشغيل سطحي مستمر)</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>قطري يدور القطعة باستمرار تحت الأداة للحصول على أسطح دائرية ناعمة. مفهرس 3+1 يدور بزاوية ثابتة، ويفرز ذلك الوجه مستويًا، ثم يدور مرة أخرى. يتطلب المفهرس معالجًا يحتوي على الكلمة A أو B؛ ويمكن للقطري أيضًا العمل على ماكينة متصل محورها الدوار بمشغل المحور Y.</td>
+            </tr>
+            <tr>
+              <td><strong>المقطع العرضي للخامة</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «قطري (تشغيل سطحي مستمر)»</span></td>
+              <td>دائري (قطر الخامة) / مربع (الضلع = قطر الخامة)</td>
+              <td>دائري (قطر الخامة)</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>المقطع العرضي للخامة غير المشغلة. يبدأ الدائري القطع عند قطر الخامة. بينما يبدأ المربع عند نصف قطر الأركان ويخرط الخامة لتصبح دائرية أثناء الهبوط، مما يضيف وقت تخشين ولكنه يغنيك عن خراطتها مسبقًا.</td>
+            </tr>
+            <tr>
+              <td><strong>قطر الخامة</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «قطري (تشغيل سطحي مستمر)»</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>القطر الخارجي للخامة الأسطوانية. اتركه فارغًا لملاءمة الخامة مع النموذج تلقائيًا. ضبطه بقيمة أصغر من النموذج يسطح كل ما يبرز خارجه، لذا لا تقلله إلا إذا كانت الخامة أصغر بالفعل.</td>
+            </tr>
+            <tr>
+              <td><strong>عدد الأوجه</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «مفهرس 3+1 (أوجه مسطحة بزوايا ثابتة)»</span></td>
+              <td>2 (أمامي / خلفي) / 3 (منشور ثلاثي) / 4 (خام مربع) / 6 (خام سداسي) / 8 (خام ثماني)</td>
+              <td>4 (خامة مربعة)</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>كم عدد الأوجه المسطحة المراد تفريزها حول القطعة. تزيد الأوجه الكثيرة من تقريب السطح الدائري ولكنها تضاعف وقت التشغيل. أربعة تناسب خامة مربعة، وستة أو ثمانية تناسب خامة دائرية مسبقة الخراطة.</td>
+            </tr>
+            <tr>
+              <td><strong>زاوية البداية</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «مفهرس 3+1 (أوجه مسطحة بزوايا ثابتة)»</span></td>
+              <td>-360 - 360 °</td>
+              <td>0</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>يدور كامل مجموعة الأوجه. استخدمه لمحاذاة الوجه الأول مع معلم في النموذج، أو لوضع خط الانفصال في مكان لا يمانع ظهوره.</td>
+            </tr>
+            <tr>
+              <td><strong>عرض الخامة (بين الأسطح)</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «مفهرس 3+1 (أوجه مسطحة بزوايا ثابتة)»</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>المسافة بين الأسطح المستوية للخامة الخام. اتركه فارغًا لاشتقاقه من النموذج. أي جزء من النموذج يبرز خارج الخامة لا يمكن الوصول إليه ويتم تسطيحه، لذا ارفع هذه القيمة إذا كانت القطعة أكبر مما صرحت به.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>حدود النموذج</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>حدود الشكل الخارجي</strong></td>
+              <td>توقف عند حافة النموذج / التفاف حول الحافة (جدار حدودي) / تمديد لما بعد الحافة (+مم)</td>
+              <td>توقف عند حافة النموذج</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>ما يحدث عند محيط الشكل الخارجي للنموذج. التوقف يترك الخامة المحيطة. الالتفاف يشكل جدارًا هابطًا متجاوزًا الحافة. التمديد يواصل القطع لمسافة محددة بعدها.</td>
+            </tr>
+            <tr>
+              <td><strong>امتداد الحدود</strong><br><span class="param-condition">يظهر عندما تكون «حدود الشكل الخارجي» هي «التفاف حول الحافة (جدار حدودي)» أو «تمديد لما بعد الحافة (+مم)»</span></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>المسافة بعد محيط الشكل الخارجي التي يتم تشكيل الحدود عندها. يستخدم مع خياري الالتفاف والتمديد.</td>
+            </tr>
+            <tr>
+              <td><strong>حصر القطع في حدود النموذج</strong></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>يقطع فقط حيث يستقر النموذج بالفعل. اتركه معطلاً لتفريغ الشبكة بأكملها حتى القاع.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>التثبيت والأطراف</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>القطع الزائد عن المحور</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «مفهرس 3+1 (أوجه مسطحة بزوايا ثابتة)»</span></td>
+              <td>0 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>المسافة التي يمكن لكل وجه قطعها متجاوزًا محور الدوران. الأوجه المتقابلة التي تتوقف تمامًا عند المحور تكون مماسية وليست متداخلة، لذا فإن أي خلوص أو خطأ تصفير يترك حافة ناتئة عند خط المنتصف. اتركه فارغًا لاختيار نصف قطر أداة واحدة؛ القيمة 0 تتوقف تمامًا عند المحور. هذا يعمق الفائض فقط ولا يقطع في محور الإدارة ذي نصف القطر الأدنى.</td>
+            </tr>
+            <tr>
+              <td><strong>نصف القطر الأدنى</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>نصف قطر محور الإدارة الذي لا تقطعه الأداة أبدًا: وهو ما يقبض عليه الظرف ويستند إليه سنتر غراب الذيل. وهو أيضًا نصف القطر الذي ينحدر إليه الطرف المستدق. في وضع الفهرسة 3+1، يُطبق كأسطوانة أمان حول خط المنتصف، لذا فإن القيمة هنا هي حد أدنى ثابت لعمق قطع أي وجه بالقرب من المحور - القيمة الافتراضية 2 مم تحافظ على لب سليم مقداره 2 مم لن يقطعه أي وجه. اضبطه على 0 لطرف حر ترغب في قطعه وفصله تمامًا.</td>
+            </tr>
+            <tr>
+              <td><strong>تثبيت القطعة</strong></td>
+              <td>بين ذنبين (مدعوم بغراب الذيل) / الظرف فقط (كابولي)</td>
+              <td>بين ذنبين (مدعوم بغراب الذيل)</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>بين ذنبين يفترض أن غراب الذيل يدعم الطرف البعيد، وبالتالي تكون المادة بعد ذلك الطرف محمية. الظرف فقط يفترض أن القطعة مثبتة ككابولي وأن الطرف البعيد حر في الهواء.</td>
+            </tr>
+            <tr>
+              <td><strong>حدود طرف الظرف</strong></td>
+              <td>توقف عند الهندسة (مخروط حتى المركز) / التفاف حول الحافة - شفة (يتطلب طرفًا مسطحًا) / مستدق - انحدار مخروطي نحو محور الإدارة</td>
+              <td>توقف عند الهندسة (مخروط حتى المركز)</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>ما يحدث عندما ينتهي النموذج عند الظرف. 'توقف عند الهندسة' هو الخيار الافتراضي والموثوق: يتم تنحيف الفائض حتى نصف القطر الأدنى وتتوقف الأداة عند القطعة. 'التفاف حول الحافة' يترك شفة صغيرة حول الحافة ولكنه يعمل فقط على طرف مسطح ومتعامد مع المحور (الأطراف المائلة أو المقببة أو غير المركزية ستظهر نتوءات مسننة وتحذيرًا). 'مستدق' يتدرج بمخروط نحو محور الإدارة بدلاً من التدرج بدرجة حادة.</td>
+            </tr>
+            <tr>
+              <td><strong>إزاحة طرف الظرف</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>ينقل الموضع الذي يعتبر عنده طرف الظرف منتهيًا على طول المحور. القيمة السالبة تتوقف قبل الحافة الحقيقية - مفيدة لقاعدة مائلة أو منحدر مماس لا يمكن لأداتك دخوله بنظافة. القيمة الموجبة تشغل مسافة أبعد متجاوزة إياه، مع خراطة الفائض نزولاً إلى نصف القطر الأدنى أثناء الحركة. القيمة السالبة الكبيرة جدًا لا تترك شيئًا لتشغيله وستتلقى تحذيرًا. في وضعي الالتفاف والاستدقاق، يمثل هذا عمق الحافة أو طول المخروط، وتكون القيمة موجبة دائمًا.</td>
+            </tr>
+            <tr>
+              <td><strong>حدود طرف الذيل</strong></td>
+              <td>توقف عند الهندسة (مخروط حتى المركز) / التفاف حول الحافة - شفة (يتطلب طرفًا مسطحًا) / مستدق - انحدار مخروطي نحو محور الإدارة</td>
+              <td>توقف عند الهندسة (مخروط حتى المركز)</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>ما يحدث عندما ينتهي النموذج عند غراب الذيل. 'توقف عند الهندسة' هو الخيار الافتراضي والموثوق: يتم تنحيف الفائض حتى نصف القطر الأدنى وتتوقف الأداة عند القطعة. 'التفاف حول الحافة' يترك شفة صغيرة حول الحافة ولكنه يعمل فقط على طرف مسطح ومتعامد مع المحور (الأطراف المائلة أو المقببة أو غير المركزية ستظهر نتوءات مسننة وتحذيرًا). 'مستدق' يتدرج بمخروط نحو محور الإدارة بدلاً من التدرج بدرجة حادة.</td>
+            </tr>
+            <tr>
+              <td><strong>إزاحة طرف الذيل</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>ينقل الموضع الذي يعتبر عنده طرف غراب الذيل منتهيًا على طول المحور. القيمة السالبة تتوقف قبل الحافة الحقيقية - مفيدة لقمة مائلة أو منحدر مماس لا يمكن لأداتك دخوله بنظافة. القيمة الموجبة تشغل مسافة أبعد متجاوزة إياه، مع خراطة الفائض نزولاً إلى نصف القطر الأدنى أثناء الحركة. القيمة السالبة الكبيرة جدًا لا تترك شيئًا لتشغيله وستتلقى تحذيرًا. في وضعي الالتفاف والاستدقاق، يمثل هذا عمق الحافة أو طول المخروط، وتكون القيمة موجبة دائمًا.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>إعدادات القطع</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>اكتشاف التداخل والاحتواء</strong></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>قطع المحيط، تفريغ الجيب</td>
+              <td>عند التمكين، تُعامل الأشكال المحتواة بالكامل داخل أشكال أخرى كثقوب وتُطرح من الحدود الخارجية أثناء توليد الإزاحة.</td>
+            </tr>
+            <tr>
+              <td><strong>جهة القطع</strong></td>
+              <td>خارجي / داخلي / على المسار (خط المنتصف)</td>
+              <td>خارجي</td>
+              <td>قطع المحيط</td>
+              <td>موقع الأداة بالنسبة لمحيط المضلع. 'خارجي' يزيل المادة حول الشكل. 'داخلي' يفرغ داخله. 'على المسار' يوسط الأداة فوق الخط.</td>
+            </tr>
+            <tr>
+              <td><strong>تفريغ الزوايا</strong></td>
+              <td>لا شيء / Dogbone / T-Bone</td>
+              <td>بدون</td>
+              <td>قطع المحيط، تفريغ الجيب</td>
+              <td>لا تستطيع القاطعة الدائرية الوصول إلى الزوايا الداخلية الحادة - فهي تترك تقويسًا بحجم نصف قطرها، فلا تستقر القطع المربعة في مكانها. يقطع Dogbone كل زاوية زيادةً على امتداد منصّفها؛ ويقطع T-Bone زيادةً على امتداد الحافة الأطول، مما يخفي الشق على جانب واحد. يُطبَّق على الشوط الذي يسير بمحاذاة الجدران. لا يُستخدم مع قطع «على المسار».</td>
+            </tr>
+            <tr>
+              <td><strong>التفريغ تحت الزاوية</strong><br><span class="param-condition">يظهر عندما يكون «تفريغ الزوايا» هو Dogbone أو T-Bone</span></td>
+              <td>10 - 179 °</td>
+              <td>170</td>
+              <td>قطع المحيط، تفريغ الجيب</td>
+              <td>تحصل على قطع التفريغ فقط الزوايا التي تكون زاويتها الداخلية أصغر من هذه القيمة. الزوايا 90° مؤهلة دائمًا؛ ارفعها نحو 179° لتشمل الزوايا شبه المسطحة، أو اخفضها لتتجاوز الزوايا الضحلة.</td>
+            </tr>
+            <tr>
+              <td><strong>استراتيجية تفريغ الجيب</strong></td>
+              <td>إزاحات متحدة المركز</td>
+              <td>إزاحات متحدة المركز</td>
+              <td>تفريغ الجيب</td>
+              <td>كيفية تفريغ داخل الجيب. «إزاحات متحدة المركز» تنكمش إلى الداخل على أشواط. «مسح خطي (Raster)» يكنس ذهابًا وإيابًا في خطوط مستقيمة.</td>
+            </tr>
+            <tr>
+              <td><strong>التداخل الجانبي</strong></td>
+              <td>1 - 95 %</td>
+              <td>40</td>
+              <td>تفريغ الجيب</td>
+              <td>النسبة المئوية لقطر الأداة المراد تداخلها في كل شوط. 50% قيمة افتراضية شائعة.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>العمق والأشواط</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>عمق البداية</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>حفر V</td>
+              <td>إزاحة عمق البداية. تستخدم للنقش أسفل قاع جيب تم تفريزه مسبقًا.</td>
+            </tr>
+            <tr>
+              <td><strong>أقصى عمق حفر</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>حفر V</td>
+              <td>أقصى عمق لقطع حفر V. اضبطه على 0 لعمق طبيعي غير مقيد (بدون أرضية مسطحة). اضبطه &gt; 0 لتقييد العمق وتوليد حلقات أرضية مسطحة للمساحات العريضة.</td>
+            </tr>
+            <tr>
+              <td><strong>تعيين العمق</strong></td>
+              <td>مدرج حسب العمق (نقش فني بارز) / الارتفاع الفعلي للنموذج (قطعة بأبعاد محددة)</td>
+              <td>مدرج حسب العمق (نقش فني بارز)</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>المدرج يمدد نطاق ارتفاع النموذج ليناسب عمق الحفر - استخدمه للأعمال الفنية. الفعلي يحتفظ بمليمترات النموذج الحقيقية - استخدمه للقطع الهندسية محددة الأبعاد.</td>
+            </tr>
+            <tr>
+              <td><strong>عمق الحفر</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>&mdash;</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>إجمالي عمق الحفر أسفل السطح. اتركه فارغًا لاستخدام ارتفاع النموذج نفسه.</td>
+            </tr>
+            <tr>
+              <td><strong>عمق البداية</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>عمق السطح الذي يبدأ منه النقش البارز. استخدمه للنحت داخل قاع جيب موجود مسبقًا.</td>
+            </tr>
+            <tr>
+              <td><strong>عكس (وضع القالب)</strong></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>يقطع سالب النموذج، فتكون النتيجة قالبًا له.</td>
+            </tr>
+            <tr>
+              <td><strong>عمق الحفر</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «قطري (تشغيل سطحي مستمر)»</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>أقصى عمق للقطع أسفل سطح الخامة، مقاسًا كنصف قطر. اتركه فارغًا لتتبع النموذج نزولاً إلى أنحف نقطة فيه. حساب العمق التلقائي بالقرب من محور الدوران يجعل التوليد بطيئًا جدًا، لذا حدد قيمة صريحة في النماذج الكبيرة.</td>
+            </tr>
+            <tr>
+              <td><strong>عمق الحفر</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «مفهرس 3+1 (أوجه مسطحة بزوايا ثابتة)»</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>أقصى عمق يمكن لكل وجه قطعه أسفل مستوى وجه الخامة. اتركه فارغًا للوصول إلى ما بعد محور الدوران مباشرة، وهو أقصى عمق مفيد لوجه واحد - أي شيء أبعد ينتمي إلى الوجه المقابل. عين قيمة فقط للتوقف عند عمق أقل من ذلك.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>الأشواط والخطوة الجانبية</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الشوط</strong></td>
+              <td>التخشين / التنعيم / كلاهما (أداة واحدة)</td>
+              <td>التنعيم</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>يزيل التخشين الكتلة الكبيرة في طبقات مسطحة، بينما يمسح التنعيم السطح. كلاهما يشغلهما بالتتابع باستخدام نفس الأداة.</td>
+            </tr>
+            <tr>
+              <td><strong>الشوط</strong></td>
+              <td>التخشين / التنعيم / كلاهما (أداة واحدة)</td>
+              <td>التنعيم</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>أي الأشواط المطلوب توليدها. يزيل التخشين الكتلة الكبيرة في طبقات متساوية نصف القطر. ويتبع التنعيم السطح النهائي. كلاهما ينفذهما بالترتيب باستخدام أداة واحدة.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>التخشين</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>عمق شوط التخشين</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التخشين» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>0.2 - 10 mm</td>
+              <td>1.5</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>عمق المحور Z المزال لكل طبقة تخشين.</td>
+            </tr>
+            <tr>
+              <td><strong>تداخل التخشين</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التخشين» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>10 - 90 %</td>
+              <td>45</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>الخطوة الجانبية بين أشواط التخشين كنسبة مئوية من قطر الأداة.</td>
+            </tr>
+            <tr>
+              <td><strong>سماكة متبقية للتنعيم</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التخشين» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>0 - 2 mm</td>
+              <td>0.3</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>المادة المتروكة على السطح ليزيلها شوط التنعيم.</td>
+            </tr>
+            <tr>
+              <td><strong>عمق شوط التخشين</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «قطري (تشغيل سطحي مستمر)» ويكون «الشوط» هو «التخشين» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>مقدار نصف القطر الذي تزيله كل طبقة تخشين. القيم الأصغر ألطف على الأداة وتستغرق وقتًا أطول. يُعد ثلث قطر الأداة نقطة بداية آمنة.</td>
+            </tr>
+            <tr>
+              <td><strong>عمق شوط التخشين</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «مفهرس 3+1 (أوجه مسطحة بزوايا ثابتة)» ويكون «الشوط» هو «التخشين» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>مقدار العمق الذي تزيله كل طبقة تخشين على الوجه. القيم الأصغر ألطف على الأداة وتستغرق وقتًا أطول. يُعد ثلث قطر الأداة نقطة بداية آمنة.</td>
+            </tr>
+            <tr>
+              <td><strong>تداخل التخشين</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التخشين» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>5 - 90 %</td>
+              <td>45</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>المسافة بين خطوط مسح التخشين، كنسبة مئوية من قطر الأداة. 45% قيمة افتراضية مناسبة للتخشين.</td>
+            </tr>
+            <tr>
+              <td><strong>سماكة متبقية للتنعيم</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التخشين» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.3</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>المادة التي يتركها التخشين على السطح ليقوم شوط التنعيم بإزالتها. 0.3 مم قيمة افتراضية جيدة. القليل جدًا يُظهر علامات التخشين، والكثير يرهق أداة التنعيم.</td>
+            </tr>
+            <tr>
+              <td><strong>اتجاه التخشين</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «قطري (تشغيل سطحي مستمر)» ويكون «الشوط» هو «التخشين» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>على طول المحور / حول المحيط</td>
+              <td>على طول المحور</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>الاتجاه الذي تسير فيه خطوط مسح التخشين. على طول المحور يناسب القطع الطويلة النحيفة. حول المحيط يناسب القطع القصيرة السميكة ويحافظ على حمل قطع أكثر انتظامًا للأداة.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>التنعيم</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>تداخل التنعيم</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التنعيم» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>2 - 50 %</td>
+              <td>10</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>الخطوة الجانبية بين أشواط التنعيم كنسبة مئوية من قطر الأداة. القيمة الأقل تمنح نعومة أكبر وتستغرق وقتًا أطول.</td>
+            </tr>
+            <tr>
+              <td><strong>اتجاه المسح الخطي</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التنعيم» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>على طول X / على طول Y</td>
+              <td>على طول X</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>الاتجاه الذي تمسح فيه الأشواط. اجعلها تمسح عبر التفاصيل الطويلة للنموذج وليس على طولها.</td>
+            </tr>
+            <tr>
+              <td><strong>شوط تنعيم متقاطع</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التنعيم» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>يضيف شوط تنعيم ثانيًا بزاوية 90 درجة بالنسبة للأول. يضاعف وقت التنعيم تقريبًا ويحسن الأسطح المنحنية بشكل ملحوظ.</td>
+            </tr>
+            <tr>
+              <td><strong>تخطي القاع المسطح</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التنعيم» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>يتخطى شوط القاع المسطح. آمن عندما يفرغ التخشين القاع مسبقًا بنفس الأداة.</td>
+            </tr>
+            <tr>
+              <td><strong>تداخل التنعيم</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التنعيم» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>المسافة بين أشواط التنعيم كنسبة مئوية من قطر الأداة. 10% تعطي تشطيبًا فائق النعومة. القيم الأكبر أسرع ولكنها تترك نتوءات واضحة.</td>
+            </tr>
+            <tr>
+              <td><strong>نمط التنعيم</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «قطري (تشغيل سطحي مستمر)» ويكون «الشوط» هو «التنعيم» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>حلزوني (لولب مستمر) / على طول المحور / محيطي (حلقات)</td>
+              <td>حلزوني (لولب مستمر)</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>الحلزوني هو لولب مستمر بنقطة دخول واحدة وبدون علامات توقف وهو الخيار الافتراضي الأفضل. على طول المحور يناسب القطع ذات المعالم المحورية الطولية. محيطي يقطع حلقات مغلقة ويناسب القطع ذات التفاصيل الدورانية.</td>
+            </tr>
+            <tr>
+              <td><strong>اتجاه المسح الخطي</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «مفهرس 3+1 (أوجه مسطحة بزوايا ثابتة)» ويكون «الشوط» هو «التنعيم» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>على طول المحور الدوار / عبر الوجه</td>
+              <td>على طول المحور الدوار</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>الاتجاه الذي تسير فيه خطوط التنعيم على كل وجه. على طول المحور الدوار يعطي أشواطًا طويلة مستمرة. عبر الوجه يناسب القطع التي تمتد تفاصيلها حول محيط القطعة وليس بطولها.</td>
+            </tr>
+            <tr>
+              <td><strong>شوط تنعيم متقاطع</strong><br><span class="param-condition">يظهر عندما تكون «حركية المحور الدوار (Kinematics)» هي «مفهرس 3+1 (أوجه مسطحة بزوايا ثابتة)» ويكون «الشوط» هو «التنعيم» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>يضيف شوط تنعيم ثانيًا بزاوية 90 درجة بالنسبة للأول. يضاعف وقت التنعيم تقريبًا ويحسن السطح بشكل ملحوظ على الأوجه المنحنية.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>استراتيجية الثقب</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>تفريز الثقوب</strong><br><span class="param-condition">يظهر عندما يكون «الثقب بأدوات متعددة» متوقفًا</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>تشغيل</td>
+              <td>الثقب</td>
+              <td>إذا تم تحديده، ينشئ مسارات تفريز دائرية داخل أي ثقوب أكبر من الأداة. إذا لم يتم تحديده، ينشئ ثقبًا/نقرًا بسيطًا في المركز.</td>
+            </tr>
+            <tr>
+              <td><strong>التداخل الجانبي</strong><br><span class="param-condition">يظهر عندما يكون «الثقب بأدوات متعددة» متوقفًا و«تفريز الثقوب» مفعّلًا</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>الثقب</td>
+              <td>نسبة قطر الأداة المراد تداخلها في كل حلقة تفريز متحدة المركز داخل الثقوب الأكبر من الأداة.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>الدقة والتشطيب</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>أدنى طول مسار</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>حفر V</td>
+              <td>تسقط سلاسل الحفر الأقصر من هذه القيمة. تزيل البقع الناتجة عن المحيطات المشوشة.</td>
+            </tr>
+            <tr>
+              <td><strong>عتبة الركن</strong></td>
+              <td>5 - 90 °</td>
+              <td>30</td>
+              <td>حفر V</td>
+              <td>زاوية الانفصال التي يُعتبر ما دونها فرعًا هيكليًا مساعدًا ويتم إسقاطه. ارفعها لإسقاط مزيد من التفاصيل على المحيطات المنحنية.</td>
+            </tr>
+            <tr>
+              <td><strong>تباعد عينات المحيط</strong></td>
+              <td>0.02 - 1 mm</td>
+              <td>0.15</td>
+              <td>حفر V</td>
+              <td>الخطوة المستخدمة لإعادة أخذ عينات المحيطات قبل بناء المحور المتوسط. قللها للنصوص الصغيرة جدًا؛ ويجب أن تكون أقل من أنحف خط رسم.</td>
+            </tr>
+            <tr>
+              <td><strong>عتبة التشويش</strong></td>
+              <td>0 - 1 mm</td>
+              <td>0</td>
+              <td>حفر V</td>
+              <td>تسقط الفروع المتوسطة التي يتغير خلوصها بأقل من هذا. القيمة 0 تعطل المرشح.</td>
+            </tr>
+            <tr>
+              <td><strong>حجم خلية الشبكة</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>خطوة شبكة أخذ العينات بالمليمتر. اتركه فارغًا لاشتقاقه من حجم النموذج وسقف الدقة أدناه.</td>
+            </tr>
+            <tr>
+              <td><strong>دقة الشبكة التلقائية</strong></td>
+              <td>128 - 4096 خلية</td>
+              <td>1024</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>الحد الأقصى للضلع الأطول للشبكة المشتقة. القيمة الأعلى تلتقط تفاصيل أدق وتزيد من وقت المعالجة واستهلاك الذاكرة.</td>
+            </tr>
+            <tr>
+              <td><strong>تبسيط المسار</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التنعيم» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>0 - 0.1 mm</td>
+              <td>0.01</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>أقصى انحراف مسموح به عند تسوية مسارات التنعيم. القيم الأكبر تنتج كود G أصغر حجمًا.</td>
+            </tr>
+            <tr>
+              <td><strong>أدنى طول لمقطع التخشين</strong><br><span class="param-condition">يظهر عندما يكون «الشوط» هو «التخشين» أو «كلاهما (أداة واحدة)»</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.2</td>
+              <td>نقش بارز / نحت 2.5D</td>
+              <td>يسقط مقاطع التخشين الأقصر من هذه القيمة. يزيل التردد والاهتزاز دون تغيير القطع.</td>
+            </tr>
+            <tr>
+              <td><strong>حجم خلية الشبكة</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>حجم خلية أخذ العينات الواحدة على سطح النموذج. اتركه فارغًا لاشتقاقه من إعداد الدقة أدناه. ضبطه يدويًا يتجاوز ذلك وقد يجعل التوليد بطيئًا جدًا في القطع الكبيرة.</td>
+            </tr>
+            <tr>
+              <td><strong>دقة الشبكة التلقائية</strong></td>
+              <td>128 - 4096 خلية</td>
+              <td>1024</td>
+              <td>تشغيل دوار / المحور الرابع</td>
+              <td>دقة أخذ العينات على طول البعد الأطول للنموذج، وتستخدم عندما يكون حجم الخلية تلقائيًا. القيمة الأعلى تلتقط تفاصيل أدق وتستغرق وقتًا أطول. 1024 تناسب معظم الأعمال.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>استراتيجية Z</h2>
+        <h3>العمق والأشواط</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>تفريز متعدد الأعماق</strong><br><span class="param-condition">يظهر عندما يكون «تفريز الثقوب» مفعّلًا</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>تشغيل</td>
+              <td>الثقب</td>
+              <td>تفريز الثقوب الكبيرة على عدة مستويات Z بدلاً من شوط واحد بكامل العمق. أسهل على القواطع الصغيرة.</td>
+            </tr>
+            <tr>
+              <td><strong>العمق لكل شوط</strong><br><span class="param-condition">يظهر عندما يكون «تفريز الثقوب» مفعّلًا و«تفريز متعدد الأعماق» مفعّلًا</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>2</td>
+              <td>الثقب</td>
+              <td>المادة المزالة لكل مستوى Z أثناء تفريز ثقب كبير.</td>
+            </tr>
+            <tr>
+              <td><strong>طريقة الدخول</strong><br><span class="param-condition">يظهر عندما يكون «تفريز الثقوب» مفعّلًا</span></td>
+              <td>حلزوني (دخول لولبي) / غوص (رأسي)</td>
+              <td>حلزوني (دخول لولبي)</td>
+              <td>الثقب</td>
+              <td>كيفية دخول القاطعة إلى ثقب كبير. الدخول الحلزوني ينزل ببطء ويوزع الحمل برفق؛ الغوص ينزل عموديًا ويتطلب ريشة قاطعة في المركز.</td>
+            </tr>
+            <tr>
+              <td><strong>عمق القطع</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>18</td>
+              <td>قطع المحيط، تفريغ الجيب، الثقب، نقش</td>
+              <td>العمق النهائي المستهدف لجميع القطوع، بالنسبة لسطح المادة (Z=0). يجب أن يكون قيمة سالبة (مثل -0.05 مم).</td>
+            </tr>
+            <tr>
+              <td><strong>قطع متعدد الأعماق</strong></td>
+              <td>تشغيل / إيقاف</td>
+              <td>تشغيل</td>
+              <td>قطع المحيط، تفريغ الجيب، نقش</td>
+              <td>تمكين عدة أشواط على أعماق مختلفة للقطوع العميقة. يقلل من إجهاد الأداة.</td>
+            </tr>
+            <tr>
+              <td><strong>العمق لكل شوط</strong><br><span class="param-condition">يظهر عندما يكون «قطع متعدد الأعماق» مفعّلًا</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>3</td>
+              <td>قطع المحيط، تفريغ الجيب، نقش</td>
+              <td>العمق المتزايد لكل شوط عند استخدام القطع متعدد الأعماق. القيم الأصغر ألطف على الأداة.</td>
+            </tr>
+            <tr>
+              <td><strong>نوع الدخول</strong></td>
+              <td>غوص (رأسي)</td>
+              <td>غوص (رأسي)</td>
+              <td>قطع المحيط، تفريغ الجيب</td>
+              <td>كيفية دخول الأداة إلى المادة. غوص: مستقيم للأسفل. منحدر: قطري. حلزوني: لولبي للأسفل.</td>
+            </tr>
+            <tr>
+              <td><strong>شوط التنعيم</strong></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>تفريغ الجيب</td>
+              <td>يضيف شوطًا نهائيًا خفيفًا بكامل العمق مع تداخل جانبي مخفض للحصول على قاع جيب أكثر نعومة.</td>
+            </tr>
+            <tr>
+              <td><strong>تداخل شوط التنعيم</strong><br><span class="param-condition">يظهر عندما يكون «شوط التنعيم» مفعّلًا</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>تفريغ الجيب</td>
+              <td>نسبة التداخل لشوط التنعيم. القيم الأقل تمنح تشطيبًا سطحيًا أفضل.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>ألسنة التثبيت</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>عدد ألسنة التثبيت</strong></td>
+              <td>0 - 20</td>
+              <td>4</td>
+              <td>قطع المحيط</td>
+              <td>عدد الألسنة الصغيرة غير المقطوعة المتروكة لتثبيت اللوحة في مكانها بالخامة.</td>
+            </tr>
+            <tr>
+              <td><strong>عرض ألسنة التثبيت</strong></td>
+              <td>1 - 20 mm</td>
+              <td>6</td>
+              <td>قطع المحيط</td>
+              <td>طول كل لسان تثبيت بالمليمتر.</td>
+            </tr>
+            <tr>
+              <td><strong>ارتفاع ألسنة التثبيت</strong></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>قطع المحيط</td>
+              <td>سماكة لسان التثبيت المتبقي. قيمة -0.5 مم في قطع عمقه -1.8 مم ستترك لسانًا بسماكة 0.5 مم.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>استراتيجية الثقب</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>عمق النقرة</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>الثقب</td>
+              <td>عمق كل نقرة قبل تراجع الريشة لتفريغ الرايش. مع دورات الثقب الجاهزة، تكون كلمة Q لـ G83 و G73؛ وفي المعالج الذي لا يدعمها يكتب EasyCAM حلقة النقر بنفسه. القيمة 0، أو دورة جاهزة بدون، تثقب في غوص واحد. يمكن لصف أدوات الثقب تحديد عمق خاص به.</td>
+            </tr>
+            <tr>
+              <td><strong>وقت التوقف المؤقت</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>الثقب</td>
+              <td>مدة التوقف المؤقت في قاع الثقب (بالثواني). يتيح تفريغ الرايش ويقلل من النتوءات.</td>
+            </tr>
+            <tr>
+              <td><strong>ارتفاع التراجع</strong></td>
+              <td>0.1 - 20 mm</td>
+              <td>2</td>
+              <td>الثقب</td>
+              <td>الارتفاع المراد التراجع إليه بين الثقوب. يجب أن يعبر فوق اللوحة بأمان مع تقليل وقت الانتقال.</td>
+            </tr>
+            <tr>
+              <td><strong>دورة ثقب جاهزة (Canned Cycle)</strong></td>
+              <td>بدون (G0 + G1) / G81 - ثقب بسيط / G82 - ثقب مع توقف مؤقت / G83 - نقر الرايش (تراجع كامل) / G73 - نقر الرايش (كسر الرايش)</td>
+              <td>بدون (G0 + G1)</td>
+              <td>الثقب</td>
+              <td>دورة ثقب مبرمجة مسبقًا. يتراجع G83 (الثقب النقري) دوريًا لتفريغ الرايش.</td>
+            </tr>
+            <tr>
+              <td><strong>ثقب التوجيه المبدئي</strong></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>الثقب</td>
+              <td>غوص ثقب توجيهي ضحل في كل موقع قبل شوط الثقب الرئيسي. يحسن الدقة على الأسطح المنحنية أو غير المستوية.</td>
+            </tr>
+            <tr>
+              <td><strong>عمق ثقب التوجيه (Spot)</strong><br><span class="param-condition">يظهر عندما يكون «ثقب التوجيه المبدئي» مفعّلًا</span></td>
+              <td>0.1 - 5 mm</td>
+              <td>1</td>
+              <td>الثقب</td>
+              <td>عمق ثقب التوجيه الاستكشافي المبدئي.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>التغذية ومسارات الأداة</h2>
+        <h3>السرعات ومعدلات التغذية</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>معدل التغذية</strong></td>
+              <td>10 - 10000 mm/min</td>
+              <td>&mdash;</td>
+              <td>قطع المحيط، تفريغ الجيب، الثقب، نقش، حفر V، نقش بارز / نحت 2.5D، تشغيل دوار / المحور الرابع</td>
+              <td>السرعة التي تتحرك بها الأداة أثناء القطع (مم/دقيقة أو بوصة/دقيقة).</td>
+            </tr>
+            <tr>
+              <td><strong>معدل الغوص</strong></td>
+              <td>10 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>قطع المحيط، تفريغ الجيب، الثقب، نقش، حفر V، نقش بارز / نحت 2.5D، تشغيل دوار / المحور الرابع</td>
+              <td>السرعة التي تنزل بها الأداة داخل المادة (مم/دقيقة أو بوصة/دقيقة). عادة ما تكون أبطأ من معدل التغذية.</td>
+            </tr>
+            <tr>
+              <td><strong>سرعة المغزل</strong></td>
+              <td>1000 - 60000 RPM</td>
+              <td>10000</td>
+              <td>قطع المحيط، تفريغ الجيب، الثقب، نقش، حفر V، نقش بارز / نحت 2.5D، تشغيل دوار / المحور الرابع</td>
+              <td>سرعة دوران المغزل (دورة في الدقيقة). سرعات أعلى للأدوات الأصغر قطرًا.</td>
+            </tr>
+            <tr>
+              <td><strong>توقف استقرار المغزل</strong></td>
+              <td>0 - 30 s</td>
+              <td>1</td>
+              <td>قطع المحيط، تفريغ الجيب، الثقب، نقش، حفر V، نقش بارز / نحت 2.5D، تشغيل دوار / المحور الرابع</td>
+              <td>الوقت بالثواني للانتظار. ضروري للمغزل ذي القصور الذاتي العالي الذي يحتاج إلى وقت إضافي ليصل لسرعته المقررة.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>خيارات مسار الأداة</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">الوظيفة</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>تحسين مسارات الأداة</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>تشغيل</td>
+              <td>جميع العمليات</td>
+              <td>إعادة ترتيب وتبسيط مسار الأداة النهائي لتقليل وقت الانتقال. قم بإيقافه للحفاظ على المسارات بنفس الترتيب الذي تم توليده به تمامًا.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Footer">
+      <p>
+        <a href="#doc-content" draggable="false">العودة إلى الأعلى</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">دعم التطوير</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">مرخص بموجب AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">بواسطة ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Load the SVG Sprite
+        fetch('../../images/icons/sprite.svg')
+          .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.text();
+          })
+          .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+          })
+          .catch(err => console.warn('Failed to load icon sprite:', err));
+        // Theme toggle. Every theme but the default is a file, slow to
+        // arrive off localhost: the button waits for it, and the icon
+        // follows each change, including a saved theme that lands after
+        // this runs.
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn && window.ThemeLoader) {
+          const useEl = themeBtn.querySelector('use');
+          const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+          window.addEventListener('themechange', syncIcon);
+          syncIcon();
+          themeBtn.addEventListener('click', async () => {
+            themeBtn.disabled = true;
+            try {
+              await window.ThemeLoader.toggleTheme();
+            } catch (error) {
+              console.error('Theme toggle failed:', error);
+            } finally {
+              themeBtn.disabled = false;
+            }
+          });
+        }
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.doc-menu-toggle');
+        const nav = document.querySelector('.doc-nav');
+        if (menuBtn && nav) {
+          const useEl = menuBtn.querySelector('use');
+          menuBtn.addEventListener('click', () => {
+            const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', !isExpanded);
+            nav.classList.toggle('is-open');
+            if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+          });
+        }
+      });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "ar", map = {"en":"parameters","pt":"parameters.pt.html","es":"parameters.es.html","fr":"parameters.fr.html","de":"parameters.de.html","vi":"parameters.vi.html","zh":"parameters.zh.html","ar":"parameters.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

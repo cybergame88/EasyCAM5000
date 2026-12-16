@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/operations.html
+    @description EasyTrace5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doc - Guía de operaciones</title>
+
+  <meta name="description" content="Qué hace cada operación de EasyTrace5000 y cuándo usarla: fresado de aislamiento, taladrado, vaciado de cobre, recorte de placa y plantilla de soldadura.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/operations">
+  <meta property="og:title" content="EasyTrace5000 Doc - Guía de operaciones">
+  <meta property="og:description" content="Qué hace cada operación de EasyTrace5000: aislamiento, taladrado, vaciado de cobre, recorte de placa y plantilla de soldadura.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="es_ES">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "Documentación de EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "name": "EasyTrace5000 Doc - Guía de operaciones",
+        "inLanguage": "es",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article",
+        "headline": "Guía de operaciones de EasyTrace5000",
+        "description": "Qué hace cada operación de EasyTrace5000 y cuándo usarla: fresado de aislamiento, taladrado, vaciado de cobre, recorte de placa y plantilla de soldadura.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "inLanguage": "es",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentación", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Operaciones", "item": "https://cam.eltryus.design/easytrace5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Página principal de EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.es.html" draggable="false">Documentación</a></li>
+        <li><span aria-current="page">Operaciones</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Mostrar/ocultar menú de navegación" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navegación principal">
+      <a href="cnc.es.html" draggable="false">Guía CNC</a>
+      <a href="laser.es.html" draggable="false">Guía láser</a>
+      <a href="operations.es.html" class="active" aria-current="page" draggable="false">Operaciones</a>
+      <a href="parameters.es.html" draggable="false">Parámetros</a>
+      <a href="accessibility.es.html" draggable="false">Accesibilidad</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Abrir la app</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositorio de GitHub (se abre en una pestaña nueva)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Cambiar tema" aria-label="Cambiar tema">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Índice">
+      <p class="doc-sidebar-title">Contenido</p>
+      <ol>
+        <li><a href="#overview" draggable="false">Resumen</a></li>
+        <li><a href="#op-isolation" draggable="false">Aislamiento de cobre</a></li>
+        <li><a href="#op-drill" draggable="false">Taladro</a></li>
+        <li><a href="#op-clearing" draggable="false">Vaciado de cobre</a></li>
+        <li><a href="#op-cutout" draggable="false">Recorte de placa</a></li>
+        <li><a href="#op-stencil" draggable="false">Plantilla</a></li>
+        <li><a href="#ordering" draggable="false">Orden de ejecución</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+        <div class="callout callout--warning">
+            <p>El desarrollo avanza rápido y la documentación puede estar desactualizada. Procede con cierta precaución.</p>
+        </div>
+
+        <section class="hero">
+            <h1>Guía de operaciones de EasyTrace5000</h1>
+            <p class="tagline">Qué hace cada operación y cuándo recurrir a ella</p>
+        </section>
+
+        <section id="overview">
+          <h2>Resumen</h2>
+          <p>Cada operación es una entrada propia en el árbol. Le asignas un archivo de origen, ajustas sus parámetros y generas. Las operaciones son independientes: generar una nunca afecta a otra. Todos los parámetros mencionados abajo están documentados por completo en la <a href="parameters.es.html" draggable="false">Guía de parámetros</a>.</p>
+
+          <p>Cinco operaciones cubren una placa. Cada una admite un conjunto de máquinas, y la máquina que elijas cambia cuánto tienes que rellenar: un trabajo de fresadora necesita profundidad, avances y trayectorias, mientras que un trabajo de láser o de cuchilla no necesita nada de eso.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Operación</th>
+                <th scope="col">Archivos de origen</th>
+                <th scope="col">Máquinas</th>
+                <th scope="col">Herramienta sugerida</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Aislamiento de cobre</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>Fresadora, Láser</td>
+                <td>Fresa en V de 45°, punta de 0.2 mm</td>
+              </tr>
+              <tr>
+                <td>Taladro</td>
+                <td><code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code> <code>.svg</code></td>
+                <td>Fresadora, Láser</td>
+                <td>Fresa plana de 1.0 mm</td>
+              </tr>
+              <tr>
+                <td>Vaciado de cobre</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>Fresadora, Láser</td>
+                <td>Fresa plana de 0.8 mm</td>
+              </tr>
+              <tr>
+                <td>Recorte de placa</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code> <code>.svg</code></td>
+                <td>Fresadora, Láser</td>
+                <td>Fresa plana de 1.0 mm</td>
+              </tr>
+              <tr>
+                <td>Plantilla</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtp</code> <code>.gbp</code> <code>.gts</code> <code>.gbs</code> <code>.svg</code></td>
+                <td>Fresadora, Láser, Cortadora de vinilo/cuchilla de arrastre</td>
+                <td>Fresa plana de 0.5 mm</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>La geometría curva se mantiene curva hasta el archivo, de modo que un pad desplazado se exporta como un arco real y no como una sucesión de segmentos diminutos: programas más pequeños y sin tirones donde tu máquina tendría que masticar una aproximación poligonal.</p>
+        </section>
+
+        <section id="op-isolation">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-isolation"></use></svg> Aislamiento de cobre</h2>
+          <p>Corta un canal de separación alrededor del cobre para que pistas y pads queden aislados eléctricamente. Las pasadas avanzan hacia fuera desde el borde del cobre; cada pasada adicional ensancha la banda despejada.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+            <figcaption>Las pasadas avanzan hacia fuera; la primera queda a un radio de herramienta del borde del cobre</figcaption>
+          </figure>
+
+          <p><strong>Úsala para:</strong> la pasada principal de separación del cobre en cualquier placa de una cara.</p>
+          <p><strong>Parámetros clave:</strong> diámetro de herramienta, número de pasadas, paso lateral, combinar pasadas. Más pasadas eliminan más cobre entre pistas, pero tardan más en cortar.</p>
+          <p>Las fresas en V son la opción habitual aquí, y el ancho que cortan depende de lo profundo que entren, así que los desplazamientos se calculan con el ancho que realmente producirán a tu profundidad de corte, no con el número impreso en el paquete. Cambia la profundidad y el ancho de aislamiento cambia con ella.</p>
+          <p><strong>En un láser</strong>, el mismo ancho de aislamiento define una banda alrededor del cobre que se ablaciona, rellenada con la estrategia que elijas. Consulta la <a href="laser.es.html#strategies" draggable="false">Guía láser</a>.</p>
+        </section>
+
+        <section id="op-drill">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> Taladro</h2>
+          <p>Gestiona agujeros de archivos Excellon y de círculos y formas oblongas en SVG. Cada agujero se compara con tu herramienta y recibe una estrategia automáticamente: taladrado en vertical cuando la herramienta coincide, fresado en círculo cuando el agujero es mayor.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+            <figcaption>El verde, el amarillo y el rojo de la app siguen estos mismos tres casos</figcaption>
+          </figure>
+
+          <p>Un agujero demasiado pequeño para la herramienta se marca igualmente, para que nada se descarte en silencio: sale sobredimensionado y sabes exactamente dónde está. Las ranuras oblongas se convierten en ranuras fresadas a lo largo de su línea central. Cualquier otra cosa del archivo se omite con un aviso en lugar de adivinarla.</p>
+          <p><strong>Los orígenes SVG</strong> tienen una opción extra: los círculos y los trazados de forma oblonga pueden tratarse como agujeros al importar, de modo que una placa dibujada a mano puede taladrarse sin archivo Excellon.</p>
+
+          <h3>Taladrado multiherramienta</h3>
+          <p>Activa <em>Taladrado multiherramienta</em> para obtener una tabla con una fila por tamaño de agujero. Cada fila tiene su propia estrategia (picoteo, fresado u omitir), su propio diámetro de cortador y su propio número de herramienta. Los campos de herramienta única desaparecen mientras está activo, porque la tabla toma esas decisiones en su lugar.</p>
+          <ul>
+            <li><strong>Emparejar autom. con biblioteca</strong> rellena la estrategia y el cortador desde tu biblioteca de herramientas.</li>
+            <li><strong>Copiar números T de Excellon</strong> extrae los números de la cabecera del archivo. Son los índices propios del archivo, no las posiciones de tu máquina: compruébalos antes de cortar.</li>
+            <li>Cada fila que no se omite necesita su propio cortador y número de herramienta: la tabla se niega a generar hasta que todas tengan ambos.</li>
+          </ul>
+          <p>Al exportar, un único archivo incluye los cambios de herramienta en línea cuando <em>Insertar comandos de cambio de herramienta</em> está activado y el postprocesador los admite. Si no, <em>Dividir archivos de taladrado por broca</em> escribe un programa por broca, que es como se ejecuta un trabajo de taladrado multiherramienta en una máquina sin cambiador.</p>
+          <p><strong>Úsalo para:</strong> agujeros pasantes, vías y agujeros de montaje ranurados.</p>
+          <p><strong>Parámetros clave:</strong> fresar agujeros y paso lateral de fresado; ciclo de taladrado (G81/G82/G83/G73), profundidad de picoteo, tiempo de pausa, altura de retracción; tipo de entrada y multiprofundidad para agujeros fresados.</p>
+        </section>
+
+        <section id="op-clearing">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-clearing"></use></svg> Vaciado de cobre</h2>
+          <p>Elimina grandes áreas de cobre (planos de masa, rellenos) en lugar de solo aislarlas. Las pasadas avanzan hacia dentro hasta que el área desaparece, y las islas dentro de un relleno se reconocen y se dejan en pie.</p>
+          <p>Quedarse sin material es el final previsto, así que un mensaje que diga que la geometría colapsó en alguna pasada significa que esta operación ha terminado con normalidad.</p>
+          <p><strong>Úsalo para:</strong> placas en las que el aislamiento por sí solo dejaría demasiado cobre conductor: masas de RF, rellenos expuestos, cualquier cosa cerca de la que vayas a soldar.</p>
+          <p><strong>Parámetros clave:</strong> diámetro de herramienta y paso lateral. Una herramienta más grande vacía mucho más rápido y es la elección correcta salvo que el área tenga detalles finos.</p>
+          <p><strong>En un láser</strong>, el propio cobre es el área a ablacionar y la estrategia elegida la rellena.</p>
+        </section>
+
+        <section id="op-cutout">
+            <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-cutout"></use></svg> Recorte de placa</h2>
+            <p>Separa la placa del material siguiendo su contorno y corta cualquier abertura interna.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+              <figcaption>El lado de corte decide qué borde de la herramienta cae sobre tu contorno</figcaption>
+            </figure>
+
+            <p><strong>Las pestañas de sujeción</strong> dejan pequeños puentes sin cortar para que la placa no se mueva en la pasada final. La altura de pestaña se mide desde el fondo del corte: una pestaña de 0.5 mm en un corte de 1.8 mm deja 0.5 mm de material sujetando la placa.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+              <figcaption>Las pestañas interrumpen el corte en posiciones espaciadas uniformemente</figcaption>
+            </figure>
+
+            <p>Si tu contorno tiene pequeños huecos donde los segmentos no llegan a unirse, aparece un aviso que ofrece cerrarlos, en lugar de un trazado abierto que produciría una trayectoria sin sentido. Varias placas en un mismo archivo, incluidas aberturas anidadas, se tratan como contornos separados.</p>
+            <p><strong>Úsalo para:</strong> el corte final del perímetro y cualquier recorte interno: ventanas, ranuras grandes, separaciones de panel.</p>
+            <p><strong>Parámetros clave:</strong> lado de corte; número de pestañas, ancho de pestaña, altura de pestaña.</p>
+        </section>
+
+        <section id="op-stencil">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-stencil"></use></svg> Plantilla</h2>
+          <p>Genera aberturas para pasta de soldar a partir de la geometría de tus pads. Filtra el origen para quedarse solo con los pads, reduce o amplía cada abertura según tu pasta y produce una capa lista para cortar en material de plantilla.</p>
+          <p>Cualquier máquina puede hacerla, y la misma geometría sirve para las tres:</p>
+          <dl>
+            <dt>Láser</dt>
+            <dd>Corta las aberturas directamente. No hay nada extra que configurar; consulta la <a href="laser.es.html#stencil" draggable="false">Guía láser</a>.</dd>
+            <dt>Vinilo/cuchilla de arrastre</dt>
+            <dd>Produce un archivo vectorial con el desplazamiento de la cuchilla aplicado, para un plóter de cuchilla o una cortadora de vinilo.</dd>
+            <dt>Fresadora</dt>
+            <dd>Fresa las aberturas en material fino, con profundidad y avances como cualquier otra operación de fresado.</dd>
+          </dl>
+          <p>En la ruta CNC eliges entre fresadora y cuchilla con el ajuste <strong>Fabricación de plantilla</strong>, que adapta el resto del formulario. En un láser no hay nada que elegir.</p>
+
+          <h3>Desplazamiento de abertura</h3>
+          <p>Reduce o amplía todas las aberturas a la vez. Un valor negativo pequeño, como -0.05 mm, es el punto de partida habitual: aberturas algo más pequeñas depositan algo menos de pasta, que es lo que evita puentes entre pads cercanos en componentes de paso fino.</p>
+
+          <h3>Radio de esquina</h3>
+          <p>Redondea las esquinas de cada abertura. Una cortadora de vinilo o una cuchilla de arrastre lo necesitan, porque su hoja no puede girar físicamente en una esquina viva: sin radio, pueden arrastrar y deformar el material. Si fijas un radio menor del que la hoja puede producir, las esquinas saldrán en ángulo recto igualmente.</p>
+          <p>En un láser o una fresadora el radio es opcional. Las aberturas redondeadas liberan la pasta un poco más limpiamente, así que vale la pena probarlo en trabajos de paso fino, pero las esquinas rectas sirven.</p>
+
+          <h3>Agujeros de registro</h3>
+          <p>Agujeros de alineación opcionales fuera de la placa, para fijar la plantilla sobre el PCB con pasadores. Ignoran el desplazamiento de abertura y el radio de esquina: tienen que coincidir con tus pasadores, no con tu pasta.</p>
+
+          <p><strong>Úsala para:</strong> plantillas de pasta para montaje SMD, cortadas en un láser o un plóter de cuchilla, o fresadas en la fresadora.</p>
+          <p><strong>Parámetros clave:</strong> fabricación de plantilla (solo en la ruta CNC); desplazamiento de abertura; ignorar regiones sólidas; excluir pads sobre agujeros de taladro; radio de esquina; agujeros de registro con diámetro y margen.</p>
+        </section>
+
+        <section id="ordering">
+          <h2>Orden de ejecución</h2>
+          <p>Las operaciones son independientes, pero el orden en que las exportas no lo es. Un orden razonable por defecto:</p>
+          <ol>
+            <li><strong>Aislamiento de cobre</strong>: define los límites de las pistas mientras la placa sigue totalmente sujeta.</li>
+            <li><strong>Vaciado de cobre</strong>: elimina el grueso, una vez que existen los límites.</li>
+            <li><strong>Taladrado</strong>: a menudo comparte herramienta con el recorte, algo que conviene planificar en una máquina sin cambiador de herramientas.</li>
+            <li><strong>Recorte de placa</strong>: al final, para que la placa siga sujeta durante todo lo anterior.</li>
+          </ol>
+          <p>La plantilla es una pieza de material aparte y puede cortarse en cualquier momento. Define el orden en el Gestor de exportación; el orden del árbol no afecta a la salida.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Pie de página">
+      <p>
+        <a href="#doc-content" draggable="false">Volver arriba</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Apoyar el desarrollo</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Licencia AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">por ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);  
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "es", map = {"en":"operations","pt":"operations.pt.html","es":"operations.es.html","fr":"operations.fr.html","de":"operations.de.html","vi":"operations.vi.html","zh":"operations.zh.html","ar":"operations.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

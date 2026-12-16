@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/parameters.html
+    @description EasyShape5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 Doc - Guía de parámetros</title>
+  <meta name="description" content="Todos los parámetros de EasyShape5000 con rangos y valores predeterminados: herramienta, profundidad, avances, además de ajustes de V-Carve, relieve y eje rotativo, agrupados por operación y etapa.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/parameters">
+  <meta property="og:title" content="EasyShape5000 Doc - Guía de parámetros">
+  <meta property="og:description" content="Todos los parámetros de EasyShape5000 con rangos y valores predeterminados: herramienta, profundidad, avances, además de ajustes de V-Carve, relieve y eje rotativo, agrupados por operación y etapa.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="es_ES">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "es",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "Documentación de EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "name": "EasyShape5000 Doc - Guía de parámetros",
+        "inLanguage": "es",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article",
+        "headline": "Guía de parámetros de EasyShape5000",
+        "description": "Todos los parámetros de EasyShape5000: rangos, valores predeterminados y qué hace cada uno en las operaciones y los ajustes de máquina.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "inLanguage": "es",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentación", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Parámetros", "item": "https://cam.eltryus.design/easyshape5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Página de inicio de EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.es.html" draggable="false">Documentación</a></li>
+        <li><span aria-current="page">Parámetros</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Alternar menú de navegación" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navegación principal">
+      <a href="guide.es.html" draggable="false">Guía de flujo de trabajo</a>
+      <a href="operations.es.html" draggable="false">Operaciones</a>
+      <a href="parameters.es.html" class="active" aria-current="page" draggable="false">Parámetros</a>
+      <a href="accessibility.es.html" draggable="false">Accesibilidad</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">Abrir la aplicación</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositorio de GitHub (se abre en una pestaña nueva)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Cambiar tema" aria-label="Cambiar tema">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Índice">
+      <p class="doc-sidebar-title">Contenido</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">Cómo leer esta página</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">Ajustes de máquina</a></li>
+        <li><a href="#stage-geometry" draggable="false">Geometría XY</a></li>
+        <li><a href="#stage-strategy" draggable="false">Estrategia Z</a></li>
+        <li><a href="#stage-machine" draggable="false">Avances y trayectorias</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+      </nav>
+
+      <main id="doc-content" class="doc-main">
+        <div class="callout callout--warning">
+          <p>El desarrollo avanza rápido y la documentación puede estar desactualizada. Procede con cierta cautela.</p>
+        </div>
+
+        <section class="hero">
+          <h1>Guía de parámetros de EasyShape5000</h1>
+          <p class="tagline">Cada campo, su rango, su valor predeterminado y lo que cambia</p>
+        </section>
+
+        <section id="reading-this-page">
+          <h2>Cómo leer esta página</h2>
+          <p>Los parámetros se agrupan por el <strong>paso</strong> en el que aparecen y, después, por el encabezado de sección bajo el que están en el panel. Es el orden en que los encuentras en la aplicación: Geometría XY antes de generar, Estrategia Z antes de la vista previa, Avances y trayectorias antes de las trayectorias.</p>
+
+          <p>Conviene explicar cuatro columnas:</p>
+          <dl>
+            <dt>Valores</dt>
+            <dd>El rango que acepta el campo, o las opciones de la lista desplegable. El formulario rechaza los valores fuera de rango en lugar de recortarlos en silencio.</dd>
+            <dt>Predeterminado</dt>
+            <dd>El valor con el que empieza una operación nueva. Los campos derivados de la herramienta no tienen valor predeterminado: se rellenan a partir de la herramienta que elijas.</dd>
+            <dt>Se aplica a</dt>
+            <dd>Qué operaciones muestran el campo. Un campo que no encuentras suele pertenecer a otro tipo de operación.</dd>
+            <dt>Se muestra cuando</dt>
+            <dd>Varios campos son condicionales y solo aparecen cuando otro ajuste está activado o tiene un valor concreto. Si un parámetro está documentado aquí pero falta en tu panel, este es el motivo.</dd>
+          </dl>
+
+          <div class="callout callout--info">
+            <h4>El mismo texto está en la aplicación</h4>
+            <p>Cada descripción de abajo es el texto de ayuda emergente de ese campo: pasa el cursor sobre el <strong>?</strong> junto a cualquier etiqueta para verlo en su sitio. Esta página y la aplicación leen del mismo paquete de textos, así que no pueden desincronizarse.</p>
+          </div>
+
+          <p>Para saber qué <em>hace</em> cada operación, consulta la <a href="operations.es.html" draggable="false">Guía de operaciones</a>. Para ver cómo encajan las etapas, consulta <a href="guide.es.html#how-a-job-works" draggable="false">Cómo funciona un trabajo</a>.</p>
+
+          <div class="callout callout--warning">
+            <h4>Los ajustes de máquina no están en esta página</h4>
+            <p>Z segura, Z de desplazamiento, grosor del material, referencia de Z cero, postprocesador, números de línea y compensación de longitud de herramienta se aplican a todo el trabajo y no a cada operación. Se tratan en la <a href="guide.es.html#machine-settings" draggable="false">Guía de flujo de trabajo</a>.</p>
+          </div>
+        </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>Ajustes de máquina</h2>
+        <p>Se aplican a todas las operaciones. Los valores predeterminados son los de la aplicación: la configuración de un postprocesador puede iniciar un campo con su propio valor o bloquearlo mientras está seleccionado. Los campos propios de un postprocesador, como sus bloques de inicio y fin, aparecen debajo de él.</p>
+        <h3>Posprocesador</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Ajuste</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Posprocesador</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>Selecciona la configuración para tu control CNC: el código G que genera y los valores iniciales de estos ajustes. Una configuración también puede bloquear algunos valores.</td>
+            </tr>
+            <tr>
+              <td><strong>Unidades de código G</strong><br><span class="param-condition">Se muestra cuando el postprocesador lo admite</span><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>Milímetros (G21) / Pulgadas (G20)</td>
+              <td>Milímetros (G21)</td>
+              <td>Establece las unidades del archivo de código G exportado (G21 para mm, G20 para pulgadas).</td>
+            </tr>
+            <tr>
+              <td><strong>Números de línea (N)</strong><br><span class="param-condition">Se muestra cuando el postprocesador lo admite</span><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Prefixa los bloques de código G con números de línea (N10, N20…). Se muestra solo si el control del posprocesador los admite.</td>
+            </tr>
+            <tr>
+              <td><strong>Incremento de número de línea</strong><br><span class="param-condition">Se muestra cuando Números de línea (N) está activado</span><br><span class="param-condition">Se muestra cuando el postprocesador lo admite</span><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>Salto entre números de línea consecutivos (palabras N). Un paso de 10 genera N10, N20, N30…, dejando espacio para intercalar bloques manuales en el control.</td>
+            </tr>
+            <tr>
+              <td><strong>Compensación de longitud</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>Ninguno / Tabla de herramientas del control (G43 Hn) / Tabla del control, H deducida de T (Tn M06 G43) / Medida en el cambio (macro del control) (según lo que ofrezca el postprocesador)</td>
+              <td>definido por el postprocesador</td>
+              <td>Origen de la corrección de longitud en Z tras un cambio de herramienta. 'Tabla de herramientas del control' asume una medición previa en la tabla de correctores. 'H deducida de T' toma el registro del número T. 'Medida en el cambio' usa la macro con palpador de la máquina (no emite G43). 'Ninguno' no emite nada y exige poner el cero a mano.</td>
+            </tr>
+            <tr>
+              <td><strong>Z0 absoluto</strong><br><span class="param-condition">Se muestra cuando el postprocesador lo admite</span><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Z0 es fijo en la máquina (la mesa) en lugar de tomarse en el bruto. Nada puede moverse por debajo, por lo que debes fijar el Z cero del bruto en la mesa. Los programas de 4.º eje se elevan según la altura del eje rotatorio. Los programas que combinan operaciones planas y de 4.º eje, así como la ruta de sustitución de eje, se deniegan por ahora.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Material en bruto</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Ajuste</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Grosor del bruto</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>18</td>
+              <td>El grosor total del material en bruto. Se utiliza para calcular la profundidad del recorte exterior.</td>
+            </tr>
+            <tr>
+              <td><strong>Anchura</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>600</td>
+              <td>Anchura del bruto a lo largo del eje X.</td>
+            </tr>
+            <tr>
+              <td><strong>Longitud</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>400</td>
+              <td>Longitud del bruto a lo largo del eje Y.</td>
+            </tr>
+            <tr>
+              <td><strong>Margen de ajuste</strong></td>
+              <td>&ge; 0 mm</td>
+              <td>0</td>
+              <td>Margen perimetral añadido alrededor de la geometría al utilizar Ajustar al objeto.</td>
+            </tr>
+            <tr>
+              <td><strong>Material</strong></td>
+              <td>FR4 / Fibra de vidrio / Madera contrachapada / MDF / Madera dura / Madera blanda / Acrílico / Metacrilato / Aluminio (blando) / Brass / HDPE / Espuma / Tablero de modelado / Personalizado (según lo que ofrezca el postprocesador)</td>
+              <td>definido por el postprocesador</td>
+              <td>Material del bruto. Se usa para sugerir avances y velocidades; no altera las coordenadas generadas.</td>
+            </tr>
+            <tr>
+              <td><strong>Referencia de Z cero</strong></td>
+              <td>Superficie del material (arriba) / Mesa de la máquina (sacrificio)</td>
+              <td>Mesa de la máquina (sacrificio)</td>
+              <td>Dónde se sitúa Z0. 'Superficie del material' sitúa el cero arriba; 'Mesa de la máquina' lo fija en la mesa de sacrificio y las profundidades se miden desde ahí.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Alturas y avances</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Ajuste</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Z de seguridad</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>&mdash;</td>
+              <td>25</td>
+              <td>Altura segura para movimientos rápidos y cambios de herramienta (G0). Debe librar bridas, mordazas y fijaciones.</td>
+            </tr>
+            <tr>
+              <td><strong>Z de desplazamiento</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>&mdash;</td>
+              <td>10</td>
+              <td>Altura por encima de la placa (Z=0) a la que se traslada la herramienta en vacío entre cortes.</td>
+            </tr>
+            <tr>
+              <td><strong>Avance rápido</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>&mdash;</td>
+              <td>2000</td>
+              <td>Velocidad de avance (mm/min) para movimientos rápidos G0 (desplazamientos en vacío y retirada a Z seguro).</td>
+            </tr>
+            <tr>
+              <td><strong>Refrigerante</strong><br><span class="param-condition">Se muestra cuando el postprocesador lo admite</span><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>Ninguno / Niebla (Mist) / Chorro (Flood)</td>
+              <td>Ninguno</td>
+              <td>Refrigerante activado al inicio y desactivado al final del programa: niebla o chorro, con los códigos del posprocesador (M7/M8 y M9). 'Ninguno' lo deja a criterio del operador.</td>
+            </tr>
+            <tr>
+              <td><strong>Aspiración</strong><br><span class="param-condition">Se muestra cuando el postprocesador lo admite</span><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Enciende el sistema de aspiración de polvo al inicio y lo apaga al final con los códigos correspondientes (M10/M11 en la mayoría, M331/M332 en Makera, salida auxiliar en WinPC-NC).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>4.º eje</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Ajuste</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Eje rotatorio de máquina</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>A - a lo largo de X del espacio de trabajo / B - a lo largo de Y del espacio de trabajo</td>
+              <td>A - a lo largo de X del espacio de trabajo</td>
+              <td>Eje de la máquina alrededor del cual gira la pieza: X genera palabra A; Y genera palabra B. Corresponde al montaje físico del 4.º eje y lo emplean todas las operaciones rotatorias; cambiarlo exige regenerarlas. Solo se pueden exportar las palabras declaradas por el posprocesador.</td>
+            </tr>
+            <tr>
+              <td><strong>Lado del plato</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>Extremo inferior (hacia -X / -Y) / Extremo superior (hacia +X / +Y)</td>
+              <td>Extremo inferior (hacia -X / -Y)</td>
+              <td>Qué extremo del eje rotatorio sujeta el plato. Los ajustes de límite de extremo del plato de cada operación se aplican en ese extremo, y los del contrapunto en el opuesto.</td>
+            </tr>
+            <tr>
+              <td><strong>Ruta de 4.º eje</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>Palabra rotatoria (A/B en grados) / Palabra rotatoria (A/B en mm de arco) / Sustitución de eje (Y transporta arco) (según lo que ofrezca el postprocesador)</td>
+              <td>definido por el postprocesador</td>
+              <td>Cómo interpreta el 4.º eje la máquina. 'Palabra rotatoria' envía grados en A o B omitiendo Y (el CAM efectúa el desarrollo), o en milímetros de arco para ejes calibrados linealmente. 'Sustitución de eje' hace que Y transporte milímetros de arco en el radio de referencia, para motores de 4.º eje conectados a la salida del eje Y con pasos/mm calibrados. Solo se ofrecen las rutas que declare tu posprocesador.</td>
+            </tr>
+            <tr>
+              <td><strong>Pausa de estabilización de giro</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>Pausa tras cada rotación de indexado, antes de que la herramienta penetre de nuevo en el material, para que un 4.º eje accionado por correa se asiente. Comienza en el valor del posprocesador; los ejes por servomotor o engranajes no suelen necesitarla.</td>
+            </tr>
+            <tr>
+              <td><strong>Altura del eje rotatorio</strong><br><span class="param-condition">Se muestra cuando Z0 absoluto está activado</span><br><span class="param-condition">Se muestra cuando el postprocesador lo admite</span><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>&ge; 0 mm</td>
+              <td>&mdash;</td>
+              <td>Distancia a la que se sitúa la línea central de rotación respecto a Z0 de la máquina. Todas las cotas Z de un programa de 4.º eje se miden desde esa línea, por lo que este valor la eleva al sistema de coordenadas de la máquina. La exportación de 4.º eje con Z0 absoluto se deniega si está vacío.</td>
+            </tr>
+            <tr>
+              <td><strong>Cuadrícula en vista de 4.º eje</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>sí / no</td>
+              <td>sí</td>
+              <td>Dibuja la cuadrícula de suelo en la escena de 4.º eje de la vista 3D en el Z0 del programa: la línea central de rotación, con Z0 absoluto en la mesa (la altura del eje rotatorio por debajo del centro) y en la ruta de sustitución de eje en la parte superior del bruto. Solo visualización.</td>
+            </tr>
+            <tr>
+              <td><strong>Plato y contrapunto</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>sí / no</td>
+              <td>sí</td>
+              <td>Dibuja un plato simplificado en la escena de 4.º eje de la vista 3D en el extremo que sujeta la pieza, y un contrapunto en el extremo opuesto cuando la operación sujeta la pieza entre puntos. Solo visualización.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-geometry">
+        <h2>Geometría XY</h2>
+        <h3>Selección de herramienta</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Herramienta</strong><br><span class="param-condition">Se muestra cuando Taladrado multiherramienta está desactivado</span></td>
+              <td>biblioteca de herramientas</td>
+              <td>&mdash;</td>
+              <td>Mecanizado de contorno, Vaciado de cajera, Taladrado, Grabado, Grabado en V, Relieve / Talla 2.5D, Rotatorio / 4.º eje, Chamfer, Thread Mill / Helical Bore</td>
+              <td>Selecciona una herramienta de tu biblioteca. Se utilizará su diámetro para todos los cálculos.</td>
+            </tr>
+            <tr>
+              <td><strong>Número de herramienta</strong><br><span class="param-condition">Se muestra cuando Taladrado multiherramienta está desactivado</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>Mecanizado de contorno, Vaciado de cajera, Taladrado, Grabado, Grabado en V, Relieve / Talla 2.5D, Rotatorio / 4.º eje, Chamfer, Thread Mill / Helical Bore</td>
+              <td>Posición en el almacén, carrusel o pinza que ocupa la herramienta de esta operación (la palabra T que recibe el control). Si tu máquina no tiene cambiador, poner 1 en todas es seguro.</td>
+            </tr>
+            <tr>
+              <td><strong>Diámetro de herramienta</strong><br><span class="param-condition">Se muestra cuando Taladrado multiherramienta está desactivado</span></td>
+              <td>0.01 - 25.4 mm</td>
+              <td>&mdash;</td>
+              <td>Mecanizado de contorno, Vaciado de cajera, Taladrado, Grabado, Grabado en V, Relieve / Talla 2.5D, Rotatorio / 4.º eje, Chamfer, Thread Mill / Helical Bore</td>
+              <td>El diámetro de corte de la herramienta: el círculo máximo que corta. En aislamiento y grabado se precarga con el ancho efectivo de la fresa en V a la profundidad indicada, necesario para calcular el desplazamiento.</td>
+            </tr>
+            <tr>
+              <td><strong>Taladrado multiherramienta</strong></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Taladrado</td>
+              <td>Asigna una estrategia, una herramienta y un número de herramienta por fila de la tabla de taladrado. Cada diámetro de orificio y ranura recibe su propia fila.</td>
+            </tr>
+            <tr>
+              <td><strong>Ángulo de la fresa en V</strong></td>
+              <td>10 - 150 °</td>
+              <td>90</td>
+              <td>Grabado en V</td>
+              <td>Ángulo de la punta de la fresa en V. Valores habituales son 60°, 90° y 120°. Determina el ancho del grabado según la profundidad.</td>
+            </tr>
+            <tr>
+              <td><strong>Radio de la punta</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>Grabado en V</td>
+              <td>Radio en el vértice de la fresa. 0 representa una punta afilada perfecta; las fresas reales suelen tener un pequeño plano o radio.</td>
+            </tr>
+            <tr>
+              <td><strong>Punta de la herramienta</strong></td>
+              <td>Punta esférica (Ball Nose) / Fresa plana / Tórica (con radio de esquina)</td>
+              <td>Punta esférica (Ball Nose)</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Geometría de la punta que modela la compensación. Esférica adapta mejor curvas; plana es más rápida en relieves suaves; tórica es plana con radio de esquina.</td>
+            </tr>
+            <tr>
+              <td><strong>Radio de esquina</strong><br><span class="param-condition">Se muestra cuando Punta de la herramienta es Tórica (con radio de esquina)</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Radio de esquina de una fresa tórica. Se ignora con fresas esféricas o planas.</td>
+            </tr>
+            <tr>
+              <td><strong>Punta de la herramienta</strong></td>
+              <td>Punta esférica (Ball Nose) / Fresa plana / Tórica (con radio de esquina)</td>
+              <td>Punta esférica (Ball Nose)</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Forma del extremo de corte. La fresa esférica (Ball Nose) ofrece las superficies curvas más suaves. La plana deja escalones en curvas pero mecaniza caras lisas con rapidez. La tórica es una fresa plana con esquinas redondeadas.</td>
+            </tr>
+            <tr>
+              <td><strong>Radio de esquina</strong><br><span class="param-condition">Se muestra cuando Punta de la herramienta es Tórica (con radio de esquina)</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Radio de esquina de una fresa tórica. Solo se usa si la forma de la punta es Tórica. Debe ser menor que la mitad del diámetro de la fresa.</td>
+            </tr>
+            <tr>
+              <td><strong>Protección contra colisiones</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Indexado 3+1 (caras planas a ángulos fijos)</span></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Limita la profundidad para que el vástago y el portaherramientas no toquen la pieza. Requiere cuttingLength, shankDiameter, holderDiameter y holderStickout en la herramienta; se omite si faltan.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Bruto y eje</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cinemática rotatoria</strong></td>
+              <td>Radial (superficie continua) / Indexado 3+1 (caras planas a ángulos fijos)</td>
+              <td>Radial (superficie continua)</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>'Radial' gira la pieza de forma continua bajo la fresa para obtener superficies redondeadas uniformes. 'Indexado 3+1' posiciona a un ángulo fijo, fresa la cara plana y pasa a la siguiente. El modo indexado exige un posprocesador con eje A o B; el radial también puede funcionar si el 4.º eje está conectado a la salida del motor Y.</td>
+            </tr>
+            <tr>
+              <td><strong>Sección del bruto</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Radial (superficie continua)</span></td>
+              <td>Redondo (diámetro del bruto) / Cuadrado (lado = diámetro del bruto)</td>
+              <td>Redondo (diámetro del bruto)</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Forma de la sección del material en bruto. 'Redondo' comienza a cortar en el diámetro exterior. 'Cuadrado' comienza en las aristas y redondea el tocho en las primeras pasadas (añade tiempo de desbaste pero ahorra tornearlo previamente).</td>
+            </tr>
+            <tr>
+              <td><strong>Diámetro del bruto</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Radial (superficie continua)</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Diámetro exterior del cilindro bruto. Deja vacío para adaptarlo automáticamente al modelo. Si indicas un valor menor, se aplanará todo lo que sobresalga; redúcelo solo si el material es realmente menor.</td>
+            </tr>
+            <tr>
+              <td><strong>Caras</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Indexado 3+1 (caras planas a ángulos fijos)</span></td>
+              <td>2 (frontal / trasera) / 3 (prisma triangular) / 4 (bruto cuadrado) / 6 (bruto hexagonal) / 8 (bruto octogonal)</td>
+              <td>4 (bruto cuadrado)</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Número de caras planas a fresar alrededor de la pieza. Más caras aproximan mejor una superficie redonda pero multiplican el tiempo de mecanizado. 4 es ideal para un bruto cuadrado; 6 u 8 para uno cilíndrico pretorneado.</td>
+            </tr>
+            <tr>
+              <td><strong>Ángulo inicial</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Indexado 3+1 (caras planas a ángulos fijos)</span></td>
+              <td>-360 - 360 °</td>
+              <td>0</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Gira todo el conjunto de caras. Úsalo para alinear la primera cara con un detalle del modelo o para situar la línea de unión en una zona poco visible.</td>
+            </tr>
+            <tr>
+              <td><strong>Ancho del bruto (entre caras)</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Indexado 3+1 (caras planas a ángulos fijos)</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Distancia entre caras planas del bruto original. Deja vacío para deducirla del modelo. Todo detalle del modelo que sobresalga del bruto no podrá alcanzarse y se aplanará; aumenta este valor si la pieza es mayor de lo indicado.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Límites del modelo</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Límite de silueta</strong></td>
+              <td>Parar en el borde del modelo / Rebasar borde (crea pared límite) / Extender más allá del borde (+mm)</td>
+              <td>Parar en el borde del modelo</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Qué ocurre en el contorno del modelo. 'Parar' conserva el material alrededor. 'Rebasar borde' desciende creando una pared tras la arista. 'Extender' sigue mecanizando una distancia concreta más allá.</td>
+            </tr>
+            <tr>
+              <td><strong>Extensión del contorno</strong><br><span class="param-condition">Se muestra cuando Límite de silueta es Rebasar borde (crea pared límite) o Extender más allá del borde (+mm)</span></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Distancia más allá de la silueta a la que se extiende el límite. Lo utilizan 'Rebasar borde' y 'Extender'.</td>
+            </tr>
+            <tr>
+              <td><strong>Limitar a la silueta del modelo</strong></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Mecaniza únicamente donde se asienta el modelo. Déjalo desactivado para vaciar toda la cuadrícula hasta el fondo.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Sujeción y extremos</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sobrecorte del eje</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Indexado 3+1 (caras planas a ángulos fijos)</span></td>
+              <td>0 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Distancia que cada cara puede rebasar respecto al eje de giro. Las caras opuestas que terminan justo en el eje son tangentes y no se solapan, por lo que una holgura o fallo de toma de origen dejaría una cresta central. Deja vacío para usar automáticamente un radio de herramienta; 0 para detenerse exactamente en el eje. Solo profundiza el excedente, nunca penetra en la espiga de radio mínimo.</td>
+            </tr>
+            <tr>
+              <td><strong>Radio mínimo</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Radio de la espiga de sujeción que la fresa nunca cortará: la zona donde aprietan las garras del plato o apoya el punto. También es el radio al que baja la opción de extremo en cono. En modo Indexado 3+1 actúa como un cilindro de seguridad central que ninguna cara rebasará (el valor de 2mm garantiza un núcleo intacto de 2mm). Fíjalo en 0 si deseas tronzar la pieza libre del todo.</td>
+            </tr>
+            <tr>
+              <td><strong>Sujeción de la pieza</strong></td>
+              <td>Entre puntos (con contrapunto) / Solo plato (en voladizo)</td>
+              <td>Entre puntos (con contrapunto)</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>'Entre puntos' asume que un contrapunto sostiene el otro extremo, protegiendo el material tras esa cara. 'Solo plato' asume que la pieza va en voladizo y el extremo opuesto queda al aire.</td>
+            </tr>
+            <tr>
+              <td><strong>Límite en extremo del plato</strong></td>
+              <td>Parar en la geometría (rebajado al núcleo) / Rebasar borde (requiere extremo plano) / Cono (transición hacia la espiga)</td>
+              <td>Parar en la geometría (rebajado al núcleo)</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Qué ocurre donde el modelo termina en el lado del plato. 'Parar en la geometría' es la opción estándar y segura: el sobrante se rebaja al radio mínimo y la fresa se detiene junto a la pieza. 'Rebasar borde' deja un reborde, pero solo funciona en extremos planos perpendiculares al eje (si está inclinado o descentrado mostrará escalones y un aviso). 'Cono' genera una transición cónica hacia la espiga en lugar de un escalón brusco.</td>
+            </tr>
+            <tr>
+              <td><strong>Decalaje extremo del plato</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Mueve el punto en el que se considera que termina el modelo por el lado del plato. Un valor negativo frena antes del borde real (útil en conos o caídas tangentes que la fresa no puede atacar limpia). Uno positivo mecaniza más allá, cilindrando el sobrante hasta el radio mínimo. Un valor negativo excesivo no deja nada que mecanizar y lanzará un aviso. En 'Rebasar borde' y 'Cono' indica la profundidad del reborde o la longitud del cono (siempre positivo).</td>
+            </tr>
+            <tr>
+              <td><strong>Límite en extremo del contrapunto</strong></td>
+              <td>Parar en la geometría (rebajado al núcleo) / Rebasar borde (requiere extremo plano) / Cono (transición hacia la espiga)</td>
+              <td>Parar en la geometría (rebajado al núcleo)</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Qué ocurre donde el modelo termina en el lado del contrapunto. 'Parar en la geometría' es la opción estándar y segura: el sobrante se rebaja al radio mínimo y la fresa se detiene junto a la pieza. 'Rebasar borde' deja un reborde, pero solo funciona en extremos planos perpendiculares al eje (si está inclinado o descentrado mostrará escalones y un aviso). 'Cono' genera una transición cónica hacia la espiga en lugar de un escalón brusco.</td>
+            </tr>
+            <tr>
+              <td><strong>Decalaje extremo del contrapunto</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Mueve el punto en el que se considera que termina el modelo por el lado del contrapunto. Un valor negativo frena antes del borde real (útil en conos o caídas tangentes que la fresa no puede atacar limpia). Uno positivo mecaniza más allá, cilindrando el sobrante hasta el radio mínimo. Un valor negativo excesivo no deja nada que mecanizar y lanzará un aviso. En 'Rebasar borde' y 'Cono' indica la profundidad del reborde o la longitud del cono (siempre positivo).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Ajustes de corte</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Detectar anidamiento</strong></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Mecanizado de contorno, Vaciado de cajera, Chamfer</td>
+              <td>Al activarse, las formas totalmente contenidas dentro de otras se tratan como orificios y se restan del límite exterior al generar equidistancias.</td>
+            </tr>
+            <tr>
+              <td><strong>Lado de corte</strong></td>
+              <td>Exterior / Interior / En línea (eje central)</td>
+              <td>Exterior</td>
+              <td>Mecanizado de contorno</td>
+              <td>Dónde se sitúa la herramienta respecto al contorno del polígono. 'Exterior' elimina material alrededor. 'Interior' vacía por dentro. 'En línea' centra la herramienta sobre el trazado.</td>
+            </tr>
+            <tr>
+              <td><strong>Corner Relief</strong></td>
+              <td>None / Dogbone / T-Bone</td>
+              <td>None</td>
+              <td>Mecanizado de contorno, Vaciado de cajera</td>
+              <td>Una fresa redonda no puede llegar a las esquinas interiores vivas: deja un redondeo del tamaño de su radio, así que las piezas cuadradas no encajan. Dogbone sobrecorta cada esquina a lo largo de su bisectriz; T-Bone sobrecorta a lo largo del borde más largo, lo que oculta la muesca en un lado. Se aplica a la pasada que recorre las paredes. No se usa en cortes En línea.</td>
+            </tr>
+            <tr>
+              <td><strong>Relief Below Angle</strong><br><span class="param-condition">Se muestra cuando Corner Relief es Dogbone o T-Bone</span></td>
+              <td>10 - 179 °</td>
+              <td>170</td>
+              <td>Mecanizado de contorno, Vaciado de cajera</td>
+              <td>Solo las esquinas con un ángulo interior menor que este reciben un corte de alivio. Las esquinas de 90° siempre cuentan; súbalo hacia 179° para incluir esquinas casi planas, bájelo para omitir las poco pronunciadas.</td>
+            </tr>
+            <tr>
+              <td><strong>Estrategia de cajera</strong></td>
+              <td>Equidistancias concéntricas / Adaptive (bounded engagement)</td>
+              <td>Equidistancias concéntricas</td>
+              <td>Vaciado de cajera</td>
+              <td>Cómo se vacía el interior de la cajera. Equidistancias concéntricas se contrae hacia el interior por pasadas. Barrido (Raster) barre hacia adelante y atrás en líneas rectas.</td>
+            </tr>
+            <tr>
+              <td><strong>Paso lateral</strong></td>
+              <td>1 - 95 %</td>
+              <td>40</td>
+              <td>Vaciado de cajera</td>
+              <td>Porcentaje de solapamiento del diámetro de la fresa en cada pasada contigua. 50% es un valor habitual.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Profundidad y pasadas</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Profundidad inicial</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Grabado en V</td>
+              <td>Cota Z de inicio del grabado. Úsala para grabar en el fondo de una cajera existente.</td>
+            </tr>
+            <tr>
+              <td><strong>Profundidad máxima de grabado</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Grabado en V</td>
+              <td>Profundidad máxima para grabado en V. Pon 0 para profundidad natural libre (sin fondo plano). Pon un valor &gt; 0 para limitar la cota Z y aplanar el fondo en zonas anchas.</td>
+            </tr>
+            <tr>
+              <td><strong>Mapeo de profundidad</strong></td>
+              <td>Escalado a la profundidad (relieve artístico) / Altura literal del modelo (pieza dimensionada)</td>
+              <td>Escalado a la profundidad (relieve artístico)</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>'Escalado' ajusta el rango de alturas del modelo a la profundidad de corte (ideal para arte). 'Literal' respeta las cotas reales en mm del modelo (para piezas mecánicas).</td>
+            </tr>
+            <tr>
+              <td><strong>Profundidad de talla</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>&mdash;</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Profundidad total de la talla bajo la superficie. Deja vacío para usar la propia altura del modelo.</td>
+            </tr>
+            <tr>
+              <td><strong>Profundidad inicial</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Profundidad de la superficie desde la que comienza el relieve. Úsala para grabar en el fondo de una cajera existente.</td>
+            </tr>
+            <tr>
+              <td><strong>Invertir (modo molde)</strong></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Mecaniza el negativo del modelo para obtener un molde directo de la pieza.</td>
+            </tr>
+            <tr>
+              <td><strong>Profundidad de corte</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Radial (superficie continua)</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Profundidad máxima a mecanizar bajo la superficie del bruto, medida en radio. Deja vacío para acompañar el modelo hasta su zona más delgada. La profundidad automática cerca del centro ralentiza bastante el cálculo; conviene fijar un valor en modelos grandes.</td>
+            </tr>
+            <tr>
+              <td><strong>Profundidad de corte</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Indexado 3+1 (caras planas a ángulos fijos)</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Profundidad máxima que cada cara puede cortar bajo el plano de la superficie del bruto. Deja vacío para alcanzar justo el eje de giro (el límite útil de una cara; cortes más profundos corresponden a la cara opuesta). Define un valor solo para limitar el corte a menor profundidad.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Pasadas y paso lateral</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pasada</strong></td>
+              <td>Desbaste / Acabado / Ambos (una sola herramienta)</td>
+              <td>Acabado</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>El desbaste retira el grueso del material en planos horizontales; el acabado repasa la superficie tridimensional. 'Ambos' ejecuta uno tras otro con la misma fresa.</td>
+            </tr>
+            <tr>
+              <td><strong>Pasada</strong></td>
+              <td>Desbaste / Acabado / Ambos (una sola herramienta)</td>
+              <td>Acabado</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Qué pasadas generar. El desbaste retira material en capas concéntricas de radio constante. El acabado sigue la superficie del modelo. 'Ambos' ejecuta desbaste y acabado en orden con una única fresa.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Desbaste</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Paso vertical de desbaste</strong><br><span class="param-condition">Se muestra cuando Pasada es Desbaste o Ambos (una sola herramienta)</span></td>
+              <td>0.2 - 10 mm</td>
+              <td>1.5</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Profundidad en Z eliminada por cada pasada de desbaste.</td>
+            </tr>
+            <tr>
+              <td><strong>Paso lateral de desbaste</strong><br><span class="param-condition">Se muestra cuando Pasada es Desbaste o Ambos (una sola herramienta)</span></td>
+              <td>10 - 90 %</td>
+              <td>45</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Separación entre pasadas de desbaste en porcentaje del diámetro de la fresa.</td>
+            </tr>
+            <tr>
+              <td><strong>Crecimiento para acabado</strong><br><span class="param-condition">Se muestra cuando Pasada es Desbaste o Ambos (una sola herramienta)</span></td>
+              <td>0 - 2 mm</td>
+              <td>0.3</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Material sobrante que el desbaste deja en la superficie para que lo elimine la pasada de acabado.</td>
+            </tr>
+            <tr>
+              <td><strong>Paso vertical de desbaste</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Radial (superficie continua) y Pasada es Desbaste o Ambos (una sola herramienta)</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Profundidad en radio eliminada por cada capa de desbaste. Valores menores reducen el esfuerzo de corte. Un tercio del diámetro de la fresa es un buen punto de partida.</td>
+            </tr>
+            <tr>
+              <td><strong>Paso vertical de desbaste</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Indexado 3+1 (caras planas a ángulos fijos) y Pasada es Desbaste o Ambos (una sola herramienta)</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Profundidad que elimina cada capa de desbaste en una cara. Valores menores reducen el esfuerzo de la herramienta y alargan el tiempo. Un tercio del diámetro es un punto de partida seguro.</td>
+            </tr>
+            <tr>
+              <td><strong>Paso lateral de desbaste</strong><br><span class="param-condition">Se muestra cuando Pasada es Desbaste o Ambos (una sola herramienta)</span></td>
+              <td>5 - 90 %</td>
+              <td>45</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Separación entre pasadas de desbaste en porcentaje del diámetro de la fresa. Un 45% es una buena pauta estándar.</td>
+            </tr>
+            <tr>
+              <td><strong>Crecimiento para acabado</strong><br><span class="param-condition">Se muestra cuando Pasada es Desbaste o Ambos (una sola herramienta)</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.3</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Espesor dejado en la superficie durante el desbaste para que lo retire la pasada de acabado. 0.3mm es un buen valor predeterminado. Si dejas muy poco se verán marcas del desbaste; si dejas demasiado, forzarás el acabado.</td>
+            </tr>
+            <tr>
+              <td><strong>Dirección de desbaste</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Radial (superficie continua) y Pasada es Desbaste o Ambos (una sola herramienta)</span></td>
+              <td>A lo largo del eje / Alrededor del perímetro</td>
+              <td>A lo largo del eje</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Dirección de las pasadas de desbaste. A lo largo del eje va bien para piezas largas y esbeltas. Alrededor del perímetro conviene para piezas cortas y gruesas, repartiendo mejor la carga de corte.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Acabado</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Paso lateral de acabado</strong><br><span class="param-condition">Se muestra cuando Pasada es Acabado o Ambos (una sola herramienta)</span></td>
+              <td>2 - 50 %</td>
+              <td>10</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Desplazamiento lateral entre pasadas de acabado en porcentaje del diámetro de la fresa. Valores menores dan un acabado más suave pero tardan más.</td>
+            </tr>
+            <tr>
+              <td><strong>Dirección de barrido</strong><br><span class="param-condition">Se muestra cuando Pasada es Acabado o Ambos (una sola herramienta)</span></td>
+              <td>A lo largo de X / A lo largo de Y</td>
+              <td>A lo largo de X</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Dirección en que barren las pasadas. Conviene orientarlas de forma transversal a los detalles alargados del modelo.</td>
+            </tr>
+            <tr>
+              <td><strong>Pasada de acabado cruzada</strong><br><span class="param-condition">Se muestra cuando Pasada es Acabado o Ambos (una sola herramienta)</span></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Añade una segunda pasada de acabado a 90 grados respecto a la primera. Duplica aprox. el tiempo de acabado y mejora notablemente superficies curvas.</td>
+            </tr>
+            <tr>
+              <td><strong>Omitir fondo plano</strong><br><span class="param-condition">Se muestra cuando Pasada es Acabado o Ambos (una sola herramienta)</span></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Omite la pasada del fondo plano. Recomendado si el desbaste ya ha limpiado el fondo con la misma herramienta.</td>
+            </tr>
+            <tr>
+              <td><strong>Paso lateral de acabado</strong><br><span class="param-condition">Se muestra cuando Pasada es Acabado o Ambos (una sola herramienta)</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Separación entre pasadas de acabado en porcentaje del diámetro de la fresa. Un 10% logra un acabado excelente. Valores más altos mecanizan antes pero dejan marcas de cresta visibles.</td>
+            </tr>
+            <tr>
+              <td><strong>Patrón de acabado</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Radial (superficie continua) y Pasada es Acabado o Ambos (una sola herramienta)</span></td>
+              <td>Espiral (hélice continua) / A lo largo del eje / Perimetral (anillos)</td>
+              <td>Espiral (hélice continua)</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>'Espiral' es una hélice continua con una sola entrada y sin marcas de parada (la opción más recomendable). 'A lo largo' sigue el eje longitudinal (ideal para piezas con estrías). 'Perimetral' mecaniza anillos concéntricos (adecuado para perfiles de revolución).</td>
+            </tr>
+            <tr>
+              <td><strong>Dirección del barrido</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Indexado 3+1 (caras planas a ángulos fijos) y Pasada es Acabado o Ambos (una sola herramienta)</span></td>
+              <td>A lo largo del eje rotatorio / Transversal a la cara</td>
+              <td>A lo largo del eje rotatorio</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Dirección de las pasadas de acabado en cada cara. A lo largo del eje rotatorio genera pasadas largas y continuas. Transversal es óptimo si los detalles de la pieza rodean el perímetro.</td>
+            </tr>
+            <tr>
+              <td><strong>Pasada de acabado cruzada</strong><br><span class="param-condition">Se muestra cuando Cinemática rotatoria es Indexado 3+1 (caras planas a ángulos fijos) y Pasada es Acabado o Ambos (una sola herramienta)</span></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Añade una segunda pasada de acabado a 90 grados respecto a la primera. Duplica aprox. el tiempo de acabado y mejora notablemente la superficie en caras curvas.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Estrategia de taladrado</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fresar orificios</strong><br><span class="param-condition">Se muestra cuando Taladrado multiherramienta está desactivado</span></td>
+              <td>sí / no</td>
+              <td>sí</td>
+              <td>Taladrado</td>
+              <td>Si se marca, genera trayectorias circulares de fresado en los orificios mayores que la herramienta. Si se desmarca, genera un taladrado simple o con picoteo en el centro.</td>
+            </tr>
+            <tr>
+              <td><strong>Paso lateral</strong><br><span class="param-condition">Se muestra cuando Taladrado multiherramienta está desactivado y Fresar orificios está activado</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>Taladrado</td>
+              <td>Porcentaje de solapamiento del diámetro de la herramienta en cada pasada concéntrica al fresar orificios de gran tamaño.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Resolución y acabado</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Longitud mínima de trayectoria</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>Grabado en V</td>
+              <td>Descarta cadenas de grabado más cortas que esta medida. Elimina restos generados por contornos con ruido.</td>
+            </tr>
+            <tr>
+              <td><strong>Umbral de esquina</strong></td>
+              <td>5 - 90 °</td>
+              <td>30</td>
+              <td>Grabado en V</td>
+              <td>Ángulo por debajo del cual una rama medial se considera constructiva y se descarta. Súbelo para omitir pequeños detalles en curvas.</td>
+            </tr>
+            <tr>
+              <td><strong>Paso de muestreo de contorno</strong></td>
+              <td>0.02 - 1 mm</td>
+              <td>0.15</td>
+              <td>Grabado en V</td>
+              <td>Paso de discretización de contornos antes de extraer el eje medial. Redúcelo para textos muy pequeños; debe ser menor que el trazo más fino.</td>
+            </tr>
+            <tr>
+              <td><strong>Umbral de ruido</strong></td>
+              <td>0 - 1 mm</td>
+              <td>0</td>
+              <td>Grabado en V</td>
+              <td>Descarta ramas mediales cuya anchura varíe menos que este valor. 0 lo desactiva.</td>
+            </tr>
+            <tr>
+              <td><strong>Tamaño de celda de cuadrícula</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Paso de la cuadrícula de muestreo en mm. Deja vacío para deducirlo del tamaño del modelo y del límite de resolución de abajo.</td>
+            </tr>
+            <tr>
+              <td><strong>Resolución automática de cuadrícula</strong></td>
+              <td>128 - 4096 celdas</td>
+              <td>1024</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Límite del lado más largo de la cuadrícula generada. Valores más altos capturan detalles más finos a costa de mayor tiempo de cálculo y memoria.</td>
+            </tr>
+            <tr>
+              <td><strong>Simplificación de trayectorias</strong><br><span class="param-condition">Se muestra cuando Pasada es Acabado o Ambos (una sola herramienta)</span></td>
+              <td>0 - 0.1 mm</td>
+              <td>0.01</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Desviación máxima tolerada al alisar las trayectorias de acabado. Valores más altos reducen el tamaño del código G.</td>
+            </tr>
+            <tr>
+              <td><strong>Longitud mínima de segmento de desbaste</strong><br><span class="param-condition">Se muestra cuando Pasada es Desbaste o Ambos (una sola herramienta)</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.2</td>
+              <td>Relieve / Talla 2.5D</td>
+              <td>Descarta tramos de desbaste más cortos que esta medida. Elimina vibraciones de la máquina sin alterar la pieza.</td>
+            </tr>
+            <tr>
+              <td><strong>Tamaño de celda de cuadrícula</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Tamaño de cada punto de muestreo en la superficie del modelo. Deja vacío para deducirlo de la resolución indicada abajo. Fijarlo a mano anula el cálculo automático y puede ralentizar mucho la generación en piezas grandes.</td>
+            </tr>
+            <tr>
+              <td><strong>Resolución automática de cuadrícula</strong></td>
+              <td>128 - 4096 celdas</td>
+              <td>1024</td>
+              <td>Rotatorio / 4.º eje</td>
+              <td>Resolución de muestreo en la dimensión más larga del modelo al calcular el tamaño de celda automático. Valores mayores capturan detalles más finos pero tardan más. 1024 es ideal para la mayoría de piezas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>Estrategia Z</h2>
+        <h3>Profundidad y pasadas</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fresado en varios niveles Z</strong><br><span class="param-condition">Se muestra cuando Fresar orificios está activado</span></td>
+              <td>sí / no</td>
+              <td>sí</td>
+              <td>Taladrado</td>
+              <td>Fresa orificios grandes en varios niveles Z en lugar de una sola pasada a profundidad total. Reduce el esfuerzo en herramientas pequeñas.</td>
+            </tr>
+            <tr>
+              <td><strong>Profundidad por pasada</strong><br><span class="param-condition">Se muestra cuando Fresar orificios está activado y Fresado en varios niveles Z está activado</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>2</td>
+              <td>Taladrado</td>
+              <td>Material eliminado por nivel Z al fresar un orificio grande.</td>
+            </tr>
+            <tr>
+              <td><strong>Método de entrada</strong><br><span class="param-condition">Se muestra cuando Fresar orificios está activado</span></td>
+              <td>Hélice (entrada en espiral) / Bajada vertical (inmersión)</td>
+              <td>Hélice (entrada en espiral)</td>
+              <td>Taladrado</td>
+              <td>Forma en que la fresa penetra en un orificio grande. Hélice baja en espiral y reparte el esfuerzo; Bajada directa entra en vertical y requiere una herramienta con corte al centro.</td>
+            </tr>
+            <tr>
+              <td><strong>Profundidad de corte</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>18</td>
+              <td>Mecanizado de contorno, Vaciado de cajera, Taladrado, Grabado, Thread Mill / Helical Bore</td>
+              <td>Profundidad final objetivo para todos los cortes, relativa a la superficie del material (Z=0). Debe ser un valor negativo (p. ej., -0.05mm).</td>
+            </tr>
+            <tr>
+              <td><strong>Corte en varios niveles Z</strong></td>
+              <td>sí / no</td>
+              <td>sí</td>
+              <td>Mecanizado de contorno, Vaciado de cajera, Grabado, Chamfer</td>
+              <td>Permite realizar varias pasadas a distintas profundidades en cortes profundos. Reduce el esfuerzo y desgaste de la herramienta.</td>
+            </tr>
+            <tr>
+              <td><strong>Profundidad por pasada</strong><br><span class="param-condition">Se muestra cuando Corte en varios niveles Z está activado</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>3</td>
+              <td>Mecanizado de contorno, Vaciado de cajera, Grabado, Chamfer</td>
+              <td>Profundidad incremental de cada pasada al cortar en varios niveles. Menor = mayor vida útil de la herramienta.</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo de entrada</strong></td>
+              <td>Bajada vertical (inmersión)</td>
+              <td>Bajada vertical (inmersión)</td>
+              <td>Mecanizado de contorno, Vaciado de cajera</td>
+              <td>Cómo entra la herramienta en el material. Bajada directa: vertical. Rampa: diagonal. Hélice: espiral descendente.</td>
+            </tr>
+            <tr>
+              <td><strong>Pasada de acabado</strong></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Vaciado de cajera</td>
+              <td>Añade una pasada final suave a profundidad total con paso lateral reducido para un fondo de cajera más uniforme.</td>
+            </tr>
+            <tr>
+              <td><strong>Paso lateral de acabado</strong><br><span class="param-condition">Se muestra cuando Pasada de acabado está activado</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>Vaciado de cajera</td>
+              <td>Porcentaje de paso lateral para la pasada de acabado. Valores más bajos proporcionan mejor acabado superficial.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Pestañas de sujeción</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Número de pestañas</strong></td>
+              <td>0 - 20</td>
+              <td>4</td>
+              <td>Mecanizado de contorno</td>
+              <td>Cantidad de pequeños puentes que se dejan sin cortar para retener la placa sujeta al panel o bruto.</td>
+            </tr>
+            <tr>
+              <td><strong>Longitud de pestañas</strong></td>
+              <td>1 - 20 mm</td>
+              <td>6</td>
+              <td>Mecanizado de contorno</td>
+              <td>Longitud de cada pestaña de sujeción en mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Altura de pestañas</strong></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>Mecanizado de contorno</td>
+              <td>Grosor que se deja sin cortar en la pestaña. Un valor de -0.5mm en un corte de -1.8mm dejará una pestaña de 0.5mm.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Estrategia de taladrado</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Profundidad de picoteo</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>Taladrado</td>
+              <td>Profundidad de cada pasada antes de retraer la broca para evacuar virutas. Con ciclos fijos es la palabra Q de G83 y G73; en posprocesadores sin ellos EasyCAM genera el bucle directamente. 0 o ciclo fijo Ninguno taladra en una sola bajada. Una fila de Herramientas de taladrado puede fijar su propio valor.</td>
+            </tr>
+            <tr>
+              <td><strong>Tiempo de espera (Dwell)</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>Taladrado</td>
+              <td>Duración de la pausa en el fondo del orificio (segundos). Facilita la evacuación de virutas y reduce rebabas.</td>
+            </tr>
+            <tr>
+              <td><strong>Altura de retracción</strong></td>
+              <td>0.1 - 20 mm</td>
+              <td>2</td>
+              <td>Taladrado</td>
+              <td>Altura a la que se retrae la broca entre orificios. Debe librar la placa minimizando el tiempo en vacío.</td>
+            </tr>
+            <tr>
+              <td><strong>Ciclo fijo</strong></td>
+              <td>Ninguno (G0 + G1) / G81 - Taladrado simple / G82 - Taladrado con temporización (Dwell) / G83 - Picoteo (retracción total) / G73 - Picoteo (rotura de viruta)</td>
+              <td>Ninguno (G0 + G1)</td>
+              <td>Taladrado</td>
+              <td>Ciclo de taladrado preprogramado. G83 (picoteo) retrae periódicamente para evacuar virutas.</td>
+            </tr>
+            <tr>
+              <td><strong>Punteado previo</strong></td>
+              <td>sí / no</td>
+              <td>no</td>
+              <td>Taladrado</td>
+              <td>Realiza un orificio guía poco profundo en cada posición antes del taladrado principal. Evita desvíos en superficies curvas o irregulares.</td>
+            </tr>
+            <tr>
+              <td><strong>Profundidad de punteo</strong><br><span class="param-condition">Se muestra cuando Punteado previo está activado</span></td>
+              <td>0.1 - 5 mm</td>
+              <td>1</td>
+              <td>Taladrado</td>
+              <td>Profundidad del orificio de punteo previo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>Avances y trayectorias</h2>
+        <h3>Avances y velocidades</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Velocidad de avance</strong></td>
+              <td>10 - 10000 mm/min</td>
+              <td>&mdash;</td>
+              <td>Mecanizado de contorno, Vaciado de cajera, Taladrado, Grabado, Grabado en V, Relieve / Talla 2.5D, Rotatorio / 4.º eje, Chamfer, Thread Mill / Helical Bore</td>
+              <td>Velocidad a la que avanza la herramienta durante el corte (mm/min o in/min).</td>
+            </tr>
+            <tr>
+              <td><strong>Velocidad de bajada</strong></td>
+              <td>10 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>Mecanizado de contorno, Vaciado de cajera, Taladrado, Grabado, Grabado en V, Relieve / Talla 2.5D, Rotatorio / 4.º eje, Chamfer, Thread Mill / Helical Bore</td>
+              <td>Velocidad a la que la herramienta desciende en el material (mm/min o in/min). Suele ser menor que el avance de corte.</td>
+            </tr>
+            <tr>
+              <td><strong>Velocidad de cabezal</strong></td>
+              <td>1000 - 60000 RPM</td>
+              <td>10000</td>
+              <td>Mecanizado de contorno, Vaciado de cajera, Taladrado, Grabado, Grabado en V, Relieve / Talla 2.5D, Rotatorio / 4.º eje, Chamfer, Thread Mill / Helical Bore</td>
+              <td>Velocidad de giro del cabezal (RPM). Mayor velocidad para herramientas de menor diámetro.</td>
+            </tr>
+            <tr>
+              <td><strong>Espera de arranque del cabezal</strong></td>
+              <td>0 - 30 s</td>
+              <td>1</td>
+              <td>Mecanizado de contorno, Vaciado de cajera, Taladrado, Grabado, Grabado en V, Relieve / Talla 2.5D, Rotatorio / 4.º eje, Chamfer, Thread Mill / Helical Bore</td>
+              <td>Tiempo de espera en segundos para que el cabezal alcance las RPM deseadas. Muy necesario en cabezales de alta inercia.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Opciones de trayectoria</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parámetro</th><th scope="col">Valores</th><th scope="col">Predeterminado</th><th scope="col">Se aplica a</th><th scope="col">Qué hace</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Optimizar trayectorias</strong><br><span class="param-condition">Clase de máquina: router</span></td>
+              <td>sí / no</td>
+              <td>sí</td>
+              <td>todas las operaciones</td>
+              <td>Reordena y simplifica la trayectoria acabada para reducir los desplazamientos en vacío. Desactívalo para conservar el orden exacto de generación.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Pie de página">
+      <p>
+        <a href="#doc-content" draggable="false">Volver arriba</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Apoyar el desarrollo</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Licencia AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">por ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Load the SVG Sprite
+        fetch('../../images/icons/sprite.svg')
+          .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.text();
+          })
+          .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+          })
+          .catch(err => console.warn('Failed to load icon sprite:', err));
+        // Theme toggle. Every theme but the default is a file, slow to
+        // arrive off localhost: the button waits for it, and the icon
+        // follows each change, including a saved theme that lands after
+        // this runs.
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn && window.ThemeLoader) {
+          const useEl = themeBtn.querySelector('use');
+          const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+          window.addEventListener('themechange', syncIcon);
+          syncIcon();
+          themeBtn.addEventListener('click', async () => {
+            themeBtn.disabled = true;
+            try {
+              await window.ThemeLoader.toggleTheme();
+            } catch (error) {
+              console.error('Theme toggle failed:', error);
+            } finally {
+              themeBtn.disabled = false;
+            }
+          });
+        }
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.doc-menu-toggle');
+        const nav = document.querySelector('.doc-nav');
+        if (menuBtn && nav) {
+          const useEl = menuBtn.querySelector('use');
+          menuBtn.addEventListener('click', () => {
+            const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', !isExpanded);
+            nav.classList.toggle('is-open');
+            if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+          });
+        }
+      });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "es", map = {"en":"parameters","pt":"parameters.pt.html","es":"parameters.es.html","fr":"parameters.fr.html","de":"parameters.de.html","vi":"parameters.vi.html","zh":"parameters.zh.html","ar":"parameters.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

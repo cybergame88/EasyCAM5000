@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/parameters.html
+    @description EasyTrace5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>توثيق EasyTrace5000 - دليل المعاملات</title>
+
+  <meta name="description" content="كل معاملات EasyTrace5000 مع نطاقاتها وقيمها الافتراضية - رقم الأداة، الثقب بأدوات متعددة، الأعماق، التغذية وإعدادات الليزر، مجمّعة حسب المرحلة.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/parameters">
+  <meta property="og:title" content="توثيق EasyTrace5000 - دليل المعاملات">
+  <meta property="og:description" content="كل معاملات EasyTrace5000 مع نطاقاتها وقيمها الافتراضية - رقم الأداة، الثقب بأدوات متعددة، الأعماق، التغذية وإعدادات الليزر، مجمّعة حسب المرحلة.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="ar_AR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "name": "EasyTrace5000 Doc - Parameter Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article",
+        "headline": "EasyTrace5000 Parameter Guide",
+        "description": "Every EasyTrace5000 parameter: ranges, defaults, and what it does, grouped by Geometry, Strategy, Machine, and Laser.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Parameters", "item": "https://cam.eltryus.design/easytrace5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="الصفحة الرئيسية لـ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.ar.html" draggable="false">التوثيق</a></li>
+        <li><span aria-current="page">المعاملات</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="تبديل قائمة التنقل" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="التنقل الرئيسي">
+      <a href="cnc.ar.html" draggable="false">دليل CNC</a>
+      <a href="laser.ar.html" draggable="false">دليل الليزر</a>
+      <a href="operations.ar.html" draggable="false">العمليات</a>
+      <a href="parameters.ar.html" class="active" aria-current="page" draggable="false">المعاملات</a>
+      <a href="accessibility.ar.html" draggable="false">إمكانية الوصول</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">تشغيل التطبيق</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="مستودع GitHub (يفتح في علامة تبويب جديدة)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar" selected>العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="تبديل السمة" aria-label="تبديل السمة">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="جدول المحتويات">
+      <p class="doc-sidebar-title">المحتويات</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">كيفية قراءة هذه الصفحة</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">إعدادات الماكينة</a></li>
+        <li><a href="#stage-geometry" draggable="false">هندسة XY</a></li>
+        <li><a href="#stage-strategy" draggable="false">استراتيجية Z</a></li>
+        <li><a href="#stage-machine" draggable="false">التغذية والمسارات</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>التطوير يسير بسرعة، وقد يكون التوثيق قديمًا. تابع ببعض الحذر.</p>
+      </div>
+
+      <section class="hero">
+        <h1>دليل معاملات EasyTrace5000</h1>
+        <p class="tagline">كل حقل، ونطاقه، وقيمته الافتراضية، وما يغيّره</p>
+      </section>
+
+      <section id="reading-this-page">
+        <h2>كيفية قراءة هذه الصفحة</h2>
+        <p>المعاملات مجمّعة حسب <strong>الخطوة</strong> التي تظهر فيها، ثم حسب عنوان القسم الذي تقع تحته في اللوحة. هذا هو الترتيب الذي تصادفها به في التطبيق: الهندسة المصدر قبل توليد الإزاحات، واستراتيجية Z قبل المعاينة، والتغذية والمسارات قبل مسارات الأداة.</p>
+
+        <p>أربعة أعمدة تستحق الشرح:</p>
+        <dl>
+          <dt>القيم</dt>
+          <dd>النطاق الذي يقبله الحقل، أو الخيارات في القائمة المنسدلة. القيم خارج النطاق يرفضها النموذج بدلًا من تقييدها بصمت.</dd>
+          <dt>الافتراضي</dt>
+          <dd>ما تبدأ به العملية الجديدة. الحقول المستمدة من الأداة ليس لها قيمة افتراضية - بل تُملأ من الأداة التي تختارها.</dd>
+          <dt>ينطبق على</dt>
+          <dd>العمليات التي تعرض الحقل. الحقل الذي لا تجده يكون عادةً تابعًا لنوع عملية مختلف.</dd>
+          <dt>يظهر عندما</dt>
+          <dd>عدة حقول مشروطة ولا تظهر إلا عند تفعيل إعداد آخر أو ضبطه على قيمة معينة. إذا كان معامل موثقًا هنا لكنه غائب عن لوحتك، فهذا هو السبب.</dd>
+        </dl>
+
+        <div class="callout callout--info">
+          <h4>الماكينة تُرشّح النموذج أيضًا</h4>
+          <p>بعض المعاملات لا توجد إلا على نوع واحد من الماكينات. الحقل المعلَّم بماكينة لا يظهر على غيرها - إعدادات تعبئة الليزر لا تظهر أبدًا في عملية راوتر، والعمق والتغذية لا يظهران أبدًا في عملية ليزر. حيث لا يوجد تعليم، فالحقل خاص بالراوتر.</p>
+        </div>
+
+        <div class="callout callout--info">
+          <h4>النص نفسه موجود في التطبيق</h4>
+          <p>كل وصف أدناه هو نص التلميح لذلك الحقل - مرّر المؤشر فوق <strong>?</strong> بجانب أي تسمية لتراه في مكانه. هذه الصفحة والتطبيق يقرآن من حزمة النصوص نفسها، لذا لا يمكن أن يختلفا.</p>
+        </div>
+
+        <p>لمعرفة ما <em>تفعله</em> كل عملية، راجع <a href="operations.ar.html" draggable="false">دليل العمليات</a>. ولمعرفة كيف تترابط المراحل، راجع <a href="cnc.ar.html#how-a-job-works" draggable="false">كيف تعمل المهمة</a>.</p>
+
+        <div class="callout callout--warning">
+          <h4>إعدادات الماكينة ليست في هذه الصفحة</h4>
+          <p>المعالج اللاحق، وZ الآمن وZ التنقل، والتغذية السريعة، والوحدات، وسماكة PCB، وأرقام الأسطر، وتعويض طول الأداة، وحجم بقعة الليزر هي إعدادات على مستوى المهمة لا على مستوى كل عملية. وهي مشروحة في <a href="cnc.ar.html#machine-reference" draggable="false">مرجع إعدادات الماكينة</a>.</p>
+        </div>
+      </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>إعدادات الماكينة</h2>
+        <p>تنطبق هذه على كل عملية. القيم الافتراضية هي قيم التطبيق: يمكن لإعداد المعالج اللاحق أن يبدأ الحقل بقيمته الخاصة، أو يقفله طالما هو محدد. الحقول الخاصة بالمعالج اللاحق، مثل كتل البداية والنهاية، تظهر تحته.</p>
+        <h3>معالج ما بعد التشغيل</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">الإعداد</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>معالج ما بعد التشغيل</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>يحدد الإعداد الخاص بوحدة تحكم CNC لديك: كود G الذي تكتبه والقيم التي تبدأ منها هذه الإعدادات. يمكن للإعداد أيضًا قفل بعضها.</td>
+            </tr>
+            <tr>
+              <td><strong>وحدات كود G</strong><br><span class="param-condition">يظهر عندما يدعمه المعالج اللاحق</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>مليمتر (G21) / بوصة (G20)</td>
+              <td>مليمتر (G21)</td>
+              <td>يحدد وحدات ملف كود G المصدر (G21 للمليمتر، G20 للبوصة).</td>
+            </tr>
+            <tr>
+              <td><strong>أرقام الأسطر (N)</strong><br><span class="param-condition">يظهر عندما يدعمه المعالج اللاحق</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>إضافة بادئة أرقام الأسطر لكتل كود G مثل (N10, N20…). تظهر فقط عندما تقبل وحدة تحكم المعالج ذلك.</td>
+            </tr>
+            <tr>
+              <td><strong>خطوة أرقام الأسطر</strong><br><span class="param-condition">يظهر عند تفعيل أرقام الأسطر (N)</span><br><span class="param-condition">يظهر عندما يدعمه المعالج اللاحق</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>مقدار الزيادة بين أرقام الأسطر المتتالية (كلمات N). خطوة مقدارها 10 تخرج N10, N20, N30… مما يترك مساحة لإدراج كتل يدوية عند وحدة تحكم الماكينة.</td>
+            </tr>
+            <tr>
+              <td><strong>تعويض طول الأداة</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>لا شيء / جدول أدوات وحدة التحكم (G43 Hn) / جدول وحدة التحكم، H من T (Tn M06 G43) / مقاس عند التبديل (ماكرو وحدة التحكم) (حسب ما يوفره المعالج اللاحق)</td>
+              <td>يحدده المعالج اللاحق</td>
+              <td>من أين تحصل وحدة التحكم على طول Z للأداة الجديدة بعد التبديل. 'جدول أدوات وحدة التحكم' يفترض قياس كل أداة مسبقًا في جدول إزاحات التحكم (G43 Hn). و'H مشتقة من T' تجعل التحكم يأخذ سجل الإزاحة من كلمة T. و'مقاس عند التبديل' تعني أن ماكرو وحدة التحكم يتحسس الأداة مباشرة بدون إصدار G43. و'بدون' لا يصدر شيئًا وتصفر Z يدويًا على الريشة الجديدة بنفسك.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>الخامة</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">الإعداد</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>سماكة الخامة</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>1.8</td>
+              <td>السماكة الإجمالية للمادة الخام. تستخدم لحسابات عمق القص الخارجي.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>الارتفاعات والتغذية</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">الإعداد</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ارتفاع Z الآمن</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>&mdash;</td>
+              <td>5</td>
+              <td>أقصى ارتفاع آمن للحركات السريعة وتغيير الأدوات (G0). يجب أن يتجاوز كل الكلبسات ومثبتات الشغلة بأمان.</td>
+            </tr>
+            <tr>
+              <td><strong>ارتفاع الانتقال Z</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>&mdash;</td>
+              <td>2</td>
+              <td>الارتفاع فوق اللوحة (Z=0) الذي تتحرك عنده الأداة سريعًا بين مسارات القطع.</td>
+            </tr>
+            <tr>
+              <td><strong>التغذية السريعة</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>&mdash;</td>
+              <td>1000</td>
+              <td>معدل التغذية (مم/دقيقة) لحركات G0 السريعة (حركات الانتقال والتحرك إلى ارتفاع Z الآمن).</td>
+            </tr>
+            <tr>
+              <td><strong>سائل التبريد</strong><br><span class="param-condition">يظهر عندما يدعمه المعالج اللاحق</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>بدون / رذاذ / غمر</td>
+              <td>بدون</td>
+              <td>سائل التبريد الذي يشغله البرنامج في بدايته ويوقفه في نهايته: رذاذ أو غمر، برموز المعالج نفسه (M7/M8 و M9 في معظم المعالجات). خيار بدون يترك التحكم للمشغل.</td>
+            </tr>
+            <tr>
+              <td><strong>الشفاط</strong><br><span class="param-condition">يظهر عندما يدعمه المعالج اللاحق</span><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>تشغيل الشفاط أو مجمع الغبار في بداية البرنامج وإيقافه عند نهايته، بأكواد المعالج نفسه (M10/M11 في معظم المعالجات، M331/M332 في Makera، ومخرج مساعد في WinPC-NC).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>المحور الرابع</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">الإعداد</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>محور الدوران في الماكينة</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>A - على طول X لمساحة العمل / B - على طول Y لمساحة العمل</td>
+              <td>A - على طول X لمساحة العمل</td>
+              <td>المحور الذي تدور حوله قطعة العمل: X ينتج عنه الكلمة A، و Y ينتج عنه الكلمة B. يمثل كيفية تركيب المحور الدوار لذا تستخدمه كل عمليات المحور الرابع، وتغييره يحددها لإعادة التوليد. يمكن فقط تصدير الكلمات التي يصرح عنها المعالج.</td>
+            </tr>
+            <tr>
+              <td><strong>جهة الظرف</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>الطرف الأدنى (باتجاه -X / -Y) / الطرف الأعلى (باتجاه +X / +Y)</td>
+              <td>الطرف الأدنى (باتجاه -X / -Y)</td>
+              <td>أي طرف من المحور الدوار يمسكه الظرف. تنطبق إعدادات حدود طرف الظرف لكل عملية عند ذلك الطرف، وإعدادات طرف الذيل عند الطرف الآخر.</td>
+            </tr>
+            <tr>
+              <td><strong>مسار المحور الرابع</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>كلمة دوارة (A/B بالدرجات) / كلمة دوارة (A/B بميليمترات القوس) / استبدال المحور (Y يحمل طول القوس) (حسب ما يوفره المعالج اللاحق)</td>
+              <td>يحدده المعالج اللاحق</td>
+              <td>كيفية وصول أوامر المحور الرابع إلى الماكينة. 'كلمة دوارة' ترسل A أو B وتسقط Y - يتولى برنامج CAM الحساب - بالدرجات أو بميليمترات القوس للمحور الدوار المعاير بالوحدات الخطية. 'استبدال المحور' يبقي Y ناقلاً لميليمترات القوس عند نصف قطر المرجع، للمحور الدوار المتصل بمشغل المحور Y مع معايرة الخطوات/مم. تُعرض فقط المسارات المصرح بها في معالج ما بعد التشغيل لديك.</td>
+            </tr>
+            <tr>
+              <td><strong>توقف استقرار الفهرسة</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>توقف مؤقت بعد كل دوران فهرسة، قبل عودة الأداة للقطع، لكي يستقر المحور الدوار المدار بالسيور. يبدأ بقيمة معالج ما بعد التشغيل؛ المحاور الدوارة ذات السيرفو أو التروس لا تحتاجه غالبًا.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>مخرجات الليزر</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">الإعداد</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>برنامج الليزر</strong><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>عام، LaserGRBL، xTool Studio، LightBurn، RDWorks / Ruida</td>
+              <td>xTool Studio</td>
+              <td>البرنامج الذي ستفتح فيه الملف المصدر. يحدد كيفية تجميع الطبقات، وما إذا كانت الألوان ترمز للأشواط، وأي لوحة ألوان مستخدمة.</td>
+            </tr>
+            <tr>
+              <td><strong>حجم نقطة الليزر</strong><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>0.02</td>
+              <td>عرض القطع الفعلي لشعاع الليزر لديك. يفترض أن تذكره الشركة المصنعة في ورقة المواصفات. القيم النموذجية: ليزر UV بين 0.02-0.08 مم، ليزر الألياف 0.03-0.15 مم.</td>
+            </tr>
+            <tr>
+              <td><strong>تنسيق التصدير</strong><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>SVG - رسوميات موجهة / PNG - صورة نقطية</td>
+              <td>SVG - رسوميات موجهة</td>
+              <td>يصدر SVG مسارات موجهة يفسرها برنامج الليزر (LightBurn, RDWorks) بإعدادات القدرة/السرعة الخاصة به لكل طبقة لون. بينما يصدر PNG صورة نقطية بالدقة المحددة - مفيد لأوضاع نقش الصور المباشر.</td>
+            </tr>
+            <tr>
+              <td><strong>دقة التصدير (DPI)</strong><br><span class="param-condition">يظهر عند ضبط تنسيق التصدير على PNG - صورة نقطية</span><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>100 - 4000 DPI</td>
+              <td>1000</td>
+              <td>دقة صورة PNG المصدرة. تمنح القيمة الأعلى تفاصيل أدق لكن بحجم ملف أكبر. 1000 DPI مناسب لمعظم لوحات PCB. طابق هذا مع إعداد دقة النقش في برنامج الليزر لديك.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-geometry">
+        <h2>هندسة XY</h2>
+        <h3>إعدادات الإستنسل</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>مخرجات الإستنسل</strong><br><span class="param-condition">فئة الماكينة: راوتر، سكين</span></td>
+              <td>تفريز CNC (كود G) / فينيل / ليزر CO2 (SVG)</td>
+              <td>تفريز CNC (كود G)</td>
+              <td>إستنسل اللحام</td>
+              <td>ما يتم قص الإستنسل عليه. الراوتر يفرز الفتحات ويصدر كود G؛ بينما تقطع السكين على المسار مع تعويض إزاحة القاطع وتصدر ملفًا موجهًا. يؤدي التغيير إلى تبديل المعلمات والمراحل المتاحة للعملية.</td>
+            </tr>
+            <tr>
+              <td><strong>إزاحة فتحة الإستنسل</strong><br><span class="param-condition">فئة الماكينة: راوتر، ليزر، سكين</span></td>
+              <td>-1 - 1 mm</td>
+              <td>-0.05</td>
+              <td>إستنسل اللحام</td>
+              <td>تقليص (سالب) أو توسيع (موجب) فتحات الإستنسل. القيمة -0.05 مم شائعة لمنع تكون جسور لحام قصديرية.</td>
+            </tr>
+            <tr>
+              <td><strong>تجاهل المساحات الكبيرة</strong><br><span class="param-condition">فئة الماكينة: راوتر، ليزر، سكين</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>تشغيل</td>
+              <td>إستنسل اللحام</td>
+              <td>إذا تم تحديده، يتجاهل مساحات ومسارات النحاس الكبيرة، ويولد فتحات فقط لوسادات المكونات الفعلية (Flashes).</td>
+            </tr>
+            <tr>
+              <td><strong>استبعاد وسادات الثقوب</strong><br><span class="param-condition">فئة الماكينة: راوتر، ليزر، سكين</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>تشغيل</td>
+              <td>إستنسل اللحام</td>
+              <td>يزيل تلقائيًا فتحات الإستنسل الواقعة مباشرة فوق الثقوب النافذة لمنع سقوط معجون اللحام بداخلها.</td>
+            </tr>
+            <tr>
+              <td><strong>ثقوب المحاذاة</strong><br><span class="param-condition">فئة الماكينة: راوتر، ليزر، سكين</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>إستنسل اللحام</td>
+              <td>توليد 4 ثقوب محاذاة دائرية خارج حدود اللوحة لتثبيت الإستنسل بالدبابيس أثناء دهان معجون اللحام يدويًا.</td>
+            </tr>
+            <tr>
+              <td><strong>قطر ثقب المحاذاة</strong><br><span class="param-condition">يظهر عند تفعيل ثقوب المحاذاة</span><br><span class="param-condition">فئة الماكينة: راوتر، ليزر، سكين</span></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>إستنسل اللحام</td>
+              <td>القطر الفعلي لدبابيس/خابورات المحاذاة التي تخطط لاستخدامها.</td>
+            </tr>
+            <tr>
+              <td><strong>هامش ثقوب المحاذاة</strong><br><span class="param-condition">يظهر عند تفعيل ثقوب المحاذاة</span><br><span class="param-condition">فئة الماكينة: راوتر، ليزر، سكين</span></td>
+              <td>1 - 25 mm</td>
+              <td>5</td>
+              <td>إستنسل اللحام</td>
+              <td>كم تبعد ثقوب المحاذاة خارج حدود اللوحة المحسوبة.</td>
+            </tr>
+            <tr>
+              <td><strong>نصف قطر ركن الفتحة</strong><br><span class="param-condition">فئة الماكينة: سكين</span></td>
+              <td>0 - 2 mm</td>
+              <td>0</td>
+              <td>إستنسل اللحام</td>
+              <td>تدوير كل ركن للفتحة حتى تتمكن سكين السحب أو قاطعة الفينيل من تتبعها. يخرج نصف القطر الأصغر من تعويض القاطعة مربعًا لأن القاطعة المستديرة لا يمكنها قص ركن أضيق من قطرها.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>اختيار الأداة</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الثقب بأدوات متعددة</strong></td>
+              <td>تشغيل / إيقاف</td>
+              <td>إيقاف</td>
+              <td>الثقب</td>
+              <td>يعين استراتيجية وقاطعة ورقم أداة لكل صف من جدول الثقب. يحصل كل حجم ثقب وحجم مجرى على صف خاص به.</td>
+            </tr>
+            <tr>
+              <td><strong>الأداة</strong><br><span class="param-condition">يظهر عند إيقاف الثقب بأدوات متعددة</span></td>
+              <td>مكتبة الأدوات</td>
+              <td>&mdash;</td>
+              <td>تفريز العزل، إزالة النحاس، قص اللوحة، الثقب، إستنسل اللحام</td>
+              <td>اختر أداة من مكتبتك. سيتم استخدام قطر الأداة في جميع الحسابات.</td>
+            </tr>
+            <tr>
+              <td><strong>رقم الأداة</strong><br><span class="param-condition">يظهر عند إيقاف الثقب بأدوات متعددة</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>تفريز العزل، إزالة النحاس، قص اللوحة، الثقب، إستنسل اللحام</td>
+              <td>منفذ المخزن أو جيب البرج أو الظرف الذي تستقر فيه أداة هذه العملية - كلمة T التي ستتلقاها وحدة التحكم. إذا كانت ماكينتك بدون مبدل أدوات، فإن ترك 1 في كل العمليات آمن.</td>
+            </tr>
+            <tr>
+              <td><strong>قطر الأداة</strong><br><span class="param-condition">يظهر عند إيقاف الثقب بأدوات متعددة</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>تفريز العزل، إزالة النحاس، قص اللوحة، الثقب، إستنسل اللحام</td>
+              <td>قطر قطع الأداة - أوسع دائرة تقطعها. في عزل النحاس والنقش يتم استنتاجه من العرض الفعلي لريشة V عند العمق المطلوب، لأن الإزاحة تعتمد عليه.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>إعدادات القطع</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>عدد الأشواط</strong></td>
+              <td>1 - 30</td>
+              <td>3</td>
+              <td>تفريز العزل</td>
+              <td>عدد أشواط الإزاحة المطلوب إنشاؤها. الأشواط الأكثر تزيل نحاسًا أكثر ولكنها تستغرق وقتًا أطول.</td>
+            </tr>
+            <tr>
+              <td><strong>التداخل الجانبي</strong></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>تفريز العزل، إزالة النحاس</td>
+              <td>النسبة المئوية لقطر الأداة المراد تداخلها في كل شوط. 50% قيمة افتراضية شائعة.</td>
+            </tr>
+            <tr>
+              <td><strong>دمج مسارات الإزاحة</strong></td>
+              <td>تشغيل / إيقاف</td>
+              <td>تشغيل</td>
+              <td>تفريز العزل</td>
+              <td>دمج جميع أشواط الإزاحة في هندسة واحدة. يقلل من تعقيد كود G ولكنه يفقد التحكم في الأشواط الفردية.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>العزل</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>عرض العزل</strong><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>0.05 - 2.5 mm</td>
+              <td>0.3</td>
+              <td>تفريز العزل</td>
+              <td>العرض الإجمالي للنحاس المراد استئصاله حول المسارات، مقاسًا من حافة المسار للخارج. يُحسب عدد أشواط الليزر تلقائيًا من هذه القيمة، وحجم النقطة البؤرية، ونسبة التداخل.</td>
+            </tr>
+            <tr>
+              <td><strong>هامش الإزالة</strong><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>0 - 10 mm</td>
+              <td>1</td>
+              <td>إزالة النحاس</td>
+              <td>هامش إضافي يتم استئصاله حول منطقة النحاس خارج حدودها. يمنح الشعاع مساحة عند حواف المساحات المصبوبة.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>استراتيجية الإزالة</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>استراتيجية الإزالة</strong><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>مضلع ممتلئ - برنامج الليزر يتحكم في التعبئة / مسارات إزاحة - متحدة المركز، تمنع الخطوط / تعبئة بالتهشير - تغطية خطية اتجاهية</td>
+              <td>مضلع ممتلئ - برنامج الليزر يتحكم في التعبئة</td>
+              <td>تفريز العزل، إزالة النحاس</td>
+              <td>كيف يملأ الليزر المناطق التي تحتاج إلى إزالة النحاس.
+
+• مضلع ممتلئ: تصدير أشكال مصمتة - يتولى برنامج الليزر نمط التعبئة. بصيغة SVG فقط.
+• مسارات إزاحة: مسارات متحدة المركز تتقلص للداخل. الأكثر موثوقية لمنع الخطوط.
+• تهشير متوازٍ: خطوط مستقيمة بزاوية ثابتة. سريع ولكنه في اتجاه واحد.
+• تهشير: مجموعات متعامدة من الخطوط. الأشواط الإضافية تدور الزاوية فيما بينها.</td>
+            </tr>
+            <tr>
+              <td><strong>حجم نقطة الليزر</strong><br><span class="param-condition">يظهر عند ضبط استراتيجية الإزالة على مسارات إزاحة - متحدة المركز، تمنع الخطوط أو تعبئة بالتهشير - تغطية خطية اتجاهية</span><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>تفريز العزل، إزالة النحاس</td>
+              <td>تذكير للقراءة فقط بحجم النقطة البؤرية المضبوط في إعدادات الماكينة حيث يتم تغييره. تعتمد استراتيجيات الإزاحة والتهشير عليه في حساب التباعد.</td>
+            </tr>
+            <tr>
+              <td><strong>وضع تباعد الأشواط</strong><br><span class="param-condition">يظهر عند ضبط استراتيجية الإزالة على مسارات إزاحة - متحدة المركز، تمنع الخطوط أو تعبئة بالتهشير - تغطية خطية اتجاهية</span><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>نسبة التداخل % / خطوط لكل سم / خطوط لكل بوصة</td>
+              <td>نسبة التداخل %</td>
+              <td>تفريز العزل، إزالة النحاس</td>
+              <td>اختر كيفية تحديد المسافة بين أشواط الليزر المتتالية. يستخدم التداخل نسبة مئوية من حجم النقطة، بينما تحدد الخطوط/سم والخطوط/بوصة الكثافة مباشرة.</td>
+            </tr>
+            <tr>
+              <td><strong>التداخل الجانبي</strong><br><span class="param-condition">يظهر عند ضبط استراتيجية الإزالة على مسارات إزاحة - متحدة المركز، تمنع الخطوط أو تعبئة بالتهشير - تغطية خطية اتجاهية ووضع تباعد الأشواط على نسبة التداخل %</span><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>تفريز العزل، إزالة النحاس</td>
+              <td>النسبة المئوية لقطر النقطة التي تتداخل فيها المسارات المجاورة. تمنح القيم المنخفضة (تداخل أكبر) إزالة أفضل للنحاس ولكنها تزيد وقت المعالجة. 50% نقطة بداية جيدة؛ خفضها إلى 30% إذا ظهرت خطوط.</td>
+            </tr>
+            <tr>
+              <td><strong>خطوط لكل سم</strong><br><span class="param-condition">يظهر عند ضبط استراتيجية الإزالة على مسارات إزاحة - متحدة المركز، تمنع الخطوط أو تعبئة بالتهشير - تغطية خطية اتجاهية ووضع تباعد الأشواط على خطوط لكل سم</span><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>1 - 1000 خط/سم</td>
+              <td>200</td>
+              <td>تفريز العزل، إزالة النحاس</td>
+              <td>عدد أشواط الليزر لكل سنتيمتر. القيم الأعلى تعطي تغطية أكثر كثافة.</td>
+            </tr>
+            <tr>
+              <td><strong>خطوط لكل بوصة (LPI)</strong><br><span class="param-condition">يظهر عند ضبط استراتيجية الإزالة على مسارات إزاحة - متحدة المركز، تمنع الخطوط أو تعبئة بالتهشير - تغطية خطية اتجاهية ووضع تباعد الأشواط على خطوط لكل بوصة</span><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>5 - 2540 خط/بوصة</td>
+              <td>508</td>
+              <td>تفريز العزل، إزالة النحاس</td>
+              <td>عدد أشواط الليزر لكل بوصة. القيم الأعلى تعطي تغطية أكثر كثافة.</td>
+            </tr>
+            <tr>
+              <td><strong>أشواط التهشير</strong><br><span class="param-condition">يظهر عند ضبط استراتيجية الإزالة على تعبئة بالتهشير - تغطية خطية اتجاهية</span><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>1 - 8</td>
+              <td>2</td>
+              <td>تفريز العزل، إزالة النحاس</td>
+              <td>عدد أشواط التهشير المطلوب تنفيذها. يتم تدوير كل شوط إضافي عن الزاوية الأساسية لتسوية التغطية بدلاً من ترك خطوط في اتجاه واحد.</td>
+            </tr>
+            <tr>
+              <td><strong>زاوية التهشير</strong><br><span class="param-condition">يظهر عند ضبط استراتيجية الإزالة على تعبئة بالتهشير - تغطية خطية اتجاهية</span><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>0 - 180 °</td>
+              <td>45</td>
+              <td>تفريز العزل، إزالة النحاس</td>
+              <td>زاوية خطوط التهشير بالدرجات. للتهشير المتوازي، تسير الخطوط بهذه الزاوية. للتهشير المتقاطع، تسير المجموعة الثانية بشكل عمودي (الزاوية + 90 درجة). 45 درجة افتراضي ممتاز - يقطع المسارات الأفقية والعمودية.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>إعدادات القطع</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>جهة القطع</strong><br><span class="param-condition">فئة الماكينة: ليزر</span></td>
+              <td>خارجي (عرض الشق للخارج) / داخلي (عرض الشق للداخل) / على الخط (بدون تعويض)</td>
+              <td>خارجي (عرض الشق للخارج)</td>
+              <td>قص اللوحة، الثقب</td>
+              <td>أين يقع عرض شق الليزر بالنسبة لمحيط اللوحة.
+
+• خارجي: يقطع الليزر خارج الخط (تحتفظ اللوحة بالحجم الاسمي الكامل).
+• داخلي: يقطع الليزر داخل الخط (تنكمش اللوحة بمقدار عرض الشق).
+• على الخط: يتبع الليزر الخط بدقة (تنكمش اللوحة بنصف عرض الشق من كل جانب).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>إعدادات القص الخارجي</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>جهة القطع</strong></td>
+              <td>خارجي / داخلي / على المسار (خط المنتصف)</td>
+              <td>خارجي</td>
+              <td>قص اللوحة</td>
+              <td>موقع الأداة بالنسبة لمحيط المضلع. 'خارجي' يزيل المادة حول الشكل. 'داخلي' يفرغ داخله. 'على المسار' يوسط الأداة فوق الخط.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>استراتيجية الثقب</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>تفريز الثقوب</strong><br><span class="param-condition">يظهر عند إيقاف الثقب بأدوات متعددة</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>تشغيل</td>
+              <td>الثقب</td>
+              <td>إذا تم تحديده، ينشئ مسارات تفريز دائرية داخل أي ثقوب أكبر من الأداة. إذا لم يتم تحديده، ينشئ ثقبًا/نقرًا بسيطًا في المركز.</td>
+            </tr>
+            <tr>
+              <td><strong>التداخل الجانبي</strong><br><span class="param-condition">يظهر عند إيقاف الثقب بأدوات متعددة وتفعيل تفريز الثقوب</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>الثقب</td>
+              <td>نسبة قطر الأداة المراد تداخلها في كل حلقة تفريز متحدة المركز داخل الثقوب الأكبر من الأداة.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>استراتيجية Z</h2>
+        <h3>استراتيجية القطع</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>نوع الدخول</strong></td>
+              <td>غوص (رأسي)</td>
+              <td>غوص (رأسي)</td>
+              <td>تفريز العزل، إزالة النحاس، قص اللوحة، إستنسل اللحام</td>
+              <td>كيفية دخول الأداة إلى المادة. غوص: مستقيم للأسفل. منحدر: قطري. حلزوني: لولبي للأسفل.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>العمق والأشواط</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>عمق القطع</strong></td>
+              <td>-10 - 0 mm</td>
+              <td>-0.1</td>
+              <td>تفريز العزل، إزالة النحاس، قص اللوحة، الثقب، إستنسل اللحام</td>
+              <td>العمق النهائي المستهدف لجميع القطوع، بالنسبة لسطح المادة (Z=0). يجب أن يكون قيمة سالبة (مثل -0.05 مم).</td>
+            </tr>
+            <tr>
+              <td><strong>قطع متعدد الأعماق</strong></td>
+              <td>تشغيل / إيقاف</td>
+              <td>تشغيل</td>
+              <td>تفريز العزل، إزالة النحاس، قص اللوحة، إستنسل اللحام</td>
+              <td>تمكين عدة أشواط على أعماق مختلفة للقطوع العميقة. يقلل من إجهاد الأداة.</td>
+            </tr>
+            <tr>
+              <td><strong>العمق لكل شوط</strong><br><span class="param-condition">يظهر عند تفعيل قطع متعدد الأعماق</span></td>
+              <td>0.001 - 5 mm</td>
+              <td>0.1</td>
+              <td>تفريز العزل، إزالة النحاس، قص اللوحة، إستنسل اللحام</td>
+              <td>العمق المتزايد لكل شوط عند استخدام القطع متعدد الأعماق. القيم الأصغر ألطف على الأداة.</td>
+            </tr>
+            <tr>
+              <td><strong>تفريز متعدد الأعماق</strong><br><span class="param-condition">يظهر عند تفعيل تفريز الثقوب</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>تشغيل</td>
+              <td>الثقب</td>
+              <td>تفريز الثقوب الكبيرة على عدة مستويات Z بدلاً من شوط واحد بكامل العمق. أسهل على القواطع الصغيرة.</td>
+            </tr>
+            <tr>
+              <td><strong>العمق لكل شوط</strong><br><span class="param-condition">يظهر عند تفعيل تفريز الثقوب وتفريز متعدد الأعماق</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>0.5</td>
+              <td>الثقب</td>
+              <td>المادة المزالة لكل مستوى Z أثناء تفريز ثقب كبير.</td>
+            </tr>
+            <tr>
+              <td><strong>طريقة الدخول</strong><br><span class="param-condition">يظهر عند تفعيل تفريز الثقوب</span></td>
+              <td>حلزوني (دخول لولبي) / غوص (رأسي)</td>
+              <td>حلزوني (دخول لولبي)</td>
+              <td>الثقب</td>
+              <td>كيفية دخول القاطعة إلى ثقب كبير. الدخول الحلزوني ينزل ببطء ويوزع الحمل برفق؛ الغوص ينزل عموديًا ويتطلب ريشة قاطعة في المركز.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>إعدادات القص الخارجي</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>عدد ألسنة التثبيت</strong></td>
+              <td>0 - 12</td>
+              <td>0</td>
+              <td>قص اللوحة</td>
+              <td>عدد الألسنة الصغيرة غير المقطوعة المتروكة لتثبيت اللوحة في مكانها بالخامة.</td>
+            </tr>
+            <tr>
+              <td><strong>عرض ألسنة التثبيت</strong></td>
+              <td>0.1 - 10 mm</td>
+              <td>0.5</td>
+              <td>قص اللوحة</td>
+              <td>طول كل لسان تثبيت بالمليمتر.</td>
+            </tr>
+            <tr>
+              <td><strong>ارتفاع ألسنة التثبيت</strong></td>
+              <td>0.1 - 5 mm</td>
+              <td>0.5</td>
+              <td>قص اللوحة</td>
+              <td>سماكة لسان التثبيت المتبقي. قيمة -0.5 مم في قطع عمقه -1.8 مم ستترك لسانًا بسماكة 0.5 مم.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>استراتيجية الثقب</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>عمق النقرة</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>الثقب</td>
+              <td>عمق كل نقرة قبل تراجع الريشة لتفريغ الرايش. مع دورات الثقب الجاهزة، تكون كلمة Q لـ G83 و G73؛ وفي المعالج الذي لا يدعمها يكتب EasyCAM حلقة النقر بنفسه. القيمة 0، أو دورة جاهزة بدون، تثقب في غوص واحد. يمكن لصف أدوات الثقب تحديد عمق خاص به.</td>
+            </tr>
+            <tr>
+              <td><strong>وقت التوقف المؤقت</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>الثقب</td>
+              <td>مدة التوقف المؤقت في قاع الثقب (بالثواني). يتيح تفريغ الرايش ويقلل من النتوءات.</td>
+            </tr>
+            <tr>
+              <td><strong>ارتفاع التراجع</strong></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>الثقب</td>
+              <td>الارتفاع المراد التراجع إليه بين الثقوب. يجب أن يعبر فوق اللوحة بأمان مع تقليل وقت الانتقال.</td>
+            </tr>
+            <tr>
+              <td><strong>دورة ثقب جاهزة (Canned Cycle)</strong></td>
+              <td>بدون (G0 + G1) / G81 - ثقب بسيط / G82 - ثقب مع توقف مؤقت / G83 - نقر الرايش (تراجع كامل) / G73 - نقر الرايش (كسر الرايش)</td>
+              <td>بدون (G0 + G1)</td>
+              <td>الثقب</td>
+              <td>دورة ثقب مبرمجة مسبقًا. يتراجع G83 (الثقب النقري) دوريًا لتفريغ الرايش.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>التغذية والمسارات</h2>
+        <h3>السرعات ومعدلات التغذية</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>معدل التغذية</strong></td>
+              <td>1 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>جميع العمليات</td>
+              <td>السرعة التي تتحرك بها الأداة أثناء القطع (مم/دقيقة أو بوصة/دقيقة).</td>
+            </tr>
+            <tr>
+              <td><strong>معدل الغوص</strong></td>
+              <td>1 - 2000 mm/min</td>
+              <td>&mdash;</td>
+              <td>جميع العمليات</td>
+              <td>السرعة التي تنزل بها الأداة داخل المادة (مم/دقيقة أو بوصة/دقيقة). عادة ما تكون أبطأ من معدل التغذية.</td>
+            </tr>
+            <tr>
+              <td><strong>سرعة المغزل</strong></td>
+              <td>100 - 30000 RPM</td>
+              <td>10000</td>
+              <td>جميع العمليات</td>
+              <td>سرعة دوران المغزل (دورة في الدقيقة). سرعات أعلى للأدوات الأصغر قطرًا.</td>
+            </tr>
+            <tr>
+              <td><strong>توقف استقرار المغزل</strong></td>
+              <td>0 - 60 s</td>
+              <td>1</td>
+              <td>جميع العمليات</td>
+              <td>الوقت بالثواني للانتظار. ضروري للمغزل ذي القصور الذاتي العالي الذي يحتاج إلى وقت إضافي ليصل لسرعته المقررة.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>خيارات مسار الأداة</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">المعامل</th><th scope="col">القيم</th><th scope="col">الافتراضي</th><th scope="col">ينطبق على</th><th scope="col">ما يفعله</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>تحسين مسارات الأداة</strong><br><span class="param-condition">فئة الماكينة: راوتر</span></td>
+              <td>تشغيل / إيقاف</td>
+              <td>تشغيل</td>
+              <td>جميع العمليات</td>
+              <td>إعادة ترتيب وتبسيط مسار الأداة النهائي لتقليل وقت الانتقال. قم بإيقافه للحفاظ على المسارات بنفس الترتيب الذي تم توليده به تمامًا.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="التذييل">
+      <p>
+        <a href="#doc-content" draggable="false">العودة إلى الأعلى</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">دعم التطوير</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">مرخّص بموجب AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">بواسطة ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "ar", map = {"en":"parameters","pt":"parameters.pt.html","es":"parameters.es.html","fr":"parameters.fr.html","de":"parameters.de.html","vi":"parameters.vi.html","zh":"parameters.zh.html","ar":"parameters.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

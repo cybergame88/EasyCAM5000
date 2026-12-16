@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/operations.html
+    @description EasyShape5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 Doc - Guia de Operações</title>
+  <meta name="description" content="O que faz cada operação do EasyShape5000: contorno, caixa, furação, gravação, gravação em V, relevo 3D e 4.º eixo rotativo em cinemática radial e indexada 3+1.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/operations">
+  <meta property="og:title" content="EasyShape5000 Doc - Guia de Operações">
+  <meta property="og:description" content="O que faz cada operação do EasyShape5000: contorno, caixa, furação, gravação, gravação em V, relevo 3D e 4.º eixo rotativo em cinemática radial e indexada 3+1.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="pt_PT">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "pt",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "Documentação do EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations",
+        "name": "EasyShape5000 Doc - Guia de Operações",
+        "inLanguage": "pt",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article",
+        "headline": "Guia de Operações do EasyShape5000",
+        "description": "O que faz cada operação do EasyShape5000 e quando usá-la: contorno, caixa, furação, gravação, gravação em V, relevo 3D e 4.º eixo rotativo em cinemática radial e indexada 3+1.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations",
+        "inLanguage": "pt",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentação", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Operações", "item": "https://cam.eltryus.design/easyshape5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Saltar para o Conteúdo Principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Página inicial do EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Trilho de navegação">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.pt.html" draggable="false">Documentação</a></li>
+        <li><span aria-current="page">Operações</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Alternar Menu de Navegação" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navegação Principal">
+      <a href="guide.pt.html" draggable="false">Guia de Fluxo de Trabalho</a>
+      <a href="operations.pt.html" class="active" aria-current="page" draggable="false">Operações</a>
+      <a href="parameters.pt.html" draggable="false">Parâmetros</a>
+      <a href="accessibility.pt.html" draggable="false">Acessibilidade</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">Abrir a Aplicação</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositório GitHub (abre num novo separador)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt" selected>Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Alternar Tema" aria-label="Alternar Tema">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Índice">
+      <p class="doc-sidebar-title">Conteúdo</p>
+      <ol>
+        <li><a href="#overview" draggable="false">Visão Geral</a></li>
+        <li>
+          <a href="#ops-flat" draggable="false">Operações Planas</a>
+          <ol>
+            <li><a href="#op-profile" draggable="false">Corte de Contorno</a></li>
+            <li><a href="#op-pocket" draggable="false">Abertura de Caixas</a></li>
+            <li><a href="#op-drill" draggable="false">Furação</a></li>
+            <li><a href="#op-engrave" draggable="false">Gravação</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#ops-3d" draggable="false">Operações 3D</a>
+          <ol>
+            <li><a href="#op-vcarve" draggable="false">Gravação em V</a></li>
+            <li><a href="#op-relief" draggable="false">Relevo / Escultura 2.5D</a></li>
+            <li><a href="#op-rotary-radial" draggable="false">Rotativo - Radial</a></li>
+            <li><a href="#op-rotary-indexed" draggable="false">Rotativo - Indexado 3+1</a></li>
+          </ol>
+        </li>
+        <li><a href="#not-yet" draggable="false">Ainda Não Disponível</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>O desenvolvimento avança depressa e a documentação pode estar desatualizada. Proceda com alguma cautela.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Guia de Operações do EasyShape5000</h1>
+        <p class="tagline">O que faz cada operação, quando recorrer a ela e do que precisa</p>
+      </section>
+
+      <section id="overview">
+        <h2>Visão Geral</h2>
+        <p>O EasyShape5000 atribui operações <strong>por forma</strong>. Selecione uma ou mais formas na área de trabalho ou na árvore da cena, coloque-as num <strong>grupo de operação</strong>, defina os parâmetros e gere. Os grupos são independentes e todas as alterações podem ser desfeitas. Todos os parâmetros aqui referidos estão documentados por completo no <a href="parameters.pt.html" draggable="false">Guia de Parâmetros</a>.</p>
+
+        <p>Sete operações produzem percursos de ferramenta. Quatro são operações planas que cortam a uma profundidade definida; três cortam a uma profundidade diferente em cada ponto e correm em segundo plano, com uma vista 3D do resultado.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Operação</th>
+              <th scope="col">Origem</th>
+              <th scope="col">Ferramenta sugerida</th>
+              <th scope="col">Requer formas fechadas</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Corte de Contorno</td><td>SVG</td><td>fresa de topo plano 3.175 mm</td><td>sim</td><td>Estável</td></tr>
+            <tr><td>Abertura de Caixas</td><td>SVG</td><td>fresa de topo plano 3.175 mm</td><td>sim</td><td>Estável</td></tr>
+            <tr><td>Furação</td><td>SVG</td><td>broca 3.175 mm</td><td>círculos e oblongos</td><td>Estável</td></tr>
+            <tr><td>Gravação</td><td>SVG</td><td>fresa em V 10°, ponta 0.1 mm</td><td>não</td><td>Estável</td></tr>
+            <tr><td>Gravação em V</td><td>SVG</td><td>fresa em V 90°, ponta 0.3 mm</td><td>sim</td><td>Beta</td></tr>
+            <tr><td>Relevo / Escultura 2.5D</td><td>STL</td><td>fresa esférica 3.175 mm</td><td>n/a</td><td>Beta</td></tr>
+            <tr><td>Rotativo / 4.º Eixo</td><td>STL</td><td>fresa esférica 3.175 mm</td><td>n/a</td><td>Beta</td></tr>
+          </tbody>
+        </table>
+
+        <p>Todas as sete geram G-code para uma fresadora CNC. O trabalho com laser e lâmina arrastada está no <a href="/easytrace5000/doc/index.pt.html" draggable="false">EasyTrace5000</a>.</p>
+      </section>
+
+      <section id="ops-flat">
+        <h2>Operações Planas</h2>
+        <p>Estas quatro cortam a uma profundidade que define, em tantas passagens quantas forem necessárias. A geometria curva mantém-se curva até ao ficheiro, pelo que um arco de desvio é exportado como um arco verdadeiro e não como uma série de pequenos segmentos de reta.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>A profundidade de corte é dividida em passagens; todas as operações planas funcionam assim</figcaption>
+        </figure>
+
+        <h3 id="op-profile"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-profile"></use></svg> Corte de Contorno <span class="doc-badge doc-badge--stable">Estável</span></h3>
+        <p>Corta ao longo do contorno de uma forma. O <strong>Lado de Corte</strong> decide que aresta da ferramenta fica sobre a sua linha.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+          <figcaption>Exterior mantém o tamanho da peça, interior mantém o tamanho da abertura, sobre a linha divide a diferença</figcaption>
+        </figure>
+
+        <p>As <strong>Pontes de Fixação</strong> deixam pequenas pontes por cortar para que as peças não se soltem na última passagem. A altura da ponte é medida a partir do fundo do corte: uma ponte de 2 mm num corte de 18 mm deixa 2 mm de material a segurar a peça.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+          <figcaption>As pontes interrompem o corte em posições igualmente espaçadas ao longo do contorno</figcaption>
+        </figure>
+
+        <p><strong>Detetar furos aninhados</strong> trata uma forma totalmente dentro de outra como um furo, pelo que um retângulo com um círculo no interior corta corretamente o limite exterior e o interior, em vez de os tratar como dois contornos sem relação.</p>
+        <p><strong>Use-a para:</strong> recortar peças, janelas interiores e marcação pela linha central.</p>
+        <p><strong>Parâmetros principais:</strong> lado de corte, detetar furos aninhados, pontes (número, largura, altura), além das definições de profundidade.</p>
+
+        <h3 id="op-pocket"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-pocket"></use></svg> Abertura de Caixas <span class="doc-badge doc-badge--stable">Estável</span></h3>
+        <p>Limpa todo o interior de uma forma fechada, avançando para dentro passagem a passagem com o passo lateral definido. As formas aninhadas dentro do limite são tratadas como ilhas e ficam de pé.</p>
+        <p>Ficar sem material para remover é o estado final pretendido, pelo que uma mensagem a dizer que a geometria colapsou numa dada passagem é esta operação a terminar normalmente. Se uma caixa não produzir nada, a ferramenta é mais larga do que a forma.</p>
+        <p><strong>Use-a para:</strong> rebaixos, cavidades para embutidos e aplanamento de áreas delimitadas.</p>
+        <p><strong>Parâmetros principais:</strong> passo lateral, detetar aninhamento, passagem de acabamento opcional e passo lateral de acabamento, além das definições de profundidade e de entrada. As passagens de desvio para dentro são a única estratégia de caixa.</p>
+
+        <h3 id="op-drill"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> Furação <span class="doc-badge doc-badge--stable">Estável</span></h3>
+        <p>Trata círculos e oblongos SVG como furos e escolhe uma estratégia por furo comparando o seu tamanho com a ferramenta: furado a direito quando a ferramenta corresponde, fresado em círculo quando o furo é maior. Um furo demasiado pequeno para fresar continua a ser marcado, para que nada seja descartado em silêncio.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+          <figcaption>Cada furo é medido face à sua ferramenta e codificado por cor na área de trabalho</figcaption>
+        </figure>
+
+        <h4>Fresar furos e rasgos</h4>
+        <p>Ative <em>Fresar Furos</em> e qualquer furo mais largo do que a ferramenta é fresado em vez de furado: a ferramenta desce no interior e percorre um círculo recuado pelo seu próprio raio, fazendo tantas passagens quantas o passo lateral exigir para limpar o centro. É assim que se obtém um furo de 12 mm com uma fresa de topo de 3 mm, e é mais lento do que furar - por isso é uma opção.</p>
+        <p>Os rasgos oblongos funcionam da mesma forma ao longo de uma linha. A ferramenta percorre a linha central do rasgo e para a um raio de cada extremidade, para que o rasgo acabado tenha a largura e o comprimento que desenhou. Tudo na seleção que não seja um círculo nem um oblongo é ignorado com um aviso, em vez de ser adivinhado.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-mill-holes.svg"></div>
+          <figcaption>Fresar um furo sobredimensionado e fresar um rasgo oblongo</figcaption>
+        </figure>
+        <p><strong>Furação multiferramenta.</strong> Ative <em>Furação Multiferramenta</em> para obter uma tabela com uma linha por tamanho de furo - cada uma com a sua estratégia, diâmetro de fresa e número de ferramenta. A correspondência automática preenche a estratégia e a fresa a partir da biblioteca de ferramentas. Cada linha não ignorada precisa da sua própria fresa e número de ferramenta: a tabela recusa gerar até que cada uma tenha ambos. Numa máquina sem trocador de ferramentas, use <em>Separar ficheiros de furação por broca</em> no Gestor de Exportação, para que cada ficheiro carregue exatamente uma broca.</p>
+        <p><strong>Use-a para:</strong> furos de montagem, furos para cavilhas e rasgos.</p>
+        <p><strong>Parâmetros principais:</strong> fresar furos e passo lateral de fresagem; ciclo de furação (G81/G82/G83/G73), profundidade de pica-pau, pausa, altura de retração; ponteamento opcional; tipo de entrada e definições de múltiplas profundidades.</p>
+
+        <h3 id="op-engrave"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-engrave"></use></svg> Gravação <span class="doc-badge doc-badge--stable">Estável</span></h3>
+        <p>Segue um percurso exatamente, sem desvio - o centro da ferramenta percorre a linha. Como nada é desviado, <strong>os percursos abertos funcionam tão bem como os fechados</strong>, e nada colapsa quando a ferramenta é mais larga do que a forma.</p>
+        <p><strong>Use-a para:</strong> letras, contornos, linhas de marcação e qualquer arte de linha única.</p>
+        <p><strong>Parâmetros principais:</strong> profundidade de corte, múltiplas profundidades e profundidade por passagem, avanços e velocidades.</p>
+        <div class="callout callout--info">
+          <h4>Sem preenchimento</h4>
+          <p>A gravação segue apenas percursos - ainda não existe modo de tracejado nem de preenchimento de área. Se precisar dele, diga-me no GitHub Issue Tracker.</p>
+        </div>
+      </section>
+
+      <section id="ops-3d">
+        <h2>Operações 3D <span class="doc-badge doc-badge--dev">Beta</span></h2>
+        <p>Estas três cortam a uma profundidade diferente em cada ponto, em vez de a uma profundidade plana por passagem, pelo que dispensam totalmente o passo de profundidade - a altura faz parte do percurso. São geradas em segundo plano e apresentadas na vista 3D (<kbd>F2</kbd>).</p>
+        <p>São a parte mais recente do conjunto. Verifique o resultado na vista 3D e faça um ensaio em vazio antes de cortar.</p>
+
+        <h3 id="op-vcarve"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-vcarve"></use></svg> Gravação em V <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>Escultura de profundidade variável com uma fresa em V. A fresa desce mais onde a forma é larga e sobe onde se estreita, pelo que a largura do corte acompanha a forma e os cantos terminam numa ponta limpa - o aspeto que se obtém em letras e placas esculpidas.</p>
+        <p>Onde uma área é mais larga do que a fresa consegue alcançar à profundidade máxima, o fundo é aplanado a essa profundidade e é acrescentada uma passagem à volta, para que as áreas largas tenham um fundo maquinado a sério em vez de um impossível.</p>
+        <p><strong>Use-a para:</strong> letras esculpidas, embutidos decorativos e trabalho de sinalética.</p>
+        <p><strong>Parâmetros principais:</strong> ângulo incluído e raio da ponta da fresa em V; profundidade inicial; profundidade máxima; e quatro definições de qualidade - comprimento mínimo da cadeia, ângulo de canto, espaçamento de amostragem e limiar de ruído - que controlam quanto detalhe fino sobrevive. Alivie-as se uma escultura sair ruidosa; aperte-as se o detalhe fino se estiver a perder.</p>
+        <div class="callout callout--warning">
+          <h4>O Diâmetro da Ferramenta é a largura máxima que a fresa corta</h4>
+          <p>Para uma fresa em V, o <em>Diâmetro da Ferramenta</em> é o seu maior diâmetro de corte, que limita a largura que uma escultura pode atingir; o <em>Raio da Ponta</em> é metade da parte plana (ou esférica) na extremidade - 0 para uma ponta verdadeira. Ambos vêm da biblioteca de ferramentas quando escolhe uma fresa. Um <em>Ângulo da Fresa em V</em> mais estreito corta a mesma forma mais fundo.</p>
+        </div>
+
+        <h3 id="op-relief"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-relief"></use></svg> Relevo / Escultura 2.5D <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>Esculpe um STL importado como superfície, com passagens de desbaste para remover o grosso e uma passagem de acabamento para fazer sobressair o detalhe.</p>
+        <p><strong>Escolha a forma de ponta correta.</strong> Uma fresa esférica, uma fresa de topo plano e uma fresa toroidal atingem cada uma profundidades diferentes sobre a mesma inclinação, e os percursos são calculados para a forma que indicar ter. Escolher mal escava o modelo ou deixa material para trás - não é uma definição cosmética.</p>
+        <p>O <strong>mapeamento de profundidade</strong> escolhe entre <em>Escalado para a Profundidade</em>, que estica a gama de alturas do modelo para preencher a profundidade de escultura - adequado para arte - e <em>Altura Literal do Modelo</em>, que esculpe o modelo nos seus milímetros reais - adequado para peças dimensionadas.</p>
+        <p>O <strong>limite da silhueta</strong> decide o que acontece na aresta do modelo: <em>Parar no Bordo do Modelo</em> deixa o bruto envolvente intacto, <em>Contornar Aresta</em> forma uma parede para baixo além da aresta, e <em>Estender Além do Bordo</em> continua a cortar até uma distância definida além dela.</p>
+        <p><strong>Posicionamento.</strong> O modelo assenta com o topo na superfície do bruto, onde a Transformação da Forma o coloca em X e Y. O seu <em>Z</em> desloca-o a partir daí: negativo afunda-o no bruto para uma escultura mais funda, positivo eleva-o, e tudo o que ficar acima da superfície fica plano à superfície. As rotações X e Y inclinam a malha antes de ser fatiada. Consulte <a href="guide.pt.html#coordinates" draggable="false">Bruto, zero Z e coordenadas</a>.</p>
+        <p><strong>Use-a para:</strong> moldes, mosaicos de terreno, medalhões e qualquer superfície esculpida a partir de uma malha.</p>
+        <p><strong>Parâmetros principais:</strong> forma da ponta da ferramenta e raio de canto; mapeamento de profundidade, profundidade de escultura e profundidade inicial; limite da silhueta, a sua extensão e o limite da pegada; passagem (desbaste, acabamento ou ambos); profundidade de desbaste por passagem, passo lateral e sobrematerial de acabamento; passo lateral de acabamento, direção do varrimento, acabamento cruzado e ignorar fundo plano; tamanho da célula da grelha e resolução.</p>
+        <div class="callout callout--info">
+          <h4>O modo de molde ainda não é utilizável</h4>
+          <p>A opção de inversão da profundidade funciona, mas ainda não produz um resultado que deva cortar. É mencionada aqui para que o controlo no formulário não seja um mistério.</p>
+        </div>
+
+        <h3 id="op-rotary-radial"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-rotary"></use></svg> Rotativo - Radial <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>Maquinação contínua em 4.º eixo. O bruto roda sob a fresa enquanto a ferramenta se desloca ao longo dele, pelo que toda a superfície é alcançável numa só operação - tal como um torno alcança tudo, mas com um perfil moldado em vez de redondo.</p>
+        <p>O rotativo funciona no seu próprio referencial: o zero é a <strong>linha central rotativa</strong> e não um canto da mesa, pelo que Z negativo abaixo do eixo é um resultado correto. A rotação, o espelhamento e a origem da área de trabalho não se aplicam, nem a verificação de profundidade máxima - essa verificação pressupõe bruto plano. Consulte <a href="guide.pt.html#rotary-frame" draggable="false">O referencial rotativo</a> antes do seu primeiro trabalho rotativo.</p>
+        <p>A forma como o rotativo está montado é uma escolha das Configurações da Máquina, partilhada por todas as operações rotativas: <em>Eixo Rotativo da Máquina</em> (X para uma palavra A, Y para uma palavra B) e <em>Lado da Bucha</em> (que extremidade do eixo a bucha segura). Alterar qualquer um deles marca as operações rotativas para regeneração.</p>
+        <p>A orientação e o posicionamento vêm da Transformação da Forma. Enquanto a vista 3D mostra o referencial rotativo - a etapa de uma operação rotativa, ou uma malha selecionada no separador Rotativo - as suas rotações orientam a malha no eixo; <em>Bucha</em> coloca na origem a extremidade que a bucha segura, <em>Centro</em> o seu meio, <em>Repor</em> a posição do próprio ficheiro, e X, Y e Z deslocam-na a partir daí.</p>
+        <p>A operação define o bruto a partir do qual corta e a forma como a peça é segura. A <strong>Fixação da Peça</strong> e as duas definições de extremidade decidem até onde a ferramenta pode ir para além de cada extremidade do modelo: as definições do lado da bucha aplicam-se na extremidade que a bucha segura, as do lado do contraponto na outra, e cada extremidade pode parar no modelo, contornar formando um rebordo, ou afunilar até ao toco de arrasto.</p>
+        <p>A vista 3D desenha o bruto, o eixo, uma grelha de chão no Z0 do programa e a bucha - com o contraponto quando a peça é segura entre pontos - afastadas de cada extremidade do corte. Ambas podem ser desligadas em 4.º Eixo nas Configurações da Máquina.</p>
+        <p>O <strong>raio mínimo</strong> é o toco de arrasto em que a ferramenta nunca corta - o que a bucha agarra e onde o ponto do contraponto apoia. Deixe o suficiente.</p>
+        <p><strong>Use-o para:</strong> pernas de mesa, peças de xadrez, colunas e tudo o que seja torneado ou totalmente redondo.</p>
+        <p><strong>Parâmetros principais:</strong> cinemática; forma da ponta da ferramenta e raio de canto; secção do bruto e diâmetro do bruto; profundidade de escultura; raio mínimo; fixação da peça e os dois limites de extremidade com os seus desvios; passagem, profundidade de desbaste por passagem, passo lateral, sobrematerial de acabamento, direção de desbaste e padrão de acabamento; tamanho da célula da grelha e resolução.</p>
+        <div class="callout callout--warning">
+          <h4>Contornar Aresta requer uma extremidade plana e no eixo</h4>
+          <p>O rebordo sai irregular numa extremidade inclinada, abaulada, excêntrica ou fora do eixo - é uma consequência da forma, não algo que se corrija com ajustes. <em>Parar</em> é a predefinição por uma razão, e recebe um aviso quando a extremidade que tem é uma má candidata.</p>
+        </div>
+
+        <h3 id="op-rotary-indexed"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-rotary"></use></svg> Rotativo - Indexado 3+1 <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>A mesma operação com a cinemática definida como indexada. Em vez de rodar enquanto corta, o bruto roda para um ângulo fixo, bloqueia, e uma face plana é maquinada com movimento normal de três eixos. Depois roda para a face seguinte e repete.</p>
+        <p>Isto alcança rebaixos e faces planas que um envolvimento contínuo não consegue, à custa de um bruto facetado. O <strong>número de faces</strong> é um conjunto fixo - 2, 3, 4, 6 ou 8 - porque o bruto tem de ser um prisma real. A <strong>largura do bruto</strong> é a medida entre faces; deixe-a em 0 para ser calculada a partir da malha, ou introduza a sua. Serve também como referência Z, pelo que só aumenta quando regenera - uma pequena alteração do modelo não pode mover o seu zero em silêncio.</p>
+        <p>O <strong>sobrecorte do eixo</strong> corta um pouco mais fundo no desperdício fora do núcleo de arrasto, para que faces opostas se sobreponham em vez de se encontrarem exatamente. É independente do toco de arrasto, e um trabalho pode, e muitas vezes deve, ter ambos.</p>
+        <p><strong>Use-o para:</strong> peças facetadas e de várias faces, e rebaixos que um envolvimento contínuo não alcança.</p>
+        <p><strong>Parâmetros principais:</strong> número de faces, ângulo inicial, largura do bruto, profundidade de escultura, sobrecorte do eixo, profundidade de desbaste por passagem, direção do varrimento e acabamento cruzado - além de tudo o que partilha com o radial.</p>
+        <div class="callout callout--warning">
+          <h4>Os trabalhos indexados dependem do pós-processador</h4>
+          <p>O indexado 3+1 precisa de um pós-processador que declare uma palavra rotativa real para o eixo rotativo da máquina - A em torno de X, B em torno de Y - e de uma via que não seja a substituição de eixo; em qualquer outro, a opção fica desativada, com o motivo. Alterar o pós-processador invalida todas as operações indexadas geradas, e tem de regenerar antes de exportar.</p>
+        </div>
+      </section>
+
+      <section id="not-yet">
+        <h2>Ainda Não Disponível</h2>
+        <p>Listado aqui para que nada nesta página descreva algo que não existe:</p>
+        <ul>
+          <li><strong>Gerador de padrões</strong> - não funcional, e provavelmente passará a ser uma ferramenta própria em vez de uma operação.</li>
+          <li><strong>Estratégia de varrimento para caixas</strong> - ainda não disponível; as passagens para dentro são a única estratégia de caixa.</li>
+          <li><strong>Proteção contra colisões no indexado</strong> - mostrada no formulário, ainda não ativa.</li>
+          <li><strong>Preenchimento na gravação</strong> - apenas percursos, sem tracejado.</li>
+          <li><strong>Modo de molde do relevo</strong> - a inversão funciona mas não é utilizável.</li>
+          <li><strong>Mapas de altura a partir de imagens em tons de cinzento</strong> - previstos a par do STL. Hoje, o STL é a única entrada de malha.</li>
+          <li><strong>Reprodução de percursos</strong> - a vista 3D desenha percursos e bruto, mas não os anima.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Rodapé">
+      <p>
+        <a href="#doc-content" draggable="false">Voltar ao Topo</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Apoiar o Desenvolvimento</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Licença AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">por ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "pt", map = {"en":"operations","pt":"operations.pt.html","es":"operations.es.html","fr":"operations.fr.html","de":"operations.de.html","vi":"operations.vi.html","zh":"operations.zh.html","ar":"operations.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

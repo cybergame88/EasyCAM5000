@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/accessibility.html
+    @description EasyTrace5000 Accessibility Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+    
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>توثيق EasyTrace5000 - دليل إمكانية الوصول</title>
+
+  <meta name="description" content="معلومات إمكانية الوصول في EasyTrace5000: التنقل بلوحة المفاتيح، وإدارة التركيز، ودعم قارئات الشاشة، والتوافق مع WCAG 2.1.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/accessibility">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/accessibility">
+  <meta property="og:title" content="توثيق EasyTrace5000 - دليل إمكانية الوصول">
+  <meta property="og:description" content="عناصر التحكم بلوحة المفاتيح والتوافق مع معايير إمكانية الوصول في EasyTrace5000.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="ar_AR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Documentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/accessibility",
+        "name": "EasyTrace5000 Doc - Accessibility Guide",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article",
+        "headline": "EasyTrace5000 Accessibility Guide",
+        "description": "Accessibility information for EasyTrace5000. Details on keyboard navigation, focus management, screen reader support, and WCAG 2.1 compliance.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/accessibility",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-09-04",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Accessibility", "item": "https://cam.eltryus.design/easytrace5000/doc/accessibility" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#doc-content" class="skip-link">الانتقال إلى المحتوى الرئيسي</a>
+
+  <!-- Header -->
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="الصفحة الرئيسية لـ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.ar.html" draggable="false">التوثيق</a></li>
+        <li><span aria-current="page">إمكانية الوصول</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="تبديل قائمة التنقل" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="التنقل الرئيسي">
+      <a href="cnc.ar.html" draggable="false">دليل CNC</a>
+      <a href="laser.ar.html" draggable="false">دليل الليزر</a>
+      <a href="operations.ar.html" draggable="false">العمليات</a>
+      <a href="parameters.ar.html" draggable="false">المعاملات</a>
+      <a href="accessibility.ar.html" class="active" aria-current="page" draggable="false">إمكانية الوصول</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">تشغيل التطبيق</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="مستودع GitHub (يفتح في علامة تبويب جديدة)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar" selected>العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="تبديل السمة" aria-label="تبديل السمة">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <!-- Sidebar TOC -->
+    <nav class="doc-sidebar" id="toc" aria-label="جدول المحتويات">
+      <p class="doc-sidebar-title">المحتويات</p>
+      <ol>
+        <li>
+          <a href="#keyboard-navigation-overview" draggable="false">نظرة عامة على التنقل بلوحة المفاتيح</a>
+        </li>
+        <li>
+          <a href="#zone-specific-controls" draggable="false">عناصر التحكم الخاصة بكل منطقة</a>
+        </li>
+        <li>
+          <a href="#modals-dialogs" draggable="false">النوافذ المنبثقة ومربعات الحوار</a>
+        </li>
+        <li>
+          <a href="#screen-reader-support" draggable="false">دعم قارئات الشاشة</a>
+        </li>
+        <li>
+          <a href="#wcag-21-compliance" draggable="false">التوافق مع WCAG 2.1</a>
+        </li>
+        <li>
+          <a href="#known-limitations" draggable="false">القيود المعروفة</a>
+        </li>
+        <li>
+          <a href="#reporting-issues" draggable="false">الإبلاغ عن المشكلات</a>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="doc-content" class="doc-main">
+      <section class="hero">
+        <h1>دليل إمكانية الوصول في EasyTrace5000</h1>
+        <p class="tagline">التنقل بلوحة المفاتيح، ودعم قارئات الشاشة، والتوافق مع WCAG</p>
+      </section>
+
+      <p>
+        صُمّم EasyTrace5000 ليكون قابلاً للاستخدام بالتنقل عبر لوحة المفاتيح وحدها ومتوافقاً مع التقنيات المساعدة. يشرح هذا المستند عناصر التحكم بلوحة المفاتيح، وإدارة التركيز، وجهود التوافق مع WCAG 2.1.
+      </p>
+      <h2 id="keyboard-navigation-overview">
+        نظرة عامة على التنقل بلوحة المفاتيح
+      </h2>
+      <p>
+        صُمّمت الواجهة لتكون قابلة للتشغيل بالكامل بلوحة المفاتيح باستخدام استراتيجية <strong>مناطق التركيز</strong>. يقلّل ذلك من تكرار الضغط على Tab بالسماح للمستخدمين بالقفز بين مناطق مساحة العمل الرئيسية.
+      </p>
+      <h3 id="global-navigation">
+        التنقل العام
+      </h3>
+      <p>
+        تعمل هذه الاختصارات على مستوى التطبيق كله للتنقل في بنيته.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              المفتاح
+            </th>
+            <th align="left">
+              الإجراء
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>F6</code>
+            </td>
+            <td align="left">
+              نقل التركيز للأمام بين المناطق: <strong>شريط الأدوات</strong> ← <strong>شجرة العمليات</strong> ← <strong>اللوحة الرسومية</strong> ← <strong>لوحة الخصائص</strong>
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>F6</code>
+            </td>
+            <td align="left">
+              نقل التركيز للخلف بين المناطق
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Tab</code>
+            </td>
+            <td align="left">
+              نقل التركيز إلى العنصر التفاعلي التالي داخل المنطقة الحالية
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              نقل التركيز إلى العنصر التفاعلي السابق
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F1</code>
+            </td>
+            <td align="left">
+              فتح نافذة المساعدة والاختصارات
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              التبديل بين اللوحة الرسومية ثنائية الأبعاد وعرض مسارات الأداة ثلاثي الأبعاد
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>1</code> - <code>5</code>
+            </td>
+            <td align="left">
+              التنقل بالتحديد بين ملفات فئة ما ونواتجها (1: العزل، 2: الثقب، 3: الإزالة، 4: الإستنسل، 5: القص)، مع الإعلان عن الفئة
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              حذف التحديد الحالي (خارج الشجرة)
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>I</code>
+            </td>
+            <td align="left">
+              فتح مربع حوار إضافة الملفات
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>B</code> / <code>C</code>
+            </td>
+            <td align="left">
+              وضع نقطة الأصل في الزاوية السفلية اليسرى أو في مركز التحديد، أو في مركز كل شيء عندما لا يكون هناك تحديد
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>Alt</code> + <code>D</code>
+            </td>
+            <td align="left">
+              تبديل سجل التصحيح المفصّل
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>ملاحظة:</strong> يتوفر <strong>رابط تخطٍّ</strong> عند أول ضغطة على <code>Tab</code> بعد تحميل الصفحة للانتقال مباشرة إلى اللوحة الرسومية. وتعلن كل ضغطة على <code>F6</code> عن المنطقة التي وصل إليها التركيز عبر منطقة الحالة.
+        </p>
+      </blockquote>
+      <h2 id="zone-specific-controls">
+        عناصر التحكم الخاصة بكل منطقة
+      </h2>
+      <p>
+        لكل منطقة تفاعلات خاصة بها بمجرد أن تتلقى التركيز.
+      </p>
+      <h3 id="toolbar-sidebar-headers">
+        شريط الأدوات وعناوين الشريط الجانبي
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              المفتاح
+            </th>
+            <th align="left">
+              الإجراء
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code> / <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              التنقل بين أزرار شريط الأدوات
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              تفعيل الزر المركَّز عليه، أو فتح قائمته المنسدلة على العنصر الأول
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              التنقل بين عناصر قائمة منسدلة مفتوحة (مع الالتفاف)
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              القفز إلى العنصر الأول أو الأخير في القائمة المنسدلة
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              إغلاق القائمة المنسدلة وإعادة التركيز إلى زرها
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Tab</code> <em>(داخل قائمة منسدلة)</em>
+            </td>
+            <td align="left">
+              إغلاقها والانتقال إلى ما بعدها
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> <em>(على عنوان قسم في الشريط الجانبي)</em>
+            </td>
+            <td align="left">
+              التنقل بين عناوين الأقسام والدخول إلى حقول القسم
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        يُرفق نص المساعدة بكل حقل بوصفه وصفاً له (<code>aria-describedby</code>)، فيقرؤه قارئ الشاشة عندما يتلقى الحقل التركيز. أيقونة <code>?</code> بجوار التسمية زخرفية وليست نقطة توقف لمفتاح Tab.
+      </p>
+      <h3 id="operations-tree-left-sidebar">
+        شجرة العمليات (الشريط الجانبي الأيسر)
+      </h3>
+      <p>
+        تستخدم الشجرة نمط <strong>tabindex المتنقل</strong>. اضغط <code>Tab</code> للدخول إلى قائمة الشجرة، ثم استخدم مفاتيح الأسهم للتنقل.
+      </p>
+      <p>
+        تحتوي كل فئة عمليات على ملف مصدر، ويظهر كل ناتج مُولَّد - مسارات الإزاحة، المعاينة، مسارات الأداة - كعقدة فرعية مستقلة لها مفتاح إظهار خاص بها.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              المفتاح
+            </th>
+            <th align="left">
+              الإجراء
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              نقل التركيز إلى العنصر المرئي السابق أو التالي
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>→</code>
+            </td>
+            <td align="left">
+              توسيع فئة/ملف، أو نقل التركيز إلى أول عنصر فرعي
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>←</code>
+            </td>
+            <td align="left">
+              طيّ فئة/ملف، أو نقل التركيز إلى العنصر الأب
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              القفز إلى العنصر الأول أو الأخير في الشجرة
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              تحديد العنصر (يفتح الخصائص) أو تبديل توسيع الفئة
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              إزالة عقدة الملف أو الناتج المركَّز عليها
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>V</code>
+            </td>
+            <td align="left">
+              تبديل رؤية الطبقة المحددة
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="canvas-controls">
+        عناصر التحكم في اللوحة الرسومية
+      </h3>
+      <p>
+        تكون عناصر التحكم هذه فعّالة عندما تتلقى منطقة <strong>اللوحة الرسومية</strong> التركيز.
+      </p>
+      <p>
+        <strong>التحكم في العرض</strong>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              المفتاح
+            </th>
+            <th align="left">
+              الإجراء
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> / <code>←</code> / <code>→</code>
+            </td>
+            <td align="left">
+              تحريك العرض
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Arrow</code>
+            </td>
+            <td align="left">
+              تحريك أسرع
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>+</code> / <code>-</code>
+            </td>
+            <td align="left">
+              تكبير / تصغير
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>F</code> / <code>=</code>
+            </td>
+            <td align="left">
+              ملاءمة كل الأشكال الهندسية للعرض
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              التبديل بين اللوحة الرسومية ثنائية الأبعاد وعرض مسارات الأداة ثلاثي الأبعاد
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>العرض والأدوات</strong>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              المفتاح
+            </th>
+            <th align="left">
+              الإجراء
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>W</code>
+            </td>
+            <td align="left">
+              تبديل وضع إطار سلكي
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>G</code>
+            </td>
+            <td align="left">
+              تبديل رؤية الشبكة
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>B</code>
+            </td>
+            <td align="left">
+              تعيين نقطة الأصل إلى الزاوية السفلية اليسرى (معاينة)
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>C</code>
+            </td>
+            <td align="left">
+              تعيين نقطة الأصل إلى المركز (معاينة)
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>O</code>
+            </td>
+            <td align="left">
+              حفظ/تأكيد موضع نقطة الأصل الحالي
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>العرض ثلاثي الأبعاد</strong>
+      </p>
+      <p>
+        تنطبق هذه بمجرد أن يتلقى منفذ العرض ثلاثي الأبعاد التركيز. اضغط <code>F2</code> للدخول إلى العرض ثلاثي الأبعاد، ثم <code>F6</code> حتى يصل التركيز إلى منفذ العرض.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              المفتاح
+            </th>
+            <th align="left">
+              الإجراء
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> / <code>←</code> / <code>→</code>
+            </td>
+            <td align="left">
+              تدوير الكاميرا حول الهدف
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Arrow</code>
+            </td>
+            <td align="left">
+              تحريك هدف الكاميرا
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>+</code> / <code>-</code>
+            </td>
+            <td align="left">
+              تكبير / تصغير
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Page Up</code> / <code>Page Down</code>
+            </td>
+            <td align="left">
+              تكبير / تصغير
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>F</code>
+            </td>
+            <td align="left">
+              ملاءمة النموذج للعرض
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              العودة إلى اللوحة الرسومية ثنائية الأبعاد
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="property-panel-right-sidebar">
+        لوحة الخصائص (الشريط الجانبي الأيمن)
+      </h3>
+      <p>
+        تتولى هذه اللوحة إدخال المعاملات لعقدة المرحلة المحددة. تتغير الحقول المعروضة بحسب المرحلة، لذا تنطبق المفاتيح نفسها في كل مكان.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              المفتاح
+            </th>
+            <th align="left">
+              الإجراء
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code> / <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              الانتقال إلى الحقل التالي أو السابق
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↓</code> / <code>↑</code>
+            </td>
+            <td align="left">
+              التنقل بين صفوف الخصائص
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              تحرير عنصر التحكم في الصف المركَّز عليه
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↓</code> / <code>↑</code> <em>(في حقل رقمي أو قائمة منسدلة)</em>
+            </td>
+            <td align="left">
+              تغيير القيمة خطوةً، كما يفعل عنصر التحكم عادةً
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> <em>(أثناء التحرير)</em>
+            </td>
+            <td align="left">
+              اعتماد القيمة والانتقال إلى الصف التالي
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code> <em>(أثناء التحرير)</em>
+            </td>
+            <td align="left">
+              إعادة التركيز إلى الصف؛ وتبقى القيمة المكتوبة مطبّقة
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="modals-dialogs">
+        النوافذ المنبثقة ومربعات الحوار
+      </h2>
+      <p>
+        عندما تكون نافذة منبثقة مفتوحة، يُحصر التركيز داخلها حتى تُغلق، وتُعطَّل مفاتيح التنقل العامة (<code>F6</code>). ويعيد إغلاق النافذة التركيز إلى العنصر الذي فتحها. وحيث يكون محتوى النافذة قابلاً للتمرير، يقع التركيز على المحتوى القابل للتمرير بحيث تعمل مفاتيح الأسهم و<code>Page Up</code> / <code>Page Down</code> فوراً.
+      </p>
+      <h3 id="general-navigation">
+        التنقل العام
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              المفتاح
+            </th>
+            <th align="left">
+              الإجراء
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code>
+            </td>
+            <td align="left">
+              التنقل للأمام بين حقول الإدخال والأزرار
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              التنقل للخلف بين حقول الإدخال والأزرار
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              إغلاق النافذة أو إلغاء الإجراء الحالي
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              تمرير محتوى نافذة طويلة
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="confirmations">
+        التأكيدات
+      </h3>
+      <p>
+        لا يوفّر EasyTrace5000 خاصية التراجع. لذلك يطلب حذف عملية أو ناتج مُولَّد تأكيداً أولاً. التأكيد مربع حوار تنبيه، يمكن الوصول إلى أزراره بـ <code>Tab</code>، ويلغي <code>Escape</code> الإجراء، ويعود التركيز إلى عقدة الشجرة التي كنت عليها في الحالتين.
+      </p>
+      <h3 id="sortable-lists-export-manager">
+        القوائم القابلة للترتيب (مدير التصدير)
+      </h3>
+      <p>
+        قائمة العمليات في مدير التصدير تعمل بالسحب والإفلات، مع مكافئ كامل بلوحة المفاتيح:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              المفتاح
+            </th>
+            <th align="left">
+              الإجراء
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Space</code>
+            </td>
+            <td align="left">
+              <strong>التقاط</strong> العنصر المركَّز عليه لإعادة ترتيبه
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              تحريك العنصر الملتقط لأعلى أو لأسفل القائمة
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Space</code>
+            </td>
+            <td align="left">
+              <strong>إفلات</strong> العنصر في موضعه الجديد
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              إلغاء الالتقاط وإعادة الموضع
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="drill-tooling-table">
+        جدول أدوات الثقب
+      </h3>
+      <p>
+        جدول الثقب حسب القطر شبكة داخل نافذة منبثقة. ينقل <code>Tab</code> بين الخلايا ويغلق <code>Escape</code> النافذة. يحمل كل حقل إدخال وكل قائمة منسدلة اسماً قابلاً للوصول يذكر قطر الثقب والعمود معاً، فلا يُعلَن عن أي خلية كرقم مجرد.
+      </p>
+      <h2 id="screen-reader-support">
+        دعم قارئات الشاشة
+      </h2>
+      <h3 id="live-regions">
+        المناطق الحية
+      </h3>
+      <ul>
+        <li>
+          <strong>منطقة الحالة</strong>: تحمل منطقة مهذّبة (polite) رسائل التقدم والإكمال العادية؛ وتحمل منطقة حازمة (assertive) منفصلة الأخطاء، فلا تضيع الأهمية العاجلة.
+        </li>
+        <li>
+          نص الحالة المرئي ليس منطقة حية بحد ذاته. لذلك فإن حالته الخاملة، التي تعود بعد ثوانٍ قليلة من كل رسالة، صامتة بدلاً من أن يُعاد الإعلان عنها.
+        </li>
+        <li>
+          تعلن رسائل الحالة عن تحميل الملفات، وتقدّم التوليد، واكتمال المراحل، والأخطاء.
+        </li>
+        <li>
+          أثناء تنفيذ مهمة طويلة، تغطي طبقة تقدّم الصفحة: لا يمكن تحرير أي شيء آخر أو إفلاته أو بدؤه، ويوقف <code>Escape</code> أو زر الإلغاء فيها المهمة، ويُعلَن عن تقدّمها عبر منطقة حالة مهذّبة، ويعود التركيز إلى حيث كان عند انتهائها.
+        </li>
+        <li>
+          يحتفظ سجل الحالة بالتاريخ الكامل ويمكن الوصول إليه من لوحة المفاتيح: انتقل بـ <code>Tab</code> إلى السهم في يسار شريط الحالة واضغط <code>Enter</code>.
+        </li>
+      </ul>
+      <h3 id="semantic-structure">
+        البنية الدلالية
+      </h3>
+      <ul>
+        <li>
+          المعالم الرئيسية: <code>&lt;header&gt;</code> (شريط الأدوات)، <code>&lt;main&gt;</code> (اللوحة الرسومية)، <code>&lt;aside&gt;</code> (الأشرطة الجانبية)، <code>&lt;footer&gt;</code> (شريط الحالة)
+        </li>
+        <li>
+          الحفاظ على تسلسل العناوين داخل الأقسام
+        </li>
+        <li>
+          ربط تسميات النماذج بحقول الإدخال عبر <code>for</code>/<code>id</code>
+        </li>
+      </ul>
+      <h3 id="button-labels">
+        تسميات الأزرار
+      </h3>
+      <p>
+        تتضمن كل الأزرار ذات الأيقونات فقط سمات <code>aria-label</code> تصف وظيفتها:
+      </p>
+      <ul>
+        <li>
+          &quot;ملاءمة العرض&quot;، &quot;تكبير&quot;، &quot;تصغير&quot;
+        </li>
+        <li>
+          &quot;تبديل الرؤية&quot;، &quot;حذف&quot;، إلخ.
+        </li>
+      </ul>
+      <h3 id="svg-icons">
+        أيقونات SVG
+      </h3>
+      <p>
+        تُوسَم الأيقونات الزخرفية بـ <code>aria-hidden=&quot;true&quot;</code> عند دخولها الصفحة، بما في ذلك الأيقونات المُدرجة في عقد الشجرة وعقد المراحل بعد التحميل. أما الأيقونات التي تحمل معنى بذاتها فتُمنح اسماً قابلاً للوصول بدلاً من ذلك.
+      </p>
+      <h2 id="wcag-21-compliance">
+        التوافق مع WCAG 2.1
+      </h2>
+      <p>
+        يستهدف EasyTrace5000 التوافق مع <strong>WCAG 2.1 المستوى AA</strong>. ورغم أن التطبيق يعمل بالكامل لمستخدمي لوحة المفاتيح، فإن لبعض الجوانب المرئية (مثل الأشكال الهندسية المعقدة في اللوحة الرسومية) قيوداً متأصلة.
+      </p>
+      <h3 id="implemented-guidelines">
+        الإرشادات المُطبَّقة
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              الإرشاد
+            </th>
+            <th>
+              الوصف
+            </th>
+            <th>
+              الحالة
+            </th>
+            <th>
+              ملاحظات التطبيق
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>1.1.1</strong>
+            </td>
+            <td>
+              المحتوى غير النصي
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              تتضمن الأزرار ذات الأيقونات فقط سمات <code>aria-label</code>؛ وتستخدم الأيقونات الزخرفية <code>aria-hidden=&quot;true&quot;</code>. وتحمل أشكال التوثيق عنصر <code>&lt;title&gt;</code> وتعليقاً توضيحياً.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.3.1</strong>
+            </td>
+            <td>
+              المعلومات والعلاقات
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              معالم HTML5 دلالية (<code>&lt;main&gt;</code>، <code>&lt;aside&gt;</code>، <code>&lt;nav&gt;</code>) وأدوار ARIA صحيحة للشجرة في لوحة العمليات.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.3.2</strong>
+            </td>
+            <td>
+              التسلسل ذو المعنى
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              يطابق ترتيب DOM التخطيط المرئي؛ ويتدفق ترتيب التركيز منطقياً عبر الأشرطة الجانبية واللوحة الرسومية.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.1</strong>
+            </td>
+            <td>
+              استخدام اللون
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              تستخدم رسائل الحالة (نجاح/خطأ) تسميات نصية ومؤشرات لونية معاً.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.13</strong>
+            </td>
+            <td>
+              المحتوى عند التمرير/التركيز
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              يضمن <code>TooltipManager</code> المخصص أن تكون التلميحات ثابتة عند التركيز، وقابلة للتمرير فوقها، ولا تحجب المحتوى النشط.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.1</strong>
+            </td>
+            <td>
+              لوحة المفاتيح
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              جميع العناصر التفاعلية (الأزرار، حقول الإدخال، عقد الشجرة، اللوحة الرسومية) قابلة للوصول بلوحة المفاتيح.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.2</strong>
+            </td>
+            <td>
+              عدم حبس لوحة المفاتيح
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              تحبس مربعات الحوار التركيز عمداً أثناء فتحها لكنها تحرره بشكل صحيح عند إغلاقها.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.4</strong>
+            </td>
+            <td>
+              اختصارات المفاتيح الحرفية
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              يقتصر نطاق الاختصارات أحادية المفتاح على المنطقة التي تملكها، وتُعطَّل تماماً داخل النماذج وإدخال النص.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.1</strong>
+            </td>
+            <td>
+              تجاوز الكتل
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              يظهر رابط &quot;الانتقال إلى اللوحة الرسومية&quot; عند أول ضغطة على Tab.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.3</strong>
+            </td>
+            <td>
+              ترتيب التركيز
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              تدير النوافذ المنبثقة واللوحات التركيز منطقياً؛ ويعيد إغلاق النافذة التركيز إلى العنصر الذي فتحها.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.6</strong>
+            </td>
+            <td>
+              العناوين والتسميات
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              تحدد عناوين وصفية جميع أقسام مساحة العمل الرئيسية؛ ولحقول الإدخال عناصر <code>&lt;label&gt;</code> مرتبطة بها.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.7</strong>
+            </td>
+            <td>
+              ظهور التركيز
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              تظهر حلقات تركيز CSS عالية التباين (<code>:focus-visible</code>) على جميع العناصر التفاعلية.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.5.3</strong>
+            </td>
+            <td>
+              التسمية ضمن الاسم
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              تطابق الأسماء القابلة للوصول النص المرئي. تعتمد روابط التنقل على نصها المرئي؛ ولا يُستخدم <code>aria-label</code> إلا لعناصر التحكم ذات الأيقونات فقط، حيث يطابق التلميح المرئي.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.2.1</strong>
+            </td>
+            <td>
+              عند التركيز
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              لا يؤدي التركيز على حقول الإدخال أو عناصر الشجرة أبداً إلى تغيير السياق (إرسال/تنقل).
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.2.2</strong>
+            </td>
+            <td>
+              عند الإدخال
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              تحدّث تغييرات المعاملات المعاينة أو تتطلب تأكيداً صريحاً؛ ولا توجد عمليات إعادة تحميل غير متوقعة للصفحة.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>4.1.2</strong>
+            </td>
+            <td>
+              الاسم، الدور، القيمة
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              تستخدم عناصر التحكم المخصصة (عرض الشجرة، المفاتيح) أدوار ARIA الصحيحة (<code>tree</code>، <code>treeitem</code>، <code>button</code>).
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>4.1.3</strong>
+            </td>
+            <td>
+              رسائل الحالة
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              يُعلَن عن التحديثات الديناميكية (تحميل الملفات، تقدّم التوليد، رسائل النجاح) عبر مناطق <code>aria-live</code>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="partial-or-planned-support">
+        دعم جزئي أو مخطط له
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              الإرشاد
+            </th>
+            <th>
+              الوصف
+            </th>
+            <th>
+              الحالة
+            </th>
+            <th>
+              ملاحظات
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>1.4.3</strong>
+            </td>
+            <td>
+              التباين (الحد الأدنى)
+            </td>
+            <td>
+              جزئي
+            </td>
+            <td>
+              يحقق معظم النص الافتراضي نسبة 4.5:1، لكن بعض النصوص الثانوية ونصوص التلميح في السمتين الافتراضيتين الداكنة والفاتحة لا تحققها. تتوفر سمتان داكنة وفاتحة عاليتا التباين، تُختاران من شاشة الترحيب.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.10</strong>
+            </td>
+            <td>
+              إعادة التدفق
+            </td>
+            <td>
+              جزئي
+            </td>
+            <td>
+              صُمّم تخطيط مساحة العمل لمنفذ عرض أفقي ولا يُعاد تدفقه إلى عمود واحد؛ وتحت نحو 768 بكسل CSS يظهر شريط تحذير بدلاً من ذلك. ولأن تكبير المتصفح يضيّق منفذ العرض أثناء التكبير، يُبلَغ هذا الحد عند تكبير عالٍ على شاشة عريضة. والألواح الجانبية القابلة للطي مخطط لها. وفي الأثناء، يكبّر تكبير النص فقط أو تحجيم العرض في نظام التشغيل دون تضييق منفذ العرض.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.11</strong>
+            </td>
+            <td>
+              التباين غير النصي
+            </td>
+            <td>
+              جزئي
+            </td>
+            <td>
+              قد تقل بعض حدود الواجهة والحالات المعطّلة في السمات الافتراضية عن 3:1؛ والسمات عالية التباين هي البديل.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.1.1</strong>
+            </td>
+            <td>
+              المحتوى غير النصي (العرض ثلاثي الأبعاد)
+            </td>
+            <td>
+              جزئي
+            </td>
+            <td>
+              عرض مسارات الأداة ثلاثي الأبعاد لوحة WebGPU بلا مكافئ غير مرئي. تظهر إحصاءات مسارات الأداة - عدد التمريرات، الوقت المقدّر، مسافة التنقل - كنص على عقدة مسارات الأداة في شجرة العمليات وفي مدير التصدير. ولا يتطلب أي جزء من سير العمل العرض ثلاثي الأبعاد.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.2.x</strong>
+            </td>
+            <td>
+              الوسائط المعتمدة على الوقت
+            </td>
+            <td>
+              غير منطبق
+            </td>
+            <td>
+              لا يحتوي التطبيق على محتوى صوتي أو مرئي.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="known-limitations">
+        القيود المعروفة
+      </h2>
+      <ol>
+        <li>
+          <p>
+            <strong>التفاعل مع اللوحة الرسومية</strong>: معاينة اللوحة الرسومية ثنائية الأبعاد مرئية فقط. بيانات الأشكال الهندسية متاحة عبر شجرة العمليات، لكن العلاقات المكانية تتطلب فحصاً بصرياً.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>العرض ثلاثي الأبعاد</strong>: عرض مسارات الأداة ثلاثي الأبعاد مرئي فقط، وإن كانت الكاميرا قابلة للتشغيل بالكامل بلوحة المفاتيح. ولا يتطلبه أي جزء من سير العمل: يمكن توليد عملية وتصديرها وقصّها دون فتحه أبداً.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>ملاحظات الأشكال الهندسية المعقدة</strong>: عند توليد مسارات الإزاحة أو مسارات الأداة، تُعرض النتائج الهندسية التفصيلية بصرياً لكن لا يُعلَن عنها بالكامل لقارئات الشاشة بما يتجاوز التقدّم وحالة النجاح/الفشل.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>رفع الملفات بالسحب والإفلات</strong>: يتطلب جهاز تأشير. البديل: انقر على مناطق الإفلات، أو استخدم أزرار إدخال الملفات في شجرة العمليات.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>الأجهزة اللمسية</strong>: يعمل التكبير/التحريك باللمس، لكن التنقل بلوحة المفاتيح هو المسار الأساسي لإمكانية الوصول.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>التحذيرات المرمّزة بالألوان</strong>: تستخدم تحذيرات عمليات الثقب ترميزاً لونياً (أخضر/أصفر/أحمر). وتقدّم رسائل الحالة أوصافاً نصية للمعلومات نفسها.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>منافذ العرض الضيقة والتكبير العالي</strong>: راجع الإرشاد 1.4.10 أعلاه. يعيد تدوير الجهاز اللوحي إلى الوضع الأفقي، أو توسيع النافذة، مساحة العمل الكاملة.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>الصوت</strong>: لا يُصدر EasyTrace5000 أي صوت. يُبلَّغ عن كل تغيير في الحالة كنص، فلا تُنقل أي معلومة بالصوت وحده.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>EasyShape5000</strong>: يغطي هذا الدليل EasyTrace5000 فقط.
+          </p>
+        </li>
+      </ol>
+      <h2 id="reporting-issues">
+        الإبلاغ عن المشكلات
+      </h2>
+      <p>
+        إذا واجهت عوائق في إمكانية الوصول، يُرجى الإبلاغ عنها عبر <strong>GitHub Issues</strong>.
+      </p>
+      <p>
+        يتوفر قالب مخصص لهذه التقارير لضمان تضمين التفاصيل التقنية اللازمة.
+      </p>
+      <ol>
+        <li>
+          انتقل إلى <a href="https://github.com/RicardoJCMarques/EasyCAM5000/issues/new/choose">صفحة New Issue</a>
+        </li>
+        <li>
+          اختر قالب <strong>Accessibility Report</strong>
+        </li>
+        <li>
+          املأ التفاصيل المطلوبة (المتصفح، نظام التشغيل، التقنية المساعدة)
+        </li>
+      </ol>
+      <h2 id="resources">
+        الموارد
+      </h2>
+      <ul>
+        <li>
+          <a href="https://www.w3.org/WAI/WCAG21/quickref/">إرشادات WCAG 2.1</a>
+        </li>
+        <li>
+          <a href="https://www.w3.org/WAI/ARIA/apg/">ممارسات تأليف WAI-ARIA</a>
+        </li>
+        <li>
+          <a href="https://webaim.org/techniques/keyboard/">اختبار لوحة المفاتيح من WebAIM</a>
+        </li>
+      </ul>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="التذييل">
+      <p>
+        <a href="#doc-content" draggable="false" aria-label="العودة إلى أعلى الصفحة">العودة إلى الأعلى</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="مستودع GitHub (يفتح في علامة تبويب جديدة)">GitHub</a> |
+        <a href="/#support" draggable="false" aria-label="ادعم التطوير عبر الرعاية">ادعم التطوير</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false" aria-label="ترخيص AGPLv3 (يفتح في علامة تبويب جديدة)">مرخّص بموجب AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false" aria-label="Eltryus، مطوّر EasyCAM5000">من ELTRYUS</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile Menu Logic
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "ar", map = {"en":"accessibility","pt":"accessibility.pt.html","es":"accessibility.es.html","fr":"accessibility.fr.html","de":"accessibility.de.html","vi":"accessibility.vi.html","zh":"accessibility.zh.html","ar":"accessibility.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/guide.html
+    @description EasyShape5000 Guía de flujo de trabajo
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 Doc - Guía del flujo de trabajo de fresado CNC</title>
+
+  <meta name="description" content="Flujo de trabajo paso a paso para fresadora CNC: importe SVG o STL, colóquelo, asigne operaciones, genere trayectorias 2D y 3D, defina los números de herramienta y exporte G-code con cambios de herramienta.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/guide">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/guide">
+  <meta property="og:title" content="EasyShape5000 Doc - Guía del flujo de trabajo de fresado CNC">
+  <meta property="og:description" content="Flujo de trabajo paso a paso para fresadora CNC: importe SVG o STL, colóquelo, asigne operaciones, genere trayectorias 2D y 3D, defina los números de herramienta y exporte G-code con cambios de herramienta.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="es_ES">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "es",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "Documentación de EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide",
+        "name": "EasyShape5000 Doc - Guía del flujo de trabajo de fresado CNC",
+        "inLanguage": "es",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article",
+        "headline": "Guía del flujo de trabajo de fresado de EasyShape5000",
+        "description": "Flujo de trabajo paso a paso para fresadora CNC: importe SVG o STL, colóquelo, asigne operaciones, genere trayectorias 2D y 3D, defina los números de herramienta y exporte G-code con cambios de herramienta.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide",
+        "inLanguage": "es",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentación", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Guía de flujo de trabajo", "item": "https://cam.eltryus.design/easyshape5000/doc/guide" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Página de inicio de EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.es.html" draggable="false">Documentación</a></li>
+        <li><span aria-current="page">Guía de flujo de trabajo</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Alternar menú de navegación" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navegación principal">
+      <a href="guide.es.html" class="active" aria-current="page" draggable="false">Guía de flujo de trabajo</a>
+      <a href="operations.es.html" draggable="false">Operaciones</a>
+      <a href="parameters.es.html" draggable="false">Parámetros</a>
+      <a href="accessibility.es.html" draggable="false">Accesibilidad</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">Abrir la aplicación</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositorio de GitHub (se abre en una pestaña nueva)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Cambiar tema" aria-label="Cambiar tema">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Tabla de contenidos">
+      <p class="doc-sidebar-title">Contenido</p>
+      <ol>
+        <li><a href="#interface" draggable="false">Vista general de la interfaz</a></li>
+        <li><a href="#how-a-job-works" draggable="false">Grupos y etapas</a></li>
+        <li>
+          <a href="#workflow" draggable="false">El flujo de trabajo</a>
+          <ol>
+            <li><a href="#workflow-import" draggable="false">1. Importar archivos</a></li>
+            <li><a href="#workflow-scene" draggable="false">2. El árbol de escena</a></li>
+            <li><a href="#workflow-assign" draggable="false">3. Asignar operaciones</a></li>
+            <li><a href="#workflow-geometry" draggable="false">4. Geometría</a></li>
+            <li><a href="#workflow-strategy" draggable="false">5. Profundidad y vista previa</a></li>
+            <li><a href="#workflow-toolpaths" draggable="false">6. Trayectorias</a></li>
+            <li><a href="#workflow-export" draggable="false">7. Exportar</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#op-3d" draggable="false">Trabajar en 3D</a>
+          <ol>
+            <li><a href="#coordinates" draggable="false">Bruto, Z cero y coordenadas</a></li>
+            <li><a href="#rotary-frame" draggable="false">El marco rotatorio</a></li>
+          </ol>
+        </li>
+        <li><a href="#scene-management" draggable="false">Gestión de la escena</a></li>
+        <li><a href="#transforms" draggable="false">Transformaciones de forma</a></li>
+        <li><a href="#machine-settings" draggable="false">Bruto y ajustes de máquina</a></li>
+        <li><a href="#export-manager" draggable="false">El Gestor de exportación</a></li>
+        <li><a href="#tips" draggable="false">Consejos y solución de problemas</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+      <div class="callout callout--warning">
+        <p>El desarrollo avanza rápido y la documentación puede estar desactualizada. Proceda con cierta precaución.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Guía del flujo de trabajo de fresado de EasyShape5000</h1>
+        <p class="tagline">De SVG o STL a G-code para su fresadora CNC</p>
+      </section>
+
+      <section id="interface">
+        <h2>Vista general de la interfaz</h2>
+        <p>Un lienzo central con una barra lateral a cada lado. A la izquierda, el panel <strong>Operaciones</strong> está encima de <strong>Objetos importados</strong>, el árbol de escena. A la derecha, <strong>Configuración del bruto</strong>, después <strong>Ajustes de máquina</strong> y luego <strong>Ajustes de la operación</strong> para lo que tenga seleccionado. El pie muestra el estado, el registro y las opciones de visualización.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-interface.svg"></div>
+          <figcaption>(1) Barra de herramientas, (2) Operaciones, (3) Árbol de escena, (4) Lienzo, (5) Configuración del bruto, (6) Ajustes de máquina, (7) Ajustes de la operación, (8) Barra de estado</figcaption>
+        </figure>
+
+        <p>Ajustes de la operación cambia según la selección. Seleccione una forma y obtendrá sus campos de transformación y las pestañas de operación. Seleccione una etapa dentro de una operación y obtendrá los parámetros de esa etapa, con su botón debajo.</p>
+
+        <h3>2D y 3D</h3>
+        <p>El lienzo empieza en 2D. Al seleccionar una etapa de <strong>Trayectorias</strong> se pasa a la vista 3D, porque es ahí donde vale la pena mirar una trayectoria. Las operaciones 3D cambian antes: Grabado en V, Relieve y Rotatorio se dibujan en 3D desde su primera etapa, ya que no hay nada plano que mostrar. Una malla seleccionada en la pestaña Rotatorio se dibuja sobre el eje rotatorio, donde se va a cortar.</p>
+        <p>El botón de vista a la derecha de la barra de herramientas - o <kbd>F2</kbd> - alterna entre 2D y 3D. Una escena sin geometría 2D permanece en 3D.</p>
+      </section>
+
+      <section id="how-a-job-works">
+        <h2>Grupos y etapas</h2>
+        <p>Las operaciones se asignan <strong>por forma</strong>. Seleccione formas y suéltelas en un <strong>grupo de operación</strong>: el grupo posee esas formas y sus parámetros, y puede tener tantos como quiera.</p>
+        <p>Cada grupo se genera después por <strong>etapas</strong>. Una etapa es aquello sobre lo que actúa el botón grande: defina los parámetros de esa etapa, ejecútela y obtendrá una capa que puede mostrar, ocultar y rehacer por separado. Volver a ejecutar una etapa sustituye su propia capa y borra las posteriores, nunca las anteriores.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-steps.svg"></div>
+          <figcaption>Las operaciones planas pasan por cuatro etapas. Las operaciones 3D fijan su profundidad al generarse, así que pasan por tres.</figcaption>
+        </figure>
+
+        <p>Si cambia algo de lo que depende una etapa anterior - el diámetro de la herramienta, la posición de una forma, el eje rotatorio - el grupo se invalida: se borran las etapas posteriores y el mensaje indica a cuál volver. Cambiar una velocidad de avance nunca le hará perder la geometría.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-bucket.svg"></div>
+          <figcaption>Un grupo tras una ejecución completa. Cada etapa produce una capa, con su propio interruptor de visibilidad.</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <h4>La etapa Trayectorias es una vista previa del programa</h4>
+          <p>Lo que dibuja es lo que se exporta: el mismo movimiento, el mismo orden, las mismas profundidades. Solo el preámbulo, el epílogo y los movimientos entre operaciones se añaden después, cuando el Gestor de exportación compone el trabajo. Un grupo que no ha pasado por <em>Calcular trayectorias</em> no aparece allí.</p>
+        </div>
+
+        <p>Mientras se ejecuta una etapa, el resto de la página espera bajo una capa de progreso. <em>Cancelar</em>, o <kbd data-i18n="keys.escape">Esc</kbd>, detiene una generación.</p>
+      </section>
+
+      <section id="workflow">
+        <h2>El flujo de trabajo</h2>
+        <p>Importe un diseño, seleccione formas, asigne operaciones, lleve cada grupo por sus etapas y exporte.</p>
+
+        <h3 id="workflow-import">1. Importar archivos</h3>
+        <p>Arrastre y suelte un SVG o un STL sobre el lienzo, o use Acciones &rarr; Importar archivos…. Un SVG conserva su estructura de grupos: los grupos se convierten en grupos del árbol de escena y los trazados y formas en elementos seleccionables. Un STL llega como un grupo con una malla por cada sólido del archivo.</p>
+        <p>Nada se modifica al importar. Mueva, gire y escale cuanto quiera: la geometría original se conserva y sus transformaciones se aplican encima, así que siempre puede volver al punto de partida. Una malla es un objeto de escena como cualquier forma, con un desplazamiento en Z y dos rotaciones más propias (vea <a href="#transforms" draggable="false">Transformaciones de forma</a>).</p>
+
+        <h3 id="workflow-scene">2. El árbol de escena</h3>
+        <p><strong>Objetos importados</strong> (barra lateral izquierda, panel inferior) enumera cada forma y grupo de su espacio de trabajo. Cada fila tiene tres controles:</p>
+        <dl>
+          <dt>Visibilidad (icono de ojo)</dt>
+          <dd>Oculta la forma en el lienzo. Las formas ocultas se omiten en la selección por marco y quedan fuera de la exportación.</dd>
+          <dt>Bloqueo (icono de candado)</dt>
+          <dd>Impide mover, girar o eliminar la forma. Todavía puede seleccionarla, para poder desbloquearla de nuevo.</dd>
+          <dt>Eliminar (icono de papelera)</dt>
+          <dd>La quita de la escena. Deshaga con <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Z</kbd>.</dd>
+        </dl>
+        <p>Los grupos se pueden contraer, y bloquear un grupo bloquea todo su contenido. Grupo y Desagrupar están en la barra de herramientas del árbol (<kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd> y <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd>). Desagrupar nunca mueve nada: los hijos conservan la posición que tenían.</p>
+
+        <h3 id="workflow-assign">3. Asignar operaciones</h3>
+        <p>Seleccione una o más formas y elija una operación en las pestañas de la derecha. Las formas pasan a un grupo nuevo y los parámetros aparecen con valores predeterminados razonables para la herramienta que sugiere esa operación.</p>
+        <p>Un grupo posee sus formas y sus propios parámetros. La misma forma puede pertenecer a más de uno - un cajeado y un perfilado sobre el mismo contorno es lo normal - y cada uno se genera de forma independiente. Relieve y Rotatorio admiten exactamente una malla por grupo; una selección con más se rechaza.</p>
+
+        <h3 id="workflow-geometry">4. Generar la geometría</h3>
+        <p>Ejecute la primera etapa del grupo. En las operaciones planas es <strong>Geometría XY</strong>: herramienta, lado de corte, paso lateral y lo demás que necesite esa operación.</p>
+        <p>El resultado aparece como una capa de <strong>Equidistancias</strong>: líneas centrales finas en el lienzo que muestran por dónde pasará la herramienta. Las curvas siguen siendo curvas, así que un círculo desplazado se exporta como un arco real y no como cien segmentos cortos.</p>
+        <p>Si después cambia un parámetro de geometría, el grupo queda invalidado hasta que lo regenere.</p>
+
+        <h3 id="workflow-strategy">5. La profundidad y la vista previa</h3>
+        <p>Solo operaciones planas. Con las equidistancias generadas, seleccione la capa Equidistancias y defina los parámetros de profundidad: profundidad de corte, multiprofundidad y profundidad por pasada, entrada, pestañas de sujeción en un perfilado, una pasada de acabado en un cajeado.</p>
+        <p>Pulse <em>Generar vista previa</em> para obtener la capa <strong>Vista previa</strong>: las trayectorias redibujadas con el diámetro real de la herramienta, para ver el material que se eliminará de verdad y no la línea que sigue el centro del cabezal. Es la última oportunidad de detectar una fresa demasiado ancha para el detalle de su diseño.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-offset-vs-preview.svg"></div>
+          <figcaption>Equidistancias (línea central) frente a Vista previa (ancho completo de la herramienta)</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>La profundidad de corte se divide en tantas pasadas como haga falta; la última se lleva lo que quede</figcaption>
+        </figure>
+
+        <h3 id="workflow-toolpaths">6. Calcular las trayectorias</h3>
+        <p>Seleccione la capa Vista previa (la capa Trayectorias 3D en una operación 3D) y defina los parámetros de máquina: velocidad de avance, velocidad de bajada, velocidad de cabezal y espera, el número de herramienta y si se optimiza.</p>
+        <p>Pulse <em>Calcular trayectorias</em>. El lienzo pasa a la vista 3D para que revise el resultado: pasadas de profundidad, entradas, retracciones y movimientos rápidos. El botón de vista de la barra de herramientas, o <kbd>F2</kbd>, le devuelve a 2D.</p>
+
+        <h3 id="workflow-export">7. Exportar el G-code</h3>
+        <p>Seleccione la capa Trayectorias para ver un resumen y abra el <a href="#export-manager" draggable="false">Gestor de exportación</a> desde su etapa Salida o con Acciones &rarr; Exportar archivos….</p>
+      </section>
+
+      <section id="op-3d">
+        <h2>Trabajar en 3D</h2>
+        <p>Grabado en V, Relieve y Rotatorio cortan a una profundidad distinta en cada punto en lugar de a una profundidad plana por pasada. Se saltan la etapa de profundidad: la altura forma parte de la trayectoria y se decide al generar la geometría.</p>
+        <p>Relieve y Rotatorio toman una malla de la escena. La resolución, el bruto y la profundidad son parámetros de la operación; dónde está el modelo y cómo está girado es su Transformación de forma. Cambie cualquiera de ellos y vuelva a generar: el modelo se rebana de nuevo cada vez, así que no hace falta volver a importarlo.</p>
+        <p>La vista 3D dibuja el bruto, el modelo y las trayectorias. Todavía no los anima.</p>
+
+        <h3 id="coordinates">Bruto, Z cero y coordenadas</h3>
+        <p>Esta es la parte que conviene tener bien antes de generar nada. La geometría se coloca donde la ponen su archivo y sus transformaciones, y se mecaniza donde el bruto dice que está: nada la realinea por usted.</p>
+        <p>Dos ajustes de Configuración del bruto deciden dónde cree la fresa que está el material:</p>
+        <dl>
+          <dt>Grosor del bruto</dt>
+          <dd>El espesor de la pieza en bruto. La profundidad se mide respecto a él, y la comprobación de profundidad máxima lo usa para impedir que una operación corte la mesa.</dd>
+          <dt>Referencia de Z cero</dt>
+          <dd>Si Z0 es la <em>superficie del material</em> o la <em>mesa de la máquina</em>. La que elija debe ser aquella en la que realmente pone a cero la máquina, porque todas las profundidades del programa se miden desde ella.</dd>
+        </dl>
+        <p>Las operaciones planas funcionan entonces de la forma habitual: X e Y salen de dónde está la forma en la escena, y Z de la profundidad que defina respecto a ese origen.</p>
+        <p>Un relieve plano se coloca con la parte superior del modelo en la superficie del bruto. Su <strong>desplazamiento Z</strong> lo mueve desde ahí: un valor negativo lo hunde en el bruto para un tallado más profundo, uno positivo lo eleva, y lo que sobresalga de la superficie queda plano a nivel de la superficie. <em>Profundidad inicial</em> baja todo el tallado de la misma manera.</p>
+        <p>Cambiar el grosor del bruto o la referencia de Z cero no afecta a la geometría generada, pero deja obsoletas las trayectorias calculadas: vuelva a calcularlas antes de exportar. El ancho y el largo del bruto solo cambian lo que dibuja la vista.</p>
+
+        <h3 id="rotary-frame">El marco rotatorio</h3>
+        <p>Las operaciones rotatorias e indexadas no usan en absoluto la imagen plana. X va a lo largo del eje rotatorio (Y con un rotatorio de eje B) y, por defecto, Z0 es la <strong>línea central de rotación</strong>, así que una Z negativa por debajo de la línea central es una salida correcta, no un error. Dos ajustes mueven ese cero:</p>
+        <dl>
+          <dt>Z0 absoluto</dt>
+          <dd>En los postprocesadores que lo admiten, Z0 es la mesa de la máquina: cada programa de 4.º eje se eleva según la <em>Altura del eje rotatorio</em> que introduzca, nada puede ir por debajo de Z0, y se rechaza un programa que mezcle trabajo plano y de 4.º eje, o que use sustitución de eje.</dd>
+          <dt>Ruta de 4.º eje</dt>
+          <dd>La ruta de sustitución de eje (Y lleva la longitud de arco) mide desde la parte superior del bruto.</dd>
+        </dl>
+        <p>La rotación, la simetría y el origen del espacio de trabajo no afectan a las operaciones rotatorias, y la comprobación de profundidad máxima tampoco se aplica, porque supone un bruto plano y un trabajo rotatorio la sobrepasa legítimamente.</p>
+        <p>La malla se centra sobre el eje en sentido transversal. A lo largo del eje, <em>Plato</em> de la Transformación de forma pone en el origen el extremo que sujeta el plato, <em>Centro</em> su punto medio y <em>Restablecer</em> la posición propia de su archivo; X, Y y Z la mueven después desde ahí. <em>Lado del plato</em> en Ajustes de máquina indica qué extremo sujeta el plato: los ajustes del extremo del plato de cada operación se aplican ahí y los del extremo de la cola en el otro.</p>
+        <p>La vista 3D dibuja el eje, una rejilla de suelo en el Z0 del programa y el plato - con el contrapunto cuando la sujeción es entre puntos - más allá de cada extremo del corte. Ambos se pueden desactivar en 4.º eje, dentro de Ajustes de máquina. La <a href="operations.es.html#op-rotary-radial" draggable="false">Guía de operaciones</a> trata la sujeción y los ajustes de los extremos.</p>
+        <p>Ajuste el bruto a cómo está montada realmente la pieza y compruebe la configuración del eje A y los límites de recorrido en el controlador antes de ejecutar. Cambiar el eje rotatorio o el lado del plato invalida las operaciones rotatorias; cambiar el postprocesador invalida las indexadas.</p>
+      </section>
+
+      <section id="scene-management">
+        <h2>Gestión de la escena</h2>
+        <p>La escena es un árbol de grupos y formas con deshacer y rehacer completos. Todo cambio estructural se puede revertir.</p>
+        <dl>
+          <dt>Agrupar</dt>
+          <dd>Seleccione dos o más elementos y use Grupo (o <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd>). El grupo nuevo aparece donde estaba el primer elemento seleccionado y nada se mueve.</dd>
+          <dt>Desagrupar</dt>
+          <dd>Seleccione un grupo y use Desagrupar (o <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd>). Los hijos suben al padre del grupo y conservan su posición exacta.</dd>
+          <dt>Arrastrar para mover</dt>
+          <dd>Haga clic y arrastre en el lienzo para mover la selección. Las formas siguen la dirección en que arrastró en pantalla, incluso dentro de un grupo girado o escalado. El movimiento se confirma al soltar.</dd>
+          <dt>Selección múltiple</dt>
+          <dd>Mayús+clic para alternar, Ctrl+clic para añadir, o arrastre un marco. Alt+clic elige la forma individual dentro de un grupo en lugar del grupo.</dd>
+        </dl>
+      </section>
+
+      <section id="transforms">
+        <h2>Transformaciones de forma</h2>
+        <p><strong>Transformación de forma</strong>, en la parte superior de Ajustes de la operación, edita la selección. Su cuadrícula es absoluta: muestra dónde está la selección, y <em>Aplicar</em> - o <kbd>Enter</kbd> en un campo - escribe lo que ha tecleado. <em>Restablecer</em> vuelve a la colocación propia del archivo. Nada de esto altera su archivo original.</p>
+        <dl>
+          <dt>Desplazamiento X / Y</dt>
+          <dd>Cuánto se aleja la selección de donde la puso su archivo, en milímetros.</dd>
+          <dt>Desplazamiento Z</dt>
+          <dd>Solo mallas: cuánto se eleva un modelo de relieve plano desde su asiento en la superficie del bruto (un valor negativo lo hunde). En el marco rotatorio, X, Y y Z mueven la malla desde su sitio en el eje.</dd>
+          <dt>Rotación X / Y</dt>
+          <dd>Solo mallas: inclina el modelo alrededor de su propio eje X y luego de su eje Y, en grados.</dd>
+          <dt>Rotación Z</dt>
+          <dd>Absoluta, en grados, alrededor del centro de la forma, independiente de la escala.</dd>
+          <dt>Inf-Izq / Plato / Centro</dt>
+          <dd>En la escena plana, <em>Inf-Izq</em> y <em>Centro</em> mueven la selección para que su esquina inferior izquierda, o su centro, caiga en el origen. En el marco rotatorio, <em>Plato</em> y <em>Centro</em> colocan la malla a lo largo del eje (ver arriba).</dd>
+          <dt>Escala y Reflejar</dt>
+          <dd>La escala es un factor absoluto - 1.0 es el tamaño original - con sus propios Aplicar y Restablecer. Las casillas de reflejo invierten X o Y de forma independiente y se aplican al instante.</dd>
+        </dl>
+        <p>Un campo que no se aplica a la selección - Z y las rotaciones X/Y en geometría 2D, Inf-Izq en el marco rotatorio, Plato en el plano - permanece en su sitio, desactivado. Con la vista 3D abierta, enfocar un campo de desplazamiento o rotación dibuja una flecha en el modelo que muestra lo que hace un valor positivo.</p>
+        <p>Lo que ve en el lienzo, lo que aparece en la vista 3D y lo que se corta son exactamente los mismos números.</p>
+      </section>
+
+      <section id="machine-settings">
+        <h2>Configuración del bruto y ajustes de máquina</h2>
+        <p><strong>Configuración del bruto</strong> contiene la pieza en bruto: grosor, ancho y largo, material, la referencia de Z cero y el origen. Defina el origen mediante desplazamiento, o con <em>Centro</em> e <em>Inferior izquierda</em>, que lo colocan sobre la selección - o sobre todo, si no hay nada seleccionado. <em>Ajustar al objeto</em> dimensiona el bruto alrededor de la selección; una malla también fija el grosor. Desde el lienzo, <kbd>B</kbd> y <kbd>C</kbd> hacen lo mismo que los dos botones de origen.</p>
+        <p><strong>Ajustes de máquina</strong> se aplican a todas las operaciones: el postprocesador, las unidades y los números de línea, la compensación de longitud de herramienta, Z0 absoluto, las alturas de seguridad y de desplazamiento, el avance rápido, el refrigerante y la aspiración, y el 4.º eje: alrededor de qué eje de la máquina gira el rotatorio, qué extremo sujeta el plato, la ruta, la espera de indexado y lo que dibuja la vista 3D. Cada campo, sus valores y su valor predeterminado se enumeran en la <a href="parameters.es.html#machine-settings" draggable="false">Guía de parámetros</a>.</p>
+        <dl>
+          <dt>Posprocesador</dt>
+          <dd>El dialecto de G-code que espera su controlador. Configúrelo primero: su configuración decide qué otros ajustes aparecen y con qué valor empiezan, y puede bloquear algunos mientras está seleccionado.</dd>
+          <dt>Compensación de longitud</dt>
+          <dd>Se muestra cuando el postprocesador ofrece más de un modo. <em>Tabla de herramientas del controlador</em> indica al control qué compensación usar tras cada cambio; <em>H desde T</em> deja que el control tome la compensación del propio número de herramienta; <em>Medida en el cambio</em> lo deja a la macro del postprocesador, porque la máquina mide la herramienta durante el cambio. Elija la que corresponda a la configuración de su controlador.</dd>
+          <dt>Números de línea</dt>
+          <dd>Cualquier programa puede llevar números de línea <code>N</code>, con el incremento que elija. Cada postprocesador tiene su propio valor predeterminado: algunos controladores y emisores de archivos los necesitan, a la mayoría les da igual.</dd>
+        </dl>
+
+        <div class="callout callout--warning">
+          <h4>Algunos ajustes invalidan operaciones</h4>
+          <p>El indexado 3+1 necesita un postprocesador capaz de mover el eje A o B, así que cambiar el postprocesador invalida las operaciones indexadas generadas. Cambiar el eje rotatorio o el lado del plato invalida todas las operaciones rotatorias. Cualquier otro ajuste de máquina deja obsoletas las trayectorias calculadas hasta que las vuelva a calcular.</p>
+        </div>
+
+        <h3>Los parámetros que conviene entender primero</h3>
+        <p>Los rangos completos y valores predeterminados de cada campo están en la <a href="parameters.es.html" draggable="false">Guía de parámetros</a>. Estos cuatro aparecen en todos los trabajos:</p>
+        <dl>
+          <dt>Herramienta</dt>
+          <dd>Elige la fresa de la biblioteca de herramientas; su diámetro determina todas las equidistancias. En una broca en V, el diámetro de la herramienta es la <strong>parte plana de la punta</strong>, no el ancho que corta en la superficie.</dd>
+          <dt>Número de herramienta</dt>
+          <dd>El número que recibe su controlador. No se adivina nada: en qué ranura está una fresa es algo que solo usted sabe, y un número erróneo es una colisión. Una operación sin número no se genera. Si su máquina no tiene cambiador, 1 en todas las operaciones es correcto.</dd>
+          <dt>Profundidad de corte y Profundidad por pasada</dt>
+          <dd>La profundidad total en el bruto y lo máximo que se retira en una pasada. Se generan automáticamente tantas pasadas como hagan falta.</dd>
+          <dt>Avance, bajada y cabezal</dt>
+          <dd>Velocidad de corte, velocidad de descenso y RPM del cabezal. La bajada suele ser el 30-50% del avance. La espera del cabezal detiene el programa hasta que el cabezal alcanza su velocidad.</dd>
+        </dl>
+      </section>
+
+      <section id="export-manager">
+        <h2>El Gestor de exportación</h2>
+        <p>El Gestor de exportación es donde se junta todo el trabajo: el orden en que se ejecutan las operaciones, los cambios de herramienta entre ellas, los archivos separados y los movimientos de una operación a la siguiente. Ábralo desde la etapa Salida de cualquier operación, o con Acciones &rarr; Exportar archivos….</p>
+
+        <ol>
+          <li><strong>Revise los grupos.</strong> Todo lo que ha pasado por <em>Calcular trayectorias</em> aparece con su tipo, herramienta y número de pasadas. Marque los que quiera.</li>
+          <li><strong>Ordénelos.</strong> Arrástrelos al orden en que quiera ejecutarlos: el orden que defina se considera deliberado. (La lista también se reordena con el teclado: <kbd>Space</kbd> para tomar, flechas para mover, <kbd>Space</kbd> para soltar.)</li>
+          <li><strong>Defina las opciones de salida</strong> (abajo).</li>
+          <li><strong>Calcular trayectorias</strong> para construir el programa y revisar el G-code, con número de líneas, número de operaciones, tiempo estimado y distancia.</li>
+          <li><strong>Exportar archivos</strong> para descargar.</li>
+        </ol>
+
+        <h3>Opciones de salida</h3>
+        <p>Una opción que no se aplica al trabajo actual aparece atenuada, con el motivo al lado.</p>
+        <dl>
+          <dt>Nombre base</dt>
+          <dd>Cada archivo empieza por él, seguido de la operación que contiene. Si se deja vacío, es el nombre de la primera operación. La extensión la determina el postprocesador.</dd>
+          <dt>Exportar como archivo único</dt>
+          <dd>Combina las operaciones en un solo programa, cortado en el orden de la lista.</dd>
+          <dt>Dividir archivos de taladrado por broca</dt>
+          <dd>Modo de varios archivos, para trabajos de taladrado que usan más de una broca: un programa por broca, de modo que cada archivo carga exactamente una herramienta.</dd>
+          <dt>Empaquetar archivos en un único .zip</dt>
+          <dd>Activado por defecto: más de un archivo se descarga como un solo archivo comprimido con el nombre base.</dd>
+          <dt>Incluir comentarios de operación</dt>
+          <dd>Un bloque de comentarios con el nombre de cada operación al principio del programa. Los comentarios de G-code siempre están en inglés, reducidos a ASCII simple, para que cualquier control los lea.</dd>
+          <dt>Comentarios detallados</dt>
+          <dd>Añade a ese bloque la herramienta, los avances, las profundidades, el paso lateral y la Z más profunda de cada operación, para que un archivo antiguo se entienda sin el proyecto.</dd>
+          <dt>Insertar comandos de cambio de herramienta</dt>
+          <dd>Emite T y M6, más la compensación de longitud de herramienta, siempre que un archivo cambia de herramienta: un archivo combinado o un taladrado con varias herramientas. Necesita un postprocesador con cambios de herramienta.</dd>
+          <dt>Agrupar operaciones por herramienta</dt>
+          <dd>Reordena el archivo combinado para que las operaciones que comparten herramienta se ejecuten seguidas. Esto anula el orden que arrastró, así que nunca se aplica salvo que lo pida.</dd>
+          <dt>Optimizar orden de trayectorias (trabajo completo)</dt>
+          <dd>Reordena las trayectorias para acortar los desplazamientos entre cortes. Activado por defecto; desactívelo para mantener el orden generado cuando busque el origen de un movimiento inesperado.</dd>
+        </dl>
+
+        <h3>Trabajos con varias herramientas</h3>
+        <p>Con <em>Insertar comandos de cambio de herramienta</em> activado y un postprocesador que los admita, un trabajo con varias herramientas se exporta como un solo programa con los cambios incluidos. Sin eso, desactive <em>Exportar como archivo único</em> y obtendrá un programa por operación para cargar en secuencia.</p>
+
+        <div class="callout callout--warning">
+          <h4>Los números de herramienta los gestiona usted</h4>
+          <p>Nada aquí puede saber en qué ranura está físicamente una fresa, y no fingirá saberlo. Asigne los números, manténgalos acordes con la máquina y compruébelos antes de ejecutar. Cuando un mismo número lleva dos tamaños distintos, el Gestor de exportación lo indica.</p>
+        </div>
+      </section>
+
+      <section id="tips">
+        <h2>Consejos y solución de problemas</h2>
+
+        <h3>Preparación del SVG</h3>
+        <ul>
+          <li>Convierta el texto en trazados antes de exportar.</li>
+          <li>Cierre cualquier trazado que vaya a perfilar, cajear o grabar en V. Al grabado y al taladrado no les importa.</li>
+          <li>Use círculos y oblongos - no elipses - para agujeros y ranuras de taladrado.</li>
+          <li>Ponga las unidades del documento en milímetros.</li>
+          <li>Evite máscaras de recorte y clones SVG; ninguno de los dos se importa.</li>
+          <li>Aplane las transformaciones en Inkscape si las formas se importan en posiciones inesperadas.</li>
+        </ul>
+
+        <h3>Buenas prácticas</h3>
+        <h4>Empiece con un ejemplo incorporado</h4>
+        <p>Cargue un ejemplo desde la pantalla de bienvenida y llévelo hasta el final antes de procesar sus propios archivos. La mesa de centro desmontable cubre la ruta 2.5D; el letrero en V, la baldosa en relieve plano y el peón rotatorio cubren las 3D.</p>
+
+        <h4>Compare el diámetro de la herramienta con el tamaño de la forma</h4>
+        <p>Si un cajeado o un perfilado no produce nada, la herramienta es demasiado grande para la forma. Elija una fresa más pequeña o amplíe el diseño. En un cajeado esto es lo esperado y no un error: un cajeado está pensado para quedarse sin material que retirar.</p>
+
+        <h4>Ordene las operaciones según el trabajo, no según la lista</h4>
+        <p>Primero los cajeados y los detalles interiores mientras el bruto está rígido, después el taladrado y por último los cortes de perfil, para que las piezas no se muevan una vez liberadas. Defina ese orden en el Gestor de exportación; el orden de los grupos no afecta a la salida.</p>
+
+        <h3>Problemas comunes</h3>
+        <h4>El lienzo está vacío o negro</h4>
+        <p><strong>Causa:</strong> la composición gráfica del navegador, habitual en portátiles con dos GPU. <strong>Solución:</strong> reinicie el navegador; al recargar se dibuja correctamente.</p>
+
+        <h4>Aviso "Open paths detected" (trazados abiertos detectados)</h4>
+        <p><strong>Causa:</strong> el perfilado, el cajeado y el grabado en V necesitan formas cerradas, y su SVG tiene trazados que no se cierran. <strong>Solución:</strong> ciérrelos en su editor vectorial y vuelva a importar, o use Grabado, que acepta trazados abiertos por diseño.</p>
+
+        <h4>Las formas se importan en la posición incorrecta</h4>
+        <p><strong>Causa:</strong> transformaciones en elementos padre del SVG. <strong>Solución:</strong> aplane las transformaciones en su editor antes de exportar, o simplemente mueva las formas en la escena: nada es destructivo.</p>
+
+        <h4>La generación es lenta</h4>
+        <p><strong>Causa:</strong> geometría compleja, o una resolución muy fina en una malla grande. <strong>Solución (plano):</strong> menos pasadas, un paso lateral mayor o un SVG más sencillo. <strong>Solución (3D):</strong> use primero una resolución más gruesa, confirme que el resultado es correcto y luego afínela para la ejecución final. En un trabajo rotatorio, una profundidad de tallado explícita evita la lenta profundidad automática cerca del eje.</p>
+
+        <h4>Un grupo queda invalidado</h4>
+        <p><strong>Causa:</strong> se cambió un parámetro del que depende una etapa anterior, se movió una de sus formas o cambió un ajuste que lee (el postprocesador en un trabajo indexado, el eje rotatorio o el lado del plato en cualquier trabajo rotatorio). <strong>Solución:</strong> regenere desde la etapa indicada en el mensaje. Solo se borran las capas posteriores a su cambio.</p>
+      </section>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Pie de página">
+      <p>
+        <a href="#doc-content" draggable="false">Volver arriba</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Apoyar el desarrollo</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Licencia AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">por ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "es", map = {"en":"guide","pt":"guide.pt.html","es":"guide.es.html","fr":"guide.fr.html","de":"guide.de.html","vi":"guide.vi.html","zh":"guide.zh.html","ar":"guide.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

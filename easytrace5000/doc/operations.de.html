@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/operations.html
+    @description EasyTrace5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doku - Leitfaden zu den Operationen</title>
+
+  <meta name="description" content="Was jede EasyTrace5000-Operation macht und wann man sie einsetzt: Isolationsfräsen, Bohren, Kupferfreifräsen, Platinenausschnitt und Lotpastenschablone.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/operations">
+  <meta property="og:title" content="EasyTrace5000 Doku - Leitfaden zu den Operationen">
+  <meta property="og:description" content="Was jede EasyTrace5000-Operation macht: Isolation, Bohren, Kupferfreifräsen, Platinenausschnitt und Lotpastenschablone.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="de_DE">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "de",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000 Dokumentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "name": "EasyTrace5000 Doku - Leitfaden zu den Operationen",
+        "inLanguage": "de",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article",
+        "headline": "EasyTrace5000 Leitfaden zu den Operationen",
+        "description": "Was jede EasyTrace5000-Operation macht und wann man sie einsetzt: Isolationsfräsen, Bohren, Kupferfreifräsen, Platinenausschnitt und Lotpastenschablone.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "inLanguage": "de",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Doku", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Operationen", "item": "https://cam.eltryus.design/easytrace5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 Startseite">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Brotkrümelnavigation">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.de.html" draggable="false">Doku</a></li>
+        <li><span aria-current="page">Operationen</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Navigationsmenü umschalten" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Hauptnavigation">
+      <a href="cnc.de.html" draggable="false">CNC-Leitfaden</a>
+      <a href="laser.de.html" draggable="false">Laser-Leitfaden</a>
+      <a href="operations.de.html" class="active" aria-current="page" draggable="false">Operationen</a>
+      <a href="parameters.de.html" draggable="false">Parameter</a>
+      <a href="accessibility.de.html" draggable="false">Barrierefreiheit</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">App starten</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub-Repository (öffnet in neuem Tab)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de" selected>Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Design umschalten" aria-label="Design umschalten">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Inhaltsverzeichnis">
+      <p class="doc-sidebar-title">Inhalt</p>
+      <ol>
+        <li><a href="#overview" draggable="false">Überblick</a></li>
+        <li><a href="#op-isolation" draggable="false">Isolationsfräsen</a></li>
+        <li><a href="#op-drill" draggable="false">Bohren</a></li>
+        <li><a href="#op-clearing" draggable="false">Kupferfreifräsen</a></li>
+        <li><a href="#op-cutout" draggable="false">Platinenausschnitt</a></li>
+        <li><a href="#op-stencil" draggable="false">Schablone</a></li>
+        <li><a href="#ordering" draggable="false">Reihenfolge</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+        <div class="callout callout--warning">
+            <p>Die Entwicklung geht schnell voran, die Dokumentation kann veraltet sein. Bitte mit etwas Vorsicht vorgehen.</p>
+        </div>
+
+        <section class="hero">
+            <h1>EasyTrace5000 Leitfaden zu den Operationen</h1>
+            <p class="tagline">Was jede Operation macht und wann man zu ihr greift</p>
+        </section>
+
+        <section id="overview">
+          <h2>Überblick</h2>
+          <p>Jede Operation ist ein eigener Eintrag im Baum. Sie geben ihr eine Quelldatei, stellen ihre Parameter ein und generieren. Operationen sind unabhängig voneinander - das Generieren der einen berührt nie eine andere. Jeder unten genannte Parameter ist vollständig im <a href="parameters.de.html" draggable="false">Parameter-Leitfaden</a> dokumentiert.</p>
+
+          <p>Fünf Operationen decken eine Platine ab. Jede unterstützt bestimmte Maschinen, und die gewählte Maschine bestimmt, wie viel Sie ausfüllen müssen: Ein Fräsauftrag braucht Tiefe, Vorschübe und Werkzeugwege, ein Laser- oder Messerauftrag braucht nichts davon.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Operation</th>
+                <th scope="col">Quelldateien</th>
+                <th scope="col">Maschinen</th>
+                <th scope="col">Empfohlenes Werkzeug</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Isolationsfräsen</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>Fräse, Laser</td>
+                <td>45°-V-Stichel, 0.2 mm Spitze</td>
+              </tr>
+              <tr>
+                <td>Bohren</td>
+                <td><code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code> <code>.svg</code></td>
+                <td>Fräse, Laser</td>
+                <td>1.0 mm Schaftfräser</td>
+              </tr>
+              <tr>
+                <td>Kupferfreifräsen</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>Fräse, Laser</td>
+                <td>0.8 mm Schaftfräser</td>
+              </tr>
+              <tr>
+                <td>Platinenausschnitt</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code> <code>.svg</code></td>
+                <td>Fräse, Laser</td>
+                <td>1.0 mm Schaftfräser</td>
+              </tr>
+              <tr>
+                <td>Schablone</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtp</code> <code>.gbp</code> <code>.gts</code> <code>.gbs</code> <code>.svg</code></td>
+                <td>Fräse, Laser, Schneideplotter/Schleppmesser</td>
+                <td>0.5 mm Schaftfräser</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Gekrümmte Geometrie bleibt bis in die Datei gekrümmt, sodass ein versetztes Pad als echter Bogen exportiert wird statt als Kette winziger Liniensegmente - kleinere Programme und kein Ruckeln, wo Ihre Maschine sich sonst durch eine Polygonnäherung kämpfen würde.</p>
+        </section>
+
+        <section id="op-isolation">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-isolation"></use></svg> Isolationsfräsen</h2>
+          <p>Fräst einen Trennkanal um das Kupfer, sodass Leiterbahnen und Pads elektrisch getrennt sind. Die Durchgänge verlaufen von der Kupferkante nach außen; jeder zusätzliche Durchgang verbreitert den freigeräumten Streifen.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+            <figcaption>Die Durchgänge treten nach außen; der erste liegt einen Werkzeugradius von der Kupferkante entfernt</figcaption>
+          </figure>
+
+          <p><strong>Einsatz:</strong> der primäre Kupfertrennungsdurchgang auf jeder einseitigen Platine.</p>
+          <p><strong>Wichtige Parameter:</strong> Werkzeugdurchmesser, Anzahl der Durchgänge, Zustellung (Step-over), Durchgänge kombinieren. Mehr Durchgänge räumen mehr Kupfer zwischen den Leiterbahnen frei, dauern aber länger.</p>
+          <p>V-Stichel sind hier die übliche Wahl, und ihre Schnittbreite hängt von der Eintauchtiefe ab - daher werden die Offsets aus der Breite berechnet, die bei Ihrer Schnitttiefe tatsächlich entsteht, nicht aus der Zahl auf der Verpackung. Ändern Sie die Tiefe, ändert sich die Isolationsbreite mit.</p>
+          <p><strong>Auf einem Laser</strong> definiert dieselbe Isolationsbreite einen Streifen um das Kupfer, der abgetragen wird und mit der von Ihnen gewählten Strategie gefüllt wird. Siehe den <a href="laser.de.html#strategies" draggable="false">Laser-Leitfaden</a>.</p>
+        </section>
+
+        <section id="op-drill">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> Bohren</h2>
+          <p>Verarbeitet Bohrungen aus Excellon-Dateien sowie aus SVG-Kreisen und Langlöchern. Jede Bohrung wird mit Ihrem Werkzeug verglichen und erhält automatisch eine Strategie: senkrecht gebohrt, wenn das Werkzeug passt, kreisförmig gefräst, wenn die Bohrung größer ist.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+            <figcaption>Grün, Gelb und Rot in der App folgen denselben drei Fällen</figcaption>
+          </figure>
+
+          <p>Eine Bohrung, die für das Werkzeug zu klein ist, wird trotzdem markiert, damit nichts stillschweigend wegfällt - sie wird zu groß, und Sie wissen genau, wo sie liegt. Langlöcher werden zu gefrästen Schlitzen entlang ihrer Mittellinie. Alles andere in der Datei wird mit einer Warnung übersprungen, statt geraten zu werden.</p>
+          <p><strong>SVG-Quellen</strong> erhalten eine zusätzliche Option: Kreise und langlochförmige Pfade können beim Import als Bohrungen behandelt werden, sodass eine von Hand gezeichnete Platine ohne Excellon-Datei gebohrt werden kann.</p>
+
+          <h3>Bohren mit mehreren Werkzeugen</h3>
+          <p>Schalten Sie <em>Mehrwerkzeug-Bohren</em> ein, um eine Tabelle mit einer Zeile pro Bohrungsgröße zu erhalten. Jede Zeile bekommt ihre eigene Strategie (Peck, Fräsen oder Überspringen), ihren eigenen Fräserdurchmesser und ihre eigene Werkzeugnummer. Die Einzelwerkzeug-Felder verschwinden, solange die Option aktiv ist, weil die Tabelle diese Entscheidungen übernimmt.</p>
+          <ul>
+            <li><strong>Autom. mit Werkzeugbibliothek abgleichen</strong> füllt Strategie und Fräser aus Ihrer Werkzeugbibliothek.</li>
+            <li><strong>Excellon-T-Nummern kopieren</strong> übernimmt die Nummern aus dem Dateikopf. Das sind die eigenen Indizes der Datei, nicht die Plätze Ihrer Maschine - prüfen Sie sie vor dem Fräsen.</li>
+            <li>Jede nicht übersprungene Zeile braucht ihren eigenen Fräser und ihre eigene Werkzeugnummer: Die Tabelle verweigert das Generieren, bis jede Zeile beides hat.</li>
+          </ul>
+          <p>Beim Export enthält eine einzelne Datei die Werkzeugwechsel inline, wenn <em>Werkzeugwechselbefehle einfügen</em> aktiv ist und der Postprozessor sie unterstützt. Andernfalls schreibt <em>Bohrdateien nach Bohrer aufteilen</em> ein Programm pro Bohrer - so führen Sie einen Mehrwerkzeug-Bohrauftrag auf einer Maschine ohne Werkzeugwechsler aus.</p>
+          <p><strong>Einsatz:</strong> Durchgangsbohrungen, Vias und geschlitzte Befestigungslöcher.</p>
+          <p><strong>Wichtige Parameter:</strong> Bohrungen fräsen und Fräs-Zustellung; Bohrzyklus (G81/G82/G83/G73), Peck-Tiefe, Verweilzeit, Rückzugshöhe; Eintauchart und Mehrfachtiefe für gefräste Bohrungen.</p>
+        </section>
+
+        <section id="op-clearing">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-clearing"></use></svg> Kupferfreifräsen</h2>
+          <p>Entfernt große Kupferflächen - Masseflächen, Füllungen - statt sie nur zu isolieren. Die Durchgänge arbeiten sich nach innen vor, bis die Fläche weg ist, und Inseln innerhalb einer Fläche werden erkannt und stehen gelassen.</p>
+          <p>Dass das Material ausgeht, ist der vorgesehene Endzustand; eine Meldung, dass die Geometrie bei einem Durchgang kollabiert ist, bedeutet also, dass diese Operation normal abgeschlossen wurde.</p>
+          <p><strong>Einsatz:</strong> Platinen, bei denen Isolation allein zu viel leitendes Kupfer übrig ließe - HF-Masseflächen, offene Kupferflächen, alles, in dessen Nähe Sie löten wollen.</p>
+          <p><strong>Wichtige Parameter:</strong> Werkzeugdurchmesser und Zustellung. Ein größeres Werkzeug räumt deutlich schneller und ist die richtige Wahl, sofern die Fläche keine feinen Details hat.</p>
+          <p><strong>Auf einem Laser</strong> ist das Kupfer selbst die abzutragende Fläche, und Ihre gewählte Strategie füllt sie.</p>
+        </section>
+
+        <section id="op-cutout">
+            <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-cutout"></use></svg> Platinenausschnitt</h2>
+            <p>Schneidet die Platine entlang ihrer Kontur aus dem Rohmaterial frei und schneidet alle inneren Öffnungen.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+              <figcaption>Die Schnittseite bestimmt, welche Kante des Werkzeugs auf Ihrer Kontur liegt</figcaption>
+            </figure>
+
+            <p><strong>Haltestege</strong> lassen kleine ungeschnittene Brücken stehen, damit sich die Platine beim letzten Durchgang nicht verschiebt. Die Steghöhe wird vom Schnittboden aus gemessen: Ein 0.5 mm Steg bei einem 1.8 mm tiefen Schnitt lässt 0.5 mm Material stehen, das die Platine hält.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+              <figcaption>Stege unterbrechen den Schnitt an gleichmäßig verteilten Positionen</figcaption>
+            </figure>
+
+            <p>Hat Ihre Kontur kleine Lücken, an denen Segmente nicht ganz zusammentreffen, erhalten Sie eine Abfrage, ob sie geschlossen werden sollen, statt eines offenen Pfads, der einen unsinnigen Werkzeugweg ergäbe. Mehrere Platinen in einer Datei, einschließlich verschachtelter Öffnungen, werden als getrennte Konturen behandelt.</p>
+            <p><strong>Einsatz:</strong> der abschließende Umfangsschnitt und alle inneren Ausschnitte - Fenster, große Schlitze, Nutzentrennungen.</p>
+            <p><strong>Wichtige Parameter:</strong> Schnittseite; Anzahl der Stege, Stegbreite, Steghöhe.</p>
+        </section>
+
+        <section id="op-stencil">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-stencil"></use></svg> Schablone</h2>
+          <p>Erzeugt Lotpastenöffnungen aus Ihrer Pad-Geometrie. Die Quelle wird auf Pads gefiltert, jede Öffnung passend zu Ihrer Paste verkleinert oder vergrößert, und es entsteht eine Lage, die aus Schablonenmaterial geschnitten werden kann.</p>
+          <p>Jede Maschine kann eine herstellen, und dieselbe Geometrie dient allen dreien:</p>
+          <dl>
+            <dt>Laser</dt>
+            <dd>Schneidet die Öffnungen direkt. Nichts Zusätzliches einzustellen - siehe den <a href="laser.de.html#stencil" draggable="false">Laser-Leitfaden</a>.</dd>
+            <dt>Schneideplotter/Schleppmesser</dt>
+            <dd>Erzeugt eine Vektordatei mit angewendetem Messerversatz für einen Messerplotter oder Schneideplotter.</dd>
+            <dt>Fräse</dt>
+            <dd>Fräst die Öffnungen aus dünnem Material, mit Tiefe und Vorschüben wie bei jeder anderen Fräsoperation.</dd>
+          </dl>
+          <p>Auf dem CNC-Weg wählen Sie mit der Einstellung <strong>Schablonenausgabe</strong> zwischen Fräse und Messer, und der Rest des Formulars passt sich an. Auf einem Laser gibt es nichts zu wählen.</p>
+
+          <h3>Öffnungsversatz</h3>
+          <p>Verkleinert oder vergrößert alle Öffnungen auf einmal. Ein kleiner negativer Wert wie -0.05 mm ist der übliche Ausgangspunkt - etwas kleinere Öffnungen tragen etwas weniger Paste auf, was Brückenbildung zwischen eng liegenden Pads bei Fine-Pitch-Bauteilen verhindert.</p>
+
+          <h3>Eckenradius</h3>
+          <p>Rundet die Ecken jeder Öffnung ab. Ein Schneideplotter oder Schleppmesser braucht das, weil seine Klinge physisch keine scharfe Ecke drehen kann - ohne Radius kann sie durchziehen und das Material verzerren. Stellen Sie einen kleineren Radius ein, als die Klinge erzeugen kann, werden die Ecken trotzdem eckig.</p>
+          <p>Auf einem Laser oder einer Fräse ist der Radius optional. Abgerundete Öffnungen geben die Paste geringfügig sauberer ab, daher lohnt ein Versuch bei Fine-Pitch-Arbeiten, aber eckig ist in Ordnung.</p>
+
+          <h3>Passbohrungen</h3>
+          <p>Optionale Ausrichtungsbohrungen außerhalb der Platine, um die Schablone über der Leiterplatte festzustiften. Sie ignorieren Öffnungsversatz und Eckenradius - sie müssen zu Ihren Passstiften passen, nicht zu Ihrer Paste.</p>
+
+          <p><strong>Einsatz:</strong> Pastenschablonen für die SMD-Bestückung, geschnitten auf einem Laser oder Messerplotter oder gefräst auf der Fräse.</p>
+          <p><strong>Wichtige Parameter:</strong> Schablonenausgabe (nur CNC-Weg); Öffnungsversatz; Vollflächen ignorieren; Pads über Bohrungen ausschließen; Eckenradius; Passbohrungen mit Durchmesser und Rand.</p>
+        </section>
+
+        <section id="ordering">
+          <h2>Reihenfolge</h2>
+          <p>Operationen sind unabhängig, die Reihenfolge beim Export aber nicht. Eine sinnvolle Vorgabe:</p>
+          <ol>
+            <li><strong>Isolationsfräsen</strong> - legt die Leiterbahngrenzen fest, solange die Platine noch voll gestützt ist.</li>
+            <li><strong>Kupferfreifräsen</strong> - entfernt die Hauptmenge, nachdem die Grenzen bestehen.</li>
+            <li><strong>Bohren</strong> - teilt sich oft ein Werkzeug mit dem Ausschnitt, was man auf einer Maschine ohne Werkzeugwechsler einplanen sollte.</li>
+            <li><strong>Platinenausschnitt</strong> - zuletzt, damit die Platine für alles davor verbunden bleibt.</li>
+          </ol>
+          <p>Die Schablone ist ein separates Stück Material und kann jederzeit geschnitten werden. Legen Sie die Reihenfolge im Export-Manager fest; die Reihenfolge im Baum beeinflusst die Ausgabe nicht.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Fußzeile">
+      <p>
+        <a href="#doc-content" draggable="false">Nach oben</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Entwicklung unterstützen</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Lizenziert unter AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">von ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);  
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "de", map = {"en":"operations","pt":"operations.pt.html","es":"operations.es.html","fr":"operations.fr.html","de":"operations.de.html","vi":"operations.vi.html","zh":"operations.zh.html","ar":"operations.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

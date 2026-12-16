@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/operations.html
+    @description EasyTrace5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>توثيق EasyTrace5000 - دليل العمليات</title>
+
+  <meta name="description" content="ما تفعله كل عملية في EasyTrace5000 ومتى تُستخدم: توجيه العزل، والثقب، وإزالة النحاس، وقص اللوحة، وإستنسل اللحام.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/operations">
+  <meta property="og:title" content="توثيق EasyTrace5000 - دليل العمليات">
+  <meta property="og:description" content="ما تفعله كل عملية في EasyTrace5000: العزل، والثقب، وإزالة النحاس، وقص اللوحة، والإستنسل.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="ar_AR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "ar",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "توثيق EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "name": "توثيق EasyTrace5000 - دليل العمليات",
+        "inLanguage": "ar",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article",
+        "headline": "دليل عمليات EasyTrace5000",
+        "description": "ما تفعله كل عملية في EasyTrace5000 ومتى تُستخدم: توجيه العزل، والثقب، وإزالة النحاس، وقص اللوحة، وإستنسل اللحام.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "inLanguage": "ar",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "التوثيق", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "العمليات", "item": "https://cam.eltryus.design/easytrace5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="الصفحة الرئيسية لـ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.ar.html" draggable="false">التوثيق</a></li>
+        <li><span aria-current="page">العمليات</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="تبديل قائمة التنقل" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="التنقل الرئيسي">
+      <a href="cnc.ar.html" draggable="false">دليل CNC</a>
+      <a href="laser.ar.html" draggable="false">دليل الليزر</a>
+      <a href="operations.ar.html" class="active" aria-current="page" draggable="false">العمليات</a>
+      <a href="parameters.ar.html" draggable="false">المعاملات</a>
+      <a href="accessibility.ar.html" draggable="false">إمكانية الوصول</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">تشغيل التطبيق</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="مستودع GitHub (يفتح في علامة تبويب جديدة)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar" selected>العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="تبديل السمة" aria-label="تبديل السمة">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="جدول المحتويات">
+      <p class="doc-sidebar-title">المحتويات</p>
+      <ol>
+        <li><a href="#overview" draggable="false">نظرة عامة</a></li>
+        <li><a href="#op-isolation" draggable="false">عزل النحاس</a></li>
+        <li><a href="#op-drill" draggable="false">الثقب</a></li>
+        <li><a href="#op-clearing" draggable="false">إزالة النحاس</a></li>
+        <li><a href="#op-cutout" draggable="false">قص اللوحة</a></li>
+        <li><a href="#op-stencil" draggable="false">الإستنسل</a></li>
+        <li><a href="#ordering" draggable="false">ترتيب التنفيذ</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+        <div class="callout callout--warning">
+            <p>التطوير يسير بسرعة، وقد يكون التوثيق قديمًا. تابع بشيء من الحذر.</p>
+        </div>
+
+        <section class="hero">
+            <h1>دليل عمليات EasyTrace5000</h1>
+            <p class="tagline">ما تفعله كل عملية، ومتى تلجأ إليها</p>
+        </section>
+
+        <section id="overview">
+          <h2>نظرة عامة</h2>
+          <p>كل عملية هي عنصر مستقل في الشجرة. تعطيها ملفًا مصدريًا، وتضبط معاملاتها، ثم تولّدها. العمليات مستقلة - توليد إحداها لا يمس غيرها أبدًا. كل معامل مذكور أدناه موثّق بالكامل في <a href="parameters.ar.html" draggable="false">دليل المعاملات</a>.</p>
+
+          <p>خمس عمليات تغطي اللوحة. كل منها يدعم مجموعة من الماكينات، والماكينة التي تختارها تغيّر مقدار ما عليك تعبئته: مهمة الراوتر تحتاج إلى العمق والتغذية ومسارات الأداة، بينما مهمة الليزر أو السكين لا تحتاج إلى أي منها.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">العملية</th>
+                <th scope="col">الملفات المصدرية</th>
+                <th scope="col">الماكينات</th>
+                <th scope="col">الأداة المقترحة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>عزل النحاس</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>راوتر، ليزر</td>
+                <td>ريشة V بزاوية 45°، رأس 0.2 mm</td>
+              </tr>
+              <tr>
+                <td>الثقب</td>
+                <td><code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code> <code>.svg</code></td>
+                <td>راوتر، ليزر</td>
+                <td>ريشة تفريز طرفية 1.0 mm</td>
+              </tr>
+              <tr>
+                <td>إزالة النحاس</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>راوتر، ليزر</td>
+                <td>ريشة تفريز طرفية 0.8 mm</td>
+              </tr>
+              <tr>
+                <td>قص اللوحة</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code> <code>.svg</code></td>
+                <td>راوتر، ليزر</td>
+                <td>ريشة تفريز طرفية 1.0 mm</td>
+              </tr>
+              <tr>
+                <td>الإستنسل</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtp</code> <code>.gbp</code> <code>.gts</code> <code>.gbs</code> <code>.svg</code></td>
+                <td>راوتر، ليزر، قاطعة فينيل/سكين سحب</td>
+                <td>ريشة تفريز طرفية 0.5 mm</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>تبقى الهندسة المنحنية منحنية حتى الملف النهائي، فتُصدَّر الوسادة المُزاحة كقوس حقيقي بدلًا من سلسلة من المقاطع الخطية الصغيرة - برامج أصغر، ودون تقطّع حيث كانت ماكينتك ستضطر إلى معالجة تقريب مضلّعي.</p>
+        </section>
+
+        <section id="op-isolation">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-isolation"></use></svg> عزل النحاس</h2>
+          <p>يقطع قناة فاصلة حول النحاس بحيث تصبح المسارات والوسادات معزولة كهربائيًا. تتقدم التمريرات إلى الخارج من حافة النحاس؛ وكل تمريرة إضافية توسّع الشريط المُزال.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+            <figcaption>تتدرج التمريرات إلى الخارج؛ وتقع الأولى على بعد نصف قطر أداة واحد من حافة النحاس</figcaption>
+          </figure>
+
+          <p><strong>استخدمها لـ:</strong> تمريرة فصل النحاس الأساسية على أي لوحة أحادية الوجه.</p>
+          <p><strong>المعاملات الرئيسية:</strong> قطر الأداة، وعدد التمريرات، والخطوة الجانبية، ودمج التمريرات. المزيد من التمريرات يزيل نحاسًا أكثر بين المسارات لكنه يستغرق وقتًا أطول في القطع.</p>
+          <p>ريش V هي الخيار المعتاد هنا، والعرض الذي تقطعه يعتمد على عمق نزولها - لذا تُحسب الإزاحات من العرض الذي ستنتجه فعليًا عند عمق القطع لديك، لا من الرقم المطبوع على العلبة. غيّر العمق فيتغير عرض العزل معه.</p>
+          <p><strong>على الليزر</strong>، يحدد عرض العزل نفسه شريطًا حول النحاس يُزال بالتبخير، ويُملأ بالاستراتيجية التي تختارها. راجع <a href="laser.ar.html#strategies" draggable="false">دليل الليزر</a>.</p>
+        </section>
+
+        <section id="op-drill">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> الثقب</h2>
+          <p>يعالج الثقوب من ملفات Excellon ومن دوائر SVG والأشكال المستطيلة المدوّرة. يُقاس كل ثقب مقابل أداتك وتُعيَّن له استراتيجية تلقائيًا: ثقب مستقيم للأسفل عندما تطابق الأداة، وتفريز دائري عندما يكون الثقب أكبر.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+            <figcaption>الأخضر والأصفر والأحمر في التطبيق تتبع الحالات الثلاث نفسها</figcaption>
+          </figure>
+
+          <p>الثقب الأصغر من الأداة يُعلَّم مع ذلك، فلا يُحذف شيء بصمت - يخرج أكبر من المطلوب وتعرف بالضبط مكانه. تصبح الفتحات المستطيلة المدوّرة شقوقًا مفرزة على طول خط مركزها. وأي شيء آخر في الملف يُتجاهل مع تحذير بدلًا من تخمينه.</p>
+          <p><strong>مصادر SVG</strong> تحصل على خيار إضافي: يمكن معاملة الدوائر والمسارات ذات الشكل المستطيل المدوّر كثقوب عند الاستيراد، فتُثقب لوحة مرسومة يدويًا دون ملف Excellon.</p>
+
+          <h3>الثقب بأدوات متعددة</h3>
+          <p>فعّل <em>الثقب بأدوات متعددة</em> لتحصل على جدول بصف لكل مقاس ثقب. يحصل كل صف على استراتيجيته الخاصة (نقر أو تفريز أو تخطٍّ)، وقطر القاطع الخاص به ورقم أداته. تختفي حقول الأداة الواحدة أثناء تفعيله، لأن الجدول هو من يتخذ تلك القرارات بدلًا منها.</p>
+          <ul>
+            <li><strong>مطابقة تلقائية مع مكتبة الأدوات</strong> تملأ الاستراتيجية والقاطع من مكتبة أدواتك.</li>
+            <li><strong>نسخ أرقام T من Excellon</strong> يسحب الأرقام من ترويسة الملف. هذه فهارس الملف نفسه، لا خانات ماكينتك - تحقق منها قبل القطع.</li>
+            <li>كل صف غير متخطّى يحتاج إلى قاطعه ورقم أداته الخاصين: يرفض الجدول التوليد حتى يكون لكل صف كلاهما.</li>
+          </ul>
+          <p>عند التصدير، يحمل ملف واحد تغييرات الأداة ضمنيًا عندما يكون <em>إدراج أوامر تغيير الأداة</em> مفعّلًا ويدعمها المعالج اللاحق. وإلا فإن <em>تقسيم ملفات الثقب حسب الريشة</em> يكتب برنامجًا لكل ريشة - وهكذا تشغّل مهمة ثقب متعددة الأدوات على ماكينة بلا مبدّل أدوات.</p>
+          <p><strong>استخدمها لـ:</strong> الثقوب النافذة، والفتحات البينية (vias)، وثقوب التثبيت المشقوقة.</p>
+          <p><strong>المعاملات الرئيسية:</strong> تفريز الثقوب والخطوة الجانبية للتفريز؛ دورة الثقب (G81/G82/G83/G73)، وعمق النقر، وزمن التوقف، وارتفاع السحب؛ نوع الدخول والأعماق المتعددة للثقوب المفرزة.</p>
+        </section>
+
+        <section id="op-clearing">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-clearing"></use></svg> إزالة النحاس</h2>
+          <p>يزيل مساحات النحاس الكبيرة - مساحات الأرضي والتعبئات - بدلًا من مجرد عزلها. تتقدم التمريرات إلى الداخل حتى تزول المساحة، وتُكتشف الجزر داخل المساحة المصبوبة وتُترك قائمة.</p>
+          <p>نفاد المادة هو الحالة النهائية المقصودة، لذا فإن رسالة تقول إن الهندسة انهارت عند تمريرة ما تعني أن هذه العملية انتهت بشكل طبيعي.</p>
+          <p><strong>استخدمها لـ:</strong> اللوحات التي يترك فيها العزل وحده الكثير من النحاس الموصل - أرضيات RF، والمساحات المكشوفة، وأي مكان تنوي اللحام بالقرب منه.</p>
+          <p><strong>المعاملات الرئيسية:</strong> قطر الأداة والخطوة الجانبية. الأداة الأكبر تزيل أسرع بكثير وهي الخيار الصحيح ما لم تحتوِ المساحة على تفاصيل دقيقة.</p>
+          <p><strong>على الليزر</strong>، النحاس نفسه هو المساحة المراد تبخيرها، وتملؤها الاستراتيجية التي تختارها.</p>
+        </section>
+
+        <section id="op-cutout">
+            <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-cutout"></use></svg> قص اللوحة</h2>
+            <p>يحرر اللوحة من الخامة بالقص على طول محيطها، ويقص أي فتحات داخلية.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+              <figcaption>جانب القص يحدد أي حافة من الأداة تقع على محيطك</figcaption>
+            </figure>
+
+            <p><strong>ألسنة التثبيت</strong> تترك جسورًا صغيرة غير مقطوعة حتى لا تتحرك اللوحة في التمريرة الأخيرة. يُقاس ارتفاع اللسان صعودًا من أرضية القطع: لسان 0.5 mm في قطع بعمق 1.8 mm يترك 0.5 mm من المادة تمسك اللوحة.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+              <figcaption>تقطع الألسنة مسار القص في مواضع متباعدة بالتساوي</figcaption>
+            </figure>
+
+            <p>إذا كان في محيطك فجوات صغيرة حيث لا تلتقي المقاطع تمامًا، تحصل على مطالبة تعرض إغلاقها بدلًا من مسار مفتوح ينتج مسار أداة بلا معنى. تُعالج اللوحات المتعددة في ملف واحد، بما فيها الفتحات المتداخلة، كمحيطات منفصلة.</p>
+            <p><strong>استخدمها لـ:</strong> قص المحيط النهائي وأي قطوع داخلية - النوافذ، والشقوق الكبيرة، وفصل اللوحات المجمّعة.</p>
+            <p><strong>المعاملات الرئيسية:</strong> جانب القص؛ عدد الألسنة، وعرض اللسان، وارتفاع اللسان.</p>
+        </section>
+
+        <section id="op-stencil">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-stencil"></use></svg> الإستنسل</h2>
+          <p>يولّد فتحات معجون اللحام من هندسة الوسادات لديك. يصفّي المصدر ليبقي الوسادات فقط، ويصغّر كل فتحة أو يكبّرها لتناسب معجونك، وينتج طبقة جاهزة للقص من خامة الإستنسل.</p>
+          <p>كل ماكينة يمكنها صنعه، والهندسة نفسها تخدم الثلاث:</p>
+          <dl>
+            <dt>ليزر</dt>
+            <dd>يقص الفتحات مباشرة. لا شيء إضافي لضبطه - راجع <a href="laser.ar.html#stencil" draggable="false">دليل الليزر</a>.</dd>
+            <dt>فينيل/سكين سحب</dt>
+            <dd>ينتج ملفًا متجهيًا مع تطبيق إزاحة الشفرة، لراسمة بسكين أو قاطعة فينيل.</dd>
+            <dt>راوتر</dt>
+            <dd>يفرز الفتحات من خامة رقيقة، بعمق وتغذية مثل أي عملية تفريز أخرى.</dd>
+          </dl>
+          <p>في مسار CNC تختار بين الراوتر والسكين عبر إعداد <strong>مخرجات الإستنسل</strong>، الذي يغيّر بقية النموذج ليتوافق. على الليزر لا يوجد ما تختاره.</p>
+
+          <h3>إزاحة فتحة الإستنسل</h3>
+          <p>يصغّر كل الفتحات أو يكبّرها دفعة واحدة. قيمة سالبة صغيرة مثل -0.05 mm هي نقطة البداية المعتادة - فالفتحات الأصغر قليلًا تضع معجونًا أقل قليلًا، وهذا ما يمنع التجسير بين الوسادات المتقاربة في القطع ذات الخطوة الدقيقة.</p>
+
+          <h3>نصف قطر الركن</h3>
+          <p>يدوّر أركان كل فتحة. قاطعة الفينيل أو سكين السحب تحتاج إلى ذلك، لأن شفرتها لا تستطيع فيزيائيًا الدوران حول ركن حاد - فبدون نصف قطر قد تنجرّ عبره وتشوّه المادة. اضبط نصف قطر أصغر مما تستطيع الشفرة إنتاجه وستخرج الأركان مربعة على أي حال.</p>
+          <p>على الليزر أو الراوتر يكون نصف القطر اختياريًا. الفتحات المدوّرة تحرر المعجون بنظافة أكبر قليلًا، لذا تستحق التجربة في الأعمال ذات الخطوة الدقيقة، لكن المربعة مقبولة.</p>
+
+          <h3>ثقوب المحاذاة</h3>
+          <p>ثقوب محاذاة اختيارية خارج اللوحة، لتثبيت الإستنسل فوق PCB بالمسامير. تتجاهل إزاحة الفتحة ونصف قطر الركن - إذ يجب أن تطابق مسامير التثبيت لديك، لا معجونك.</p>
+
+          <p><strong>استخدمها لـ:</strong> إستنسلات المعجون لتجميع SMD، تُقص بالليزر أو راسمة السكين، أو تُفرز على الراوتر.</p>
+          <p><strong>المعاملات الرئيسية:</strong> مخرجات الإستنسل (مسار CNC فقط)؛ إزاحة الفتحة؛ تجاهل المناطق المصمتة؛ استبعاد الوسادات فوق ثقوب الثقب؛ نصف قطر الركن؛ ثقوب المحاذاة مع القطر والهامش.</p>
+        </section>
+
+        <section id="ordering">
+          <h2>ترتيب التنفيذ</h2>
+          <p>العمليات مستقلة، لكن ترتيب تصديرها ليس كذلك. ترتيب افتراضي معقول:</p>
+          <ol>
+            <li><strong>عزل النحاس</strong> - يحدد حدود المسارات بينما اللوحة لا تزال مدعومة بالكامل.</li>
+            <li><strong>إزالة النحاس</strong> - يزيل الكتلة الأكبر، بعد وجود الحدود.</li>
+            <li><strong>الثقب</strong> - غالبًا ما يتشارك أداة مع القص، وهذا يستحق التخطيط له على ماكينة بلا مبدّل أدوات.</li>
+            <li><strong>قص اللوحة</strong> - أخيرًا، لتبقى اللوحة مثبتة لكل ما قبله.</li>
+          </ol>
+          <p>الإستنسل قطعة خامة منفصلة ويمكن قصه في أي وقت. اضبط الترتيب في مدير التصدير؛ الترتيب في الشجرة لا يؤثر على المخرجات.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="التذييل">
+      <p>
+        <a href="#doc-content" draggable="false">العودة إلى الأعلى</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">ادعم التطوير</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">مرخّص بموجب AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">من ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);  
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "ar", map = {"en":"operations","pt":"operations.pt.html","es":"operations.es.html","fr":"operations.fr.html","de":"operations.de.html","vi":"operations.vi.html","zh":"operations.zh.html","ar":"operations.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

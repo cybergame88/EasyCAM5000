@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/operations.html
+    @description EasyShape5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 Doku - Operationsleitfaden</title>
+  <meta name="description" content="Was jede EasyShape5000-Operation leistet: Profil, Tasche, Bohren, Gravieren, V-Carve, 3D-Relief und 4.-Achse-Drehbearbeitung in radialer und indexierter 3+1-Kinematik.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/operations">
+  <meta property="og:title" content="EasyShape5000 Doku - Operationsleitfaden">
+  <meta property="og:description" content="Was jede EasyShape5000-Operation leistet: Profil, Tasche, Bohren, Gravieren, V-Carve, 3D-Relief und 4.-Achse-Drehbearbeitung in radialer und indexierter 3+1-Kinematik.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="de_DE">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "de",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Dokumentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations",
+        "name": "EasyShape5000 Doku - Operationsleitfaden",
+        "inLanguage": "de",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article",
+        "headline": "EasyShape5000 Operationsleitfaden",
+        "description": "Was jede EasyShape5000-Operation leistet und wann man sie einsetzt: Profil, Tasche, Bohren, Gravieren, V-Carve, 3D-Relief und 4.-Achse-Drehbearbeitung in radialer und indexierter 3+1-Kinematik.",,
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations",
+        "inLanguage": "de",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Doku", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Operationen", "item": "https://cam.eltryus.design/easyshape5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 Startseite">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Brotkrümelnavigation">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.de.html" draggable="false">Doku</a></li>
+        <li><span aria-current="page">Operationen</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Navigationsmenü umschalten" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Hauptnavigation">
+      <a href="guide.de.html" draggable="false">Arbeitsablauf</a>
+      <a href="operations.de.html" class="active" aria-current="page" draggable="false">Operationen</a>
+      <a href="parameters.de.html" draggable="false">Parameter</a>
+      <a href="accessibility.de.html" draggable="false">Barrierefreiheit</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">App starten</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub-Repository (öffnet in neuem Tab)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de" selected>Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Design umschalten" aria-label="Design umschalten">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Inhaltsverzeichnis">
+      <p class="doc-sidebar-title">Inhalt</p>
+      <ol>
+        <li><a href="#overview" draggable="false">Überblick</a></li>
+        <li>
+          <a href="#ops-flat" draggable="false">Flache Operationen</a>
+          <ol>
+            <li><a href="#op-profile" draggable="false">Profilschnitt</a></li>
+            <li><a href="#op-pocket" draggable="false">Taschenfräsen</a></li>
+            <li><a href="#op-drill" draggable="false">Bohren</a></li>
+            <li><a href="#op-engrave" draggable="false">Gravieren</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#ops-3d" draggable="false">3D-Operationen</a>
+          <ol>
+            <li><a href="#op-vcarve" draggable="false">V-Carve</a></li>
+            <li><a href="#op-relief" draggable="false">Relief / 2.5D-Schnitzerei</a></li>
+            <li><a href="#op-rotary-radial" draggable="false">Drehachse - Radial</a></li>
+            <li><a href="#op-rotary-indexed" draggable="false">Drehachse - Indexiert 3+1</a></li>
+          </ol>
+        </li>
+        <li><a href="#not-yet" draggable="false">Noch nicht verfügbar</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>Die Entwicklung schreitet schnell voran, die Dokumentation kann veraltet sein. Bitte mit etwas Vorsicht vorgehen.</p>
+      </div>
+
+      <section class="hero">
+        <h1>EasyShape5000 Operationsleitfaden</h1>
+        <p class="tagline">Was jede Operation leistet, wann man zu ihr greift und was sie braucht</p>
+      </section>
+
+      <section id="overview">
+        <h2>Überblick</h2>
+        <p>EasyShape5000 weist Operationen <strong>pro Form</strong> zu. Wählen Sie eine oder mehrere Formen auf der Arbeitsfläche oder im Szenenbaum aus, legen Sie sie in einen <strong>Operations-Container</strong>, stellen Sie die Parameter ein und generieren Sie. Die Container sind voneinander unabhängig, und jede Änderung lässt sich rückgängig machen. Jeder hier genannte Parameter ist im <a href="parameters.de.html" draggable="false">Parameterleitfaden</a> vollständig dokumentiert.</p>
+
+        <p>Sieben Operationen erzeugen Werkzeugwege. Vier sind flache Operationen, die auf einer festgelegten Tiefe schneiden; drei schneiden an jedem Punkt in einer anderen Tiefe und laufen im Hintergrund, mit einer 3D-Ansicht des Ergebnisses.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Operation</th>
+              <th scope="col">Quelle</th>
+              <th scope="col">Empfohlenes Werkzeug</th>
+              <th scope="col">Benötigt geschlossene Formen</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Profilschnitt</td><td>SVG</td><td>3.175 mm Schaftfräser (flach)</td><td>ja</td><td>Stabil</td></tr>
+            <tr><td>Taschenfräsen</td><td>SVG</td><td>3.175 mm Schaftfräser (flach)</td><td>ja</td><td>Stabil</td></tr>
+            <tr><td>Bohren</td><td>SVG</td><td>3.175 mm Bohrer</td><td>Kreise und Langlöcher</td><td>Stabil</td></tr>
+            <tr><td>Gravieren</td><td>SVG</td><td>10° V-Fräser, 0.1 mm Spitze</td><td>nein</td><td>Stabil</td></tr>
+            <tr><td>V-Carve</td><td>SVG</td><td>90° V-Fräser, 0.3 mm Spitze</td><td>ja</td><td>Beta</td></tr>
+            <tr><td>Relief / 2.5D-Schnitzerei</td><td>STL</td><td>3.175 mm Kugelfräser</td><td>n. z.</td><td>Beta</td></tr>
+            <tr><td>Drehachse / 4. Achse</td><td>STL</td><td>3.175 mm Kugelfräser</td><td>n. z.</td><td>Beta</td></tr>
+          </tbody>
+        </table>
+
+        <p>Alle sieben geben G-Code für eine CNC-Fräse aus. Laser- und Schleppmesserarbeiten finden in <a href="/easytrace5000/doc/index.de.html" draggable="false">EasyTrace5000</a> statt.</p>
+      </section>
+
+      <section id="ops-flat">
+        <h2>Flache Operationen</h2>
+        <p>Diese vier schneiden auf einer von Ihnen festgelegten Tiefe, in so vielen Durchgängen wie nötig. Gekrümmte Geometrie bleibt bis in die Datei gekrümmt, sodass ein versetzter Bogen als echter Bogen exportiert wird und nicht als Kette winziger Liniensegmente.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>Die Schnitttiefe wird in Durchgänge aufgeteilt; jede flache Operation arbeitet so</figcaption>
+        </figure>
+
+        <h3 id="op-profile"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-profile"></use></svg> Profilschnitt <span class="doc-badge doc-badge--stable">Stabil</span></h3>
+        <p>Schneidet entlang der Kontur einer Form. Die <strong>Schnittseite</strong> bestimmt, welche Kante des Werkzeugs auf Ihrer Linie liegt.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+          <figcaption>Außen erhält die Größe des Teils, innen die Größe der Öffnung, auf der Linie teilt den Unterschied</figcaption>
+        </figure>
+
+        <p><strong>Haltestege</strong> lassen kleine ungeschnittene Brücken stehen, damit sich Teile beim letzten Durchgang nicht lösen. Die Steghöhe wird vom Schnittboden aus nach oben gemessen: Ein 2-mm-Steg bei einem 18-mm-Schnitt lässt 2 mm Material stehen, die das Teil halten.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+          <figcaption>Haltestege unterbrechen den Schnitt an gleichmäßig verteilten Positionen entlang der Kontur</figcaption>
+        </figure>
+
+        <p><strong>Verschachtelung erkennen</strong> behandelt eine Form, die vollständig in einer anderen liegt, als Loch, sodass ein Rechteck mit einem Kreis darin die äußere und die innere Begrenzung korrekt schneidet und nicht als zwei unabhängige Konturen.</p>
+        <p><strong>Einsatzgebiete:</strong> Teile ausschneiden, Innenfenster und Ritzen entlang der Mittellinie.</p>
+        <p><strong>Wichtige Parameter:</strong> Schnittseite, Verschachtelung erkennen, Haltestege (Anzahl, Breite, Höhe) sowie die Tiefeneinstellungen.</p>
+
+        <h3 id="op-pocket"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-pocket"></use></svg> Taschenfräsen <span class="doc-badge doc-badge--stable">Stabil</span></h3>
+        <p>Räumt das gesamte Innere einer geschlossenen Form aus und arbeitet sich Durchgang für Durchgang mit der eingestellten Zustellung nach innen. Formen innerhalb der Begrenzung werden als Inseln behandelt und bleiben stehen.</p>
+        <p>Dass kein Material mehr zu entfernen ist, ist der beabsichtigte Endzustand; eine Meldung, dass die Geometrie bei einem Durchgang kollabiert ist, bedeutet also, dass diese Operation normal endet. Erzeugt eine Tasche überhaupt nichts, ist das Werkzeug breiter als die Form.</p>
+        <p><strong>Einsatzgebiete:</strong> Vertiefungen, Intarsien-Aussparungen und das Planfräsen begrenzter Flächen.</p>
+        <p><strong>Wichtige Parameter:</strong> seitliche Zustellung, Verschachtelung erkennen, optionaler Schlichtdurchgang und Schlicht-Zustellung sowie Tiefen- und Eintaucheinstellungen. Nach innen versetzte Durchgänge sind die einzige Taschenstrategie.</p>
+
+        <h3 id="op-drill"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> Bohren <span class="doc-badge doc-badge--stable">Stabil</span></h3>
+        <p>Behandelt SVG-Kreise und Langlöcher als Bohrungen und wählt für jede Bohrung eine Strategie, indem es ihre Größe mit dem Werkzeug vergleicht: gerade nach unten gebohrt, wenn das Werkzeug passt, kreisförmig gefräst, wenn die Bohrung größer ist. Eine Bohrung, die zum Fräsen zu klein ist, wird trotzdem markiert, damit nichts stillschweigend wegfällt.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+          <figcaption>Jede Bohrung wird an Ihrem Werkzeug gemessen und auf der Arbeitsfläche farblich gekennzeichnet</figcaption>
+        </figure>
+
+        <h4>Bohrungen und Langlöcher fräsen</h4>
+        <p>Schalten Sie <em>Bohrungen fräsen</em> ein, und jede Bohrung, die breiter als das Werkzeug ist, wird ausgefräst statt gebohrt: Das Werkzeug taucht innen ein und fährt einen um seinen eigenen Radius nach innen versetzten Kreis ab, mit so vielen Durchgängen, wie die Zustellung braucht, um die Mitte auszuräumen. So bekommt man eine 12-mm-Bohrung aus einem 3-mm-Schaftfräser, und es ist langsamer als Bohren - deshalb ist es eine Wahlmöglichkeit.</p>
+        <p>Langlöcher funktionieren genauso entlang einer Linie. Das Werkzeug fährt die Mittellinie des Langlochs ab und stoppt einen Radius vor jedem Ende, sodass das fertige Langloch der gezeichneten Breite und Länge entspricht. Alles in der Auswahl, was weder Kreis noch Langloch ist, wird mit einer Warnung übersprungen, statt geraten zu werden.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-mill-holes.svg"></div>
+          <figcaption>Fräsen einer übergroßen Bohrung und Fräsen eines Langlochs</figcaption>
+        </figure>
+        <p><strong>Mehrwerkzeug-Bohren.</strong> Schalten Sie <em>Mehrwerkzeug-Bohren</em> ein, um eine Tabelle mit einer Zeile pro Bohrungsgröße zu erhalten - jede mit eigener Strategie, eigenem Fräserdurchmesser und eigener Werkzeugnummer. Die automatische Zuordnung füllt Strategie und Fräser aus der Werkzeugbibliothek. Jede nicht übersprungene Zeile braucht einen eigenen Fräser und eine eigene Werkzeugnummer: Die Tabelle verweigert das Generieren, bis jede beides hat. Auf einer Maschine ohne Werkzeugwechsler verwenden Sie <em>Bohrdateien nach Bohrer aufteilen</em> im Export-Manager, damit jede Datei genau einen Bohrer lädt.</p>
+        <p><strong>Einsatzgebiete:</strong> Befestigungsbohrungen, Dübellöcher und Langlöcher.</p>
+        <p><strong>Wichtige Parameter:</strong> Bohrungen fräsen und Fräs-Zustellung; Bohrzyklus (G81/G82/G83/G73), Spantiefe, Verweilzeit, Rückzugshöhe; optionales Anbohren; Eintauchart und Mehrfachtiefen-Einstellungen.</p>
+
+        <h3 id="op-engrave"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-engrave"></use></svg> Gravieren <span class="doc-badge doc-badge--stable">Stabil</span></h3>
+        <p>Folgt einem Pfad exakt, ohne Versatz - die Werkzeugmitte läuft auf der Linie. Da nichts versetzt wird, <strong>funktionieren offene Pfade ebenso wie geschlossene</strong>, und nichts kollabiert, wenn das Werkzeug breiter als die Form ist.</p>
+        <p><strong>Einsatzgebiete:</strong> Schriftzüge, Konturen, Ritzlinien und jede einlinige Grafik.</p>
+        <p><strong>Wichtige Parameter:</strong> Schnitttiefe, Mehrfachtiefe und Tiefe pro Durchgang, Vorschübe und Drehzahlen.</p>
+        <div class="callout callout--info">
+          <h4>Keine Füllung</h4>
+          <p>Gravieren folgt nur Pfaden - es gibt noch keinen Schraffur- oder Flächenfüllmodus. Wenn Sie ihn brauchen, melden Sie es im GitHub Issue Tracker.</p>
+        </div>
+      </section>
+
+      <section id="ops-3d">
+        <h2>3D-Operationen <span class="doc-badge doc-badge--dev">Beta</span></h2>
+        <p>Diese drei schneiden an jedem Punkt in einer anderen Tiefe statt mit einer flachen Tiefe pro Durchgang, daher entfällt der Tiefenschritt ganz - die Höhe ist Teil des Pfades. Sie werden im Hintergrund generiert und in der 3D-Ansicht (<kbd>F2</kbd>) dargestellt.</p>
+        <p>Sie sind der neueste Teil der Suite. Prüfen Sie das Ergebnis in der 3D-Ansicht und machen Sie vor dem Schneiden einen Probelauf.</p>
+
+        <h3 id="op-vcarve"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-vcarve"></use></svg> V-Carve <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>Schnitzen mit variabler Tiefe mit einem V-Fräser. Der Fräser taucht tiefer ein, wo eine Form breit ist, und hebt sich, wo sie schmaler wird, sodass die Schnittbreite der Form folgt und Ecken in einer sauberen Spitze enden - der Look geschnitzter Schriftzüge und Schilder.</p>
+        <p>Wo eine Fläche breiter ist, als der Fräser bei Ihrer maximalen Tiefe erreichen kann, wird der Boden auf dieser Tiefe abgeflacht und ein Durchgang um ihn herum hinzugefügt, sodass breite Flächen einen sauber bearbeiteten Boden statt eines unmöglichen erhalten.</p>
+        <p><strong>Einsatzgebiete:</strong> geschnitzte Schriftzüge, dekorative Intarsien und Schilderarbeiten.</p>
+        <p><strong>Wichtige Parameter:</strong> Spitzenwinkel und Spitzenradius des V-Fräsers; Starttiefe; maximale Tiefe; und vier Qualitätseinstellungen - minimale Kettenlänge, Eckwinkel, Abtastabstand und Rauschschwelle -, die steuern, wie viel feines Detail erhalten bleibt. Lockern Sie sie, wenn eine Schnitzerei verrauscht herauskommt; verschärfen Sie sie, wenn feine Details verloren gehen.</p>
+        <div class="callout callout--warning">
+          <h4>Werkzeugdurchmesser ist die größte Schnittbreite des Fräsers</h4>
+          <p>Bei einem V-Fräser ist der <em>Werkzeugdurchmesser</em> sein größter Schneiddurchmesser, der begrenzt, wie breit eine Schnitzerei reichen kann; der <em>Spitzenradius</em> ist die Hälfte der Abflachung (oder Kugel) ganz an der Spitze - 0 für eine echte Spitze. Beide kommen aus der Werkzeugbibliothek, wenn Sie einen Fräser wählen. Ein kleinerer <em>V-Nutfräser-Spitzenwinkel</em> schneidet dieselbe Form tiefer.</p>
+        </div>
+
+        <h3 id="op-relief"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-relief"></use></svg> Relief / 2.5D-Schnitzerei <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>Schnitzt eine importierte STL als Oberfläche, mit Schruppdurchgängen zum Ausräumen der Masse und einem Schlichtdurchgang, der die Details herausarbeitet.</p>
+        <p><strong>Wählen Sie die richtige Spitzenform.</strong> Ein Kugelfräser, ein flacher Schaftfräser und ein Torusfräser erreichen auf derselben Schräge jeweils eine andere Tiefe, und die Pfade werden für die Form berechnet, die Sie angeben. Eine falsche Wahl beschädigt das Modell oder lässt Material stehen - es ist keine kosmetische Einstellung.</p>
+        <p><strong>Tiefenabbildung</strong> wählt zwischen <em>Auf Tiefe skaliert</em>, das den Höhenbereich des Modells auf Ihre Schnitztiefe streckt - richtig für Kunstwerke -, und <em>Reale Modellhöhe</em>, das das Modell in seinen echten Millimetern schnitzt - richtig für maßhaltige Teile.</p>
+        <p><strong>Silhouettenbegrenzung</strong> entscheidet, was an der Modellkante geschieht: <em>An Modellkante stoppen</em> lässt das umgebende Rohteil unberührt, <em>Über Kante abzeilen</em> formt eine Wand über die Kante hinab, und <em>Über Kante hinaus erweitern</em> schneidet eine festgelegte Strecke darüber hinaus weiter.</p>
+        <p><strong>Platzierung.</strong> Das Modell liegt mit seiner Oberseite auf der Rohteiloberfläche, dort, wo die Formtransformation es in X und Y platziert. Sein <em>Z</em> verschiebt es von dort: negativ versenkt es für eine tiefere Schnitzerei im Rohteil, positiv hebt es an, und alles oberhalb der Oberfläche bleibt flach auf der Oberfläche. Drehung X und Y kippen das Netz, bevor es geschnitten wird. Siehe <a href="guide.de.html#coordinates" draggable="false">Rohteil, Z-Nullpunkt und Koordinaten</a>.</p>
+        <p><strong>Einsatzgebiete:</strong> Formen, Geländekacheln, Medaillons und jede geschnitzte Oberfläche aus einem Netz.</p>
+        <p><strong>Wichtige Parameter:</strong> Werkzeugspitzenform und Eckradius; Tiefenabbildung, Schnitztiefe und Starttiefe; Silhouettenbegrenzung, ihre Erweiterung und die Grundflächenbegrenzung; Durchgang (Schruppen, Schlichten oder beides); Schrupp-Zustelltiefe, seitliche Zustellung und Schlichtaufmaß; Schlicht-Zustellung, Rasterrichtung, Kreuzschlichten und flachen Boden überspringen; Rasterzellengröße und Auflösung.</p>
+        <div class="callout callout--info">
+          <h4>Der Formenbau-Modus ist noch nicht nutzbar</h4>
+          <p>Der Schalter für die Tiefeninvertierung läuft, erzeugt aber noch keine Ausgabe, die Sie schneiden sollten. Er wird hier erwähnt, damit das Steuerelement im Formular kein Rätsel ist.</p>
+        </div>
+
+        <h3 id="op-rotary-radial"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-rotary"></use></svg> Drehachse - Radial <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>Kontinuierliche Bearbeitung mit der 4. Achse. Das Rohteil dreht sich unter dem Fräser, während das Werkzeug an ihm entlangfährt, sodass die gesamte Oberfläche in einer Operation erreichbar ist - so, wie eine Drehbank alles erreicht, aber mit einem geformten statt einem runden Profil.</p>
+        <p>Die Drehachse arbeitet in ihrem eigenen Koordinatensystem: Nullpunkt ist die <strong>Mittellinie der Drehachse</strong> und nicht eine Ecke des Tisches, daher ist negatives Z unterhalb der Achse eine korrekte Ausgabe. Arbeitsbereichsdrehung, Spiegelung und Ursprung gelten nicht, ebenso wenig die Prüfung der maximalen Tiefe - diese Prüfung setzt ein flaches Rohteil voraus. Lesen Sie <a href="guide.de.html#rotary-frame" draggable="false">Das Drehachsen-Koordinatensystem</a> vor Ihrem ersten Drehachsen-Auftrag.</p>
+        <p>Wie die Drehachse montiert ist, wird in den Maschineneinstellungen festgelegt und gilt für alle Drehachsen-Operationen: <em>Maschinen-Drehachse</em> (X für ein A-Wort, Y für ein B-Wort) und <em>Futterseite</em> (an welchem Ende der Achse das Futter hält). Eine Änderung an einem der beiden markiert Drehachsen-Operationen zur Neugenerierung.</p>
+        <p>Ausrichtung und Platzierung kommen aus der Formtransformation. Solange die 3D-Ansicht das Drehachsen-Koordinatensystem zeigt - die Stufe einer Drehachsen-Operation oder ein unter dem Reiter Drehachse ausgewähltes Netz -, richten ihre Drehungen das Netz auf der Achse aus; <em>Futter</em> legt das vom Futter gehaltene Ende auf den Ursprung, <em>Zentriert</em> seine Mitte, <em>Zurücksetzen</em> die eigene Position aus der Datei, und X, Y und Z verschieben es dann von dort.</p>
+        <p>Die Operation legt das Rohteil fest, aus dem Sie schneiden, und wie das Teil gehalten wird. <strong>Werkstückspannung</strong> und die beiden Endeinstellungen bestimmen, wie weit das Werkzeug über jedes Ende des Modells hinaus fahren darf: Die futterseitigen Einstellungen gelten am vom Futter gehaltenen Ende, die reitstockseitigen am anderen, und jedes Ende kann am Modell stoppen, über die Kante zu einer Lippe abzeilen oder kegelig zum Mitnehmerzapfen auslaufen.</p>
+        <p>Die 3D-Ansicht zeichnet das Rohteil, die Achse, ein Bodenraster beim Z0 des Programms und das Futter - mit dem Reitstock, wenn das Teil zwischen Spitzen gehalten wird - mit Abstand zu jedem Ende des Schnitts. Beides lässt sich unter 4. Achse in den Maschineneinstellungen ausschalten.</p>
+        <p><strong>Minimaler Radius</strong> ist der Mitnehmerzapfen, in den das Werkzeug nie schneidet - das, was ein Futter greift und worauf eine Reitstockspitze drückt. Lassen Sie genug davon stehen.</p>
+        <p><strong>Einsatzgebiete:</strong> Tischbeine, Schachfiguren, Säulen und alles Gedrehte oder vollständig Runde.</p>
+        <p><strong>Wichtige Parameter:</strong> Kinematik; Werkzeugspitzenform und Eckradius; Rohteilquerschnitt und Rohteildurchmesser; Schnitztiefe; minimaler Radius; Werkstückspannung und die beiden Endbegrenzungen mit ihren Versätzen; Durchgang, Schrupp-Zustelltiefe, seitliche Zustellung, Schlichtaufmaß, Schrupprichtung und Schlichtmuster; Rasterzellengröße und Auflösung.</p>
+        <div class="callout callout--warning">
+          <h4>Über Kante abzeilen braucht ein planes Ende auf der Achse</h4>
+          <p>Die Lippe wird ungleichmäßig bei einem schrägen, gewölbten, exzentrischen oder außermittigen Ende - das ist eine Folge der Form, nichts, was sich wegjustieren lässt. <em>An Geometrie stoppen</em> ist nicht ohne Grund die Voreinstellung, und Sie erhalten eine Warnung, wenn Ihr Ende ein schlechter Kandidat ist.</p>
+        </div>
+
+        <h3 id="op-rotary-indexed"><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-rotary"></use></svg> Drehachse - Indexiert 3+1 <span class="doc-badge doc-badge--dev">Beta</span></h3>
+        <p>Dieselbe Operation mit auf indexiert gestellter Kinematik. Statt sich beim Schneiden zu drehen, dreht sich das Rohteil auf einen festen Winkel, wird arretiert, und eine ebene Fläche wird mit gewöhnlicher Dreiachsbewegung bearbeitet. Dann dreht es sich zur nächsten Fläche, und der Vorgang wiederholt sich.</p>
+        <p>Das erreicht Hinterschnitte und Planflächen, die eine kontinuierliche Umwicklung nicht erreicht, auf Kosten eines facettierten Rohteils. Die <strong>Flächenanzahl</strong> ist eine feste Auswahl - 2, 3, 4, 6 oder 8 -, weil das Rohteil ein echtes Prisma sein muss. Die <strong>Rohteilbreite</strong> ist die Schlüsselweite; lassen Sie sie auf 0, damit sie aus dem Netz ermittelt wird, oder geben Sie Ihren eigenen Wert ein. Sie dient zugleich als Ihr Z-Bezugspunkt, daher wächst sie beim Neugenerieren immer nur - eine kleine Modelländerung kann Ihren Nullpunkt nicht stillschweigend verschieben.</p>
+        <p><strong>Achsüberlauf</strong> schneidet etwas tiefer in den Abfall außerhalb des Mitnehmerkerns, sodass sich gegenüberliegende Flächen überlappen, statt genau aufeinanderzutreffen. Er ist vom Mitnehmerzapfen unabhängig, und ein Auftrag kann und sollte oft beides haben.</p>
+        <p><strong>Einsatzgebiete:</strong> facettierte und mehrseitige Teile sowie Hinterschnitte, die eine kontinuierliche Umwicklung nicht erreicht.</p>
+        <p><strong>Wichtige Parameter:</strong> Flächenanzahl, Startwinkel, Rohteilbreite, Schnitztiefe, Achsüberlauf, Schrupp-Zustelltiefe, Rasterrichtung und Kreuzschlichten - plus alles, was mit radial gemeinsam ist.</p>
+        <div class="callout callout--warning">
+          <h4>Indexierte Aufträge hängen vom Postprozessor ab</h4>
+          <p>Indexiert 3+1 braucht einen Postprozessor, der ein echtes Drehachsenwort für die Drehachse der Maschine deklariert - A um X, B um Y - und eine Route, die keine Achsersetzung ist; bei jedem anderen ist die Option ausgegraut, mit Angabe des Grundes. Ein Wechsel des Postprozessors macht jede generierte indexierte Operation ungültig, und Sie müssen vor dem Export neu generieren.</p>
+        </div>
+      </section>
+
+      <section id="not-yet">
+        <h2>Noch nicht verfügbar</h2>
+        <p>Hier aufgeführt, damit nichts auf dieser Seite etwas beschreibt, das es nicht gibt:</p>
+        <ul>
+          <li><strong>Mustergenerator</strong> - nicht funktionsfähig und wird wahrscheinlich ein eigenes Werkzeug statt einer Operation.</li>
+          <li><strong>Raster-Taschenstrategie</strong> - noch nicht angeboten; nach innen versetzte Durchgänge sind die einzige Taschenstrategie.</li>
+          <li><strong>Indexierter Kollisionsschutz</strong> - im Formular angezeigt, aber noch nicht aktiv.</li>
+          <li><strong>Gravur-Füllung</strong> - nur Pfade, keine Schraffur.</li>
+          <li><strong>Relief-Formenbau-Modus</strong> - die Invertierung läuft, ist aber nicht nutzbar.</li>
+          <li><strong>Graustufenbild-Höhenkarten</strong> - neben STL geplant. STL ist derzeit die einzige Netzeingabe.</li>
+          <li><strong>Werkzeugweg-Wiedergabe</strong> - die 3D-Ansicht zeichnet Pfade und Rohteil, animiert sie aber nicht.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Fußzeile">
+      <p>
+        <a href="#doc-content" draggable="false">Nach oben</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Entwicklung unterstützen</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">AGPLv3-lizenziert</a> |
+        <a href="https://www.eltryus.design/" draggable="false">von ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "de", map = {"en":"operations","pt":"operations.pt.html","es":"operations.es.html","fr":"operations.fr.html","de":"operations.de.html","vi":"operations.vi.html","zh":"operations.zh.html","ar":"operations.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/cnc.html
+    @description CNC Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doc - Guia de Fresagem CNC de PCB</title>
+
+  <meta name="description" content="Guia completo de isolamento de pistas em PCB: de Gerber a G-code, estratégia de furação, ferramentas por diâmetro, trocas automáticas de ferramenta e os dez pós-processadores.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/cnc">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/cnc">
+  <meta property="og:title" content="EasyTrace5000 Doc - Guia de Fresagem CNC de PCB">
+  <meta property="og:description" content="Guia completo de isolamento de pistas em PCB: de Gerber a G-code, estratégia de furação, ferramentas por diâmetro, trocas automáticas de ferramenta e os dez pós-processadores.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="pt_PT">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "pt",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "Documentação do EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc",
+        "name": "EasyTrace5000 Doc - Guia de Fresagem CNC de PCB",
+        "inLanguage": "pt",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article",
+        "headline": "Guia de Fresagem CNC do EasyTrace5000",
+        "description": "Aprenda a gerar G-code para isolamento de pistas em várias passagens, furação por picagem e fresagem helicoidal, remoção de cobre e recorte de placas.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc",
+        "inLanguage": "pt",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentação", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Guia CNC", "item": "https://cam.eltryus.design/easytrace5000/doc/cnc" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Saltar para o Conteúdo Principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Página inicial do EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Trilho de navegação">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.pt.html" draggable="false">Documentação</a></li>
+        <li><span aria-current="page">Guia CNC</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Alternar Menu de Navegação" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navegação Principal">
+      <a href="cnc.pt.html" class="active" aria-current="page" draggable="false">Guia CNC</a>
+      <a href="laser.pt.html" draggable="false">Guia Laser</a>
+      <a href="operations.pt.html" draggable="false">Operações</a>
+      <a href="parameters.pt.html" draggable="false">Parâmetros</a>
+      <a href="accessibility.pt.html" draggable="false">Acessibilidade</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Abrir a Aplicação</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositório GitHub (abre num novo separador)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt" selected>Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Alternar Tema" aria-label="Alternar Tema">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Índice">
+      <p class="doc-sidebar-title">Conteúdo</p>
+      <ol>
+        <li><a href="#safety" draggable="false">Segurança e Material</a></li>
+        <li><a href="#interface" draggable="false">Visão Geral da Interface</a></li>
+        <li><a href="#how-a-job-works" draggable="false">Etapas</a></li>
+        <li>
+          <a href="#workflow" draggable="false">O Fluxo de Trabalho</a>
+          <ol>
+            <li><a href="#workflow-load" draggable="false">1. Carregar Ficheiros</a></li>
+            <li><a href="#workflow-coords" draggable="false">2. Posicionar a Placa</a></li>
+            <li><a href="#workflow-machine" draggable="false">3. Configurações da Máquina</a></li>
+            <li><a href="#workflow-offsets" draggable="false">4. Desvios</a></li>
+            <li><a href="#workflow-preview" draggable="false">5. Pré-visualização</a></li>
+            <li><a href="#workflow-toolpaths" draggable="false">6. Percursos de Ferramenta</a></li>
+            <li><a href="#workflow-export" draggable="false">7. Exportação</a></li>
+          </ol>
+        </li>
+        <li><a href="#double-sided" draggable="false">PCB de Dupla Face</a></li>
+        <li>
+          <a href="#operations" draggable="false">Definições da Operação</a>
+          <ol>
+            <li><a href="#op-isolation" draggable="false">Isolamento de Cobre</a></li>
+            <li><a href="#op-drill" draggable="false">Furação</a></li>
+            <li><a href="#op-clearing" draggable="false">Remoção de Cobre</a></li>
+            <li><a href="#op-cutout" draggable="false">Recorte da Placa</a></li>
+            <li><a href="#op-stencil" draggable="false">Estêncil</a></li>
+          </ol>
+        </li>
+        <li><a href="#machine-reference" draggable="false">Referência das Configurações da Máquina</a></li>
+        <li><a href="#posts" draggable="false">Pós-Processadores</a></li>
+        <li><a href="#visualization" draggable="false">Opções de Visualização</a></li>
+        <li><a href="#tips" draggable="false">Dicas e Resolução de Problemas</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>O desenvolvimento avança depressa e a documentação pode estar desatualizada. Proceda com alguma cautela.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Guia de Fresagem CNC do EasyTrace5000</h1>
+        <p class="tagline">De Gerber e Excellon a G-code, do início ao fim</p>
+      </section>
+
+      <section id="safety">
+        <h2>Segurança e Material</h2>
+        <div class="callout callout--warning">
+          <h3>Leia isto antes de maquinar a sua primeira placa</h3>
+          <p><strong>Evite FR4 para fresagem em casa.</strong> O FR4 normal é epóxi reforçado com fibra de vidro. Fresá-lo produz pó de vidro fino, perigoso de respirar e abrasivo o suficiente para desgastar tanto as ferramentas como as guias lineares da máquina.</p>
+          <p><strong>Recomenda-se vivamente FR1 (papel fenólico).</strong> Sem fibra de vidro, mais seguro de maquinar, e prolonga bastante a vida das ferramentas.</p>
+          <p><strong>Aspire sempre.</strong> Um aspirador ou uma caixa fechada, sempre. Nem o pó de FR1 deve ser inalado. Avanços e velocidades sensatos também ajudam - produzem aparas em vez de pó.</p>
+        </div>
+      </section>
+
+      <section id="interface">
+        <h2>Visão Geral da Interface</h2>
+        <p>Uma área de trabalho central com uma barra lateral de cada lado. A da esquerda contém os seus ficheiros, a da direita o posicionamento da placa, as configurações da máquina e os parâmetros do que tiver selecionado. O rodapé mostra o estado, o registo e as opções de apresentação.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-interface.svg"></div>
+          <figcaption>(1) Barra de ferramentas, (2) Árvore de operações, (3) Área de trabalho, (4) Painel de propriedades, (5) Barra de estado</figcaption>
+        </figure>
+
+        <h3>Barra de Ferramentas Superior</h3>
+        <p>À esquerda, o menu Ações: <em>Importar Ficheiros…</em>, <em>Exportar Ficheiros…</em> (o Gestor de Exportação) e <em>Exportar SVG da Área Gráfica</em>. À direita, os controlos de zoom, o alternador 2D/3D (<kbd>F2</kbd>) e o seletor de tema.</p>
+
+        <h3>Barra Lateral Esquerda: Árvore de Operações</h3>
+        <p>Cinco categorias de operação, cada uma com os ficheiros de origem que lhe atribuir:</p>
+        <dl>
+          <dt>Isolamento de Cobre</dt><dd>Gerbers das camadas de cobre, para separar pistas e pads.</dd>
+          <dt>Furação</dt><dd>Ficheiros Excellon, ou SVGs cujos círculos e oblongos pretenda tratar como furos.</dd>
+          <dt>Remoção de Cobre</dt><dd>Gerbers para remover áreas de enchimento ou zonas de exclusão.</dd>
+          <dt>Recorte da Placa</dt><dd>Ficheiros de contorno para a forma final da placa.</dd>
+          <dt>Estêncil</dt><dd>Gerbers de máscara de solda ou de pasta, para as aberturas de pasta.</dd>
+        </dl>
+        <p>Clique no cabeçalho de uma categoria para abrir um navegador de ficheiros filtrado pelos tipos que essa operação aceita. Clique num ficheiro carregado para o selecionar; os seus parâmetros aparecem à direita. Tudo o que gerar aparece por baixo do ficheiro, cada item com o seu próprio controlo de visibilidade.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-tree.svg"></div>
+          <figcaption>A árvore de operações com um ficheiro de isolamento expandido, mostrando o que gerou</figcaption>
+        </figure>
+
+        <h3>Área de Trabalho Central</h3>
+        <p>Arraste para deslocar, use a roda para fazer zoom e os controlos de zoom da barra de ferramentas para ajustar a vista. O indicador no canto inferior esquerdo mostra a posição do cursor em milímetros e o zoom atual.</p>
+
+        <h3>2D e 3D</h3>
+        <p>A área de trabalho começa em 2D. Quando chega à etapa de <strong>Percursos de Ferramenta</strong>, muda sozinha para a vista 3D, porque é aí que vale a pena observar um percurso.</p>
+        <p>Não fica preso a ela. O botão de vista à direita da barra de ferramentas - ou <kbd>F2</kbd> - alterna entre 2D e 3D a qualquer momento, antes ou depois de gerar o que quer que seja.</p>
+
+        <h3>Barra Lateral Direita</h3>
+        <p>Três secções recolhíveis. <strong>Posicionamento da Placa</strong> define a origem da máquina e roda ou espelha a placa. <strong>Configurações da Máquina</strong> contém tudo o que afeta todos os ficheiros de saída. <strong>Definições da Operação</strong> muda com a seleção e mostra os parâmetros da etapa em que está.</p>
+
+        <h3>Rodapé</h3>
+        <p>Clique no ícone do olho para as definições de Visualização - o que é desenhado, que camadas estão visíveis e as opções do registo. Clique na barra de estado para expandir o registo, que é o primeiro sítio a consultar quando algo não fez o que esperava.</p>
+      </section>
+
+      <section id="how-a-job-works">
+        <h2>Etapas</h2>
+        <p>Cada operação é gerada por <strong>etapas</strong>. Uma etapa é aquilo sobre que atua o grande botão de gerar: define os parâmetros dessa etapa, gera e obtém uma camada que pode mostrar, ocultar e refazer de forma independente. Repetir uma etapa substitui a sua própria camada e limpa as seguintes, nunca as anteriores - por isso mudar de ideias quanto à profundidade nunca lhe custa os desvios já gerados.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-steps.svg"></div>
+          <figcaption>Uma operação de fresadora tem quatro etapas. Laser e faca têm duas - este guia cobre a fresadora.</figcaption>
+        </figure>
+
+        <p>Se alterar algo de que uma etapa anterior depende - o diâmetro da ferramenta, o posicionamento da placa - o que foi gerado a partir disso fica riscado até voltar a gerar. A mensagem indica a etapa à qual deve voltar.</p>
+        <p>Uma configuração da máquina não altera geometria. Em vez disso, torna desatualizados os percursos calculados: a operação sai do Gestor de Exportação até voltar a calcular os seus percursos de ferramenta.</p>
+
+        <div class="callout callout--info">
+          <h4>A etapa de Percursos de Ferramenta é uma pré-visualização do programa</h4>
+          <p>O que desenha é o que é exportado: o mesmo movimento, a mesma ordem, as mesmas profundidades. Só o preâmbulo, o pós-âmbulo e os movimentos entre operações são acrescentados depois, quando o Gestor de Exportação monta o trabalho.</p>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <h2>O Fluxo de Trabalho</h2>
+        <p>Sete passos. Os passos 4 a 7 são as quatro etapas da operação - o resto é preparação que faz uma vez.</p>
+
+        <h3 id="workflow-load">1. Carregar Ficheiros</h3>
+        <p>Quatro formas de entrada, todas equivalentes:</p>
+        <ul>
+          <li><strong>Janela de boas-vindas</strong> - carregue um exemplo incluído, abra a janela de ficheiros ou comece vazio.</li>
+          <li><strong>Janela de carregamento de ficheiros</strong> - Ações &rarr; Importar Ficheiros… (ou <kbd>I</kbd>). Zonas de largar para isolamento, furação, remoção e recorte. Os estênceis adicionam-se a partir da árvore.</li>
+          <li><strong>Arrastar e largar</strong> em qualquer ponto da janela. Os ficheiros são associados a uma operação pela extensão, por isso Gerbers exportados com extensões Protel vão parar sozinhos à categoria certa.</li>
+          <li><strong>Cabeçalhos de categoria</strong> na árvore de operações, que abrem um navegador filtrado pelos tipos dessa operação.</li>
+        </ul>
+        <p>Cada operação contém um ficheiro. Carregar um segundo ficheiro na mesma categoria cria uma segunda operação do mesmo tipo.</p>
+
+        <h3 id="workflow-coords">2. Posicionar a Placa</h3>
+        <p>A origem que definir aqui torna-se (0,0) no seu G-code. Tem de coincidir com o ponto onde vai zerar a máquina no material físico, por isso escolha algo que consiga voltar a encontrar: um canto da placa, ou o centro da placa.</p>
+        <dl>
+          <dt>Desvio da Origem</dt>
+          <dd>Desloca o ponto (0,0) em relação à geometria. Por omissão é o canto inferior esquerdo de tudo o que está carregado, e os botões <em>Centro</em> e <em>Inferior Esquerdo</em> saltam para essas duas posições. (Na área de trabalho, <kbd>C</kbd> e <kbd>B</kbd> pré-visualizam as mesmas duas posições e <kbd>O</kbd> confirma uma.)</dd>
+          <dt>Rotação da Placa</dt>
+          <dd>Roda toda a geometria em torno do seu centro, em graus - útil quando o material está numa orientação diferente da placa.</dd>
+          <dt>Espelhar</dt>
+          <dd>Inverte na horizontal ou na vertical, de forma independente. Usado para trabalho no cobre inferior. O sentido de corte é corrigido automaticamente, por isso uma placa espelhada continua a cortar em concordância ou em oposição da mesma forma.</dd>
+        </dl>
+        <figure>
+          <div class="doc-figure" data-figure="fig-origin-placement.svg"></div>
+          <figcaption>A origem é onde vai zerar a máquina. A rotação gira a geometria em torno dela.</figcaption>
+        </figure>
+
+        <div class="callout callout--warning">
+          <h4>Alterações de posicionamento invalidam o trabalho gerado</h4>
+          <p>Origem, rotação e espelho ficam incorporados nos percursos, por isso alterar qualquer um deles depois invalida as operações que os usaram. Posicione a placa antes de gerar, e volte a gerar se mudar de ideias.</p>
+        </div>
+
+        <h3 id="workflow-machine">3. Configurações da Máquina</h3>
+        <p>Configurações globais que afetam todos os ficheiros de saída - descritas campo a campo na <a href="#machine-reference" draggable="false">Referência das Configurações da Máquina</a> abaixo. Defina primeiro o pós-processador, porque é ele que decide quais das outras opções existem.</p>
+
+        <h3 id="workflow-offsets">4. Gerar Desvios</h3>
+        <p>Selecione um ficheiro de origem e defina os parâmetros de geometria: a ferramenta e o seu número, depois as passagens para isolamento e remoção, o lado de corte para o recorte, o tratamento de furos para a furação e as definições de abertura para um estêncil.</p>
+        <p>Clique em <em>Gerar Desvios</em>. O resultado aparece como uma camada de <strong>Desvios</strong> - linhas centrais finas que mostram por onde a ferramenta vai passar em X e Y. A geometria curva mantém-se curva, por isso um pad com desvio é exportado como um arco verdadeiro e não como uma série de pequenos segmentos de reta.</p>
+        <p>Ainda não existe nada relativo à profundidade. Esta etapa é apenas a forma do percurso.</p>
+
+        <h3 id="workflow-preview">5. Gerar a Pré-visualização</h3>
+        <p>Selecione a camada de Desvios e defina os parâmetros de profundidade: profundidade de corte, multiprofundidade e profundidade por passagem, tipo de entrada, e ainda pontes num recorte ou definições do ciclo de furação numa furação.</p>
+        <p>Clique em <em>Gerar Pré-visualização</em>. Os percursos de desvio são redesenhados com o diâmetro real da ferramenta, para que veja o cobre que vai realmente ser removido e não a linha seguida pelo centro do mandril.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-offset-vs-preview.svg"></div>
+          <figcaption>Desvios (linha central) versus Pré-visualização (largura total da ferramenta)</figcaption>
+        </figure>
+
+        <p>A pré-visualização é uma verificação visual - é a última oportunidade de detetar uma ferramenta demasiado larga para os espaços da sua placa.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>A profundidade de corte é dividida em tantas passagens quantas forem necessárias; a última leva o que restar</figcaption>
+        </figure>
+
+        <h3 id="workflow-toolpaths">6. Gerar Percursos de Ferramenta</h3>
+        <p>Selecione a camada de Pré-visualização e defina os parâmetros da máquina: avanço, velocidade de penetração, velocidade do mandril e pausa, e se pretende otimizar.</p>
+        <p>Clique em <em>Calcular Percursos de Ferramenta</em>. A área de trabalho muda para a vista 3D para que possa examinar o resultado - passagens de profundidade, movimentos de entrada, recuos e movimentos rápidos. O botão de vista da barra de ferramentas, ou <kbd>F2</kbd>, leva-o de volta ao 2D.</p>
+
+        <h3 id="workflow-export">7. Exportar G-code</h3>
+        <p>Abra o Gestor de Exportação a partir do nó de saída de qualquer operação, ou em Ações &rarr; Exportar Ficheiros…. Só aparecem as operações cujos percursos de ferramenta estão calculados e atualizados.</p>
+        <ol>
+          <li><strong>Selecionar e ordenar.</strong> Marque as operações que pretende e arraste-as para a ordem em que as quer executar - normalmente isolamento, remoção, furação e, por último, o recorte, para que a placa se mantenha presa. (A lista também se reordena pelo teclado: <kbd>Space</kbd> para agarrar, setas para mover, <kbd>Space</kbd> para largar.)</li>
+          <li><strong>Definir as opções de saída</strong> (abaixo).</li>
+          <li><strong>Rever</strong>: <em>Calcular Percursos de Ferramenta</em> preenche a pré-visualização do G-code, com número de linhas, número de operações, tempo estimado e deslocação total.</li>
+          <li><strong>Exportar Ficheiros</strong> para descarregar. A extensão do ficheiro vem do pós-processador.</li>
+        </ol>
+
+        <h4>Opções de Saída</h4>
+        <p>Uma opção que não se aplica a este trabalho fica a cinzento e explica porquê.</p>
+        <dl>
+          <dt>Nome Base</dt>
+          <dd>O nome com que todos os ficheiros começam. Se ficar vazio, é o nome do ficheiro da primeira operação. A extensão segue o pós-processador.</dd>
+          <dt>Exportar como ficheiro único</dt>
+          <dd>Combina todas as operações selecionadas num só programa. Necessário se quiser que as trocas de ferramenta sejam tratadas entre operações. Um estêncil é sempre um ficheiro à parte: é cortado noutro material.</dd>
+          <dt>Separar ficheiros de furação por broca</dt>
+          <dd>Só no modo de vários ficheiros. Escreve um programa por broca, para que cada ficheiro use exatamente uma ferramenta.</dd>
+          <dt>Empacotar ficheiros num único .zip</dt>
+          <dd>Uma transferência em vez de uma por ficheiro.</dd>
+          <dt>Incluir comentários de operação</dt>
+          <dd>Acrescenta comentários que identificam cada operação na saída. Os comentários do G-code são sempre escritos em inglês.</dd>
+          <dt>Comentários detalhados</dt>
+          <dd>Acrescenta ao cabeçalho do programa a ferramenta, os avanços, as profundidades e o Z mais profundo de cada operação, para que um ficheiro antigo continue legível sem o projeto.</dd>
+          <dt>Inserir comandos de troca de ferramenta</dt>
+          <dd>Emite uma troca de ferramenta sempre que o número da ferramenta muda, com um recuo e uma paragem do mandril à volta. Fica a cinzento nos pós-processadores que não suportam trocas de ferramenta.</dd>
+          <dt>Agrupar operações por ferramenta</dt>
+          <dd>Só no modo de ficheiro único. Reordena as operações para que cada ferramenta seja usada uma só vez. Isto sobrepõe-se à ordem que arrastou, por isso nunca é aplicado a menos que o peça.</dd>
+          <dt>Otimizar ordem dos percursos (trabalho completo)</dt>
+          <dd>Reordena os percursos de todo o trabalho para reduzir o tempo de deslocação. Ativo por omissão.</dd>
+        </dl>
+
+        <div class="callout callout--warning">
+          <h4>Os números de ferramenta são da sua responsabilidade</h4>
+          <p>Nada aqui pode saber em que posição uma fresa está fisicamente, e não vai fingir que sabe. Atribua os números, mantenha-os de acordo com a máquina e verifique-os antes de executar. Uma operação que precisa de um número de ferramenta e não tem nenhum recusa-se a gerar, em vez de escolher um por si.</p>
+        </div>
+      </section>
+
+      <section id="double-sided">
+        <h2>Fresagem de PCB de Dupla Face</h2>
+        <p>Ao fresar cobre em ambas as faces de uma placa, as duas faces têm de partilhar exatamente a mesma referência física na mesa da máquina. O EasyTrace5000 automatiza isto com espelhamento seletivo por face, pinos de alinhamento sobre o eixo e exportação de G-code separada em duas etapas.</p>
+        <ol>
+          <li><strong>Ative PCB de Dupla Face</strong> em <em>Posicionamento da Placa</em> e escolha <strong>Horizontal (Espelhar X)</strong> ou <strong>Vertical (Espelhar Y)</strong> como eixo de viragem.</li>
+          <li><strong>Verifique as etiquetas <code>TOP</code> / <code>BOT</code></strong> na árvore de operações. O cobre superior é feito na Face 1; o cobre inferior, os furos passantes e o recorte da placa ficam por omissão na Face 2 (<code>BOT</code>).</li>
+          <li><strong>Escolha um Método de Alinhamento:</strong>
+            <ul>
+              <li><em>Pinos de Alinhamento (Furos):</em> Clique em <em>Criar Pinos de Alinhamento</em> para colocar dois furos para cavilhas diretamente sobre o eixo de viragem, fora dos limites da placa. Como ficam sobre o eixo de simetria, virar a placa faz corresponder cada furo a si próprio. Ative <em>Assimétrico (+5mm anti-rotação)</em> para que a placa não possa ser colocada ao contrário.</li>
+              <li><em>Gabarito Fixo / Batentes:</em> Use um esquadro em L ou um batente fixo na mesa sem furar furos de alinhamento. Defina o <em>Canto da Face 1</em> (p. ex. <code>(0, 0)</code>) para a primeira face e depois vire a PCB contra o batente oposto no <em>Canto da Face 2</em> (p. ex. <code>(200, 0)</code>).</li>
+            </ul>
+          </li>
+          <li><strong>Execute a Face 1 (<code>side1-top</code>):</strong> Fure os furos dos pinos de alinhamento através da PCB e da placa de sacrifício por baixo, e depois frese o cobre superior.</li>
+          <li><strong>Vire a PCB:</strong> Insira cavilhas de precisão nos furos da placa de sacrifício, vire a PCB segundo o eixo escolhido sobre os pinos e fixe-a. Não volte a zerar X nem Y.</li>
+          <li><strong>Execute a Face 2 (<code>side2-bottom-flipped</code>):</strong> Frese o cobre inferior espelhado, fure os furos dos componentes e faça o recorte por último.</li>
+        </ol>
+
+        <h3>Pré-visualização da Montagem</h3>
+        <p>Com PCB de Dupla Face ativo, o EasyTrace5000 desenha a fixação para que possa verificar a montagem antes de cortar:</p>
+        <ul>
+          <li><strong>Esboço no painel de posicionamento:</strong> um diagrama em tempo real por baixo de <em>Método de Alinhamento</em> mostra onde fica a placa na Face 1 e na Face 2, os cantos de batente <code>A1</code> / <code>A2</code>, ou os pinos e o eixo de viragem, com coordenadas da máquina. Avisa quando a placa é maior do que o afastamento entre batentes ou a Face 2 atinge coordenadas negativas, e quando os pinos são simétricos (a placa poderia encaixar rodada 180&deg;).</li>
+          <li><strong>Vistas 2D e 3D:</strong> o gabarito (ou os pinos e o eixo de viragem tracejado a vermelho) é desenhado na área de trabalho. Dois batentes na mesma linha, com a Face 2 à direita, são desenhados como um <strong>gabarito em U</strong>: uma base que une ambos os cantos e um braço em cada extremidade; caso contrário, dois batentes em L. Os pinos são pré-visualizados antes de clicar em <em>Criar Pinos de Alinhamento</em>.</li>
+          <li><strong>Face Visível:</strong> <em>Superior</em> / <em>Inferior (Virada)</em> mantêm as coordenadas da máquina fixas, por isso no modo de gabarito a placa desloca-se visivelmente do batente 1 para o batente 2 (p. ex. de <code>(0, 0)</code> para <code>(160, 0)</code>). Em 3D só são mostrados os percursos da face visível. Mudar a face visível nunca altera o G-code: cada operação é sempre exportada com a transformação da sua própria face <code>TOP</code> / <code>BOT</code>.</li>
+        </ul>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
+          <figcaption>Pinos de alinhamento sobre o eixo de simetria de viragem, com um desvio assimétrico de +5mm para evitar erros de rotação de 180&deg;.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-jig.svg"></div>
+          <figcaption>Batentes de gabarito fixos: a Face 1 encosta em (0, 0), a Face 2 vira o mesmo canto físico para (200, 0).</figcaption>
+        </figure>
+      </section>
+
+      <section id="operations">
+        <h2>Definições da Operação</h2>
+        <p>O que definir em cada operação e porquê. Os intervalos completos e os valores por omissão estão no <a href="parameters.pt.html" draggable="false">Guia de Parâmetros</a>; para que serve cada operação está no <a href="operations.pt.html" draggable="false">Guia de Operações</a>.</p>
+
+        <h3 id="op-isolation">Isolamento de Cobre</h3>
+        <p>Corta um canal de afastamento à volta do cobre para que pistas e pads fiquem eletricamente separados. As passagens avançam para fora a partir da aresta do cobre; cada passagem extra alarga a faixa removida.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+          <figcaption>As passagens de isolamento avançam para fora a partir da aresta do cobre</figcaption>
+        </figure>
+
+        <p><strong>Geometria:</strong> ferramenta e diâmetro da ferramenta - ferramentas mais pequenas (0.1-0.2 mm) permitem pistas mais próximas mas partem com facilidade; número de passagens; sobreposição lateral; combinar passagens.</p>
+        <p><strong>Profundidade:</strong> 0.1 a 0.15 mm é típico para cobre de 35 µm, mais multiprofundidade e profundidade por passagem para cobre mais espesso.</p>
+        <p><strong>Máquina:</strong> avanço 100-400 mm/min, penetração 25-50% do avanço, mandril 10,000-24,000 RPM.</p>
+        <p>Numa fresa em V, a largura cortada depende da profundidade, por isso os desvios são calculados a partir da largura que ela vai realmente produzir à sua profundidade de corte, e não do número na embalagem.</p>
+
+        <h3 id="op-drill">Furação</h3>
+        <p>Trata furos de ficheiros Excellon e de círculos e oblongos SVG. Cada furo é comparado com a ferramenta e recebe automaticamente uma estratégia.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+          <figcaption>A estratégia é escolhida furo a furo, pelo seu diâmetro face à ferramenta</figcaption>
+        </figure>
+
+        <h4>Fresar furos e ranhuras</h4>
+        <p>Ative <em>Fresar Furos</em> e qualquer furo mais largo do que a ferramenta é fresado em vez de furado: a ferramenta desce dentro do furo e percorre um círculo recuado do seu próprio raio, fazendo tantas passagens quantas a sobreposição lateral exigir para limpar o centro. É assim que se obtém um furo de 3 mm com uma broca de 1 mm, e é mais lento do que furar - por isso é uma opção e não o comportamento por omissão.</p>
+        <p>As ranhuras oblongas funcionam da mesma forma, ao longo de uma linha em vez de um círculo. A ferramenta percorre a linha central da ranhura e para a um raio de cada extremidade, para que a ranhura final tenha a largura e o comprimento que desenhou.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-mill-holes.svg"></div>
+          <figcaption>Fresar um furo sobredimensionado, e fresar uma ranhura oblonga</figcaption>
+        </figure>
+
+        <p><strong>Furação multiferramenta.</strong> Ative <em>Furação Multiferramenta</em> para abrir uma tabela com uma linha por tamanho de furo. Cada linha tem a sua própria estratégia (picagem, fresagem ou ignorar), o seu próprio diâmetro de fresa e o seu próprio número de ferramenta. <em>Emparelhar c/ Biblioteca de Ferramentas</em> preenche a estratégia e a fresa por si. <em>Copiar números T do Excellon</em> obtém os números do cabeçalho do ficheiro - são os índices do próprio ficheiro, não as posições da sua máquina, por isso verifique-os antes de cortar. Cada linha que não seja ignorada precisa da sua própria fresa e número de ferramenta: a tabela recusa-se a gerar até que todas tenham ambos.</p>
+        <p>Na exportação, um ficheiro único leva as trocas de ferramenta em linha quando <em>Inserir comandos de troca de ferramenta</em> está ativo e o pós-processador as suporta. Caso contrário, <em>Separar ficheiros de furação por broca</em> escreve um programa por broca, que é como se executa uma furação com várias ferramentas numa máquina sem trocador.</p>
+        <p><strong>Parâmetros principais:</strong> fresar furos e sobreposição lateral da fresagem; ciclo de furação (G81/G82/G83/G73), profundidade de picagem, tempo de pausa, altura de recuo; tipo de entrada e multiprofundidade para furos fresados.</p>
+
+        <h3 id="op-clearing">Remoção de Cobre</h3>
+        <p>Remove grandes áreas de cobre - planos de massa, enchimentos - em vez de apenas as isolar. As passagens avançam para dentro até a área desaparecer. Ilhas dentro de um enchimento são reconhecidas e deixadas intactas.</p>
+        <p>Ficar sem material para remover é aqui o estado final pretendido, por isso uma mensagem a dizer que a geometria colapsou numa passagem significa que esta operação terminou normalmente, não que falhou.</p>
+        <p><strong>Parâmetros principais:</strong> diâmetro da ferramenta e sobreposição lateral, depois as mesmas definições de profundidade do isolamento. Ferramentas maiores removem muito mais depressa e são a escolha certa, a menos que a área tenha detalhe fino.</p>
+
+        <h3 id="op-cutout">Recorte da Placa</h3>
+        <p>Corta a placa do material ao longo do seu contorno, com pontes de fixação para que não se desloque na última passagem.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+          <figcaption>As pontes interrompem o corte; a altura da ponte é medida a partir do fundo do corte</figcaption>
+        </figure>
+
+        <p>Se o seu contorno tiver pequenas folgas onde os segmentos não se encontram bem, recebe uma pergunta a propor fechá-las, em vez de um percurso aberto que produziria um percurso de ferramenta sem sentido. Várias placas num só ficheiro são tratadas como contornos separados.</p>
+        <p><strong>Parâmetros principais:</strong> lado de corte - por fora dá uma placa igual ao contorno, por dentro faz uma janela, sobre a linha centra a ferramenta na linha; número de pontes (4-6 para uma placa pequena), largura da ponte (o comprimento da ligação ao longo do contorno) e altura da ponte. 2-3 mm de largura e 0.3-0.5 mm de altura é um bom ponto de partida.</p>
+        <p><strong>Profundidade:</strong> a espessura total do material, com multiprofundidade ativa. Recorte a placa por último.</p>
+
+        <h3 id="op-stencil">Estêncil</h3>
+        <p>Gera aberturas para pasta de solda a partir da geometria dos pads, prontas a cortar. Na via CNC escolhe o que as corta.</p>
+        <p><strong>Saída do Estêncil</strong> escolhe entre <em>Fresadora</em>, que fresa as aberturas em material fino de estêncil e exporta G-code, e <em>Faca</em>, que produz um ficheiro vetorial com o desvio da lâmina aplicado, para uma faca arrastada ou plotter de corte de vinil. Escolher uma altera o resto do formulário, já que um estêncil fresado precisa de profundidade e avanços e um cortado não.</p>
+        <p><strong>Raio de Canto</strong> existe porque uma fresa redonda não consegue fazer um canto mais apertado do que ela própria. Numa faca arrastada/plotter de vinil, um canto de abertura quadrado significa que a lâmina pode ultrapassar ou deformar a abertura; arredondá-lo dá à lâmina algo que consegue seguir mais facilmente.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-stencil-corners.svg"></div>
+          <figcaption>Defina um raio menor do que a fresa e o canto fica quadrado - recebe um aviso em vez de uma surpresa silenciosa</figcaption>
+        </figure>
+        <p><strong>Desvio da Abertura</strong> encolhe ou aumenta todas as aberturas. Um pequeno valor negativo como -0.05 mm é o ponto de partida habitual; evita pontes de pasta entre pads próximos.</p>
+        <p><strong>Furos de Registo</strong> são furos de alinhamento opcionais fora da placa, para fixar o estêncil sobre a PCB. Ignoram o desvio da abertura e o raio de canto - têm de corresponder às suas cavilhas, não à sua pasta.</p>
+        <p>Vai cortar o estêncil a laser? Isso está no <a href="laser.pt.html#stencil" draggable="false">Guia Laser</a>.</p>
+      </section>
+
+      <section id="machine-reference">
+        <h2>Referência das Configurações da Máquina</h2>
+        <p>Aplicam-se a todas as operações do trabalho. Cada campo, os seus valores e o valor por omissão estão listados no <a href="parameters.pt.html#machine-settings" draggable="false">Guia de Parâmetros</a>; aqui explica-se para que servem.</p>
+        <dl>
+          <dt>Pós-Processador</dt>
+          <dd>O dialeto de G-code que o seu controlador espera. Defina-o primeiro: decide que outras configurações aparecem, incluindo trocas de ferramenta, compensação de comprimento da ferramenta, rotas rotativas e quaisquer campos extra de que esse pós-processador precise.</dd>
+          <dt>G-code Inicial / Final</dt>
+          <dd>Blocos de texto livre emitidos no início e no fim do programa. Use-os para aspiração, refrigeração, uma sequência de referenciação, tudo o que a sua máquina precise à volta do trabalho.</dd>
+          <dt>Unidades de G-code</dt>
+          <dd>Milímetros ou polegadas. Escolher polegadas converte a saída; não altera a forma como introduz os parâmetros.</dd>
+          <dt>Espessura da PCB</dt>
+          <dd>Usada nas verificações de profundidade e na orientação de profundidade total do recorte.</dd>
+          <dt>Z Seguro (típico 5-15 mm)</dt>
+          <dd>Altura máxima de afastamento, usada no início e no fim do programa. Tem de passar por cima de todos os grampos, fixações e pontos altos.</dd>
+          <dt>Z de Deslocação (típico 2-5 mm)</dt>
+          <dd>Recuo mais baixo para movimentos entre cortes próximos. Mais rápido do que ir ao Z Seguro de cada vez, mas tem de continuar a passar por cima da peça e de quaisquer detritos.</dd>
+          <dt>Avanço Rápido (típico 1000-3000 mm/min)</dt>
+          <dd>Velocidade dos movimentos de posicionamento. Alguns controladores ignoram-na e movem-se ao máximo; outros respeitam-na.</dd>
+          <dt>Refrigeração e Aspiração</dt>
+          <dd>Só aparecem nos pós-processadores que as suportam. São ligadas no início do programa e desligadas no fim, com os códigos do próprio pós-processador. Um bloco inicial ou final que já as ligue é deixado como está.</dd>
+          <dt>Números de Linha (N)</dt>
+          <dd>Qualquer programa pode levar números de linha <code>N</code>, com um incremento à sua escolha. Cada pós-processador tem o seu valor por omissão, mas a escolha é sua - alguns controladores e programas de envio querem-nos, a maioria não se importa.</dd>
+          <dt>Compensação de comprimento da ferramenta</dt>
+          <dd>Só aparece nos pós-processadores que a suportam. <em>Tabela</em> indica ao controlador que correção usar após cada troca. <em>Tabela (implícita)</em> deixa o controlador obter a correção a partir do próprio número da ferramenta. <em>Sonda</em> não faz nada, porque a máquina mede a ferramenta durante a troca. Escolha a que corresponde à configuração do seu controlador.</dd>
+          <dt>4.º Eixo</dt>
+          <dd>As configurações rotativas são partilhadas com o EasyShape5000. O EasyTrace5000 não tem operações rotativas e ignora-as.</dd>
+          <dt>Campos extra do pós-processador</dt>
+          <dd>Alguns pós-processadores precisam de configurações que nenhum outro precisa - os perfis Roland são o maior exemplo. Aparecem aqui quando esse pós-processador está selecionado.</dd>
+        </dl>
+        <div class="callout callout--warning">
+          <h4>As configurações da máquina desatualizam os percursos</h4>
+          <p>Alturas, unidades, espessura e o pós-processador entram diretamente nos percursos de ferramenta, por isso alterar qualquer um deles depois retira as operações do Gestor de Exportação até voltar a calcular os seus percursos. Os desvios e pré-visualizações gerados mantêm-se.</p>
+        </div>
+      </section>
+
+      <section id="posts">
+        <h2>Pós-Processadores</h2>
+        <p>Dez dialetos vêm incluídos na suite, partilhados com o EasyShape5000:</p>
+        <p>GRBL &middot; grblHAL &middot; UCCNC &middot; Mach3 &middot; LinuxCNC &middot; Fanuc &middot; WinPC-NC &middot; Makera (Carvera) &middot; Marlin &middot; Roland RML</p>
+        <p>Cada um define a sua própria extensão de ficheiro, formato de arcos e dialeto de troca de ferramenta.</p>
+
+        <div class="callout callout--warning">
+          <h4>Verifique um pós-processador novo antes de confiar nele</h4>
+          <p>Estão em uso e a funcionar, mas "controlador X, firmware Y" abrange muito terreno e ninguém consegue testar tudo sozinho. Leia o primeiro programa que um pós-processador novo produz, ou execute-o no ar, e depois <a href="https://github.com/RicardoJCMarques/EasyCAM5000/discussions" target="_blank" draggable="false">conte como correu</a> - saber o que funciona é tão útil como saber o que não funciona.</p>
+          <p>As exceções são o <strong>Fanuc</strong> e o <strong>WinPC-NC</strong>, marcados como <em>Radioativo</em> no seletor de pós-processadores: pouco ou nenhum teste até agora, por isso trate-os como inacabados. O seletor identifica cada pós-processador que ainda está a ser verificado e indica em que ponto está.</p>
+        </div>
+      </section>
+
+      <section id="visualization">
+        <h2>Opções de Visualização</h2>
+        <p>Abra com o ícone do olho no rodapé. Parte delas existe para depuração, mas vários controlos são úteis no dia a dia.</p>
+
+        <h3>Apresentação</h3>
+        <dl>
+          <dt>Grelha</dt><dd>Grelha de referência; o espaçamento adapta-se ao zoom.</dd>
+          <dt>Modelo de Arame</dt><dd>Só percursos, sem preenchimento. A forma mais rápida de ver o que um ficheiro contém realmente.</dd>
+          <dt>Limites da Placa</dt><dd>Retângulo à volta de toda a geometria carregada.</dd>
+          <dt>Réguas</dt><dd>Réguas em milímetros ao longo das margens da área de trabalho.</dd>
+        </dl>
+
+        <h3>Visibilidade das Camadas</h3>
+        <p>A geometria de origem divide-se em regiões, pistas, pads, furos e recortes; o que gera, em desvios e pré-visualizações. Cada uma alterna-se de forma independente. O olho ao lado de cada nó na árvore de operações oculta essa camada, e mantém-se por operação em vez de ser reposto quando volta a gerar.</p>
+
+        <h3>Avançado</h3>
+        <p>As restantes são sobreposições de diagnóstico - modo de fusão, geometria pré-processada, reconstrução de arcos, pontos e arcos de depuração, renderização a preto e branco. Existem para perceber porque é que um ficheiro parece errado, e podem ficar desligadas sem problema.</p>
+
+        <h3>Registo</h3>
+        <p><strong>Depuração Detalhada</strong> (ou <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd>) escreve registos detalhados na consola do navegador e no registo de estado. Anexar essa saída a um relatório de erro torna muito mais provável que seja corrigido.</p>
+      </section>
+
+      <section id="tips">
+        <h2>Dicas e Resolução de Problemas</h2>
+
+        <h3>Boas Práticas</h3>
+        <h4>Comece com um exemplo</h4>
+        <p>Carregue um exemplo incluído e leve-o até ao fim antes de processar a sua própria placa. É a forma mais rápida de aprender como deve ficar cada passo.</p>
+
+        <h4>Verifique a origem antes de exportar</h4>
+        <p>A origem tem de coincidir com o ponto onde vai zerar a máquina no material. Verifique-a mais uma vez antes da exportação final - é a causa mais comum de uma placa estragada.</p>
+
+        <h4>Ordene as operações para o trabalho</h4>
+        <p>Isolamento, depois remoção, depois furação e, por último, o recorte, para que a placa se mantenha presa enquanto tudo o resto acontece. Furação e recorte partilham muitas vezes uma ferramenta, o que vale a pena planear se o seu pós-processador não tiver troca de ferramenta.</p>
+
+        <h3>Problemas Comuns</h3>
+        <h4>A área de trabalho está em branco ou preta</h4>
+        <p><strong>Causa:</strong> composição gráfica do navegador, comum em portáteis com duas GPUs. <strong>Solução:</strong> reinicie o navegador; ao recarregar, a renderização fica correta.</p>
+
+        <h4>Os ficheiros não carregam</h4>
+        <p><strong>Causa:</strong> uma extensão que a operação não aceita, ou uma variante de ficheiro que não é interpretada. <strong>Solução:</strong> consulte o registo na barra de estado - os erros são indicados aí com o número da linha. Volte a exportar a partir da sua ferramenta EDA com extensões Protel se arrastar e largar colocar os ficheiros na categoria errada.</p>
+
+        <h4>A geometria aparece rodada ou espelhada</h4>
+        <p><strong>Causa:</strong> rotação ou espelho da placa deixados ativos de antes. <strong>Solução:</strong> reponha ambos em Posicionamento da Placa e volte a gerar tudo o que já tinha gerado.</p>
+
+        <h4>Os furos saem com o tamanho errado</h4>
+        <p><strong>Causa:</strong> a ferramenta é maior do que o furo, por isso pica no centro e o furo fica do tamanho da ferramenta. <strong>Solução:</strong> use uma broca mais pequena, ou ative Fresar Furos e deixe-o fresar o furo à medida.</p>
+
+        <h4>A geração de desvios demora muito</h4>
+        <p><strong>Causa:</strong> muita geometria. O isolamento numa placa densa é o suspeito habitual. <strong>Solução:</strong> menos passagens, uma sobreposição lateral maior, ou remova o enchimento com uma operação de Remoção em vez de alargar o isolamento.</p>
+
+        <h4>Uma operação foi invalidada</h4>
+        <p><strong>Causa:</strong> foi alterada uma transformação da placa, ou um parâmetro de que uma etapa anterior depende. <strong>Solução:</strong> volte a gerar a partir da etapa indicada na mensagem. Só as camadas posteriores à sua alteração são limpas.</p>
+
+        <h4>Falta uma operação no Gestor de Exportação</h4>
+        <p><strong>Causa:</strong> os seus percursos de ferramenta não estão calculados, ou uma configuração da máquina mudou depois de o serem. <strong>Solução:</strong> selecione o seu nó de Pré-visualização e execute novamente <em>Calcular Percursos de Ferramenta</em>.</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Rodapé">
+      <p>
+        <a href="#doc-content" draggable="false">Voltar ao Topo</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Apoiar o Desenvolvimento</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Licença AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">por ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "pt", map = {"en":"cnc","pt":"cnc.pt.html","es":"cnc.es.html","fr":"cnc.fr.html","de":"cnc.de.html","vi":"cnc.vi.html","zh":"cnc.zh.html","ar":"cnc.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

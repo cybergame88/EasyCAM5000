@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/parameters.html
+    @description EasyShape5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Doc EasyShape5000 - Guide des paramètres</title>
+  <meta name="description" content="Chaque paramètre d'EasyShape5000 avec plages et valeurs par défaut - outil, profondeur, avances, ainsi que les réglages V-carve, bas-relief et rotatif, regroupés par opération et par étape.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/parameters">
+  <meta property="og:title" content="Doc EasyShape5000 - Guide des paramètres">
+  <meta property="og:description" content="Chaque paramètre d'EasyShape5000 avec plages et valeurs par défaut - outil, profondeur, avances, ainsi que les réglages V-carve, bas-relief et rotatif, regroupés par opération et par étape.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="fr_FR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "fr",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "Documentation EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "name": "Doc EasyShape5000 - Guide des paramètres",
+        "inLanguage": "fr",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article",
+        "headline": "Guide des paramètres EasyShape5000",
+        "description": "Chaque paramètre d'EasyShape5000 : plages, valeurs par défaut et rôle de chacun dans les opérations et les paramètres machine.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "inLanguage": "fr",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Paramètres", "item": "https://cam.eltryus.design/easyshape5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Aller au contenu principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Page d'accueil EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Fil d'Ariane">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.fr.html" draggable="false">Docs</a></li>
+        <li><span aria-current="page">Paramètres</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Afficher/masquer le menu de navigation" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navigation principale">
+      <a href="guide.fr.html" draggable="false">Guide du flux de travail</a>
+      <a href="operations.fr.html" draggable="false">Opérations</a>
+      <a href="parameters.fr.html" class="active" aria-current="page" draggable="false">Paramètres</a>
+      <a href="accessibility.fr.html" draggable="false">Accessibilité</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">Lancer l'application</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Dépôt GitHub (s'ouvre dans un nouvel onglet)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Changer de thème" aria-label="Changer de thème">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Table des matières">
+      <p class="doc-sidebar-title">Sommaire</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">Lire cette page</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">Paramètres machine</a></li>
+        <li><a href="#stage-geometry" draggable="false">Géométrie XY</a></li>
+        <li><a href="#stage-strategy" draggable="false">Stratégie Z</a></li>
+        <li><a href="#stage-machine" draggable="false">Avances &amp; Parcours</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+      </nav>
+
+      <main id="doc-content" class="doc-main">
+        <div class="callout callout--warning">
+          <p>Le développement avance vite, la documentation peut être dépassée. Procédez avec prudence.</p>
+        </div>
+
+        <section class="hero">
+          <h1>Guide des paramètres EasyShape5000</h1>
+          <p class="tagline">Chaque champ, sa plage, sa valeur par défaut et ce qu'il modifie</p>
+        </section>
+
+        <section id="reading-this-page">
+          <h2>Lire cette page</h2>
+          <p>Les paramètres sont regroupés par <strong>étape</strong> où ils apparaissent, puis par la rubrique sous laquelle ils se trouvent dans le panneau. C'est l'ordre dans lequel vous les rencontrez dans l'application : Géométrie XY avant de générer, Stratégie Z avant l'aperçu, Avances &amp; Parcours avant les parcours d'outil.</p>
+
+          <p>Quatre colonnes méritent une explication :</p>
+          <dl>
+            <dt>Valeurs</dt>
+            <dd>La plage acceptée par le champ, ou les options de la liste déroulante. Les saisies hors plage sont refusées par le formulaire plutôt que silencieusement ramenées dans la plage.</dd>
+            <dt>Défaut</dt>
+            <dd>La valeur de départ d'une nouvelle opération. Les champs dérivés de l'outil n'ont pas de valeur par défaut - ils sont initialisés à partir de l'outil choisi.</dd>
+            <dt>S'applique à</dt>
+            <dd>Les opérations qui affichent le champ. Un champ introuvable appartient généralement à un autre type d'opération.</dd>
+            <dt>Affiché si</dt>
+            <dd>Plusieurs champs sont conditionnels et n'apparaissent que lorsqu'un autre réglage est activé, ou réglé sur une valeur particulière. Si un paramètre est documenté ici mais absent de votre panneau, c'est pour cette raison.</dd>
+          </dl>
+
+          <div class="callout callout--info">
+            <h4>Le même texte figure dans l'application</h4>
+            <p>Chaque description ci-dessous est le texte de l'infobulle de ce champ - survolez le <strong>?</strong> à côté d'un libellé pour l'afficher sur place. Cette page et l'application lisent le même pack de chaînes, elles ne peuvent donc pas diverger.</p>
+          </div>
+
+          <p>Pour ce que <em>fait</em> chaque opération, consultez le <a href="operations.fr.html" draggable="false">Guide des opérations</a>. Pour l'enchaînement des étapes, consultez <a href="guide.fr.html#how-a-job-works" draggable="false">Fonctionnement d'une tâche</a>.</p>
+
+          <div class="callout callout--warning">
+            <h4>Les paramètres machine ne sont pas sur cette page</h4>
+            <p>Safe Z, travel Z, stock thickness, Z-zero reference, post-processor, line numbers and tool length compensation are job-wide rather than per-operation. They are covered in the <a href="guide.fr.html#machine-settings" draggable="false">Guide du flux de travail</a>.</p>
+          </div>
+        </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>Paramètres machine</h2>
+        <p>Ils s'appliquent à toutes les opérations. Les valeurs par défaut sont celles de l'application : la configuration d'un post-processeur peut initialiser un champ à sa propre valeur, ou le verrouiller tant qu'il est sélectionné. Les champs propres à un post-processeur, comme ses blocs de début et de fin, apparaissent sous celui-ci.</p>
+        <h3>Post-processeur</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Réglage</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Post-processeur</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>Sélectionne la configuration pour votre contrôleur CNC : le G-code qu'il écrit et les valeurs d'initialisation de ces réglages. Une configuration peut également en verrouiller certains.</td>
+            </tr>
+            <tr>
+              <td><strong>Unités G-code</strong><br><span class="param-condition">Affiché si le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>Millimètres (G21) / Pouces (G20)</td>
+              <td>Millimètres (G21)</td>
+              <td>Définit les unités du fichier G-code exporté (G21 pour mm, G20 pour pouces).</td>
+            </tr>
+            <tr>
+              <td><strong>Numéros de ligne (N)</strong><br><span class="param-condition">Affiché si le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Préfixe les blocs G-code avec des numéros de ligne (N10, N20…). Pris en charge par Fanuc, LinuxCNC, Mach3, UCCNC et WinPC-NC. Ignoré par Grbl.</td>
+            </tr>
+            <tr>
+              <td><strong>Incrément des numéros de ligne</strong><br><span class="param-condition">Affiché si Numéros de ligne (N) est activé</span><br><span class="param-condition">Affiché si le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>Incrément entre deux numéros de ligne successifs (mots N). Un pas de 10 donne N10, N20, N30… laissant de l'espace pour insérer manuellement des blocs sur la machine.</td>
+            </tr>
+            <tr>
+              <td><strong>Décalage de longueur d'outil</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>Aucun / Table d'outils du contrôleur (G43 Hn) / Table d'outils du contrôleur, H depuis T (Tn M06 G43) / Mesuré au changement (macro contrôleur) (selon le post-processeur)</td>
+              <td>défini par le post-processeur</td>
+              <td>Origine de la longueur en Z du nouvel outil pour le contrôleur après un changement. Table d'outils du contrôleur suppose que chaque outil a été mesuré dans la table des décalages. H depuis T : le contrôle prend le registre de décalage d'après le mot T. Mesuré au changement signifie qu'une macro palpe l'outil et gère Z, aucun G43 n'est donc émis. Aucun n'émet rien et vous refaites vous-même le zéro Z sur la nouvelle fraise.</td>
+            </tr>
+            <tr>
+              <td><strong>Z0 absolu</strong><br><span class="param-condition">Affiché si le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Le Z0 est fixe sur la machine - le plateau - au lieu d'être palpé sur le brut. Rien ne peut descendre en dessous, réglez donc le zéro Z du brut sur le plateau. Les programmes 4 axes sont rehaussés de la hauteur de l'axe rotatif. Les programmes mélangeant opérations planes et 4 axes, ainsi que le routage par remplacement d'axe, sont refusés pour le moment.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Brut</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Réglage</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Épaisseur du brut</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>18</td>
+              <td>Épaisseur totale de votre matériau brut. Utilisée pour le calcul de profondeur de découpe.</td>
+            </tr>
+            <tr>
+              <td><strong>Largeur</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>600</td>
+              <td>Largeur du brut le long de X.</td>
+            </tr>
+            <tr>
+              <td><strong>Longueur</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>400</td>
+              <td>Longueur du brut le long de Y.</td>
+            </tr>
+            <tr>
+              <td><strong>Marge d'ajustement</strong></td>
+              <td>&ge; 0 mm</td>
+              <td>0</td>
+              <td>Dégagement ajouté autour de la géométrie lors de l'utilisation de Ajuster à l'objet.</td>
+            </tr>
+            <tr>
+              <td><strong>Matériau</strong></td>
+              <td>FR / Contreplaqué / MDF / Bois dur / Bois tendre / Acrylique / Aluminium (tendre) / Mousse / Planche usinable / Personnalisé</td>
+              <td>Contreplaqué</td>
+              <td>Matériau du brut. Sert aux suggestions d'avances et de vitesses ; il ne modifie aucune coordonnée générée.</td>
+            </tr>
+            <tr>
+              <td><strong>Référence Z zéro</strong></td>
+              <td>Surface du matériau (Sommet) / Plateau de la machine (Martyr)</td>
+              <td>Plateau de la machine (Martyr)</td>
+              <td>Emplacement du Z0. Surface du matériau signifie que vous faites le zéro au sommet du brut ; Plateau machine signifie que vous le faites sur le martyr et les profondeurs sont mesurées depuis là.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Hauteurs &amp; Avances</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Réglage</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Z de sécurité</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>&mdash;</td>
+              <td>25</td>
+              <td>Hauteur de sécurité maximale pour les déplacements rapides et changements d'outil (G0). Doit dégager toutes les brides et fixations.</td>
+            </tr>
+            <tr>
+              <td><strong>Z de transition</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>&mdash;</td>
+              <td>10</td>
+              <td>Hauteur au-dessus de la carte (Z=0) à laquelle l'outil se déplace entre les trajectoires d'usinage.</td>
+            </tr>
+            <tr>
+              <td><strong>Avance rapide</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>&mdash;</td>
+              <td>2000</td>
+              <td>Vitesse d'avance (mm/min) pour les déplacements rapides G0 (trajets et déplacements au Z de sécurité).</td>
+            </tr>
+            <tr>
+              <td><strong>Arrosage</strong><br><span class="param-condition">Affiché si le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>Aucun / Micro-lubrification / Arrosage</td>
+              <td>Aucun</td>
+              <td>Lubrification activée au début du programme et coupée à la fin : micro-lubrification ou arrosage, selon les codes propres au post-processeur (M7/M8 et M9 sur la plupart). Aucun laisse la gestion à l'opérateur.</td>
+            </tr>
+            <tr>
+              <td><strong>Aspiration</strong><br><span class="param-condition">Affiché si le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Active l'aspiration ou le dépoussiéreur au début du programme et la coupe à la fin, selon les codes propres au post-processeur (M10/M11 sur la plupart, M331/M332 sur Makera, une sortie auxiliaire sur WinPC-NC).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>4e axe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Réglage</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Axe rotatif machine</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>A - le long de X espace de travail / B - le long de Y espace de travail</td>
+              <td>A - le long de X espace de travail</td>
+              <td>Axe machine autour duquel tourne l'axe rotatif : X correspond au mot A, Y au mot B. Il s'agit du montage de l'axe rotatif ; chaque opération 4 axes l'utilise, et sa modification force la régénération. Seuls les mots déclarés par le post-processeur peuvent être exportés.</td>
+            </tr>
+            <tr>
+              <td><strong>Côté mandrin</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>Extrémité basse (vers -X / -Y) / Extrémité haute (vers +X / +Y)</td>
+              <td>Extrémité basse (vers -X / -Y)</td>
+              <td>Extrémité de l'axe rotatif où est monté le mandrin. Les paramètres de bordure côté mandrin s'appliquent à cette extrémité, et ceux de contre-pointe à l'autre.</td>
+            </tr>
+            <tr>
+              <td><strong>Routage du 4e axe</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>Mot rotatif (A/B en degrés) / Mot rotatif (A/B en mm d'arc) / Remplacement d'axe (Y porte la longueur d'arc) (selon le post-processeur)</td>
+              <td>défini par le post-processeur</td>
+              <td>Façon dont le 4e axe est transmis à la machine. Mot rotatif envoie des degrés sur A ou B et supprime Y (la FAO gère l'enroulement), ou en millimètres d'arc pour un rotatif étalonné en unités linéaires. Remplacement d'axe conserve Y portant des millimètres d'arc au rayon de référence, pour un axe rotatif relié au pilote Y avec étalonnage en pas/mm. Seuls les routages déclarés par votre post-processeur sont proposés.</td>
+            </tr>
+            <tr>
+              <td><strong>Temporisation de stabilisation d'indexation</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>Pause après chaque rotation d'indexation, avant que l'outil ne réattaque la matière, pour laisser se stabiliser un axe rotatif entraîné par courroie. Prend par défaut la valeur du post-processeur ; les axes à servomoteur ou réducteur n'en ont généralement pas besoin.</td>
+            </tr>
+            <tr>
+              <td><strong>Hauteur de l'axe rotatif</strong><br><span class="param-condition">Affiché si Z0 absolu est activé</span><br><span class="param-condition">Affiché si le post-processeur le prend en charge</span><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>&ge; 0 mm</td>
+              <td>&mdash;</td>
+              <td>Distance entre la ligne centrale de rotation et le Z0 machine. Chaque Z d'un programme 4 axes est mesuré à partir de cette ligne, ce qui permet de le transposer dans le repère machine. Une exportation 4 axes avec Z0 absolu est refusée tant que cette valeur est vide.</td>
+            </tr>
+            <tr>
+              <td><strong>Grille en vue 4e axe</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>activé / désactivé</td>
+              <td>on</td>
+              <td>Dessine la grille de référence dans la scène 4e axe de la vue 3D au Z0 du programme : la ligne centrale de rotation, avec Z0 absolu sur le plateau (la hauteur d'axe rotatif sous la ligne centrale), et sur le routage par remplacement d'axe au sommet du brut. Affichage seul.</td>
+            </tr>
+            <tr>
+              <td><strong>Mandrin et contre-pointe</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>activé / désactivé</td>
+              <td>on</td>
+              <td>Dessine un mandrin simplifié dans la scène 4e axe de la vue 3D à l'extrémité tenue par le mandrin, et une contre-pointe à l'autre extrémité lorsque l'opération maintient la pièce entre pointes. Affichage seul.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-geometry">
+        <h2>Géométrie XY</h2>
+        <h3>Sélection d'outil</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Outil</strong><br><span class="param-condition">Affiché si Perçage multi-outils est désactivé</span></td>
+              <td>bibliothèque d'outils</td>
+              <td>&mdash;</td>
+              <td>Détourage de profil, Usinage de poche, Perçage, Gravure, Gravure en V (V-Carve), Bas-relief / Usinage 2.5D, Rotatif / 4e axe</td>
+              <td>Sélectionnez un outil dans votre bibliothèque. Le diamètre de l'outil sera utilisé pour les calculs.</td>
+            </tr>
+            <tr>
+              <td><strong>Numéro d'outil</strong><br><span class="param-condition">Affiché si Perçage multi-outils est désactivé</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>Détourage de profil, Usinage de poche, Perçage, Gravure, Gravure en V (V-Carve), Bas-relief / Usinage 2.5D, Rotatif / 4e axe</td>
+              <td>L'emplacement de magasin, le logement de carrousel ou la pince où se trouve l'outil de cette opération - le mot T que recevra votre contrôleur. Si votre machine n'a pas de changeur d'outils, laisser 1 sur chaque opération convient.</td>
+            </tr>
+            <tr>
+              <td><strong>Diamètre de l'outil</strong><br><span class="param-condition">Affiché si Perçage multi-outils est désactivé</span></td>
+              <td>0.01 - 25.4 mm</td>
+              <td>&mdash;</td>
+              <td>Détourage de profil, Usinage de poche, Perçage, Gravure, Gravure en V (V-Carve), Bas-relief / Usinage 2.5D, Rotatif / 4e axe</td>
+              <td>Diamètre de coupe de l'outil - le cercle le plus large qu'il usine. Pour l'isolation du cuivre et la gravure, il est initialisé avec la largeur effective du V-bit à la profondeur voulue, car c'est ce que le décalage doit utiliser.</td>
+            </tr>
+            <tr>
+              <td><strong>Perçage multi-outils</strong></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Perçage</td>
+              <td>Attribue une stratégie, un outil et un numéro d'outil par ligne du tableau de perçage. Chaque taille de trou et de rainure dispose de sa propre ligne.</td>
+            </tr>
+            <tr>
+              <td><strong>Angle de la fraise en V</strong></td>
+              <td>10 - 150 °</td>
+              <td>90</td>
+              <td>Gravure en V (V-Carve)</td>
+              <td>Angle inclus de la fraise en V. Les valeurs courantes sont 60, 90 et 120 degrés. Détermine la largeur de découpe à une profondeur donnée.</td>
+            </tr>
+            <tr>
+              <td><strong>Rayon de pointe</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>Gravure en V (V-Carve)</td>
+              <td>Rayon à l'extrémité de la fraise. 0 correspond à une pointe parfaite ; une fraise réelle présente généralement un petit méplat ou arrondi de pointe.</td>
+            </tr>
+            <tr>
+              <td><strong>Forme du bout de l'outil</strong></td>
+              <td>Hémisphérique / Bout plat / Torique (rayon de coin)</td>
+              <td>Hémisphérique</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Géométrie de bout modélisée par le compensateur. Hémisphérique épouse au mieux les courbes, plate est plus rapide sur les reliefs peu profonds, torique est une fraise plate avec un rayon de coin.</td>
+            </tr>
+            <tr>
+              <td><strong>Rayon de coin</strong><br><span class="param-condition">Affiché si Forme du bout de l'outil vaut Torique (rayon de coin)</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Rayon de coin d'une fraise torique. Ignoré pour les pointes hémisphériques et plates.</td>
+            </tr>
+            <tr>
+              <td><strong>Forme du bout de l'outil</strong></td>
+              <td>Hémisphérique / Bout plat / Torique (rayon de coin)</td>
+              <td>Hémisphérique</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Forme de la partie coupante. Hémisphérique donne les surfaces courbes les plus lisses. Plat laisse des crêtes sur les courbes mais usine nettement les méplats. Torique est une fraise plate à coins arrondis.</td>
+            </tr>
+            <tr>
+              <td><strong>Rayon de coin</strong><br><span class="param-condition">Affiché si Forme du bout de l'outil vaut Torique (rayon de coin)</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Rayon de coin d'une fraise torique. Utilisé uniquement lorsque la forme est Torique. Doit être inférieur à la moitié du diamètre de l'outil.</td>
+            </tr>
+            <tr>
+              <td><strong>Garde anti-collision</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Indexée 3+1 (faces planes à angles fixes)</span></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Limite la profondeur de la pointe afin que la queue et le porte-outil ne touchent pas la surface. Nécessite cuttingLength, shankDiameter, holderDiameter et holderStickout dans la fiche outil ; ignoré silencieusement sans ces données.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Brut &amp; Axe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cinématique rotative</strong></td>
+              <td>Radiale (surfaçage continu) / Indexée 3+1 (faces planes à angles fixes)</td>
+              <td>Radiale (surfaçage continu)</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Radiale fait tourner la pièce en continu sous l'outil pour des surfaces arrondies et lisses. Indexée 3+1 pivote à un angle fixe, usine cette face à plat, puis pivote à nouveau. L'indexation nécessite un post-processeur avec mot A ou B ; la cinématique radiale peut aussi fonctionner sur une machine dont l'axe rotatif est câblé sur le pilote Y.</td>
+            </tr>
+            <tr>
+              <td><strong>Section du brut</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Radiale (surfaçage continu)</span></td>
+              <td>Rond (diamètre du brut) / Carré (côté = diamètre du brut)</td>
+              <td>Rond (diamètre du brut)</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Section transversale du brut. Rond commence la découpe au diamètre du brut. Carré commence au rayon des coins et cylindre le brut lors de la descente, ce qui augmente le temps d'ébauche mais évite un tournage préalable.</td>
+            </tr>
+            <tr>
+              <td><strong>Diamètre du brut</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Radiale (surfaçage continu)</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Diamètre extérieur du brut de départ. Laissez vide pour ajuster automatiquement le brut au modèle. Une valeur inférieure au modèle aplatit tout ce qui dépasse ; ne réduisez que si le brut est réellement plus petit.</td>
+            </tr>
+            <tr>
+              <td><strong>Faces</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Indexée 3+1 (faces planes à angles fixes)</span></td>
+              <td>2 (avant / arrière) / 3 (prisme triangulaire) / 4 (brut carré) / 6 (brut hexagonal) / 8 (brut octogonal)</td>
+              <td>4 (brut carré)</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Nombre de faces planes à usiner autour de la pièce. Davantage de faces se rapprochent d'une surface ronde mais multiplient le temps d'usinage. Quatre conviennent pour un brut carré, six ou huit pour un brut pré-tourné.</td>
+            </tr>
+            <tr>
+              <td><strong>Angle de départ</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Indexée 3+1 (faces planes à angles fixes)</span></td>
+              <td>-360 - 360 °</td>
+              <td>0</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Fait pivoter l'ensemble des faces. Utilisez-le pour aligner la première face avec un élément du modèle, ou pour placer la ligne de plan de joint là où elle est la moins visible.</td>
+            </tr>
+            <tr>
+              <td><strong>Largeur du brut (sur plats)</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Indexée 3+1 (faces planes à angles fixes)</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Distance sur plats du brut. Laissez vide pour la déduire du modèle. Tout ce qui dépasse du brut sur le modèle ne peut être atteint et sera aplati ; augmentez cette valeur si la pièce est plus grande que prévu.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Limites du modèle</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bordure de silhouette</strong></td>
+              <td>S'arrêter au bord du modèle / Franchir le bord (paroi de contour) / Prolonger au-delà du bord (+mm)</td>
+              <td>S'arrêter au bord du modèle</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Ce qui se passe à la silhouette du modèle. Arrêt conserve le brut environnant. Franchir le bord taille une paroi verticale vers le bas au-delà du bord. Prolonger continue d'usiner sur une distance définie au-delà.</td>
+            </tr>
+            <tr>
+              <td><strong>Extension de bordure</strong><br><span class="param-condition">Affiché si Bordure de silhouette vaut Franchir le bord (paroi de contour) ou Prolonger au-delà du bord (+mm)</span></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Distance au-delà de la silhouette sur laquelle la bordure est créée. Utilisé par Franchir le bord et Prolonger.</td>
+            </tr>
+            <tr>
+              <td><strong>Limiter à l'empreinte du modèle</strong></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Usinage limité strictement à l'emplacement où se trouve le modèle. Laissez décoché pour surfacer toute la grille jusqu'au fond.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Maintien &amp; Extrémités</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Surcoupe d'axe</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Indexée 3+1 (faces planes à angles fixes)</span></td>
+              <td>0 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Distance au-delà de l'axe de rotation jusqu'à laquelle chaque face peut usiner. Deux faces opposées s'arrêtant exactement sur l'axe sont tangentes et non sécantes, de sorte que le jeu mécanique ou une erreur d'affleurement laisse une arête sur la ligne centrale. Laissez vide pour un rayon d'outil automatique ; 0 pour vous arrêter exactement sur l'axe. Cela n'approfondit que la chute - sans jamais entamer le tenon d'entraînement de rayon minimal, vous pouvez donc définir les deux.</td>
+            </tr>
+            <tr>
+              <td><strong>Rayon minimal</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Rayon du tenon d'entraînement que l'outil n'entame jamais : la prise du mandrin et l'appui de la contre-pointe. C'est aussi le rayon vers lequel converge une extrémité en cône. En indexation 3+1, cela s'applique comme un cylindre autour de la ligne centrale, agissant comme plancher infranchissable près de l'axe - la valeur par défaut de 2 mm préserve un noyau de 2 mm qu'aucune face ne traversera. Réglez à 0 pour tronçonner complètement une extrémité libre.</td>
+            </tr>
+            <tr>
+              <td><strong>Maintien de la pièce</strong></td>
+              <td>Entre pointes (supporté par contre-pointe) / Mandrin seul (en porte-à-faux)</td>
+              <td>Entre pointes (supporté par contre-pointe)</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Entre pointes suppose qu'une contre-pointe soutient l'extrémité opposée, protégeant ainsi la matière au-delà. Mandrin seul suppose que la pièce est en porte-à-faux et que l'extrémité opposée est libre.</td>
+            </tr>
+            <tr>
+              <td><strong>Bordure côté mandrin</strong></td>
+              <td>Arrêt à la géométrie (tourné jusqu'au tenon) / Franchir le bord - rebord (extrémité plate requise) / Cône - transition conique vers le tenon</td>
+              <td>Arrêt à la géométrie (tourné jusqu'au tenon)</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Comportement là où le modèle se termine côté mandrin. Arrêt à la géométrie est le choix par défaut et le plus fiable : la chute est tournée jusqu'au rayon minimal et l'outil s'arrête à la pièce. Franchir le bord laisse un petit rebord autour de l'arête, mais ne fonctionne que sur une extrémité plate et perpendiculaire à l'axe - une extrémité inclinée, bombée ou décentrée produira un anneau festonné et un avertissement. Cône forme une transition conique vers le tenon d'entraînement au lieu d'une marche.</td>
+            </tr>
+            <tr>
+              <td><strong>Décalage côté mandrin</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Déplace l'endroit où se termine le modèle côté mandrin le long de l'axe. Une valeur négative s'arrête avant le bord réel - utile pour une base inclinée ou une pente tangente que l'outil ne peut pas aborder nettement. Une valeur positive usine au-delà, tournant la chute jusqu'au rayon minimal. Une valeur négative trop forte ne laisse rien à usiner et génère un avertissement. En modes Franchir le bord et Cône, cela correspond plutôt à la profondeur de rebord ou à la longueur du cône, et est toujours positif.</td>
+            </tr>
+            <tr>
+              <td><strong>Bordure côté contre-pointe</strong></td>
+              <td>Arrêt à la géométrie (tourné jusqu'au tenon) / Franchir le bord - rebord (extrémité plate requise) / Cône - transition conique vers le tenon</td>
+              <td>Arrêt à la géométrie (tourné jusqu'au tenon)</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Comportement là où le modèle se termine côté contre-pointe. Arrêt à la géométrie est le choix par défaut et le plus fiable : la chute est tournée jusqu'au rayon minimal et l'outil s'arrête à la pièce. Franchir le bord laisse un petit rebord autour de l'arête, mais ne fonctionne que sur une extrémité plate et perpendiculaire à l'axe - une extrémité inclinée, bombée ou décentrée produira un anneau festonné et un avertissement. Cône forme une transition conique vers le tenon d'entraînement au lieu d'une marche.</td>
+            </tr>
+            <tr>
+              <td><strong>Décalage côté contre-pointe</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Déplace l'endroit où se termine le modèle côté contre-pointe le long de l'axe. Une valeur négative s'arrête avant le bord réel - utile pour un sommet incliné ou une pente tangente inaccessible proprement. Une valeur positive usine au-delà, tournant la chute jusqu'au rayon minimal. Une valeur négative excessive ne laisse rien à usiner et génère un avertissement. En modes Franchir le bord et Cône, cela correspond plutôt à la profondeur de rebord ou à la longueur du cône, et est toujours positif.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Paramètres de découpe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Détecter l'imbrication</strong></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Détourage de profil, Usinage de poche</td>
+              <td>Lorsqu'il est activé, les formes entièrement contenues dans d'autres formes sont traitées comme des trous et soustraites de la limite extérieure lors de la génération des décalages.</td>
+            </tr>
+            <tr>
+              <td><strong>Côté de découpe</strong></td>
+              <td>Extérieur / Intérieur / Sur le tracé (ligne médiane)</td>
+              <td>Extérieur</td>
+              <td>Détourage de profil</td>
+              <td>Position de l'outil par rapport au contour du polygone. Extérieur enlève la matière autour de la forme. Intérieur enlève à l'intérieur. Sur le tracé centre l'outil sur la ligne.</td>
+            </tr>
+            <tr>
+              <td><strong>Dégagement d'angle</strong></td>
+              <td>Aucun / Dogbone / T-Bone</td>
+              <td>Aucun</td>
+              <td>Détourage de profil, Usinage de poche</td>
+              <td>Une fraise ronde ne peut pas atteindre les angles intérieurs vifs - elle laisse un congé de la taille de son rayon, et les pièces carrées ne s'emboîtent pas. Dogbone surcoupe chaque angle selon sa bissectrice ; T-Bone surcoupe le long du bord le plus long, ce qui cache l'encoche sur un côté. Appliqué à la passe qui longe les parois. Non utilisé pour les découpes Sur le tracé.</td>
+            </tr>
+            <tr>
+              <td><strong>Dégagement sous l'angle</strong><br><span class="param-condition">Affiché si Dégagement d'angle vaut Dogbone ou T-Bone</span></td>
+              <td>10 - 179 °</td>
+              <td>170</td>
+              <td>Détourage de profil, Usinage de poche</td>
+              <td>Seuls les angles dont l'angle intérieur est inférieur à cette valeur reçoivent un dégagement. Les angles de 90° sont toujours concernés ; augmentez vers 179° pour inclure les angles presque plats, diminuez pour ignorer les angles peu marqués.</td>
+            </tr>
+            <tr>
+              <td><strong>Stratégie de poche</strong></td>
+              <td>Décalages concentriques</td>
+              <td>Décalages concentriques</td>
+              <td>Usinage de poche</td>
+              <td>Manière de vider l'intérieur de la poche. Décalages concentriques rétrécit vers l'intérieur par passes. Le balayage va et vient en lignes droites.</td>
+            </tr>
+            <tr>
+              <td><strong>Recouvrement</strong></td>
+              <td>1 - 95 %</td>
+              <td>40</td>
+              <td>Usinage de poche</td>
+              <td>Pourcentage du diamètre de l'outil de chevauchement à chaque passe. 50 % est une bonne valeur par défaut.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Profondeur &amp; Passes</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Profondeur de départ</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Gravure en V (V-Carve)</td>
+              <td>Décalage de profondeur de départ. À utiliser pour graver sous le fond d'une poche existante.</td>
+            </tr>
+            <tr>
+              <td><strong>Profondeur max de sculpture</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Gravure en V (V-Carve)</td>
+              <td>Profondeur maximale des passes V-carve. Réglez à 0 pour une profondeur naturelle sans contrainte (pas de fond plat). Réglez &gt; 0 pour plafonner la profondeur et générer des boucles de fond plat dans les zones larges.</td>
+            </tr>
+            <tr>
+              <td><strong>Mappage de profondeur</strong></td>
+              <td>Adapté à la profondeur (relief artistique) / Hauteur réelle du modèle (pièce cotée)</td>
+              <td>Adapté à la profondeur (relief artistique)</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Adapté étire la plage de hauteur du modèle pour correspondre à la profondeur de sculpture - utilisez-le pour les œuvres d'art. Réel conserve les millimètres réels du modèle - utilisez-le pour les pièces cotées.</td>
+            </tr>
+            <tr>
+              <td><strong>Profondeur de sculpture</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>&mdash;</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Profondeur totale sculptée sous la surface. Laissez vide pour utiliser la hauteur propre au modèle.</td>
+            </tr>
+            <tr>
+              <td><strong>Profondeur de départ</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Profondeur de la surface d'où commence le bas-relief. À utiliser pour sculpter dans le fond d'une poche existante.</td>
+            </tr>
+            <tr>
+              <td><strong>Inverser (mode moule)</strong></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Usine le négatif du modèle, le résultat en est donc un moule.</td>
+            </tr>
+            <tr>
+              <td><strong>Profondeur de sculpture</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Radiale (surfaçage continu)</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Profondeur d'usinage sous la surface du brut, mesurée en rayon. Laissez vide pour suivre le modèle jusqu'à son point le plus mince. La profondeur automatique proche de l'axe de rotation ralentit fortement la génération ; définissez une valeur explicite sur les grands modèles.</td>
+            </tr>
+            <tr>
+              <td><strong>Profondeur de sculpture</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Indexée 3+1 (faces planes à angles fixes)</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Profondeur maximale de coupe de chaque face sous le plan de la face du brut. Laissez vide pour dépasser juste l'axe de rotation, ce qui est le maximum utile pour une face - tout ce qui est au-delà appartient à la face opposée. Ne définissez une valeur que pour vous arrêter moins profondément.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Passes &amp; Recouvrement</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Passe</strong></td>
+              <td>Ébauche / Finition / Les deux (outil unique)</td>
+              <td>Finition</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>L'ébauche enlève le gros de la matière en couches planes, la finition balaie la surface. Les deux s'exécutent l'un après l'autre avec le même outil.</td>
+            </tr>
+            <tr>
+              <td><strong>Passe</strong></td>
+              <td>Ébauche / Finition / Les deux (outil unique)</td>
+              <td>Finition</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Quelles passes générer. L'ébauche enlève la matière en couches à rayon constant. La finition épouse la surface. Les deux exécute l'ébauche puis la finition dans l'ordre avec un seul outil.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Ébauche</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Passe en Z d'ébauche</strong><br><span class="param-condition">Affiché si Passe vaut Ébauche ou Les deux (outil unique)</span></td>
+              <td>0.2 - 10 mm</td>
+              <td>1.5</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Profondeur Z enlevée par passe d'ébauche.</td>
+            </tr>
+            <tr>
+              <td><strong>Recouvrement d'ébauche</strong><br><span class="param-condition">Affiché si Passe vaut Ébauche ou Les deux (outil unique)</span></td>
+              <td>10 - 90 %</td>
+              <td>45</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Pas latéral entre les passes d'ébauche, en pourcentage du diamètre de l'outil.</td>
+            </tr>
+            <tr>
+              <td><strong>Surépaisseur de finition</strong><br><span class="param-condition">Affiché si Passe vaut Ébauche ou Les deux (outil unique)</span></td>
+              <td>0 - 2 mm</td>
+              <td>0.3</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Matière laissée en surface pour la passe de finition.</td>
+            </tr>
+            <tr>
+              <td><strong>Passe en Z d'ébauche</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Radiale (surfaçage continu) et Passe vaut Ébauche ou Les deux (outil unique)</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Rayon enlevé par chaque couche d'ébauche. Une valeur plus faible ménage l'outil mais allonge le temps d'usinage. Environ un tiers du diamètre de l'outil constitue un bon point de départ.</td>
+            </tr>
+            <tr>
+              <td><strong>Passe en Z d'ébauche</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Indexée 3+1 (faces planes à angles fixes) et Passe vaut Ébauche ou Les deux (outil unique)</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Profondeur enlevée par chaque couche d'ébauche sur une face. Une valeur plus faible ménage l'outil mais allonge le temps d'usinage. Environ un tiers du diamètre de l'outil est une bonne base de départ.</td>
+            </tr>
+            <tr>
+              <td><strong>Recouvrement d'ébauche</strong><br><span class="param-condition">Affiché si Passe vaut Ébauche ou Les deux (outil unique)</span></td>
+              <td>5 - 90 %</td>
+              <td>45</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Distance entre les lignes d'ébauche, en pourcentage du diamètre de l'outil. 45 % est une bonne valeur par défaut pour l'ébauche.</td>
+            </tr>
+            <tr>
+              <td><strong>Surépaisseur de finition</strong><br><span class="param-condition">Affiché si Passe vaut Ébauche ou Les deux (outil unique)</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.3</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Matière laissée en surface par l'ébauche pour la passe de finition. 0,3 mm est une bonne valeur. Trop peu laisse apparaître les marques d'ébauche, trop fait peiner l'outil de finition.</td>
+            </tr>
+            <tr>
+              <td><strong>Direction d'ébauche</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Radiale (surfaçage continu) et Passe vaut Ébauche ou Les deux (outil unique)</span></td>
+              <td>Le long de l'axe / Autour de la circonférence</td>
+              <td>Le long de l'axe</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Direction des lignes d'ébauche. Le long de l'axe convient aux pièces longues et fines. Autour de la circonférence convient aux pièces courtes et massives tout en maintenant un engagement d'outil plus régulier.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Finition</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Recouvrement de finition</strong><br><span class="param-condition">Affiché si Passe vaut Finition ou Les deux (outil unique)</span></td>
+              <td>2 - 50 %</td>
+              <td>10</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Pas latéral entre les passes de finition, en pourcentage du diamètre de l'outil. Plus bas donne un meilleur fini mais est plus lent.</td>
+            </tr>
+            <tr>
+              <td><strong>Direction de balayage</strong><br><span class="param-condition">Affiché si Passe vaut Finition ou Les deux (outil unique)</span></td>
+              <td>Le long de X / Le long de Y</td>
+              <td>Le long de X</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Direction selon laquelle les passes balayent. Faites-les balayer en travers des détails longs du modèle plutôt que dans leur longueur.</td>
+            </tr>
+            <tr>
+              <td><strong>Passe de finition croisée</strong><br><span class="param-condition">Affiché si Passe vaut Finition ou Les deux (outil unique)</span></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Ajoute une seconde passe de finition à 90 degrés de la première. Double approximativement le temps de finition et améliore nettement les surfaces galbées.</td>
+            </tr>
+            <tr>
+              <td><strong>Ignorer le fond plat</strong><br><span class="param-condition">Affiché si Passe vaut Finition ou Les deux (outil unique)</span></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Ignore la passe de fond plat. Sans risque lorsque l'ébauche dégage déjà le fond avec le même outil.</td>
+            </tr>
+            <tr>
+              <td><strong>Recouvrement de finition</strong><br><span class="param-condition">Affiché si Passe vaut Finition ou Les deux (outil unique)</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Distance entre les passes de finition, en pourcentage du diamètre de l'outil. 10 % offre une finition soignée. Des valeurs plus élevées sont plus rapides mais laissent des crêtes visibles.</td>
+            </tr>
+            <tr>
+              <td><strong>Motif de finition</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Radiale (surfaçage continu) et Passe vaut Finition ou Les deux (outil unique)</span></td>
+              <td>Spirale (hélice continue) / Le long de l'axe / Autour (anneaux)</td>
+              <td>Spirale (hélice continue)</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Spirale est une hélice continue avec une seule entrée et sans marques de reprise, c'est le meilleur choix par défaut. Le long de l'axe convient aux pièces ayant des détails axiaux. Autour usine des anneaux fermés et convient aux détails de révolution.</td>
+            </tr>
+            <tr>
+              <td><strong>Direction de balayage</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Indexée 3+1 (faces planes à angles fixes) et Passe vaut Finition ou Les deux (outil unique)</span></td>
+              <td>Le long de l'axe rotatif / À travers la face</td>
+              <td>Le long de l'axe rotatif</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Direction des lignes de finition sur chaque face. Le long de l'axe rotatif donne de longues passes ininterrompues. À travers la face convient aux pièces dont les détails s'étendent autour de la pièce plutôt que sur sa longueur.</td>
+            </tr>
+            <tr>
+              <td><strong>Passe de finition croisée</strong><br><span class="param-condition">Affiché si Cinématique rotative vaut Indexée 3+1 (faces planes à angles fixes) et Passe vaut Finition ou Les deux (outil unique)</span></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Ajoute une seconde passe de finition à 90 degrés de la première. Double approximativement le temps de finition et améliore nettement l'état de surface des faces galbées.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Stratégie de perçage</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fraiser les trous</strong><br><span class="param-condition">Affiché si Perçage multi-outils est désactivé</span></td>
+              <td>activé / désactivé</td>
+              <td>on</td>
+              <td>Perçage</td>
+              <td>Si coché, génère des trajectoires circulaires de fraisage pour les trous de perçage plus grands que l'outil. Si décoché, génère un perçage/débourrage simple au centre.</td>
+            </tr>
+            <tr>
+              <td><strong>Recouvrement</strong><br><span class="param-condition">Affiché si Perçage multi-outils est désactivé et Fraiser les trous est activé</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>Perçage</td>
+              <td>Pourcentage du diamètre de l'outil à faire chevaucher sur chaque anneau de fraisage concentrique à l'intérieur des trous surdimensionnés.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Résolution &amp; Finition</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Longueur min de trajectoire</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>Gravure en V (V-Carve)</td>
+              <td>Supprime les chaînes de sculpture plus courtes que cette valeur. Élimine les impuretés laissées par les contours bruités.</td>
+            </tr>
+            <tr>
+              <td><strong>Seuil d'angle</strong></td>
+              <td>5 - 90 °</td>
+              <td>30</td>
+              <td>Gravure en V (V-Carve)</td>
+              <td>Angle de séparation sous lequel une branche médiane est considérée comme de construction et ignorée. Augmentez-le pour éliminer plus de détails sur les contours courbes.</td>
+            </tr>
+            <tr>
+              <td><strong>Échantillonnage de bordure</strong></td>
+              <td>0.02 - 1 mm</td>
+              <td>0.15</td>
+              <td>Gravure en V (V-Carve)</td>
+              <td>Pas utilisé pour rééchantillonner les contours avant le calcul de l'axe médian. Diminuez-le pour les très petits textes ; il doit être inférieur à la largeur de trait la plus fine.</td>
+            </tr>
+            <tr>
+              <td><strong>Seuil de bruit</strong></td>
+              <td>0 - 1 mm</td>
+              <td>0</td>
+              <td>Gravure en V (V-Carve)</td>
+              <td>Ignore les branches médianes dont le dégagement varie de moins que cette valeur. 0 le désactive.</td>
+            </tr>
+            <tr>
+              <td><strong>Taille de cellule de grille</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Pas de la grille d'échantillonnage en mm. Laissez vide pour le déduire de la taille du modèle et de la limite de résolution ci-dessous.</td>
+            </tr>
+            <tr>
+              <td><strong>Résolution auto de grille</strong></td>
+              <td>128 - 4096 cellules</td>
+              <td>1024</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Plafond sur le côté le plus long de la grille dérivée. Plus élevé capture des détails plus fins au détriment du temps de découpage et de la mémoire.</td>
+            </tr>
+            <tr>
+              <td><strong>Simplification des trajectoires</strong><br><span class="param-condition">Affiché si Passe vaut Finition ou Les deux (outil unique)</span></td>
+              <td>0 - 0.1 mm</td>
+              <td>0.01</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Écart maximal autorisé lors de la simplification des trajectoires de finition. Des valeurs plus grandes produisent un G-code plus compact.</td>
+            </tr>
+            <tr>
+              <td><strong>Segment d'ébauche minimal</strong><br><span class="param-condition">Affiché si Passe vaut Ébauche ou Les deux (outil unique)</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.2</td>
+              <td>Bas-relief / Usinage 2.5D</td>
+              <td>Ignore les segments d'ébauche plus courts que cette valeur. Supprime les saccades sans modifier la découpe.</td>
+            </tr>
+            <tr>
+              <td><strong>Taille de cellule de grille</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Taille d'une cellule d'échantillonnage sur la surface du modèle. Laissez vide pour la déduire du réglage de résolution ci-dessous. Une définition manuelle outrepasse ce réglage et peut ralentir considérablement la génération sur les grandes pièces.</td>
+            </tr>
+            <tr>
+              <td><strong>Résolution auto de grille</strong></td>
+              <td>128 - 4096 cellules</td>
+              <td>1024</td>
+              <td>Rotatif / 4e axe</td>
+              <td>Résolution d'échantillonnage le long de la plus grande dimension du modèle, utilisée lorsque la taille de cellule est automatique. Plus élevée permet de capturer des détails plus fins mais prend plus de temps. 1024 convient à la plupart des travaux.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>Stratégie Z</h2>
+        <h3>Profondeur &amp; Passes</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fraisage multi-passes en Z</strong><br><span class="param-condition">Affiché si Fraiser les trous est activé</span></td>
+              <td>activé / désactivé</td>
+              <td>on</td>
+              <td>Perçage</td>
+              <td>Fraise les trous surdimensionnés en plusieurs niveaux Z plutôt qu'en une seule passe à pleine profondeur. Plus doux pour les petits outils.</td>
+            </tr>
+            <tr>
+              <td><strong>Profondeur par passe</strong><br><span class="param-condition">Affiché si Fraiser les trous est activé et Fraisage multi-passes en Z est activé</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>2</td>
+              <td>Perçage</td>
+              <td>Matière retirée par niveau Z lors du fraisage d'un trou surdimensionné.</td>
+            </tr>
+            <tr>
+              <td><strong>Méthode d'entrée</strong><br><span class="param-condition">Affiché si Fraiser les trous est activé</span></td>
+              <td>Hélicoïdale (entrée en spirale) / Plongée (verticale)</td>
+              <td>Hélicoïdale (entrée en spirale)</td>
+              <td>Perçage</td>
+              <td>Façon dont l'outil pénètre dans un trou surdimensionné. Hélicoïdale descend en spirale et ménage l'outil ; Plongée descend droit et nécessite une fraise coupant au centre.</td>
+            </tr>
+            <tr>
+              <td><strong>Profondeur de découpe</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>18</td>
+              <td>Détourage de profil, Usinage de poche, Perçage, Gravure</td>
+              <td>Profondeur cible finale pour toutes les découpes, par rapport à la surface du matériau (Z=0). Doit être une valeur négative (ex. -0.05mm).</td>
+            </tr>
+            <tr>
+              <td><strong>Découpe multi-passes en Z</strong></td>
+              <td>activé / désactivé</td>
+              <td>on</td>
+              <td>Détourage de profil, Usinage de poche, Gravure</td>
+              <td>Active plusieurs passes à différentes profondeurs pour les découpes profondes. Préserve l'outil.</td>
+            </tr>
+            <tr>
+              <td><strong>Profondeur par passe</strong><br><span class="param-condition">Affiché si Découpe multi-passes en Z est activé</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>3</td>
+              <td>Détourage de profil, Usinage de poche, Gravure</td>
+              <td>Profondeur incrémentale de chaque passe lors d'une découpe multi-passes. Plus elle est faible, plus l'outil est préservé.</td>
+            </tr>
+            <tr>
+              <td><strong>Type d'entrée</strong></td>
+              <td>Plongée (verticale)</td>
+              <td>Plongée (verticale)</td>
+              <td>Détourage de profil, Usinage de poche</td>
+              <td>Façon dont l'outil pénètre dans la matière. Plongée : descente verticale. Rampe : diagonale. Hélicoïdale : descente en spirale.</td>
+            </tr>
+            <tr>
+              <td><strong>Passe de finition</strong></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Usinage de poche</td>
+              <td>Ajoute une passe finale légère à pleine profondeur avec un recouvrement réduit pour un fond de poche plus lisse.</td>
+            </tr>
+            <tr>
+              <td><strong>Recouvrement de finition</strong><br><span class="param-condition">Affiché si Passe de finition est activé</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>Usinage de poche</td>
+              <td>Pourcentage de recouvrement pour la passe de finition. Des valeurs plus faibles donnent un meilleur état de surface.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Attaches de maintien</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nombre d'attaches</strong></td>
+              <td>0 - 20</td>
+              <td>4</td>
+              <td>Détourage de profil</td>
+              <td>Nombre de petites attaches laissées non coupées pour maintenir la carte en place.</td>
+            </tr>
+            <tr>
+              <td><strong>Largeur d'attache</strong></td>
+              <td>1 - 20 mm</td>
+              <td>6</td>
+              <td>Détourage de profil</td>
+              <td>Longueur de chaque attache de maintien en mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Hauteur d'attache</strong></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>Détourage de profil</td>
+              <td>Épaisseur de l'attache. Une valeur de -0.5mm sur une découpe de -1.8mm laissera une attache de 0.5mm d'épaisseur.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Stratégie de perçage</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Profondeur de débourrage</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>Perçage</td>
+              <td>Profondeur de chaque passe avant dégagement pour évacuer les copeaux. Avec cycles fixes, correspond au mot Q de G83 et G73 ; sur un post-processeur sans cycles, EasyCAM génère la boucle directement. 0 ou cycle fixe Aucun perce en une seule plongée. Une ligne d'Outillage de perçage peut définir sa propre valeur.</td>
+            </tr>
+            <tr>
+              <td><strong>Temps de temporisation</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>Perçage</td>
+              <td>Durée de la pause au fond du trou (secondes). Permet d'évacuer les copeaux et réduit les bavures.</td>
+            </tr>
+            <tr>
+              <td><strong>Hauteur de dégagement</strong></td>
+              <td>0.1 - 20 mm</td>
+              <td>2</td>
+              <td>Perçage</td>
+              <td>Hauteur de dégagement entre les trous. Doit dégager la carte tout en réduisant le temps de parcours.</td>
+            </tr>
+            <tr>
+              <td><strong>Cycle fixe</strong></td>
+              <td>Aucun (G0 + G1) / G81 - Perçage simple / G82 - Temporisation / G83 - Débourrage (dégagement complet) / G73 - Débourrage (brise-copeaux)</td>
+              <td>Aucun (G0 + G1)</td>
+              <td>Perçage</td>
+              <td>Cycle de perçage préprogrammé. G83 (débourrage) se dégage périodiquement pour évacuer les copeaux.</td>
+            </tr>
+            <tr>
+              <td><strong>Pointage</strong></td>
+              <td>activé / désactivé</td>
+              <td>désactivé</td>
+              <td>Perçage</td>
+              <td>Usiner un trou pilote peu profond à chaque emplacement avant la passe de perçage principale. Améliore la précision sur les surfaces courbes ou irrégulières.</td>
+            </tr>
+            <tr>
+              <td><strong>Profondeur de pointage</strong><br><span class="param-condition">Affiché si Pointage est activé</span></td>
+              <td>0.1 - 5 mm</td>
+              <td>1</td>
+              <td>Perçage</td>
+              <td>Profondeur du trou pilote de pointage.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>Avances &amp; Parcours</h2>
+        <h3>Vitesses &amp; Avances</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Vitesse d'avance</strong></td>
+              <td>10 - 10000 mm/min</td>
+              <td>&mdash;</td>
+              <td>Détourage de profil, Usinage de poche, Perçage, Gravure, Gravure en V (V-Carve), Bas-relief / Usinage 2.5D, Rotatif / 4e axe</td>
+              <td>Vitesse de déplacement de l'outil pendant l'usinage (mm/min ou po/min).</td>
+            </tr>
+            <tr>
+              <td><strong>Vitesse de plongée</strong></td>
+              <td>10 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>Détourage de profil, Usinage de poche, Perçage, Gravure, Gravure en V (V-Carve), Bas-relief / Usinage 2.5D, Rotatif / 4e axe</td>
+              <td>Vitesse à laquelle l'outil descend dans la matière (mm/min ou po/min). En général plus lente que l'avance d'usinage.</td>
+            </tr>
+            <tr>
+              <td><strong>Vitesse de broche</strong></td>
+              <td>1000 - 60000 tr/min</td>
+              <td>10000</td>
+              <td>Détourage de profil, Usinage de poche, Perçage, Gravure, Gravure en V (V-Carve), Bas-relief / Usinage 2.5D, Rotatif / 4e axe</td>
+              <td>Vitesse de rotation de la broche (tr/min). Vitesse plus élevée pour les petits outils.</td>
+            </tr>
+            <tr>
+              <td><strong>Attente de broche</strong></td>
+              <td>0 - 30 s</td>
+              <td>1</td>
+              <td>Détourage de profil, Usinage de poche, Perçage, Gravure, Gravure en V (V-Carve), Bas-relief / Usinage 2.5D, Rotatif / 4e axe</td>
+              <td>Temps d'attente en secondes. Indispensable pour les broches à forte inertie qui nécessitent du temps pour atteindre leur vitesse.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Options de parcours</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Paramètre</th><th scope="col">Valeurs</th><th scope="col">Défaut</th><th scope="col">S'applique à</th><th scope="col">Rôle</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Optimiser les parcours d'outil</strong><br><span class="param-condition">Classe de machine : routeur</span></td>
+              <td>activé / désactivé</td>
+              <td>on</td>
+              <td>toutes les opérations</td>
+              <td>Réordonne et simplifie le parcours d'outil fini afin de réduire le temps de déplacement. Désactivez pour conserver exactement l'ordre dans lequel les trajectoires ont été générées.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Pied de page">
+      <p>
+        <a href="#doc-content" draggable="false">Retour en haut</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Soutenir le développement</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Sous licence AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">par ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Load the SVG Sprite
+        fetch('../../images/icons/sprite.svg')
+          .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.text();
+          })
+          .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+          })
+          .catch(err => console.warn('Failed to load icon sprite:', err));
+        // Theme toggle. Every theme but the default is a file, slow to
+        // arrive off localhost: the button waits for it, and the icon
+        // follows each change, including a saved theme that lands after
+        // this runs.
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn && window.ThemeLoader) {
+          const useEl = themeBtn.querySelector('use');
+          const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+          window.addEventListener('themechange', syncIcon);
+          syncIcon();
+          themeBtn.addEventListener('click', async () => {
+            themeBtn.disabled = true;
+            try {
+              await window.ThemeLoader.toggleTheme();
+            } catch (error) {
+              console.error('Theme toggle failed:', error);
+            } finally {
+              themeBtn.disabled = false;
+            }
+          });
+        }
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.doc-menu-toggle');
+        const nav = document.querySelector('.doc-nav');
+        if (menuBtn && nav) {
+          const useEl = menuBtn.querySelector('use');
+          menuBtn.addEventListener('click', () => {
+            const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', !isExpanded);
+            nav.classList.toggle('is-open');
+            if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+          });
+        }
+      });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "fr", map = {"en":"parameters","pt":"parameters.pt.html","es":"parameters.es.html","fr":"parameters.fr.html","de":"parameters.de.html","vi":"parameters.vi.html","zh":"parameters.zh.html","ar":"parameters.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

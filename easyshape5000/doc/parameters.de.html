@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/parameters.html
+    @description EasyShape5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 Doku - Parameterhandbuch</title>
+  <meta name="description" content="Alle EasyShape5000-Parameter mit Wertebereichen und Standardwerten - Werkzeug, Tiefe, Vorschübe sowie V-Carve-, Relief- und Drehachseneinstellungen, gruppiert nach Operation und Schritt.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/parameters">
+  <meta property="og:title" content="EasyShape5000 Doku - Parameterhandbuch">
+  <meta property="og:description" content="Alle EasyShape5000-Parameter mit Wertebereichen und Standardwerten - Werkzeug, Tiefe, Vorschübe sowie V-Carve-, Relief- und Drehachseneinstellungen, gruppiert nach Operation und Schritt.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="de_DE">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Dokumentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "name": "EasyShape5000 Doku - Parameterhandbuch",
+        "inLanguage": "de",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article",
+        "headline": "EasyShape5000 Parameterhandbuch",
+        "description": "Alle EasyShape5000-Parameter: Wertebereiche, Standardwerte und was jeder einzelne in Operationen und Maschineneinstellungen bewirkt.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters",
+        "inLanguage": "de",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Doku", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Parameter", "item": "https://cam.eltryus.design/easyshape5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 Startseite">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Brotkrümelnavigation">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.de.html" draggable="false">Doku</a></li>
+        <li><span aria-current="page">Parameter</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Navigationsmenü umschalten" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Hauptnavigation">
+      <a href="guide.de.html" draggable="false">Arbeitsablauf</a>
+      <a href="operations.de.html" draggable="false">Operationen</a>
+      <a href="parameters.de.html" class="active" aria-current="page" draggable="false">Parameter</a>
+      <a href="accessibility.de.html" draggable="false">Barrierefreiheit</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">App starten</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub-Repository (öffnet in neuem Tab)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de" selected>Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Design umschalten" aria-label="Design umschalten">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Inhaltsverzeichnis">
+      <p class="doc-sidebar-title">Inhalt</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">Zum Lesen dieser Seite</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">Maschineneinstellungen</a></li>
+        <li><a href="#stage-geometry" draggable="false">XY-Geometrie</a></li>
+        <li><a href="#stage-strategy" draggable="false">Z-Strategie</a></li>
+        <li><a href="#stage-machine" draggable="false">Vorschübe &amp; Bahnen</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+      </nav>
+
+      <main id="doc-content" class="doc-main">
+        <div class="callout callout--warning">
+          <p>Die Entwicklung schreitet schnell voran, die Dokumentation kann veraltet sein. Bitte mit etwas Vorsicht verwenden.</p>
+        </div>
+
+        <section class="hero">
+          <h1>EasyShape5000 Parameterhandbuch</h1>
+          <p class="tagline">Jedes Feld, sein Wertebereich, sein Standardwert und was es bewirkt</p>
+        </section>
+
+        <section id="reading-this-page">
+          <h2>Zum Lesen dieser Seite</h2>
+          <p>Die Parameter sind nach dem <strong>Schritt</strong> gruppiert, in dem sie erscheinen, und dann nach der Abschnittsüberschrift, unter der sie im Panel stehen. In dieser Reihenfolge begegnen Sie ihnen auch in der App: XY-Geometrie vor dem Generieren, Z-Strategie vor der Vorschau, Vorschübe &amp; Bahnen vor den Werkzeugbahnen.</p>
+
+          <p>Vier Spalten bedürfen einer Erklärung:</p>
+          <dl>
+            <dt>Werte</dt>
+            <dd>Der Bereich, den das Feld akzeptiert, oder die Optionen im Auswahlmenü. Werte außerhalb des Bereichs werden vom Formular abgelehnt, nicht stillschweigend begrenzt.</dd>
+            <dt>Standard</dt>
+            <dd>Womit eine neue Operation startet. Vom Werkzeug abgeleitete Felder haben keinen Standardwert - sie werden aus dem gewählten Werkzeug übernommen.</dd>
+            <dt>Gilt für</dt>
+            <dd>Welche Operationen das Feld anzeigen. Ein Feld, das Sie nicht finden, gehört meist zu einem anderen Operationstyp.</dd>
+            <dt>Angezeigt, wenn</dt>
+            <dd>Mehrere Felder sind bedingt und erscheinen erst, wenn eine andere Einstellung aktiviert oder auf einen bestimmten Wert gesetzt ist. Wenn ein Parameter hier dokumentiert ist, aber in Ihrem Panel fehlt, ist das der Grund.</dd>
+          </dl>
+
+          <div class="callout callout--info">
+            <h4>Derselbe Text steht in der App</h4>
+            <p>Jede Beschreibung unten ist der Tooltip-Text des jeweiligen Feldes - fahren Sie mit der Maus über das <strong>?</strong> neben einer Beschriftung, um ihn direkt dort zu sehen. Diese Seite und die App lesen aus demselben Sprachpaket, daher können sie nicht auseinanderlaufen.</p>
+          </div>
+
+          <p>Was jede Operation <em>tut</em>, erfahren Sie im <a href="operations.de.html" draggable="false">Operationshandbuch</a>. Wie die Schritte zusammenspielen, zeigt <a href="guide.de.html#how-a-job-works" draggable="false">So funktioniert ein Auftrag</a>.</p>
+
+          <div class="callout callout--warning">
+            <h4>Maschineneinstellungen stehen nicht auf dieser Seite</h4>
+            <p>Sicherheits-Z, Verfahrhöhe Z, Rohteildicke, Z-Nullpunkt-Referenz, Postprozessor, Zeilennummern und Werkzeuglängenkorrektur gelten für den ganzen Auftrag statt pro Operation. Sie werden im <a href="guide.de.html#machine-settings" draggable="false">Arbeitsablauf</a> behandelt.</p>
+          </div>
+        </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>Maschineneinstellungen</h2>
+        <p>Diese gelten für jede Operation. Die Standardwerte sind die der App: Die Konfiguration eines Postprozessors kann ein Feld mit einem eigenen Wert beginnen lassen oder es sperren, solange er ausgewählt ist. Eigene Felder eines Postprozessors, etwa seine Start- und Endblöcke, erscheinen darunter.</p>
+        <h3>Postprozessor</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Einstellung</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Was sie bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Postprozessor</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>Wählt die Konfiguration für Ihre CNC-Steuerung: das erzeugte G-Code-Format und die Ausgangswerte dieser Einstellungen. Eine Konfiguration kann auch bestimmte Werte sperren.</td>
+            </tr>
+            <tr>
+              <td><strong>G-Code-Einheiten</strong><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Millimeter (G21) / Zoll (G20)</td>
+              <td>Millimeter (G21)</td>
+              <td>Legt die Einheiten der exportierten G-Code-Datei fest (G21 für mm, G20 für Zoll).</td>
+            </tr>
+            <tr>
+              <td><strong>Zeilennummern (N)</strong><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Stellt G-Code-Blöcken Zeilennummern voran (N10, N20…). Wird nur angezeigt, wenn die Steuerung des Postprozessors sie akzeptiert.</td>
+            </tr>
+            <tr>
+              <td><strong>Zeilennummern-Schrittweite</strong><br><span class="param-condition">Angezeigt, wenn Zeilennummern (N) an ist</span><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>Abstand zwischen aufeinanderfolgenden Zeilennummern (N-Wörter). Eine Schrittweite von 10 ergibt N10, N20, N30… und lässt Platz, um an der Maschinensteuerung manuell Blöcke einzufügen.</td>
+            </tr>
+            <tr>
+              <td><strong>Werkzeuglängenkorrektur</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Keine / Werkzeugtabelle der Steuerung (G43 Hn) / Steuerungstabelle, H aus T (Tn M06 G43) / Beim Wechsel gemessen (Steuerungsmakro) (je nach Angebot des Postprozessors)</td>
+              <td>vom Postprozessor festgelegt</td>
+              <td>Woher die Steuerung nach einem Wechsel die Z-Länge des neuen Werkzeugs bezieht. 'Werkzeugtabelle der Steuerung' setzt voraus, dass Sie jedes Werkzeug in die Korrekturtabelle der Steuerung eingemessen haben. 'H aus T': Die Steuerung nimmt das Korrekturregister aus dem T-Wort. 'Beim Wechsel gemessen' bedeutet, dass ein Steuerungsmakro das Werkzeug antastet und Z übernimmt, daher wird kein G43 ausgegeben. 'Keine' gibt nichts aus, und Sie nullen Z am neuen Fräser selbst neu.</td>
+            </tr>
+            <tr>
+              <td><strong>Absolutes Z0</strong><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Z0 liegt fest an der Maschine - auf dem Tisch - statt am Rohteil angetastet zu werden. Nichts darf darunter laufen, setzen Sie daher den Z-Nullpunkt des Rohteils auf den Tisch. Programme für die 4. Achse werden um die Höhe der Drehachse angehoben. Programme, die flache und 4-Achs-Operationen mischen, sowie die Achsenersetzungs-Routung werden vorerst abgelehnt.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Rohteil</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Einstellung</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Was sie bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rohteildicke</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>18</td>
+              <td>Gesamtdicke des Rohmaterials. Wird für die Berechnung der Ausschnittstiefe verwendet.</td>
+            </tr>
+            <tr>
+              <td><strong>Breite</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>600</td>
+              <td>Rohteilbreite entlang X.</td>
+            </tr>
+            <tr>
+              <td><strong>Länge</strong></td>
+              <td>&ge; 1 mm</td>
+              <td>400</td>
+              <td>Rohteillänge entlang Y.</td>
+            </tr>
+            <tr>
+              <td><strong>Anpassmarge</strong></td>
+              <td>&ge; 0 mm</td>
+              <td>0</td>
+              <td>Zusätzlicher Rand um die Geometrie bei Verwendung von 'An Objekt anpassen'.</td>
+            </tr>
+            <tr>
+              <td><strong>Material</strong></td>
+              <td>FR / Sperrholz / MDF / Hartholz / Weichholz / Acrylglas / Aluminium (weich) / Schaumstoff / Modellbauplatte / Benutzerdefiniert</td>
+              <td>Sperrholz</td>
+              <td>Rohteilmaterial. Wird für Vorschlagswerte zu Vorschub und Drehzahl verwendet; es ändert keine erzeugte Koordinate.</td>
+            </tr>
+            <tr>
+              <td><strong>Z-Nullpunkt-Referenz</strong></td>
+              <td>Materialoberfläche (oben) / Maschinentisch (Opferplatte)</td>
+              <td>Maschinentisch (Opferplatte)</td>
+              <td>Wo Z=0 liegt. 'Materialoberfläche' nullt oben auf dem Werkstück; 'Maschinentisch' nullt auf der Opferplatte, Tiefen werden von dort gemessen.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Höhen &amp; Vorschübe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Einstellung</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Was sie bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sicherheits-Z</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>&mdash;</td>
+              <td>25</td>
+              <td>Maximale Sicherheitshöhe für Eilgangbewegungen und Werkzeugwechsel (G0). Muss Spannmittel und Klemmen sicher überfahren.</td>
+            </tr>
+            <tr>
+              <td><strong>Verfahrhöhe Z</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>&mdash;</td>
+              <td>10</td>
+              <td>Höhe über dem Werkstück (Z=0), auf der sich das Werkzeug im Eilgang zwischen Schnitten bewegt.</td>
+            </tr>
+            <tr>
+              <td><strong>Eilgang-Vorschub</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>&mdash;</td>
+              <td>2000</td>
+              <td>Vorschubgeschwindigkeit (mm/min) für G0-Eilgangsbewegungen (Fahrten im Freien und auf Sicherheitshöhe).</td>
+            </tr>
+            <tr>
+              <td><strong>Kühlmittel</strong><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Keine / Minimalmengenschmierung (Nebel) / Flutkühlung</td>
+              <td>Keine</td>
+              <td>Kühlmittel, das das Programm an seinem Anfang ein- und an seinem Ende ausschaltet: Nebel oder Flutkühlung, in den eigenen Codes des Postprozessors (M7/M8 und M9 bei den meisten). Keine überlässt das Kühlmittel dem Bediener.</td>
+            </tr>
+            <tr>
+              <td><strong>Absaugung</strong><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Schaltet Vakuum oder Staubabsaugung am Programmanfang ein und am Ende aus, in den eigenen Codes des Postprozessors (M10/M11 bei den meisten, M331/M332 bei Makera, ein Hilfsausgang bei WinPC-NC).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>4. Achse</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Einstellung</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Was sie bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Maschinen-Drehachse</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>A - entlang X-Achse / B - entlang Y-Achse</td>
+              <td>A - entlang X-Achse</td>
+              <td>Um welche Maschinenachse sich die Drehachse dreht: X ergibt ein A-Wort, Y ein B-Wort. Das ist die Montage der Drehachse, daher nutzt jede 4-Achs-Operation diese Einstellung, und eine Änderung markiert sie zur Neugenerierung. Exportiert werden können nur Wörter, die der Postprozessor deklariert.</td>
+            </tr>
+            <tr>
+              <td><strong>Futterseite</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Unteres Ende (Richtung -X / -Y) / Oberes Ende (Richtung +X / +Y)</td>
+              <td>Unteres Ende (Richtung -X / -Y)</td>
+              <td>An welchem Ende der Drehachse das Spannfutter sitzt. Die Begrenzungseinstellungen der Futterseite jeder Operation gelten an diesem Ende, die der Reitstockseite am anderen.</td>
+            </tr>
+            <tr>
+              <td><strong>4-Achs-Routung</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Drehachsenwort (A/B in Grad) / Drehachsenwort (A/B in mm Bogen) / Achsenersetzung (Y fährt Bogenlänge) (je nach Angebot des Postprozessors)</td>
+              <td>vom Postprozessor festgelegt</td>
+              <td>Wie die 4. Achse die Maschine erreicht. 'Drehachsenwort' sendet A oder B und lässt Y weg - das CAM übernimmt das Abwickeln - in Grad oder in Millimetern Bogen für eine in Längeneinheiten kalibrierte Drehachse. 'Achsenersetzung' lässt Y die Millimeter Bogen am Referenzradius fahren, für eine Drehachse am Y-Treiber mit kalibrierten Schritten/mm. Angeboten werden nur Routungen, die Ihr Postprozessor deklariert.</td>
+            </tr>
+            <tr>
+              <td><strong>Ausschwingzeit Drehachse</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>Pause nach jeder Indexdrehung, bevor das Werkzeug wieder ins Material eintritt, damit eine riemengetriebene Drehachse ausschwingen kann. Beginnt mit dem Wert des Postprozessors; Servo- oder Getriebe-Drehachsen brauchen in der Regel keine.</td>
+            </tr>
+            <tr>
+              <td><strong>Höhe der Drehachse</strong><br><span class="param-condition">Angezeigt, wenn Absolutes Z0 an ist</span><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>&ge; 0 mm</td>
+              <td>&mdash;</td>
+              <td>Wie hoch die Drehmittellinie über dem Maschinen-Z0 liegt. Jedes Z eines 4-Achs-Programms wird von dieser Linie aus gemessen, daher hebt dieser Wert es in das Koordinatensystem der Maschine. Ein 4-Achs-Export mit Absolutem Z0 wird abgelehnt, solange das Feld leer ist.</td>
+            </tr>
+            <tr>
+              <td><strong>Gitter in 4-Achs-Ansicht</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>Zeichnet das Bodengitter in der 4-Achs-Szene der 3D-Ansicht auf dem Z0 des Programms: der Drehmittellinie, bei Absolutem Z0 dem Tisch (Höhe der Drehachse unter der Mittellinie) und bei der Achsenersetzungs-Routung der Oberseite des Rohteils. Nur Anzeige.</td>
+            </tr>
+            <tr>
+              <td><strong>Spannfutter und Reitstock</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>Zeichnet in der 4-Achs-Szene der 3D-Ansicht ein vereinfachtes Spannfutter an dem Ende des Teils, das das Futter hält, und einen Reitstock am anderen Ende, wenn die Operation das Teil zwischen Spitzen hält. Nur Anzeige.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-geometry">
+        <h2>XY-Geometrie</h2>
+        <h3>Werkzeugauswahl</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Werkzeug</strong><br><span class="param-condition">Angezeigt, wenn Mehrwerkzeug-Bohren aus ist</span></td>
+              <td>Werkzeugbibliothek</td>
+              <td>&mdash;</td>
+              <td>Profilschnitt, Taschenfräsen, Bohren, Gravieren, V-Carve, Relief / 2.5D-Schnitzerei, Drehachse / 4. Achse</td>
+              <td>Wählen Sie ein Werkzeug aus der Bibliothek. Dessen Durchmesser wird für alle Berechnungen herangezogen.</td>
+            </tr>
+            <tr>
+              <td><strong>Werkzeugnummer</strong><br><span class="param-condition">Angezeigt, wenn Mehrwerkzeug-Bohren aus ist</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>Profilschnitt, Taschenfräsen, Bohren, Gravieren, V-Carve, Relief / 2.5D-Schnitzerei, Drehachse / 4. Achse</td>
+              <td>Der Magazinplatz, die Karusselltasche oder die Spannzange, in der das Werkzeug dieser Operation sitzt - das T-Wort, das Ihre Steuerung erhält. Hat Ihre Maschine keinen Werkzeugwechsler, ist es unbedenklich, bei jeder Operation 1 zu belassen.</td>
+            </tr>
+            <tr>
+              <td><strong>Werkzeugdurchmesser</strong><br><span class="param-condition">Angezeigt, wenn Mehrwerkzeug-Bohren aus ist</span></td>
+              <td>0.01 - 25.4 mm</td>
+              <td>&mdash;</td>
+              <td>Profilschnitt, Taschenfräsen, Bohren, Gravieren, V-Carve, Relief / 2.5D-Schnitzerei, Drehachse / 4. Achse</td>
+              <td>Der Schneidendurchmesser des Werkzeugs - der breiteste Kreis, den es schneidet. Beim Kupfer-Isolationsfräsen und Gravieren wird hier die effektive Breite des V-Fräsers auf Solltiefe vorbelegt, weil der Versatz genau diese verwenden muss.</td>
+            </tr>
+            <tr>
+              <td><strong>Mehrwerkzeug-Bohren</strong></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Bohren</td>
+              <td>Weist jeder Zeile der Bohrtabelle eine Strategie, einen Fräser und eine Werkzeugnummer zu. Jede Lochgröße und jede Langlochgröße erhält eine eigene Zeile.</td>
+            </tr>
+            <tr>
+              <td><strong>V-Nutfräser-Spitzenwinkel</strong></td>
+              <td>10 - 150 °</td>
+              <td>90</td>
+              <td>V-Carve</td>
+              <td>Der Spitzenwinkel des V-Fräsers. Übliche Werte sind 60, 90 und 120 Grad. Bestimmt die Schnittbreite bei einer gegebenen Tiefe.</td>
+            </tr>
+            <tr>
+              <td><strong>Spitzenradius</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>V-Carve</td>
+              <td>Radius an der äußersten Fräserspitze. 0 ist eine perfekte Spitze; reale Stichel haben eine Fase oder einen kleinen Radius.</td>
+            </tr>
+            <tr>
+              <td><strong>Werkzeugspitzenform</strong></td>
+              <td>Kugelfräser (Ball Nose) / Schaftfräser (flach) / Torusfräser (Eckenradius)</td>
+              <td>Kugelfräser (Ball Nose)</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Spitzengeometrie, die der Kompensator modelliert. Kugel folgt Rundungen am besten, flach ist bei flachen Reliefs schneller, Torus ist ein Schaftfräser mit Eckenradius.</td>
+            </tr>
+            <tr>
+              <td><strong>Eckenradius</strong><br><span class="param-condition">Angezeigt, wenn Werkzeugspitzenform Torusfräser (Eckenradius) ist</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Eckenradius eines Torusfräsers. Wird für Kugel- und Schaftfräser ignoriert.</td>
+            </tr>
+            <tr>
+              <td><strong>Werkzeugspitzenform</strong></td>
+              <td>Kugelfräser (Ball Nose) / Schaftfräser (flach) / Torusfräser (Eckenradius)</td>
+              <td>Kugelfräser (Ball Nose)</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Schneidengeometrie. Kugelfräser (Ball Nose) liefert glatteste Rundungen. Schaftfräser plan erzeugt Riefen an Schrägen, dichtet Planflächen aber perfekt. Torusfräser ist plan mit Eckenradius.</td>
+            </tr>
+            <tr>
+              <td><strong>Eckenradius</strong><br><span class="param-condition">Angezeigt, wenn Werkzeugspitzenform Torusfräser (Eckenradius) ist</span></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Eckenradius bei Torusfräsern. Nur aktiv, wenn Spitzenform auf Torus steht. Muss kleiner als der halbe Fräserdurchmesser sein.</td>
+            </tr>
+            <tr>
+              <td><strong>Kollisionsschutz</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Indexiert 3+1 (Planflächen in festen Winkeln) ist</span></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Begrenzt die Spitzentiefe, damit Schaft und Halter die Oberfläche nicht berühren können. Benötigt cuttingLength, shankDiameter, holderDiameter und holderStickout im Werkzeugdatensatz; ohne diese wird er stillschweigend übersprungen.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Rohteil &amp; Achse</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Drehachsenkinematik</strong></td>
+              <td>Radial (kontinuierliches Abzeilen) / Indexiert 3+1 (Planflächen in festen Winkeln)</td>
+              <td>Radial (kontinuierliches Abzeilen)</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Radial dreht das Teil kontinuierlich unter dem Werkzeug für glatte runde Oberflächen. Indexiert 3+1 dreht auf einen festen Winkel, fräst diese Fläche plan und dreht dann weiter. Indexiert benötigt einen Postprozessor mit A- oder B-Wort; radial läuft auch auf einer Maschine, deren Drehachse am Y-Treiber hängt.</td>
+            </tr>
+            <tr>
+              <td><strong>Rohteil-Querschnitt</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Radial (kontinuierliches Abzeilen) ist</span></td>
+              <td>Rund (Rohteildurchmesser) / Quadratisch (Kante = Durchmesser)</td>
+              <td>Rund (Rohteildurchmesser)</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Querschnitt des Rohteils. Rund beginnt am Rohteildurchmesser zu schneiden. Quadratisch beginnt am Eckenradius und dreht das Rohteil auf dem Weg nach unten rund, was Schruppzeit kostet, Ihnen aber das Vordrehen erspart.</td>
+            </tr>
+            <tr>
+              <td><strong>Rohteildurchmesser</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Radial (kontinuierliches Abzeilen) ist</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Außendurchmesser des Rohmaterials. Leer lassen, um das Rohteil automatisch an das Modell anzupassen. Ein kleinerer Wert als das Modell plant alles außerhalb davon ab, verringern Sie ihn also nur, wenn das Rohteil wirklich kleiner ist.</td>
+            </tr>
+            <tr>
+              <td><strong>Flächenanzahl</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Indexiert 3+1 (Planflächen in festen Winkeln) ist</span></td>
+              <td>2 (Vorder- / Rückseite) / 3 (Dreikantprisma) / 4 (Vierkant-Rohteil) / 6 (Sechskant-Rohteil) / 8 (Achtkant-Rohteil)</td>
+              <td>4 (Vierkant-Rohteil)</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Wie viele Planflächen rund um das Teil gefräst werden. Mehr Flächen nähern eine runde Oberfläche genauer an, vervielfachen aber die Bearbeitungszeit. Vier passen zu einem Vierkant-Rohteil, sechs oder acht zu einem vorgedrehten runden.</td>
+            </tr>
+            <tr>
+              <td><strong>Startwinkel</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Indexiert 3+1 (Planflächen in festen Winkeln) ist</span></td>
+              <td>-360 - 360 °</td>
+              <td>0</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Dreht den gesamten Flächensatz. Damit richten Sie die erste Fläche an einem Merkmal des Modells aus oder legen die Trennlinie an eine Stelle, an der sie Sie nicht stört.</td>
+            </tr>
+            <tr>
+              <td><strong>Rohteilbreite (Schlüsselweite)</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Indexiert 3+1 (Planflächen in festen Winkeln) ist</span></td>
+              <td>0.5 - 300 mm</td>
+              <td>&mdash;</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Abstand zwischen den Planflächen des Rohteils. Leer lassen, um ihn aus dem Modell abzuleiten. Alles am Modell, was über das Rohteil hinausragt, ist nicht erreichbar und wird abgeplant, erhöhen Sie den Wert also, wenn das Teil größer ist als angegeben.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Modellgrenzen</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Silhouettenbegrenzung</strong></td>
+              <td>An Modellkante stoppen / Über Kante abzeilen (Wand formen) / Über Kante hinaus erweitern (+mm)</td>
+              <td>An Modellkante stoppen</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Verhalten an der Modellkante. 'Stoppen' belässt das Rohteil drumherum. 'Über Kante abzeilen' fräst senkrechte Wände nach unten. 'Erweitern' fräst ein definiertes Maß darüber hinaus.</td>
+            </tr>
+            <tr>
+              <td><strong>Randerweiterung</strong><br><span class="param-condition">Angezeigt, wenn Silhouettenbegrenzung Über Kante abzeilen (Wand formen) oder Über Kante hinaus erweitern (+mm) ist</span></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Abstand über die Modellsilhouette hinaus. Genutzt von 'Über Kante abzeilen' und 'Erweitern'.</td>
+            </tr>
+            <tr>
+              <td><strong>Auf Modellfläche begrenzen</strong></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Fräst nur dort, wo tatsächlich Modellgeometrie vorhanden ist. Deaktiviert räumt das gesamte Gitter bis zum Boden frei.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Spannung &amp; Enden</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Achsüberlauf</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Indexiert 3+1 (Planflächen in festen Winkeln) ist</span></td>
+              <td>0 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Wie weit jede Fläche über die Drehachse hinaus schneiden darf. Gegenüberliegende Flächen, die genau auf der Achse enden, berühren sich nur, statt sich zu überlappen, sodass Umkehrspiel oder ein Antastfehler einen Grat auf der Mittellinie hinterlässt. Leer lassen für einen Werkzeugradius; 0 stoppt genau auf der Achse. Dies vertieft nur den Abfall - es schneidet nie in den Mitnehmerzapfen des minimalen Radius, Sie können also beides setzen.</td>
+            </tr>
+            <tr>
+              <td><strong>Minimaler Radius</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Radius des Mitnehmerzapfens, in den das Werkzeug nie schneidet: das, was ein Spannfutter greift und worauf eine Reitstockspitze drückt. Es ist auch der Radius, auf den ein kegeliges Ende ausläuft. Bei Indexiert 3+1 wirkt er als Zylinder um die Mittellinie, ein Wert hier ist also eine feste Untergrenze dafür, wie tief eine Fläche nahe der Achse gehen kann - der Standard von 2mm hält einen 2mm-Kern, den keine Fläche durchschneidet. Setzen Sie ihn auf 0 für ein freies Ende, das Sie ganz durchtrennen wollen.</td>
+            </tr>
+            <tr>
+              <td><strong>Werkstückspannung</strong></td>
+              <td>Zwischen Spitzen (mit Reitstock) / Nur Futter (fliegend)</td>
+              <td>Zwischen Spitzen (mit Reitstock)</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Zwischen Spitzen setzt voraus, dass ein Reitstock das ferne Ende stützt, daher ist Material jenseits dieses Endes geschützt. Nur Futter setzt voraus, dass das Teil fliegend gespannt ist und das ferne Ende frei liegt.</td>
+            </tr>
+            <tr>
+              <td><strong>Begrenzung Futterseite</strong></td>
+              <td>An Geometrie stoppen (auf Kern abgedreht) / Über Kante abzeilen - Lippe (erfordert plane Stirnseite) / Kegelig - Konus zum Mitnehmerzapfen</td>
+              <td>An Geometrie stoppen (auf Kern abgedreht)</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Was dort passiert, wo das Modell am Spannfutter endet. An Geometrie stoppen ist der Standard und die zuverlässige Wahl: Der Abfall wird auf den minimalen Radius abgedreht und das Werkzeug stoppt am Teil. Über Kante abzeilen lässt eine kleine Lippe um die Kante stehen, funktioniert aber nur an einem Ende, das plan und nahezu rechtwinklig zur Achse ist - ein schräges, gewölbtes oder außermittiges Ende zeigt einen gewellten Ring, und Sie erhalten eine Warnung. Kegelig läuft konisch auf den Mitnehmerzapfen aus, statt abzusetzen.</td>
+            </tr>
+            <tr>
+              <td><strong>Versatz Futterseite</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Verschiebt entlang der Achse, wo das futterseitige Ende des Modells als Ende gilt. Negativ stoppt vor der echten Kante - nutzen Sie das für eine schräge Basis oder eine tangentiale Schräge, in die Ihr Werkzeug nicht sauber eintauchen kann. Positiv bearbeitet weiter darüber hinaus und dreht den Abfall dabei auf den minimalen Radius ab. Ein zu großer negativer Wert lässt nichts zu bearbeiten übrig, und Sie erhalten eine Warnung. Bei Über Kante abzeilen und Kegelig ist dies stattdessen die Lippentiefe bzw. Konuslänge und immer positiv.</td>
+            </tr>
+            <tr>
+              <td><strong>Begrenzung Reitstockseite</strong></td>
+              <td>An Geometrie stoppen (auf Kern abgedreht) / Über Kante abzeilen - Lippe (erfordert plane Stirnseite) / Kegelig - Konus zum Mitnehmerzapfen</td>
+              <td>An Geometrie stoppen (auf Kern abgedreht)</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Was dort passiert, wo das Modell am Reitstock endet. An Geometrie stoppen ist der Standard und die zuverlässige Wahl: Der Abfall wird auf den minimalen Radius abgedreht und das Werkzeug stoppt am Teil. Über Kante abzeilen lässt eine kleine Lippe um die Kante stehen, funktioniert aber nur an einem Ende, das plan und nahezu rechtwinklig zur Achse ist - ein schräges, gewölbtes oder außermittiges Ende zeigt einen gewellten Ring, und Sie erhalten eine Warnung. Kegelig läuft konisch auf den Mitnehmerzapfen aus, statt abzusetzen.</td>
+            </tr>
+            <tr>
+              <td><strong>Versatz Reitstockseite</strong></td>
+              <td>-25 - 60 mm</td>
+              <td>0</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Verschiebt entlang der Achse, wo das reitstockseitige Ende des Modells als Ende gilt. Negativ stoppt vor der echten Kante - nutzen Sie das für eine schräge Oberseite oder eine tangentiale Schräge, in die Ihr Werkzeug nicht sauber eintauchen kann. Positiv bearbeitet weiter darüber hinaus und dreht den Abfall dabei auf den minimalen Radius ab. Ein zu großer negativer Wert lässt nichts zu bearbeiten übrig, und Sie erhalten eine Warnung. Bei Über Kante abzeilen und Kegelig ist dies stattdessen die Lippentiefe bzw. Konuslänge und immer positiv.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Schnittparameter</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Verschachtelung erkennen</strong></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Profilschnitt, Taschenfräsen</td>
+              <td>Wenn aktiviert, werden Formen, die vollständig in anderen Formen liegen, als Löcher behandelt und bei der Versatzerzeugung von der äußeren Kontur abgezogen.</td>
+            </tr>
+            <tr>
+              <td><strong>Schnittseite</strong></td>
+              <td>Außen / Innen / Auf Pfad (Mittellinie)</td>
+              <td>Außen</td>
+              <td>Profilschnitt</td>
+              <td>Wo das Werkzeug relativ zur Kontur läuft. Außen entfernt Material um die Form herum. Innen räumt innerhalb. Auf Pfad zentriert das Werkzeug auf der Linie.</td>
+            </tr>
+            <tr>
+              <td><strong>Eckenfreischnitt</strong></td>
+              <td>Keine / Dogbone / T-Bone</td>
+              <td>Keine</td>
+              <td>Profilschnitt, Taschenfräsen</td>
+              <td>Ein runder Fräser erreicht keine scharfen Innenecken - er hinterlässt eine Rundung in der Größe seines Radius, sodass eckige Teile nicht sitzen. Dogbone schneidet jede Ecke entlang ihrer Winkelhalbierenden frei; T-Bone schneidet entlang der längeren Kante frei, wodurch die Kerbe an einer Seite verborgen bleibt. Wird auf den Durchgang entlang der Wände angewendet. Nicht für Schnitte auf Pfad verwendet.</td>
+            </tr>
+            <tr>
+              <td><strong>Freischnitt unter Winkel</strong><br><span class="param-condition">Angezeigt, wenn Eckenfreischnitt Dogbone oder T-Bone ist</span></td>
+              <td>10 - 179 °</td>
+              <td>170</td>
+              <td>Profilschnitt, Taschenfräsen</td>
+              <td>Nur Ecken mit einem Innenwinkel kleiner als dieser Wert erhalten einen Freischnitt. 90°-Ecken qualifizieren sich immer; erhöhen Sie den Wert Richtung 179°, um nahezu flache Ecken einzuschließen, senken Sie ihn, um flache auszulassen.</td>
+            </tr>
+            <tr>
+              <td><strong>Taschenstrategie</strong></td>
+              <td>Konzentrische Offsets</td>
+              <td>Konzentrische Offsets</td>
+              <td>Taschenfräsen</td>
+              <td>Wie das Tascheninnere geräumt wird. Konzentrische Offsets schrumpft in Durchgängen nach innen. Raster fährt in geraden Linien hin und her.</td>
+            </tr>
+            <tr>
+              <td><strong>Bahnüberlappung</strong></td>
+              <td>1 - 95 %</td>
+              <td>40</td>
+              <td>Taschenfräsen</td>
+              <td>Prozentualer Fräserdurchmesser, um den benachbarte Bahnen überlappen. 50% ist ein bewährter Standard.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Tiefe &amp; Durchläufe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Starttiefe</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>V-Carve</td>
+              <td>Starttiefe des Gravurschnitts. Nützlich, um auf dem Grund einer gefrästen Tasche zu gravieren.</td>
+            </tr>
+            <tr>
+              <td><strong>Maximale Schnitztiefe</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>V-Carve</td>
+              <td>Maximale Tiefe für V-Carve-Schnitte. 0 für unbegrenzte natürliche Tiefe (kein flacher Boden). Ein Wert &gt; 0 begrenzt die Tiefe und erzeugt Bodenschleifen für breite Bereiche.</td>
+            </tr>
+            <tr>
+              <td><strong>Tiefenabbildung</strong></td>
+              <td>Auf Tiefe skaliert (künstlerisches Relief) / Reale Modellhöhe (Maßhaltiges Teil)</td>
+              <td>Auf Tiefe skaliert (künstlerisches Relief)</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>'Skaliert' passt die Modellhöhe an die Schnitztiefe an (für Kunst). 'Literal' behält exakte STL-Millimetermaße bei (für Pass- und Funktionsteile).</td>
+            </tr>
+            <tr>
+              <td><strong>Relieftiefe</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>&mdash;</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Gesamte Schnitztiefe unter der Oberfläche. Leer lassen, um die originale Höhe des Modells zu verwenden.</td>
+            </tr>
+            <tr>
+              <td><strong>Starttiefe</strong></td>
+              <td>0 - 20 mm</td>
+              <td>0</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Tiefe der Oberfläche, ab der das Relief beginnt. Erlaubt Reliefs auf dem Grund existierender Taschen.</td>
+            </tr>
+            <tr>
+              <td><strong>Invertieren (Gussform-Modus)</strong></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Fräst das Negativ des Modells, sodass eine Gussform davon entsteht.</td>
+            </tr>
+            <tr>
+              <td><strong>Schnitttiefe (radial)</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Radial (kontinuierliches Abzeilen) ist</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Wie tief unter die Rohteiloberfläche geschnitten wird, gemessen als Radius. Leer lassen, um dem Modell bis zu seiner dünnsten Stelle zu folgen. Automatische Tiefe nahe der Drehachse macht die Generierung sehr langsam, setzen Sie bei hohen Modellen also einen expliziten Wert.</td>
+            </tr>
+            <tr>
+              <td><strong>Bearbeitungstiefe</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Indexiert 3+1 (Planflächen in festen Winkeln) ist</span></td>
+              <td>0.1 - 150 mm</td>
+              <td>&mdash;</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Wie tief jede Fläche unter die Flächenebene des Rohteils schneiden darf. Leer lassen, um knapp über die Drehachse hinaus zu reichen - so tief, wie eine Fläche sinnvoll gehen kann; alles Weitere gehört zur gegenüberliegenden Fläche. Setzen Sie nur dann einen Wert, wenn Sie flacher aufhören wollen.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Durchläufe &amp; Zustellung</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Durchlauf</strong></td>
+              <td>Schruppen / Schlichten / Beides (ein Werkzeug)</td>
+              <td>Schlichten</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Schruppen trägt das Gros in flachen Schichten ab, Schlichten fährt die Oberfläche zeilenweise ab. Beides führt sie nacheinander mit demselben Werkzeug aus.</td>
+            </tr>
+            <tr>
+              <td><strong>Durchlauf</strong></td>
+              <td>Schruppen / Schlichten / Beides (ein Werkzeug)</td>
+              <td>Schlichten</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Auszuführende Schnitte. Schruppen trägt in Zylinderschichten ab. Schlichten folgt der Endoberfläche. 'Beides' führt Schruppen und Schlichten mit demselben Werkzeug aus.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Schruppen</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Schrupp-Zustellung</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schruppen oder Beides (ein Werkzeug) ist</span></td>
+              <td>0.2 - 10 mm</td>
+              <td>1.5</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Z-Zustellung pro Schruppebene.</td>
+            </tr>
+            <tr>
+              <td><strong>Schrupp-Überlappung</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schruppen oder Beides (ein Werkzeug) ist</span></td>
+              <td>10 - 90 %</td>
+              <td>45</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Seitlicher Versatz zwischen Schruppbahnen, in Prozent des Werkzeugdurchmessers.</td>
+            </tr>
+            <tr>
+              <td><strong>Schlichtaufmaß</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schruppen oder Beides (ein Werkzeug) ist</span></td>
+              <td>0 - 2 mm</td>
+              <td>0.3</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Materialaufmaß, das beim Schruppen für den Schlichtdurchgang stehen gelassen wird.</td>
+            </tr>
+            <tr>
+              <td><strong>Schrupp-Zustellung (radial)</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Radial (kontinuierliches Abzeilen) und Durchlauf Schruppen oder Beides (ein Werkzeug) ist</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Radialer Abtrag pro Schruppschicht. Kleinere Werte verringern Fräskräfte. Etwa ein Drittel des Fräserdurchmessers ist ein guter Richtwert.</td>
+            </tr>
+            <tr>
+              <td><strong>Schrupp-Zustelltiefe</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Indexiert 3+1 (Planflächen in festen Winkeln) und Durchlauf Schruppen oder Beides (ein Werkzeug) ist</span></td>
+              <td>0.1 - 10 mm</td>
+              <td>1.5</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Zustelltiefe pro Schruppebene auf einer Planfläche. Kleinere Werte schonen das Werkzeug. Etwa ein Drittel des Fräserdurchmessers ist ein sicherer Richtwert.</td>
+            </tr>
+            <tr>
+              <td><strong>Schrupp-Überlappung</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schruppen oder Beides (ein Werkzeug) ist</span></td>
+              <td>5 - 90 %</td>
+              <td>45</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Abstand zwischen Schruppbahnen, in Prozent des Werkzeugdurchmessers. 45% ist ein guter Standard zum Schruppen.</td>
+            </tr>
+            <tr>
+              <td><strong>Schlichtaufmaß</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schruppen oder Beides (ein Werkzeug) ist</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.3</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Material, das das Schruppen auf der Oberfläche für den Schlichtdurchgang stehen lässt. 0.3mm ist ein guter Standard. Zu wenig, und Schruppspuren scheinen durch; zu viel, und das Schlichten muss schwer arbeiten.</td>
+            </tr>
+            <tr>
+              <td><strong>Schrupprichtung</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Radial (kontinuierliches Abzeilen) und Durchlauf Schruppen oder Beides (ein Werkzeug) ist</span></td>
+              <td>Entlang der Achse / Umlaufend um den Umfang</td>
+              <td>Entlang der Achse</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Richtung der Schruppbahnen. Entlang der Achse eignet sich für lange schlanke Teile. Umlaufend eignet sich für kurze dicke Teile mit gleichmäßiger Fräserbelastung.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Schlichten</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Schlicht-Bahnüberlappung</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schlichten oder Beides (ein Werkzeug) ist</span></td>
+              <td>2 - 50 %</td>
+              <td>10</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Seitlicher Versatz zwischen Schlichtbahnen, in Prozent des Werkzeugdurchmessers. Kleiner ist glatter und langsamer.</td>
+            </tr>
+            <tr>
+              <td><strong>Zeilenrichtung</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schlichten oder Beides (ein Werkzeug) ist</span></td>
+              <td>Entlang X / Entlang Y</td>
+              <td>Entlang X</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Richtung des Bahnenverlaufs. Führen Sie die Bahnen quer zu langen Modellkonturen statt längs dazu.</td>
+            </tr>
+            <tr>
+              <td><strong>Kreuzschlichten</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schlichten oder Beides (ein Werkzeug) ist</span></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Fügt einen zweiten Schlichtdurchgang im 90°-Winkel hinzu. Verdoppelt in etwa die Zeit und verbessert Freiformflächen markant.</td>
+            </tr>
+            <tr>
+              <td><strong>Flachen Boden überspringen</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schlichten oder Beides (ein Werkzeug) ist</span></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Überspringt das Planen des Bodens, wenn das Schruppen den Boden bereits mit demselben Werkzeug geräumt hat.</td>
+            </tr>
+            <tr>
+              <td><strong>Schlicht-Bahnüberlappung</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schlichten oder Beides (ein Werkzeug) ist</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Abstand zwischen Schlichtbahnen, in Prozent des Werkzeugdurchmessers. 10% ergibt ein feines Finish. Größere Werte sind schneller, hinterlassen aber sichtbare Riefen.</td>
+            </tr>
+            <tr>
+              <td><strong>Schlichtmuster</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Radial (kontinuierliches Abzeilen) und Durchlauf Schlichten oder Beides (ein Werkzeug) ist</span></td>
+              <td>Spirale (kontinuierliche Helix) / Entlang der Achse / Umlaufend (Ringe)</td>
+              <td>Spirale (kontinuierliche Helix)</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Spirale ist eine durchgehende Helix mit einem einzigen Einstieg und ohne Ansatzlinien und der beste Standard. Entlang der Achse passt zu Teilen mit axialen Merkmalen. Umlaufend schneidet geschlossene Ringe und passt zu Teilen mit rotationssymmetrischen Details.</td>
+            </tr>
+            <tr>
+              <td><strong>Zeilenrichtung</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Indexiert 3+1 (Planflächen in festen Winkeln) und Durchlauf Schlichten oder Beides (ein Werkzeug) ist</span></td>
+              <td>Entlang der Drehachse / Quer zur Fläche</td>
+              <td>Entlang der Drehachse</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Richtung der Schlichtbahnen auf jeder Fläche. Entlang der Drehachse erzeugt lange unterbrechungsfreie Schnitte. Quer zur Fläche passt für umlaufende Details.</td>
+            </tr>
+            <tr>
+              <td><strong>Kreuzschlichten</strong><br><span class="param-condition">Angezeigt, wenn Drehachsenkinematik Indexiert 3+1 (Planflächen in festen Winkeln) und Durchlauf Schlichten oder Beides (ein Werkzeug) ist</span></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Fügt einen zweiten Schlichtdurchgang um 90 Grad versetzt hinzu. Verdoppelt in etwa die Zeit und verbessert gekrümmte Oberflächen deutlich.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Bohrstrategie</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bohrungen fräsen</strong><br><span class="param-condition">Angezeigt, wenn Mehrwerkzeug-Bohren aus ist</span></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>Bohren</td>
+              <td>Wenn aktiviert, werden kreisförmige Fräsbahnen in allen Bohrungen erzeugt, die größer als das Werkzeug sind. Wenn deaktiviert, wird ein einfaches Bohren/Entspanen in der Mitte erzeugt.</td>
+            </tr>
+            <tr>
+              <td><strong>Bahnüberlappung</strong><br><span class="param-condition">Angezeigt, wenn Mehrwerkzeug-Bohren aus und Bohrungen fräsen an ist</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>Bohren</td>
+              <td>Prozentualer Werkzeugdurchmesser-Überlapp bei jedem konzentrischen Fräsring in übergroßen Bohrungen.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Auflösung &amp; Finish</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Minimale Bahnabschnittslänge</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>V-Carve</td>
+              <td>Verwirft Gravurbahnen, die kürzer als dieser Wert sind. Beseitigt Artefakte aus unruhigen Konturen.</td>
+            </tr>
+            <tr>
+              <td><strong>Eckenschwellenwert</strong></td>
+              <td>5 - 90 °</td>
+              <td>30</td>
+              <td>V-Carve</td>
+              <td>Winkel, unter dem ein medialer Pfadast als Rauschen verworfen wird. Erhöhen, um Rundungen von Mikrokanten zu befreien.</td>
+            </tr>
+            <tr>
+              <td><strong>Kontur-Abtastabstand</strong></td>
+              <td>0.02 - 1 mm</td>
+              <td>0.15</td>
+              <td>V-Carve</td>
+              <td>Schrittweite zur Konturabtastung vor der Skelettierung. Für feine Texte verkleinern; muss kleiner sein als der dünnste Strich.</td>
+            </tr>
+            <tr>
+              <td><strong>Rauschschwelle</strong></td>
+              <td>0 - 1 mm</td>
+              <td>0</td>
+              <td>V-Carve</td>
+              <td>Verwirft mediale Äste, deren Breitenänderung kleiner als dieser Wert ist. 0 deaktiviert den Filter.</td>
+            </tr>
+            <tr>
+              <td><strong>Gitterzellengröße</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Rasterauflösung in mm. Leer lassen, um sie aus Modellgröße und maximaler Auflösung abzuleiten.</td>
+            </tr>
+            <tr>
+              <td><strong>Max. automatische Auflösung</strong></td>
+              <td>128 - 4096 Zellen</td>
+              <td>1024</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Obergrenze für die längste Seite des Abtastgitters. Höhere Werte erfassen feinere Details bei mehr Rechenzeit.</td>
+            </tr>
+            <tr>
+              <td><strong>Bahnglättung</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schlichten oder Beides (ein Werkzeug) ist</span></td>
+              <td>0 - 0.1 mm</td>
+              <td>0.01</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Maximal zulässige Abweichung beim Glätten von Schlichtbahnen. Größere Werte verkleinern die G-Code-Datei.</td>
+            </tr>
+            <tr>
+              <td><strong>Minimale Schruppsegmentlänge</strong><br><span class="param-condition">Angezeigt, wenn Durchlauf Schruppen oder Beides (ein Werkzeug) ist</span></td>
+              <td>0 - 5 mm</td>
+              <td>0.2</td>
+              <td>Relief / 2.5D-Schnitzerei</td>
+              <td>Verwirft Schruppsegmente, die kürzer als dieser Wert sind. Verhindert Maschinenstottern ohne Maßänderung.</td>
+            </tr>
+            <tr>
+              <td><strong>Gitterzellengröße</strong></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Abtastauflösung auf der Modelloberfläche. Leer lassen, um sie aus der Auflösungseinstellung abzuleiten. Zu kleine Werte verlangsamen die Berechnung erheblich.</td>
+            </tr>
+            <tr>
+              <td><strong>Max. automatische Auflösung</strong></td>
+              <td>128 - 4096 Zellen</td>
+              <td>1024</td>
+              <td>Drehachse / 4. Achse</td>
+              <td>Abtastauflösung entlang der längsten Abmessung des Modells, verwendet bei automatischer Zellengröße. Höhere Werte erfassen feinere Details und dauern länger. 1024 passt für die meisten Arbeiten.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>Z-Strategie</h2>
+        <h3>Tiefe &amp; Durchläufe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mehrebenen-Fräsen</strong><br><span class="param-condition">Angezeigt, wenn Bohrungen fräsen an ist</span></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>Bohren</td>
+              <td>Größere Bohrungen in mehreren Z-Ebenen statt in einem Volltiefenschnitt fräsen. Schonend für kleine Fräser.</td>
+            </tr>
+            <tr>
+              <td><strong>Tiefe pro Durchlauf</strong><br><span class="param-condition">Angezeigt, wenn Bohrungen fräsen an und Mehrebenen-Fräsen an ist</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>2</td>
+              <td>Bohren</td>
+              <td>Materialabtrag pro Z-Ebene beim Fräsen einer größeren Bohrung.</td>
+            </tr>
+            <tr>
+              <td><strong>Eintauchmethode</strong><br><span class="param-condition">Angezeigt, wenn Bohrungen fräsen an ist</span></td>
+              <td>Helix (spiralförmig) / Eintauchen (vertikal)</td>
+              <td>Helix (spiralförmig)</td>
+              <td>Bohren</td>
+              <td>Wie der Fräser in die Bohrung eintaucht. Helix fährt spiralförmig sanft ein; Eintauchen senkt vertikal ab (erfordert Zentrumschnitt).</td>
+            </tr>
+            <tr>
+              <td><strong>Schnitttiefe</strong></td>
+              <td>0.1 - 100 mm</td>
+              <td>18</td>
+              <td>Profilschnitt, Taschenfräsen, Bohren, Gravieren</td>
+              <td>Endgültige Zieltiefe aller Schnitte, bezogen auf die Materialoberfläche (Z=0). Sollte ein negativer Wert sein (z. B. -0.05mm).</td>
+            </tr>
+            <tr>
+              <td><strong>Mehrtiefenschnitt</strong></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>Profilschnitt, Taschenfräsen, Gravieren</td>
+              <td>Aktiviert mehrere Durchläufe auf verschiedenen Tiefen für tiefe Schnitte. Schont das Werkzeug.</td>
+            </tr>
+            <tr>
+              <td><strong>Tiefe pro Durchlauf</strong><br><span class="param-condition">Angezeigt, wenn Mehrtiefenschnitt an ist</span></td>
+              <td>0.1 - 50 mm</td>
+              <td>3</td>
+              <td>Profilschnitt, Taschenfräsen, Gravieren</td>
+              <td>Inkrementelle Zustellung pro Durchlauf bei Mehrfachtiefen-Schnitten. Kleiner = schonender fürs Werkzeug.</td>
+            </tr>
+            <tr>
+              <td><strong>Eintauchtyp</strong></td>
+              <td>Eintauchen (vertikal)</td>
+              <td>Eintauchen (vertikal)</td>
+              <td>Profilschnitt, Taschenfräsen</td>
+              <td>Wie das Werkzeug ins Material eintaucht. Eintauchen: vertikal. Rampe: diagonal. Helix: abwärts spiralförmig.</td>
+            </tr>
+            <tr>
+              <td><strong>Schlichtdurchgang</strong></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Taschenfräsen</td>
+              <td>Fügt einen leichten Enddurchlauf auf voller Tiefe mit reduzierter Überlappung für einen glatteren Taschenboden hinzu.</td>
+            </tr>
+            <tr>
+              <td><strong>Schlicht-Bahnüberlappung</strong><br><span class="param-condition">Angezeigt, wenn Schlichtdurchgang an ist</span></td>
+              <td>1 - 50 %</td>
+              <td>10</td>
+              <td>Taschenfräsen</td>
+              <td>Bahnüberlappung für den Schlichtdurchgang. Niedrigere Werte ergeben eine bessere Oberflächengüte.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Haltestege</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Anzahl der Haltestege</strong></td>
+              <td>0 - 20</td>
+              <td>4</td>
+              <td>Profilschnitt</td>
+              <td>Anzahl kleiner, nicht durchtrennter Stege, die das Werkstück an Ort und Stelle halten.</td>
+            </tr>
+            <tr>
+              <td><strong>Stegbreite</strong></td>
+              <td>1 - 20 mm</td>
+              <td>6</td>
+              <td>Profilschnitt</td>
+              <td>Länge jedes Haltestegs in mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Steghöhe</strong></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>Profilschnitt</td>
+              <td>Dicke des verbleibenden Haltestegs. -0.5mm bei einem Schnitt auf -1.8mm hinterlässt einen 0.5mm dicken Steg.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Bohrstrategie</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Zustelltiefe (Peck)</strong></td>
+              <td>0 - 50 mm</td>
+              <td>2</td>
+              <td>Bohren</td>
+              <td>Tiefe jeder Zustellung, bevor der Bohrer zum Entspanen zurückzieht. Mit Bohrzyklen ist dies das Q-Wort von G83 und G73; bei einem Postprozessor ohne Zyklen schreibt EasyCAM die Entspan-Schleife selbst. 0 oder Bohrzyklus Keiner bohrt in einem Zug. Eine Zeile der Bohrwerkzeuge kann einen eigenen Wert setzen.</td>
+            </tr>
+            <tr>
+              <td><strong>Verweilzeit</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>Bohren</td>
+              <td>Pausendauer am Grund der Bohrung (Sekunden). Verbessert Spanauswurf und reduziert Gratbildung.</td>
+            </tr>
+            <tr>
+              <td><strong>Rückzugshöhe</strong></td>
+              <td>0.1 - 20 mm</td>
+              <td>2</td>
+              <td>Bohren</td>
+              <td>Rückzugshöhe zwischen Bohrungen. Sollte die Platine sicher freigeben, aber Leerwege minimieren.</td>
+            </tr>
+            <tr>
+              <td><strong>Bohrzyklus</strong></td>
+              <td>Keiner (G0 + G1) / G81 - Einfaches Bohren / G82 - Bohren mit Verweilzeit / G83 - Entspanen (Vollrückzug) / G73 - Spanbrechen</td>
+              <td>Keiner (G0 + G1)</td>
+              <td>Bohren</td>
+              <td>Vorprogrammierter Bohrzyklus. G83 (Tieflochbohren) zieht das Werkzeug periodisch zurück, um Späne zu entfernen.</td>
+            </tr>
+            <tr>
+              <td><strong>Zentrierbohren</strong></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Bohren</td>
+              <td>Vor dem eigentlichen Bohren eine flache Zentrierbohrung setzen. Verbessert die Maßhaltigkeit auf gewölbten Flächen.</td>
+            </tr>
+            <tr>
+              <td><strong>Zentriertiefe</strong><br><span class="param-condition">Angezeigt, wenn Zentrierbohren an ist</span></td>
+              <td>0.1 - 5 mm</td>
+              <td>1</td>
+              <td>Bohren</td>
+              <td>Tiefe der Zentrierbohrung vor dem Bohren.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>Vorschübe &amp; Bahnen</h2>
+        <h3>Vorschübe &amp; Drehzahlen</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Vorschubgeschwindigkeit</strong></td>
+              <td>10 - 10000 mm/min</td>
+              <td>&mdash;</td>
+              <td>Profilschnitt, Taschenfräsen, Bohren, Gravieren, V-Carve, Relief / 2.5D-Schnitzerei, Drehachse / 4. Achse</td>
+              <td>Geschwindigkeit, mit der sich das Werkzeug beim Schneiden bewegt (mm/min oder in/min).</td>
+            </tr>
+            <tr>
+              <td><strong>Eintauchvorschub</strong></td>
+              <td>10 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>Profilschnitt, Taschenfräsen, Bohren, Gravieren, V-Carve, Relief / 2.5D-Schnitzerei, Drehachse / 4. Achse</td>
+              <td>Geschwindigkeit, mit der das Werkzeug ins Material eintaucht (mm/min oder in/min). Meist geringer als der Vorschub.</td>
+            </tr>
+            <tr>
+              <td><strong>Spindeldrehzahl</strong></td>
+              <td>1000 - 60000 RPM</td>
+              <td>10000</td>
+              <td>Profilschnitt, Taschenfräsen, Bohren, Gravieren, V-Carve, Relief / 2.5D-Schnitzerei, Drehachse / 4. Achse</td>
+              <td>Drehzahl der Frässpindel (U/min). Höhere Drehzahlen für kleinere Werkzeugdurchmesser.</td>
+            </tr>
+            <tr>
+              <td><strong>Spindelanlaufzeit</strong></td>
+              <td>0 - 30 s</td>
+              <td>1</td>
+              <td>Profilschnitt, Taschenfräsen, Bohren, Gravieren, V-Carve, Relief / 2.5D-Schnitzerei, Drehachse / 4. Achse</td>
+              <td>Wartezeit in Sekunden nach Spindelanlauf. Wichtig für schwere Spindeln mit hoher Massenträgheit zum Hochlaufen.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Bahneinstellungen</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Was er bewirkt</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Werkzeugbahnen optimieren</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>alle Operationen</td>
+              <td>Sortiert und bereinigt Bahnen zur Minimierung von Leerfahrten. Zur Fehlersuche deaktivieren, um die Originalreihenfolge zu sehen.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Fußzeile">
+      <p>
+        <a href="#doc-content" draggable="false">Nach oben</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Entwicklung unterstützen</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">AGPLv3-lizenziert</a> |
+        <a href="https://www.eltryus.design/" draggable="false">von ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Load the SVG Sprite
+        fetch('../../images/icons/sprite.svg')
+          .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.text();
+          })
+          .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+          })
+          .catch(err => console.warn('Failed to load icon sprite:', err));
+        // Theme toggle. Every theme but the default is a file, slow to
+        // arrive off localhost: the button waits for it, and the icon
+        // follows each change, including a saved theme that lands after
+        // this runs.
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn && window.ThemeLoader) {
+          const useEl = themeBtn.querySelector('use');
+          const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+          window.addEventListener('themechange', syncIcon);
+          syncIcon();
+          themeBtn.addEventListener('click', async () => {
+            themeBtn.disabled = true;
+            try {
+              await window.ThemeLoader.toggleTheme();
+            } catch (error) {
+              console.error('Theme toggle failed:', error);
+            } finally {
+              themeBtn.disabled = false;
+            }
+          });
+        }
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.doc-menu-toggle');
+        const nav = document.querySelector('.doc-nav');
+        if (menuBtn && nav) {
+          const useEl = menuBtn.querySelector('use');
+          menuBtn.addEventListener('click', () => {
+            const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', !isExpanded);
+            nav.classList.toggle('is-open');
+            if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+          });
+        }
+      });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "de", map = {"en":"parameters","pt":"parameters.pt.html","es":"parameters.es.html","fr":"parameters.fr.html","de":"parameters.de.html","vi":"parameters.vi.html","zh":"parameters.zh.html","ar":"parameters.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

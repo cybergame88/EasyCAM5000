@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+  @file        easytrace5000/doc/index.html
+  @description EasyTrace5000 Documentation
+  @author      Eltryus - Ricardo Marques
+  @copyright   2025-2026 Eltryus - Ricardo Marques
+  @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+  SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+  SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>توثيق EasyTrace5000 - أدلة ومرجع CAM للوحات PCB</title>
+
+  <meta name="description" content="توثيق EasyTrace5000: تفريز العزل للوحات PCB، والثقب مع أدوات لكل قطر، وإزالة النحاس، وقص اللوحة، وإستنسلات اللحام، ومخرجات الليزر.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/">
+  <meta property="og:title" content="توثيق EasyTrace5000 - أدلة ومرجع CAM للوحات PCB">
+  <meta property="og:description" content="توثيق EasyTrace5000: تفريز العزل للوحات PCB، والثقب مع أدوات لكل قطر، وإزالة النحاس، وقص اللوحة، وإستنسلات اللحام، ومخرجات الليزر.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="ar_AR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="preload" as="image" href="../../images/EasyTrace5000_workspace.webp" type="image/webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "توثيق EasyTrace5000",
+        "headline": "توثيق EasyTrace5000",
+        "description": "أدلة ومرجع تقني لسير عمل CAM للوحات PCB في EasyTrace5000، بما في ذلك تفريز العزل، والثقب النقري/بالتفريز، وإزالة النحاس، ومخرجات الليزر.",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/",
+        "inLanguage": "ar",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg",
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10",
+        "hasPart": [
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article" },
+          { "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article",
+        "headline": "دليل تفريز CNC في EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/laser#article",
+        "headline": "دليل المعالجة بالليزر في EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/laser"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article",
+        "headline": "دليل العمليات في EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article",
+        "headline": "دليل المعاملات في EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/accessibility#article",
+        "headline": "دليل إمكانية الوصول في EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/accessibility"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "التوثيق", "item": "https://cam.eltryus.design/easytrace5000/doc/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">الانتقال إلى المحتوى الرئيسي</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="الصفحة الرئيسية لـ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><span aria-current="page">التوثيق</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="تبديل قائمة التنقل" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="التنقل الرئيسي">
+      <a href="cnc.ar.html" draggable="false">دليل CNC</a>
+      <a href="laser.ar.html" draggable="false">دليل الليزر</a>
+      <a href="operations.ar.html" draggable="false">العمليات</a>
+      <a href="parameters.ar.html" draggable="false">المعاملات</a>
+      <a href="accessibility.ar.html" draggable="false">إمكانية الوصول</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">تشغيل التطبيق</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="مستودع GitHub (يفتح في علامة تبويب جديدة)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar" selected>العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="تبديل السمة" aria-label="تبديل السمة">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper">
+    <main id="doc-content" class="doc-main doc-main--wide">
+      <div class="callout callout--warning">
+        <p>التطوير يسير بسرعة، وقد يكون التوثيق قديمًا. تابع بشيء من الحذر.</p>
+      </div>
+
+      <section class="hero">
+        <h1>توثيق EasyTrace5000</h1>
+        <p class="tagline">تحويل Gerber وExcellon وSVG إلى G-code لتفريز العزل، أو متجهات ونقطيات جاهزة لليزر، أو إستنسلات معجون لسكين السحب</p>
+
+        <figure>
+          <img src="../../images/EasyTrace5000_workspace.webp" width="1152" height="648" alt="مساحة عمل EasyTrace5000 تعرض ملف Gerber محمّلًا مع مسارات أداة العزل المولّدة">
+          <figcaption>مساحة عمل EasyTrace5000 مع هندسة لوحة PCB محمّلة</figcaption>
+        </figure>
+
+        <div class="hero-actions">
+          <a href="../" class="btn btn--primary" draggable="false">تشغيل التطبيق</a>
+          <a href="cnc.ar.html" class="btn btn--secondary" draggable="false">دليل تفريز CNC</a>
+        </div>
+      </section>
+
+      <section id="introduction">
+        <h2>ما هو EasyTrace5000؟</h2>
+        <p>EasyTrace5000 أداة CAM مفتوحة المصدر تعمل في المتصفح لنمذجة لوحات PCB الأولية. تقرأ الملفات التي يصدّرها برنامج EDA لديك أصلًا - طبقات النحاس Gerber RS-274X، وملفات الثقب Excellon، ومخططات SVG - وتنتج ما تحتاجه آلتك: G-code لراوتر CNC، أو SVG مرمّز بالألوان أو PNG عالي الدقة لليزر، أو ملف قطع متجهي لقاطعة الفينيل/سكين السحب.</p>
+        <p>كل شيء يعمل محليًا في متصفحك. لا تثبيت، ولا رفع إلى السحابة، ولا حسابات. تبقى ملفاتك على جهازك.</p>
+        <div class="callout callout--info">
+          <h3>تختار الآلة مرة واحدة</h3>
+          <p>تسألك شاشة الترحيب عن خط المعالجة الذي تستخدمه: <strong>CNC</strong>، أو <strong>ليزر UV</strong>، أو <strong>ليزر ألياف + CNC</strong>، حيث يزيل الليزر النحاس بينما يثقب الراوتر اللوحة ويقصّها - المشروع نفسه، والملفات المصدر نفسها، وتصدير واحد.</p>
+        </div>
+      </section>
+
+      <section id="pipelines">
+        <h2>اختر دليلًا</h2>
+        <div class="pipeline-grid">
+
+          <a href="cnc.ar.html" class="pipeline-card pipeline-card--stable" draggable="false" aria-label="اقرأ دليل تفريز CNC">
+            <h3>
+              <svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-cnc"></use></svg>
+              تفريز CNC
+              <span class="doc-badge doc-badge--stable">مستقر</span>
+            </h3>
+            <p>عزل النحاس متعدد التمريرات، وإزالة النحاس، والثقب مع جدول أدوات لكل قطر، وقص اللوحة مع ألسنة تثبيت، وإستنسلات مفرّزة. عشرة معالجات لاحقة، وتغيير تلقائي للأدوات، وعرض ثلاثي الأبعاد لمسارات الأداة قبل التصدير.</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">اقرأ دليل CNC &larr;</span>
+          </a>
+
+          <a href="laser.ar.html" class="pipeline-card pipeline-card--dev" draggable="false" aria-label="اقرأ دليل المعالجة بالليزر">
+            <h3>
+              <svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-laser"></use></svg>
+              المعالجة بالليزر
+              <span class="doc-badge doc-badge--dev">تجريبي</span>
+            </h3>
+            <p>متجهات مع تعويض عرض القطع ونقطيات عالية الدقة لإزالة النحاس وتعريض مقاوم الضوء وإستنسلات المعجون. إزالة متحدة المركز ومملوءة وبالتظليل، مع طبقات مرمّزة بالألوان لـ LightBurn أو EZCAD.</p>
+            <span class="btn btn--primary btn--block" aria-hidden="true">اقرأ دليل الليزر &larr;</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="operations">
+        <h2>ما يمكنك صنعه</h2>
+        <p>تغطي خمس عمليات اللوحة من النحاس حتى المحيط النهائي، بالإضافة إلى إستنسل المعجون. تأخذ كل واحدة ملفًا مصدرًا وبضعة معاملات، وتنتج طبقتها الخاصة التي يمكنك فحصها قبل المتابعة.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">العملية</th>
+              <th scope="col">ما تفعله</th>
+              <th scope="col">راوتر CNC</th>
+              <th scope="col">ليزر</th>
+              <th scope="col">فينيل/سكين سحب</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>تفريز العزل</strong></td>
+              <td>يقطع قناة فاصلة حول المسارات والوسادات لتصبح منفصلة</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>إزالة النحاس</strong></td>
+              <td>يزيل مساحات نحاسية كاملة بدلًا من عزلها فقط</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>الثقب</strong></td>
+              <td>ثقوب وشقوق، مع استراتيجية تُختار لكل ثقب حسب حجمه</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>قص اللوحة</strong></td>
+              <td>يفصل اللوحة، مع ألسنة تثبيت كي لا تتحرك</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>الإستنسل</strong></td>
+              <td>فتحات معجون اللحام من هندسة الوسادات لديك</td>
+              <td>&#10003;</td><td>&#10003;</td><td>&#10003;</td>
+            </tr>
+            <tr>
+              <td><strong>قناع اللحام</strong></td>
+              <td>يزيل فتحات قناع اللحام UV (<code>.gts</code> / <code>.gbs</code>) لكشف وسادات النحاس</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+            <tr>
+              <td><strong>الطباعة الحريرية</strong></td>
+              <td>ينقش رموز المكونات ومحيطاتها (<code>.gto</code> / <code>.gbo</code>) على سطح اللوحة</td>
+              <td>&#10003;</td><td>&#10003;</td><td></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>الأوصاف الكاملة والمعاملات التي تستخدمها كل عملية موجودة في <a href="operations.ar.html" draggable="false">دليل العمليات</a> و<a href="parameters.ar.html" draggable="false">دليل المعاملات</a>.</p>
+      </section>
+
+      <section id="supported-formats">
+        <h2>صيغ الملفات المدعومة</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Gerber (RS-274X)</h3>
+            <p>طبقات النحاس وقناع اللحام والمعجون ومحيط اللوحة. يقبل <code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.gts</code> <code>.gbs</code> <code>.gtp</code> <code>.gbp</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code>، بما في ذلك الماكرو وصبّات النحاس وأشكال الوسادات المومضة.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Excellon</h3>
+            <p>ملفات ثقب بمواضع الثقوب وأحجامها وتعريفات الشقوق. يقبل <code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code>. تُعالَج صيغ الأصفار البادئة واللاحقة كلتاهما.</p>
+          </div>
+          <div class="feature-card">
+            <h3>SVG</h3>
+            <p>دعم كامل للمسارات بما في ذلك الأقواس ومنحنيات بيزيه، للمحيطات المخصصة أو الرسومات اليدوية. يمكن ترقية الدوائر والأشكال المستطيلة المستديرة إلى هندسة ثقب عند الاستيراد، بحيث يمكن ثقب لوحة SVG دون ملف Excellon.</p>
+          </div>
+        </div>
+        <p>طُوِّر واختُبر على مخرجات KiCad وEasyEDA. يتيح تصدير Gerber بامتدادات ملفات Protel للسحب والإفلات أن يُسند كل ملف إلى العملية التي تتوقعه.</p>
+      </section>
+
+      <section id="quick-start">
+        <h2>البدء السريع</h2>
+        <p>يبدأ المساران بالطريقة نفسها. الفرق هو مقدار ما يجب أن تخبر به الآلة.</p>
+
+        <div class="workflow-split">
+          <div class="workflow-column workflow-column--cnc">
+            <h3><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-cnc"></use></svg> تفريز CNC</h3>
+            <ol>
+              <li><strong>حمّل</strong> ملفات Gerber وExcellon في مساحة العمل.</li>
+              <li><strong>ضع</strong> اللوحة: نقطة الأصل، والتدوير، والانعكاس.</li>
+              <li><strong>اضبط الآلة:</strong> المعالج اللاحق، وارتفاعات الخلوص، والسرعات.</li>
+              <li><strong>الإزاحات:</strong> حدد الأداة ورقمها وعدد التمريرات، ثم <em>توليد مسارات الإزاحة</em>.</li>
+              <li><strong>المعاينة:</strong> حدد العمق والدخول، ثم <em>توليد المعاينة</em>.</li>
+              <li><strong>مسارات الأداة:</strong> حدد معدلات التغذية، ثم <em>حساب مسارات الأداة</em>. تنتقل اللوحة إلى العرض ثلاثي الأبعاد.</li>
+              <li><strong>التصدير:</strong> رتّب عملياتك ونزّل G-code.</li>
+            </ol>
+            <p>الشرح الكامل في <a href="cnc.ar.html" draggable="false">دليل CNC</a>.</p>
+          </div>
+          <div class="workflow-column workflow-column--laser">
+            <h3><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-laser"></use></svg> المعالجة بالليزر</h3>
+            <ol>
+              <li><strong>حمّل</strong> ملفات Gerber أو SVG في مساحة العمل.</li>
+              <li><strong>ضع</strong> اللوحة: نقطة الأصل، والتدوير، والانعكاس.</li>
+              <li><strong>اضبط الآلة:</strong> برنامج الليزر، وحجم البقعة، ومخرجات SVG أو PNG.</li>
+              <li><strong>التوليد:</strong> اختر استراتيجية إزالة، ثم <em>توليد هندسة الليزر</em>.</li>
+              <li><strong>التصدير:</strong> افتح <em>مدير التصدير</em> ونزّل. ألوان الطبقات مأخوذة من إعدادات برنامج الليزر.</li>
+            </ol>
+            <p>لا يوجد عمق لتحديده ولا خطوة لمسارات الأداة - ما تولّده هو ما تصدّره. الشرح الكامل في <a href="laser.ar.html" draggable="false">دليل الليزر</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="double-sided-pcb">
+        <h2>سير عمل تفريز لوحات PCB ثنائية الوجه</h2>
+        <p>يدعم EasyTrace5000 تفريز لوحات PCB ثنائية الوجه مع اكتشاف تلقائي لوجه الطبقة، وتوليد دبابيس المحاذاة، والانعكاس لكل وجه، وتصدير G-code منفصل على مرحلتين.</p>
+
+        <div class="callout callout--info">
+          <h3>كيف يعمل القلب على مرحلتين</h3>
+          <p>تصدّر أدوات EDA طبقتي Gerber العلوية (<code>.gtl</code>) والسفلية (<code>.gbl</code>) كما تُرى من أعلى اللوحة. في وضع <strong>لوحة PCB ثنائية الوجه</strong>، تُصدَّر عمليات <strong>الوجه 1 (العلوي)</strong> دون قلب، بينما تُعكس عمليات <strong>الوجه 2 (السفلي)</strong> تلقائيًا حول محور القلب الذي اخترته وحول مركز اللوحة.</p>
+        </div>
+
+        <ol>
+          <li><strong>حمّل ملفات لوحتك:</strong> استورد النحاس العلوي (<code>.gtl</code>)، والنحاس السفلي (<code>.gbl</code>)، والثقب (<code>.drl</code>)، وقص اللوحة (<code>.gko</code>). توسم ملفات النحاس تلقائيًا بـ <code>TOP</code> أو <code>BOT</code> من سمات Gerber X2 أو امتدادات الملفات أو أسمائها.</li>
+          <li><strong>فعّل وضع لوحة PCB ثنائية الوجه:</strong> في <em>وضع اللوحة</em>، حدد <strong>لوحة PCB ثنائية الوجه</strong> واختر <strong>محور القلب</strong>:
+            <ul>
+              <li><strong>أفقي (انعكاس X):</strong> اقلب اللوحة الفعلية من اليسار إلى اليمين كتقليب صفحة.</li>
+              <li><strong>عمودي (انعكاس Y):</strong> اقلب اللوحة الفعلية من الأعلى إلى الأسفل.</li>
+            </ul>
+          </li>
+          <li><strong>تحقق من أوجه العمليات:</strong> انقر شارة <code>TOP</code> / <code>BOT</code> على أي ملف في شجرة العمليات لتبديل مرحلة تشغيله. أبقِ <em>الثقب</em> و<em>قص اللوحة</em> على <strong>BOT (الوجه 2)</strong> كي تبقى اللوحة متماسكة حتى القطع النهائي.</li>
+          <li><strong>اختر طريقة المحاذاة:</strong>
+            <ul>
+              <li><strong>دبابيس المحاذاة (ثقوب):</strong> حدد قطر الدبوس (مثل <code>3.0 mm</code>)، والهامش خارج اللوحة، والعمق داخل لوح التضحية (مثل <code>3.5 mm</code>)، ثم انقر <strong>إنشاء دبابيس المحاذاة</strong>. يوضع دبوسان مباشرة على محور تناظر القلب (مع إزاحة غير متماثلة اختيارية <code>+5 mm</code> لمنع أخطاء الدوران 180&deg;) ويُسندان إلى <strong>الوجه 1 (العلوي)</strong>.</li>
+              <li><strong>قالب ثابت / مصدّات سياج:</strong> لا حاجة لثقب لوح التضحية. حدد <strong>زاوية الوجه 1</strong> (مثل <code>(0, 0)</code>) حيث تستقر الزاوية السفلية اليسرى للوحة عند تفريز الوجه 1، و<strong>زاوية الوجه 2</strong> (مثل <code>(200, 0)</code>) حيث تستقر الزاوية الفعلية نفسها مقابل المصدّ المقابل بعد القلب.</li>
+            </ul>
+          </li>
+          <li><strong>افحص كلا العرضين:</strong> استخدم <strong>عرض الوجه</strong> (<em>العلوي</em> / <em>السفلي (مقلوب)</em>) للتحقق من محاذاة المسارات قبل توليد الإزاحات والمعاينات ومسارات الأداة.</li>
+          <li><strong>صدّر وشغّل على مرحلتين:</strong> افتح <em>مدير التصدير</em>. تُفصل الملفات تلقائيًا إلى <code>side1-top</code> (دبابيس المحاذاة + النحاس العلوي) و<code>side2-bottom-flipped</code> (النحاس السفلي + الثقب + القص). شغّل الوجه 1، ثم اقلب اللوحة على الدبابيس في لوح التضحية، ثم شغّل الوجه 2 دون إعادة تصفير X/Y.</li>
+        </ol>
+
+        <p>راجع <a href="cnc.ar.html#double-sided" draggable="false">قسم الوجهين في دليل CNC</a> للحصول على نصائح حول لوح التضحية ومحاذاة الدبابيس.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
+          <figcaption>الطريقة 1: دبابيس المحاذاة الموضوعة على محور تناظر القلب تنطبق على نفسها عند القلب.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-jig.svg"></div>
+          <figcaption>الطريقة 2: مصدّات القالب الثابت تحاذي الزاوية الفعلية نفسها للوحة عند (0, 0) في الوجه 1 و(200, 0) في الوجه 2.</figcaption>
+        </figure>
+      </section>
+
+      <section id="extended-tools">
+        <h2>أدوات PCB الموسّعة</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>إزالة النحاس غير المستخدم</h3>
+            <p>استخدم <strong>الإجراءات &larr; إزالة النحاس غير المستخدم</strong> لطرح النحاس المعزول من محيط اللوحة وتوليد عملية إزالة للوحة كاملة تلقائيًا.</p>
+          </div>
+          <div class="feature-card">
+            <h3>تجميع اللوحات</h3>
+            <p>كرّر لوحة في شبكة <code>M &times; N</code> بفجوات X/Y مخصصة ضمن <em>وضع اللوحة &larr; التجميع</em>، أو أعدها إلى <code>1 &times; 1</code> في أي وقت.</p>
+          </div>
+          <div class="feature-card">
+            <h3>حفظ/تحميل المشروع والتراجع/الإعادة</h3>
+            <p>احفظ مساحة عملك (الملفات، والمعاملات، وإعداد الوجهين، وتهيئة التجميع) بصيغة <code>.easytrace.json</code> عبر <strong>الإجراءات</strong>، واستخدم <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> للتراجع عن التغييرات أو إعادتها.</p>
+          </div>
+          <div class="feature-card">
+            <h3>المحاكي ثلاثي الأبعاد والنحاس ثنائي الطبقة</h3>
+            <p>في العرض ثلاثي الأبعاد (<kbd>F2</kbd>)، شغّل مسارات الأداة مع أدوات التحكم بالسرعة والتمرير. تعرض المشاريع ثنائية الوجه النحاس العلوي والسفلي على وجهين متقابلين من خامة PCB ثلاثية الأبعاد.</p>
+          </div>
+          <div class="feature-card">
+            <h3>فحص CAM DRC</h3>
+            <p>شغّل <strong>الإجراءات &larr; تشغيل فحص CAM DRC</strong> لتمييز خلوصات الوسادات الأصغر من القاطع، والمسارات الرفيعة، والقطع النافذ الضحل، والإزاحات غير الصالحة مباشرة على اللوحة ثنائية الأبعاد.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="accessibility">
+        <h2>التحكم وإمكانية الوصول</h2>
+        <p>كل شيء في EasyTrace5000 يتم بالأزرار والقوائم والشجرة - الاختصارات أدناه متاحة متى تعرّفت على الواجهة، ولمن لا يستطيع استخدام مؤشر. صُمم التطبيق ليعمل بالكامل من لوحة المفاتيح ويستهدف المستوى AA من WCAG 2.1. ينقل <kbd>F6</kbd> بين مناطق مساحة العمل الأربع كي لا تضطر إلى التنقل بـ Tab عبر شريط جانبي كامل، وتحبس النوافذ المنبثقة التركيز وتحرره بشكل صحيح، وتُعلَن تحديثات الحالة عبر مناطق حية. يحتوي <a href="accessibility.ar.html" draggable="false">دليل إمكانية الوصول</a> على القائمة الكاملة والحالة الحالية لكل معيار.</p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>التنقل</h3>
+            <ul class="key-list">
+              <li><kbd>F6</kbd> التنقل بين مناطق التركيز</li>
+              <li><kbd data-i18n="keys.shift">Shift</kbd>+<kbd>F6</kbd> التنقل للخلف</li>
+              <li><kbd>1</kbd>-<kbd>5</kbd> التنقل بين العمليات</li>
+              <li><kbd>F1</kbd> المساعدة والاختصارات</li>
+              <li><kbd data-i18n="keys.escape">Esc</kbd> إغلاق / إلغاء التحديد</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>العرض</h3>
+            <ul class="key-list">
+              <li><kbd>F</kbd> / <kbd>=</kbd> / <kbd data-i18n="keys.home">Home</kbd> ملاءمة العرض</li>
+              <li><kbd>+</kbd> / <kbd>-</kbd> تكبير / تصغير</li>
+              <li>الأسهم للتحريك (<kbd data-i18n="keys.shift">Shift</kbd> للأسرع)</li>
+              <li><kbd>F2</kbd> تبديل 2D / 3D</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>الإظهار</h3>
+            <ul class="key-list">
+              <li><kbd>W</kbd> الإطار السلكي</li>
+              <li><kbd>G</kbd> الشبكة</li>
+              <li><kbd>V</kbd> تبديل ظهور الطبقة</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>نقطة الأصل</h3>
+            <ul class="key-list">
+              <li><kbd>B</kbd> معاينة أسفل اليسار</li>
+              <li><kbd>C</kbd> معاينة المركز</li>
+              <li><kbd>O</kbd> حفظ نقطة الأصل الحالية</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>شجرة العمليات</h3>
+            <ul class="key-list">
+              <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> تحريك</li>
+              <li><kbd>&rarr;</kbd> / <kbd>&larr;</kbd> توسيع / طي</li>
+              <li><kbd>Enter</kbd> / <kbd>Space</kbd> تحديد</li>
+              <li><kbd data-i18n="keys.delete">Delete</kbd> إزالة</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>إعادة ترتيب التصدير</h3>
+            <ul class="key-list">
+              <li><kbd>Space</kbd> التقاط عنصر</li>
+              <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> تحريكه</li>
+              <li><kbd>Space</kbd> إفلاته</li>
+              <li><kbd data-i18n="keys.escape">Esc</kbd> إلغاء الالتقاط</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="other-app">
+        <h2>تعمل على شيء غير لوحات PCB؟</h2>
+        <p><a href="/easyshape5000/doc/index.ar.html" draggable="false">EasyShape5000</a> هو جانب الراوتر من المجموعة: SVG وSTL على رسم بياني للمشهد يمكنك تحريكه وتجميعه وتحويله، مع قطع المحيط وتفريغ الجيب والثقب والنقش، بالإضافة إلى حفر V والنقش البارز ثلاثي الأبعاد والتشغيل الدوار بالمحور الرابع. دعم الملفات نفسه، والمعالجات اللاحقة نفسها، وواجهة مختلفة ومجموعة عمليات مختلفة.</p>
+      </section>
+
+      <section id="sponsors" class="sponsors-section">
+        <h2>رعاة المشروع</h2>
+        <p>EasyTrace5000 برنامج مفتوح المصدر يدعمه رعاة من المجتمع.</p>
+
+        <div class="sponsor-grid">
+          <a href="https://fablabbenfica.pt/fabacademyLisboa/" class="sponsor-slot sponsor-slot--filled" target="_blank" rel="noopener noreferrer" title="Fab Academy @ Fab Lab Benfica" draggable="false" aria-label="زيارة صفحة Fab Academy في Fab Lab Benfica.">
+            <img src="../../images/sponsors/sponsor-FabAcademy@FabLabBenfica.webp" alt="راعٍ - Fab Academy @ Fab Lab Benfica" width="378" height="180" loading="lazy" decoding="async">
+          </a>
+
+          <a href="/#support" class="sponsor-slot sponsor-slot--empty" title="كن راعيًا" draggable="false" aria-label="خانة الراعي 2 متاحة. انقر لفتح خيارات الدعم والرعاية.">
+            <div class="slot-content" aria-hidden="true">
+              <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+              <span>شعارك</span>
+            </div>
+          </a>
+
+          <a href="/#support" class="sponsor-slot sponsor-slot--empty" title="كن راعيًا" draggable="false" aria-label="خانة الراعي 3 متاحة. انقر لفتح خيارات الدعم والرعاية.">
+            <div class="slot-content" aria-hidden="true">
+              <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+              <span>شعارك</span>
+            </div>
+          </a>
+        </div>
+
+        <p><a href="/#support" draggable="false" aria-label="اعرف المزيد عن أن تصبح راعيًا">كن راعيًا &larr;</a></p>
+        <p class="sponsor-note">يُعرض شعارك هنا وفي التوثيق</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="التذييل">
+      <p>
+        <a href="#doc-content" draggable="false">العودة إلى الأعلى</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">ادعم التطوير</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">مرخّص بموجب AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">من ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "ar", map = {"en":"./","pt":"index.pt.html","es":"index.es.html","fr":"index.fr.html","de":"index.de.html","vi":"index.vi.html","zh":"index.zh.html","ar":"index.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/operations.html
+    @description EasyTrace5000 Operation Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doc - Guia de Operações</title>
+
+  <meta name="description" content="O que faz cada operação do EasyTrace5000 e quando a usar: isolamento de pistas, furação, remoção de cobre, recorte da placa e estêncil de solda.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/operations">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/operations">
+  <meta property="og:title" content="EasyTrace5000 Doc - Guia de Operações">
+  <meta property="og:description" content="O que faz cada operação do EasyTrace5000: isolamento, furação, remoção de cobre, recorte da placa e estêncil de solda.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="pt_PT">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "Documentação do EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "name": "EasyTrace5000 Doc - Guia de Operações",
+        "inLanguage": "pt",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#article",
+        "headline": "Guia de Operações do EasyTrace5000",
+        "description": "O que faz cada operação do EasyTrace5000 e quando a usar: isolamento de pistas, furação, remoção de cobre, recorte da placa e estêncil de solda.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/operations",
+        "inLanguage": "pt",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/operations#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentação", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Operações", "item": "https://cam.eltryus.design/easytrace5000/doc/operations" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Saltar para o Conteúdo Principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Página Inicial do EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Navegação estrutural">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.pt.html" draggable="false">Documentação</a></li>
+        <li><span aria-current="page">Operações</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Alternar Menu de Navegação" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navegação Principal">
+      <a href="cnc.pt.html" draggable="false">Guia CNC</a>
+      <a href="laser.pt.html" draggable="false">Guia Laser</a>
+      <a href="operations.pt.html" class="active" aria-current="page" draggable="false">Operações</a>
+      <a href="parameters.pt.html" draggable="false">Parâmetros</a>
+      <a href="accessibility.pt.html" draggable="false">Acessibilidade</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Abrir a Aplicação</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositório GitHub (abre num novo separador)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt" selected>Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Alternar Tema" aria-label="Alternar Tema">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Índice">
+      <p class="doc-sidebar-title">Conteúdo</p>
+      <ol>
+        <li><a href="#overview" draggable="false">Visão Geral</a></li>
+        <li><a href="#op-isolation" draggable="false">Isolamento de Pistas</a></li>
+        <li><a href="#op-drill" draggable="false">Furação</a></li>
+        <li><a href="#op-clearing" draggable="false">Remoção de Cobre</a></li>
+        <li><a href="#op-cutout" draggable="false">Recorte da Placa</a></li>
+        <li><a href="#op-stencil" draggable="false">Estêncil</a></li>
+        <li><a href="#ordering" draggable="false">Ordem de Execução</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+        <div class="callout callout--warning">
+            <p>O desenvolvimento avança depressa e a documentação pode estar desatualizada. Proceda com alguma cautela.</p>
+        </div>
+
+        <section class="hero">
+            <h1>Guia de Operações do EasyTrace5000</h1>
+            <p class="tagline">O que faz cada operação, e quando recorrer a ela</p>
+        </section>
+
+        <section id="overview">
+          <h2>Visão Geral</h2>
+          <p>Cada operação é uma entrada própria na árvore. Atribui-lhe um ficheiro de origem, define os parâmetros e gera. As operações são independentes - gerar uma nunca afeta outra. Todos os parâmetros referidos abaixo estão documentados em detalhe no <a href="parameters.pt.html" draggable="false">Guia de Parâmetros</a>.</p>
+
+          <p>Cinco operações cobrem uma placa. Cada uma suporta um conjunto de máquinas, e a máquina escolhida muda o que tem de preencher: um trabalho de fresadora precisa de profundidade, avanços e percursos de ferramenta, enquanto um trabalho laser ou de lâmina não precisa de nada disso.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Operação</th>
+                <th scope="col">Ficheiros de origem</th>
+                <th scope="col">Máquinas</th>
+                <th scope="col">Ferramenta sugerida</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Isolamento de Pistas</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>Fresadora, Laser</td>
+                <td>Fresa em V de 45°, ponta de 0.2 mm</td>
+              </tr>
+              <tr>
+                <td>Furação</td>
+                <td><code>.drl</code> <code>.xln</code> <code>.txt</code> <code>.tap</code> <code>.drill</code> <code>.exc</code> <code>.svg</code></td>
+                <td>Fresadora, Laser</td>
+                <td>Fresa de topo de 1.0 mm</td>
+              </tr>
+              <tr>
+                <td>Remoção de Cobre</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtl</code> <code>.gbl</code> <code>.gbx</code> <code>.svg</code></td>
+                <td>Fresadora, Laser</td>
+                <td>Fresa de topo de 0.8 mm</td>
+              </tr>
+              <tr>
+                <td>Recorte da Placa</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gko</code> <code>.gml</code> <code>.gm1</code> <code>.svg</code></td>
+                <td>Fresadora, Laser</td>
+                <td>Fresa de topo de 1.0 mm</td>
+              </tr>
+              <tr>
+                <td>Estêncil</td>
+                <td><code>.gbr</code> <code>.ger</code> <code>.gtp</code> <code>.gbp</code> <code>.gts</code> <code>.gbs</code> <code>.svg</code></td>
+                <td>Fresadora, Laser, Plotter de corte de vinil/Lâmina de arrasto</td>
+                <td>Fresa de topo de 0.5 mm</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>A geometria curva mantém-se curva até ao ficheiro, por isso uma ilha deslocada é exportada como um arco verdadeiro e não como uma série de minúsculos segmentos de reta - programas mais pequenos, e sem engasgos onde a máquina teria de mastigar uma aproximação poligonal.</p>
+        </section>
+
+        <section id="op-isolation">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-isolation"></use></svg> Isolamento de Pistas</h2>
+          <p>Abre um canal de separação em torno do cobre para que pistas e ilhas fiquem eletricamente separadas. As passagens avançam para fora a partir da borda do cobre; cada passagem extra alarga a faixa removida.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+            <figcaption>As passagens avançam para fora; a primeira fica a um raio de ferramenta da borda do cobre</figcaption>
+          </figure>
+
+          <p><strong>Use-a para:</strong> a passagem principal de separação de cobre em qualquer placa de face simples.</p>
+          <p><strong>Parâmetros principais:</strong> diâmetro da ferramenta, número de passagens, sobreposição (step-over), combinar passagens. Mais passagens removem mais cobre entre pistas, mas demoram mais a cortar.</p>
+          <p>As fresas em V são a escolha habitual aqui, e a largura que cortam depende da profundidade - por isso os deslocamentos são calculados a partir da largura que a fresa produz realmente à sua profundidade de corte, e não do número impresso na embalagem. Mude a profundidade e a largura de isolamento muda com ela.</p>
+          <p><strong>Num laser</strong>, a mesma largura de isolamento define uma faixa em torno do cobre a ablacionar, preenchida pela estratégia que escolher. Consulte o <a href="laser.pt.html#strategies" draggable="false">Guia Laser</a>.</p>
+        </section>
+
+        <section id="op-drill">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-drilling"></use></svg> Furação</h2>
+          <p>Trata furos de ficheiros Excellon e de círculos e formas oblongas em SVG. Cada furo é comparado com a sua ferramenta e recebe automaticamente uma estratégia: furado a direito quando a ferramenta corresponde, fresado em círculo quando o furo é maior.</p>
+
+          <figure>
+            <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+            <figcaption>O verde, amarelo e vermelho na aplicação seguem os mesmos três casos</figcaption>
+          </figure>
+
+          <p>Um furo demasiado pequeno para a ferramenta continua a ser marcado, para que nada seja descartado em silêncio - sai sobredimensionado e sabe exatamente onde está. As ranhuras oblongas tornam-se ranhuras fresadas ao longo da sua linha central. Tudo o resto no ficheiro é ignorado com um aviso, em vez de ser adivinhado.</p>
+          <p><strong>Origens SVG</strong> têm uma opção extra: círculos e caminhos de forma oblonga podem ser tratados como furos na importação, para que uma placa desenhada à mão possa ser furada sem ficheiro Excellon.</p>
+
+          <h3>Furação multiferramenta</h3>
+          <p>Ative <em>Furação Multiferramenta</em> para obter uma tabela com uma linha por diâmetro de furo. Cada linha tem a sua própria estratégia (peck, fresar ou ignorar), o seu próprio diâmetro de corte e o seu próprio número de ferramenta. Os campos de ferramenta única desaparecem enquanto está ativa, porque é a tabela que toma essas decisões.</p>
+          <ul>
+            <li><strong>Emparelhar c/ Biblioteca de Ferramentas</strong> preenche a estratégia e a ferramenta de corte a partir da sua biblioteca de ferramentas.</li>
+            <li><strong>Copiar números T do Excellon</strong> obtém os números do cabeçalho do ficheiro. São os índices do próprio ficheiro, não as posições da sua máquina - verifique-os antes de cortar.</li>
+            <li>Cada linha não ignorada precisa da sua própria ferramenta de corte e número de ferramenta: a tabela recusa gerar até que todas tenham ambos.</li>
+          </ul>
+          <p>Na exportação, um único ficheiro inclui as trocas de ferramenta quando <em>Inserir comandos de troca de ferramenta</em> está ativo e o pós-processador as suporta. Caso contrário, <em>Separar ficheiros de furação por broca</em> escreve um programa por broca - é assim que se executa um trabalho de furação multiferramenta numa máquina sem trocador.</p>
+          <p><strong>Use-a para:</strong> furos passantes, vias e furos de fixação em ranhura.</p>
+          <p><strong>Parâmetros principais:</strong> fresar furos e sobreposição de fresagem; ciclo de furação (G81/G82/G83/G73), profundidade de peck, tempo de pausa, altura de retração; tipo de entrada e multi-profundidade para furos fresados.</p>
+        </section>
+
+        <section id="op-clearing">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-clearing"></use></svg> Remoção de Cobre</h2>
+          <p>Remove grandes áreas de cobre - planos de massa, preenchimentos - em vez de apenas as isolar. As passagens avançam para dentro até a área desaparecer, e as ilhas dentro de um preenchimento são reconhecidas e deixadas intactas.</p>
+          <p>Ficar sem material é o estado final pretendido, por isso uma mensagem a dizer que a geometria colapsou numa certa passagem significa que esta operação terminou normalmente.</p>
+          <p><strong>Use-a para:</strong> placas em que o isolamento sozinho deixaria demasiado cobre condutor - massas de RF, preenchimentos expostos, tudo aquilo perto de que tenciona soldar.</p>
+          <p><strong>Parâmetros principais:</strong> diâmetro da ferramenta e sobreposição. Uma ferramenta maior remove muito mais depressa e é a escolha certa, a menos que a área tenha pormenores finos.</p>
+          <p><strong>Num laser</strong>, o próprio cobre é a área a ablacionar e a estratégia escolhida preenche-a.</p>
+        </section>
+
+        <section id="op-cutout">
+            <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-cutout"></use></svg> Recorte da Placa</h2>
+            <p>Solta a placa do material ao longo do seu contorno e corta quaisquer aberturas internas.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cut-side.svg"></div>
+              <figcaption>O lado de corte decide que borda da ferramenta assenta no seu contorno</figcaption>
+            </figure>
+
+            <p><strong>As patilhas de fixação</strong> deixam pequenas pontes por cortar para que a placa não se mova na passagem final. A altura da patilha é medida a partir do fundo do corte: uma patilha de 0.5 mm num corte de 1.8 mm deixa 0.5 mm de material a segurar a placa.</p>
+
+            <figure>
+              <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+              <figcaption>As patilhas interrompem o corte em posições igualmente espaçadas</figcaption>
+            </figure>
+
+            <p>Se o contorno tiver pequenas folgas onde os segmentos não se encontram bem, recebe uma pergunta a oferecer fechá-las, em vez de um caminho aberto que produziria um percurso de ferramenta sem sentido. Várias placas num ficheiro, incluindo aberturas aninhadas, são tratadas como contornos separados.</p>
+            <p><strong>Use-o para:</strong> o corte final do perímetro e quaisquer recortes internos - janelas, ranhuras grandes, separações de painel.</p>
+            <p><strong>Parâmetros principais:</strong> lado de corte; número de patilhas, largura da patilha, altura da patilha.</p>
+        </section>
+
+        <section id="op-stencil">
+          <h2><svg class="cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-op-stencil"></use></svg> Estêncil</h2>
+          <p>Gera aberturas para pasta de solda a partir da geometria das ilhas. Filtra a origem para ficar só com as ilhas, encolhe ou aumenta cada abertura conforme a pasta e produz uma camada pronta a cortar em material de estêncil.</p>
+          <p>Todas as máquinas o podem fazer, e a mesma geometria serve as três:</p>
+          <dl>
+            <dt>Laser</dt>
+            <dd>Corta as aberturas diretamente. Nada extra a configurar - consulte o <a href="laser.pt.html#stencil" draggable="false">Guia Laser</a>.</dd>
+            <dt>Vinil/Lâmina de arrasto</dt>
+            <dd>Produz um ficheiro vetorial com o desvio da lâmina aplicado, para um plotter de lâmina ou de corte de vinil.</dd>
+            <dt>Fresadora</dt>
+            <dd>Fresa as aberturas em material fino, com profundidade e avanços como qualquer outra operação de fresagem.</dd>
+          </dl>
+          <p>No percurso CNC, escolhe entre fresadora e lâmina com a definição <strong>Saída do Estêncil</strong>, que adapta o resto do formulário. Num laser não há nada a escolher.</p>
+
+          <h3>Desvio das aberturas</h3>
+          <p>Encolhe ou aumenta todas as aberturas de uma só vez. Um pequeno valor negativo como -0.05 mm é o ponto de partida habitual - aberturas ligeiramente menores depositam ligeiramente menos pasta, o que evita pontes entre ilhas próximas em componentes de passo fino.</p>
+
+          <h3>Raio dos cantos</h3>
+          <p>Arredonda os cantos de cada abertura. Um plotter de corte de vinil ou uma lâmina de arrasto precisam disto, porque a lâmina não consegue fisicamente virar num canto vivo - sem raio, pode arrastar e deformar o material. Defina um raio menor do que a lâmina consegue produzir e os cantos saem quadrados de qualquer forma.</p>
+          <p>Num laser ou numa fresadora o raio é opcional. As aberturas arredondadas libertam a pasta de forma ligeiramente mais limpa, por isso vale a pena experimentar em trabalho de passo fino, mas quadrado também serve.</p>
+
+          <h3>Furos de registo</h3>
+          <p>Furos de alinhamento opcionais fora da placa, para fixar o estêncil sobre a PCB com pinos. Ignoram o desvio das aberturas e o raio dos cantos - têm de corresponder aos seus pinos, não à sua pasta.</p>
+
+          <p><strong>Use-o para:</strong> estênceis de pasta para montagem SMD, cortados num laser, num plotter de lâmina ou fresados na fresadora.</p>
+          <p><strong>Parâmetros principais:</strong> saída do estêncil (apenas no percurso CNC); desvio das aberturas; ignorar regiões sólidas; excluir ilhas com furo; raio dos cantos; furos de registo com diâmetro e margem.</p>
+        </section>
+
+        <section id="ordering">
+          <h2>Ordem de Execução</h2>
+          <p>As operações são independentes, mas a ordem em que as exporta não é. Uma predefinição sensata:</p>
+          <ol>
+            <li><strong>Isolamento de pistas</strong> - define os limites das pistas enquanto a placa ainda está totalmente apoiada.</li>
+            <li><strong>Remoção de cobre</strong> - remove o grosso, depois de os limites existirem.</li>
+            <li><strong>Furação</strong> - partilha muitas vezes uma ferramenta com o recorte, o que vale a pena planear numa máquina sem trocador de ferramentas.</li>
+            <li><strong>Recorte da placa</strong> - por último, para que a placa fique presa durante tudo o que vem antes.</li>
+          </ol>
+          <p>O estêncil é uma peça de material separada e pode ser cortado quando quiser. Defina a ordem no Gestor de Exportação; a ordem na árvore não afeta o resultado.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Rodapé">
+      <p>
+        <a href="#doc-content" draggable="false">Voltar ao Topo</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Apoiar o Desenvolvimento</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Licença AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">por ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);  
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "pt", map = {"en":"operations","pt":"operations.pt.html","es":"operations.es.html","fr":"operations.fr.html","de":"operations.de.html","vi":"operations.vi.html","zh":"operations.zh.html","ar":"operations.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

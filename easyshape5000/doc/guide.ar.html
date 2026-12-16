@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/guide.html
+    @description EasyShape5000 Workflow Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>توثيق EasyShape5000 - دليل سير عمل التفريز بـ CNC</title>
+
+  <meta name="description" content="خطوة بخطوة لسير عمل راوتر CNC: استورد SVG أو STL، وضعه في مكانه، وأسند العمليات، وولّد مسارات أداة ثنائية وثلاثية الأبعاد، واضبط أرقام الأدوات، وصدّر G-code مع تغييرات الأداة.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/guide">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/guide">
+  <meta property="og:title" content="توثيق EasyShape5000 - دليل سير عمل التفريز بـ CNC">
+  <meta property="og:description" content="خطوة بخطوة لسير عمل راوتر CNC: استورد SVG أو STL، وضعه في مكانه، وأسند العمليات، وولّد مسارات أداة ثنائية وثلاثية الأبعاد، واضبط أرقام الأدوات، وصدّر G-code مع تغييرات الأداة.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="ar_AR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "توثيق EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide",
+        "name": "توثيق EasyShape5000 - دليل سير عمل التفريز بـ CNC",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article",
+        "headline": "دليل سير عمل التفريز في EasyShape5000",
+        "description": "خطوة بخطوة لسير عمل راوتر CNC: استورد SVG أو STL، وضعه في مكانه، وأسند العمليات، وولّد مسارات أداة ثنائية وثلاثية الأبعاد، واضبط أرقام الأدوات، وصدّر G-code مع تغييرات الأداة.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide",
+        "inLanguage": "en",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "التوثيق", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "دليل سير العمل", "item": "https://cam.eltryus.design/easyshape5000/doc/guide" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="الصفحة الرئيسية لـ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.ar.html" draggable="false">التوثيق</a></li>
+        <li><span aria-current="page">دليل سير العمل</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="تبديل قائمة التنقل" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="التنقل الرئيسي">
+      <a href="guide.ar.html" class="active" aria-current="page" draggable="false">دليل سير العمل</a>
+      <a href="operations.ar.html" draggable="false">العمليات</a>
+      <a href="parameters.ar.html" draggable="false">المعاملات</a>
+      <a href="accessibility.ar.html" draggable="false">إمكانية الوصول</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">تشغيل التطبيق</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="مستودع GitHub (يفتح في علامة تبويب جديدة)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar" selected>العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="تبديل السمة" aria-label="تبديل السمة">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="جدول المحتويات">
+      <p class="doc-sidebar-title">المحتويات</p>
+      <ol>
+        <li><a href="#interface" draggable="false">نظرة عامة على الواجهة</a></li>
+        <li><a href="#how-a-job-works" draggable="false">الحاويات والمراحل</a></li>
+        <li>
+          <a href="#workflow" draggable="false">سير العمل</a>
+          <ol>
+            <li><a href="#workflow-import" draggable="false">1. استيراد الملفات</a></li>
+            <li><a href="#workflow-scene" draggable="false">2. شجرة المشهد</a></li>
+            <li><a href="#workflow-assign" draggable="false">3. إسناد العمليات</a></li>
+            <li><a href="#workflow-geometry" draggable="false">4. الهندسة</a></li>
+            <li><a href="#workflow-strategy" draggable="false">5. العمق والمعاينة</a></li>
+            <li><a href="#workflow-toolpaths" draggable="false">6. مسارات الأداة</a></li>
+            <li><a href="#workflow-export" draggable="false">7. التصدير</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#op-3d" draggable="false">العمل في 3D</a>
+          <ol>
+            <li><a href="#coordinates" draggable="false">الخامة ونقطة صفر Z والإحداثيات</a></li>
+            <li><a href="#rotary-frame" draggable="false">الإطار الدوار</a></li>
+          </ol>
+        </li>
+        <li><a href="#scene-management" draggable="false">إدارة المشهد</a></li>
+        <li><a href="#transforms" draggable="false">تحويلات الأشكال</a></li>
+        <li><a href="#machine-settings" draggable="false">إعداد الخامة وإعدادات الماكينة</a></li>
+        <li><a href="#export-manager" draggable="false">مدير التصدير</a></li>
+        <li><a href="#tips" draggable="false">نصائح واستكشاف الأخطاء</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+
+      <div class="callout callout--warning">
+        <p>التطوير يسير بسرعة، وقد يكون التوثيق قديمًا. تابع بشيء من الحذر.</p>
+      </div>
+
+      <section class="hero">
+        <h1>دليل سير عمل التفريز في EasyShape5000</h1>
+        <p class="tagline">من SVG أو STL إلى G-code لراوتر CNC الخاص بك</p>
+      </section>
+
+      <section id="interface">
+        <h2>نظرة عامة على الواجهة</h2>
+        <p>لوحة رسم مركزية مع شريط جانبي على كل جانب. على اليسار، تقع لوحة <strong>العمليات</strong> فوق <strong>الكائنات المستوردة</strong>، أي شجرة المشهد. وعلى اليمين، <strong>إعداد الخامة</strong>، ثم <strong>إعدادات الماكينة</strong>، ثم <strong>إعدادات العملية</strong> لما حددته. ويحمل التذييل الحالة والسجل وخيارات العرض.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-interface.svg"></div>
+          <figcaption>(1) شريط الأدوات، (2) العمليات، (3) شجرة المشهد، (4) لوحة الرسم، (5) إعداد الخامة، (6) إعدادات الماكينة، (7) إعدادات العملية، (8) شريط الحالة</figcaption>
+        </figure>
+
+        <p>تتغير «إعدادات العملية» مع تحديدك. حدد شكلًا فتحصل على حقول تحويله إضافة إلى علامات تبويب العمليات. وحدد مرحلة داخل عملية فتحصل على معاملات تلك المرحلة، مع زرها أسفلها.</p>
+
+        <h3>2D و3D</h3>
+        <p>تبدأ لوحة الرسم في وضع 2D. يؤدي تحديد مرحلة <strong>مسارات الأداة</strong> إلى الانتقال إلى العرض ثلاثي الأبعاد، لأنه المكان الذي يستحق فيه مسار الأداة النظر. وتنتقل العمليات ثلاثية الأبعاد مبكرًا: حفر V والنقش البارز والتشغيل الدوار تُرسم بثلاثة أبعاد منذ مرحلتها الأولى، إذ لا يوجد شيء مستوٍ لعرضه. والشبكة المحددة تحت علامة تبويب التشغيل الدوار تُرسم على المحور الدوار، حيث ستُقطع.</p>
+        <p>زر العرض على يمين شريط الأدوات - أو <kbd>F2</kbd> - يبدّل بين 2D و3D. والمشهد الخالي من أي هندسة ثنائية الأبعاد يبقى في 3D.</p>
+      </section>
+
+      <section id="how-a-job-works">
+        <h2>الحاويات والمراحل</h2>
+        <p>تُسند العمليات <strong>لكل شكل</strong>. حدد الأشكال وأسقطها في <strong>حاوية عملية</strong> - تملك الحاوية تلك الأشكال ومعاملاتها، ويمكنك إنشاء ما تشاء منها.</p>
+        <p>تُولَّد كل حاوية بعد ذلك على <strong>مراحل</strong>. المرحلة هي ما يعمل عليه الزر الكبير: اضبط معاملات تلك المرحلة، وشغّلها، فتحصل على طبقة يمكنك إظهارها وإخفاؤها وإعادتها وحدها. إعادة تشغيل مرحلة تستبدل طبقتها وتمسح الطبقات التي تليها، ولا تمس أبدًا التي تسبقها.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-steps.svg"></div>
+          <figcaption>تمر العمليات المستوية بأربع مراحل. أما العمليات ثلاثية الأبعاد فتحدد عمقها أثناء التوليد، لذا تمر بثلاث.</figcaption>
+        </figure>
+
+        <p>غيّر شيئًا تعتمد عليه مرحلة سابقة - قطر الأداة، أو موضع شكل، أو المحور الدوار - فتُبطَل الحاوية: تُمسح المراحل التي تليه وتذكر الرسالة المرحلة التي يجب الرجوع إليها. أما تغيير معدل التغذية فلا يمكن أن يكلفك هندستك.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-shape-bucket.svg"></div>
+          <figcaption>حاوية بعد تشغيل كامل. تنتج كل مرحلة طبقة واحدة، بمفتاح عين خاص بها.</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <h4>مرحلة «مسارات الأداة» معاينة للبرنامج</h4>
+          <p>ما ترسمه هو ما يُصدَّر: الحركة نفسها، والترتيب نفسه، والأعماق نفسها. لا يُضاف لاحقًا إلا المقدمة والخاتمة والحركات بين العمليات، عندما يجمع «مدير التصدير» العمل. والحاوية التي لم تمر بـ <em>حساب مسارات الأداة</em> لا تظهر هناك.</p>
+        </div>
+
+        <p>أثناء تشغيل مرحلة، تنتظر بقية الصفحة تحت طبقة تقدّم. يوقف <em>إلغاء</em> أو <kbd data-i18n="keys.escape">Esc</kbd> عملية التوليد.</p>
+      </section>
+
+      <section id="workflow">
+        <h2>سير العمل</h2>
+        <p>استورد تصميمًا، وحدد الأشكال، وأسند العمليات، ومرّر كل حاوية عبر مراحلها، ثم صدّر.</p>
+
+        <h3 id="workflow-import">1. استيراد الملفات</h3>
+        <p>اسحب وأفلت ملف SVG أو STL على لوحة الرسم، أو استخدم «الإجراءات» &rarr; «استيراد الملفات…». يحتفظ SVG ببنية مجموعاته: تصبح المجموعات مجموعات في شجرة المشهد، وتصبح المسارات والأشكال عناصر قابلة للتحديد. ويصل STL كمجموعة تضم شبكة واحدة لكل مجسم في الملف.</p>
+        <p>لا يُعدَّل شيء عند الاستيراد. انقل ودوّر وغيّر الحجم كما تشاء - تُحفظ الهندسة الأصلية وتُطبَّق تحويلاتك فوقها، لذا يمكنك دائمًا العودة إلى نقطة البداية. والشبكة كائن مشهد مثل أي شكل، بإزاحة Z ودورانين إضافيين خاصين بها (انظر <a href="#transforms" draggable="false">تحويلات الأشكال</a>).</p>
+
+        <h3 id="workflow-scene">2. شجرة المشهد</h3>
+        <p>تسرد <strong>الكائنات المستوردة</strong> (الشريط الجانبي الأيسر، اللوحة السفلية) كل شكل ومجموعة في مساحة عملك. لكل صف ثلاثة عناصر تحكم:</p>
+        <dl>
+          <dt>الرؤية (أيقونة العين)</dt>
+          <dd>تخفي الشكل من لوحة الرسم. يتجاوز التحديد بالمستطيل الأشكال المخفية، وتُستبعد من التصدير.</dd>
+          <dt>القفل (أيقونة القفل)</dt>
+          <dd>يمنع نقل الشكل أو تدويره أو حذفه. لا يزال بإمكانك تحديده، لتتمكن من فك قفله مجددًا.</dd>
+          <dt>الحذف (أيقونة سلة المهملات)</dt>
+          <dd>يزيله من المشهد. تراجع باستخدام <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Z</kbd>.</dd>
+        </dl>
+        <p>يمكن طي المجموعات، وقفل مجموعة يقفل كل ما فيها. يوجد «تجميع» و«فك التجميع» في شريط أدوات الشجرة (<kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd> و<kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd>). لا يحرّك فك التجميع أي شيء أبدًا - تحتفظ العناصر الفرعية بمواضعها.</p>
+
+        <h3 id="workflow-assign">3. إسناد العمليات</h3>
+        <p>حدد شكلًا واحدًا أو أكثر، ثم اختر عملية من علامات التبويب على اليمين. تُسقط الأشكال في حاوية جديدة، وتظهر المعاملات بقيم افتراضية معقولة للأداة التي تقترحها تلك العملية.</p>
+        <p>تملك الحاوية أشكالها ومعاملاتها الخاصة. يمكن أن ينتمي الشكل نفسه إلى أكثر من حاوية - جيب ومحيط على المحيط نفسه هو الحالة المعتادة - وتُولَّد كل منها بشكل مستقل. يأخذ النقش البارز والتشغيل الدوار شبكة واحدة بالضبط لكل حاوية؛ ويُرفض التحديد الذي يضم أكثر.</p>
+
+        <h3 id="workflow-geometry">4. توليد الهندسة</h3>
+        <p>شغّل المرحلة الأولى للحاوية. في العمليات المستوية هي <strong>هندسة XY</strong>: الأداة، وجهة القطع، والتداخل الجانبي، وكل ما تحتاجه تلك العملية.</p>
+        <p>تظهر النتيجة كطبقة <strong>مسارات الإزاحة</strong> - خطوط مركزية رفيعة على لوحة الرسم تُظهر أين ستتحرك الأداة. تبقى المنحنيات منحنيات، فتُصدَّر الدائرة المُزاحة كقوس حقيقي بدلًا من مئة خط قصير.</p>
+        <p>غيّر معامل هندسة بعد ذلك فتُبطَل الحاوية حتى تعيد التوليد.</p>
+
+        <h3 id="workflow-strategy">5. العمق والمعاينة</h3>
+        <p>للعمليات المستوية فقط. بعد توليد الإزاحات، حدد طبقة «مسارات الإزاحة» واضبط معاملات العمق: عمق القطع، والقطع متعدد الأعماق والعمق لكل شوط، والدخول، وألسنة التثبيت في المحيط، وشوط التنعيم في الجيب.</p>
+        <p>انقر <em>توليد المعاينة</em> للحصول على طبقة <strong>معاينة</strong> - المسارات معاد رسمها بقطر الأداة الحقيقي، لترى المادة التي ستُزال فعلًا بدلًا من الخط الذي يتبعه مركز المغزل. إنها الفرصة الأخيرة لاكتشاف قاطعة أعرض من تفاصيل تصميمك.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-offset-vs-preview.svg"></div>
+          <figcaption>مسارات الإزاحة (الخط المركزي) مقابل المعاينة (عرض الأداة الكامل)</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>يُقسَّم عمق القطع على عدد الأشواط اللازم؛ ويأخذ الشوط الأخير ما تبقى</figcaption>
+        </figure>
+
+        <h3 id="workflow-toolpaths">6. حساب مسارات الأداة</h3>
+        <p>حدد طبقة «معاينة» (طبقة «مسارات 3D» في العملية ثلاثية الأبعاد) واضبط معاملات الماكينة: معدل التغذية، ومعدل الغوص، وسرعة المغزل والتوقف، ورقم الأداة، وما إذا كنت تريد التحسين.</p>
+        <p>انقر <em>حساب مسارات الأداة</em>. تنتقل لوحة الرسم إلى العرض ثلاثي الأبعاد لتراجع النتيجة - أشواط العمق، والدخول، والانسحاب، والحركات السريعة. ويعيدك زر العرض في شريط الأدوات، أو <kbd>F2</kbd>، إلى 2D.</p>
+
+        <h3 id="workflow-export">7. تصدير G-code</h3>
+        <p>حدد طبقة «مسارات الأداة» للحصول على ملخص، ثم افتح <a href="#export-manager" draggable="false">مدير التصدير</a> من مرحلة «المخرجات» أو عبر «الإجراءات» &rarr; «تصدير الملفات…».</p>
+      </section>
+
+      <section id="op-3d">
+        <h2>العمل في 3D</h2>
+        <p>يقطع حفر V والنقش البارز والتشغيل الدوار بعمق مختلف عند كل نقطة بدلًا من عمق مستوٍ لكل شوط. وتتجاوز مرحلة العمق - فالارتفاع جزء من المسار، يُحدَّد أثناء توليد الهندسة.</p>
+        <p>يأخذ النقش البارز والتشغيل الدوار شبكة من المشهد. الدقة والخام والعمق معاملات للعملية؛ أما مكان النموذج وكيفية تدويره فمن شأن «تحويل الشكل». غيّر أيًا منهما وولّد مجددًا - يُقطَّع النموذج من جديد في كل مرة، فلا حاجة لاستيراده مرة أخرى.</p>
+        <p>يرسم العرض ثلاثي الأبعاد الخامة والنموذج ومسارات الأداة. ولا يحرّكها بعد.</p>
+
+        <h3 id="coordinates">الخامة ونقطة صفر Z والإحداثيات</h3>
+        <p>هذا هو الجزء الذي يستحق ضبطه جيدًا قبل توليد أي شيء. توضع الهندسة حيث يضعها ملفك وتحويلاتك، وتُشغَّل حيث تقول خامتك إنها موجودة - لا شيء يعيد محاذاتها لك.</p>
+        <p>إعدادان في «إعداد الخامة» يحددان أين تظن القاطعة أن المادة موجودة:</p>
+        <dl>
+          <dt>سماكة الخامة</dt>
+          <dd>مدى سماكة الخام. يُقاس العمق بالنسبة إليها، ويستخدمها فحص العمق الأقصى لمنع العملية من القطع في سرير الماكينة.</dd>
+          <dt>مرجع صفر Z</dt>
+          <dd>ما إذا كان Z0 هو <em>سطح المادة</em> أو <em>سرير الماكينة</em>. أيًا كان اختيارك، يجب أن يكون هو الذي تصفّر عليه الماكينة فعلًا، لأن كل عمق في البرنامج يُقاس منه.</dd>
+        </dl>
+        <p>ثم تعمل العمليات المستوية بالطريقة المعتادة: يأتي X وY من مكان الشكل في المشهد، وZ من العمق الذي تضبطه بالنسبة لذلك المرجع.</p>
+        <p>يستقر النقش البارز المستوي وقمة النموذج على سطح الخامة. وتحركه <strong>إزاحة Z</strong> من هناك: السالبة تُغرقه في الخامة لنحت أعمق، والموجبة ترفعه، وكل ما يرتفع فوق السطح يُترك مسطحًا عند السطح. ويخفض <em>عمق البداية</em> النحت كله بالطريقة نفسها.</p>
+        <p>تغيير سماكة الخامة أو مرجع صفر Z يترك الهندسة المولَّدة كما هي لكنه يجعل مسارات الأداة المحسوبة قديمة: احسبها مجددًا قبل التصدير. أما عرض الخامة وطولها فلا يغيّران إلا ما يرسمه العرض.</p>
+
+        <h3 id="rotary-frame">الإطار الدوار</h3>
+        <p>لا تستخدم العمليات الدوارة والمفهرسة الصورة المستوية إطلاقًا. يمتد X على طول المحور الدوار (Y مع محور دوار B)، وافتراضيًا يكون Z0 هو <strong>خط مركز الدوران</strong> - لذا فإن Z السالب تحت خط المركز مخرجات صحيحة وليس خطأ. إعدادان يحرّكان ذلك الصفر:</p>
+        <dl>
+          <dt>نقطة Z0 المطلقة</dt>
+          <dd>في المعالجات اللاحقة التي تدعمه، يكون Z0 هو سرير الماكينة: يُرفع كل برنامج للمحور الرابع بمقدار <em>ارتفاع المحور الدوار</em> الذي تدخله، ولا يجوز أن يعمل شيء تحت Z0، ويُرفض البرنامج الذي يمزج بين العمل المستوي وعمل المحور الرابع، أو يستخدم استبدال المحور.</dd>
+          <dt>مسار المحور الرابع</dt>
+          <dd>مسار استبدال المحور (يحمل Y طول القوس) يقيس من قمة الخام.</dd>
+        </dl>
+        <p>ليس لتدوير مساحة العمل وعكسها ونقطة أصلها أي تأثير على العمليات الدوارة، ولا ينطبق فحص العمق الأقصى أيضًا، لأنه يفترض خامة مستوية بينما يقطع العمل الدوار ما بعدها بشكل مشروع.</p>
+        <p>تتمركز الشبكة على المحور عرضيًا. وعلى طول المحور، يضع <em>الظرف</em> في «تحويل الشكل» الطرف الذي يمسكه الظرف على نقطة الأصل، و<em>المركز</em> منتصفها، و<em>إعادة ضبط</em> موضع ملفها الأصلي؛ ثم يحرّكها X وY وZ من هناك. ويحدد <em>جهة الظرف</em> في «إعدادات الماكينة» أي طرف يمسكه الظرف: تنطبق إعدادات طرف الظرف لكل عملية هناك وإعدادات طرف الذيل عند الطرف الآخر.</p>
+        <p>يرسم العرض ثلاثي الأبعاد المحور، وشبكة أرضية عند Z0 للبرنامج، والظرف - مع الغراب الخلفي عندما يكون التثبيت بين مركزين - قائمين بعد كل طرف من القطع. يمكن إيقاف كليهما تحت «المحور الرابع» في «إعدادات الماكينة». ويغطي <a href="operations.ar.html#op-rotary-radial" draggable="false">دليل العمليات</a> إعدادات التثبيت والأطراف.</p>
+        <p>اضبط الخام ليطابق طريقة تركيب القطعة فعليًا، ثم افحص إعداد المحور A وحدود الحركة في وحدة التحكم قبل التشغيل. تغيير المحور الدوار أو جهة الظرف يُبطل العمليات الدوارة؛ وتغيير المعالج اللاحق يُبطل العمليات المفهرسة.</p>
+      </section>
+
+      <section id="scene-management">
+        <h2>إدارة المشهد</h2>
+        <p>المشهد شجرة من المجموعات والأشكال مع تراجع وإعادة كاملين. يمكن عكس كل تغيير هيكلي.</p>
+        <dl>
+          <dt>التجميع</dt>
+          <dd>حدد عنصرين أو أكثر واستخدم «تجميع» (أو <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd>). تظهر المجموعة الجديدة حيث كان أول عنصر محدد، ولا يتحرك شيء.</dd>
+          <dt>فك التجميع</dt>
+          <dd>حدد مجموعة واستخدم «فك التجميع» (أو <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd>). تنتقل العناصر الفرعية إلى أصل المجموعة وتحتفظ بمواضعها الدقيقة.</dd>
+          <dt>النقل بالسحب</dt>
+          <dd>انقر واسحب على لوحة الرسم لنقل التحديد. تتبع الأشكال الاتجاه الذي سحبته على الشاشة، حتى داخل مجموعة مدوّرة أو متغيرة الحجم. يُعتمد النقل عند الإفلات.</dd>
+          <dt>التحديد المتعدد</dt>
+          <dd>Shift مع النقر للتبديل، وCtrl مع النقر للإضافة، أو اسحب مستطيل تحديد. Alt مع النقر يختار الشكل المفرد داخل مجموعة بدلًا من المجموعة.</dd>
+        </dl>
+      </section>
+
+      <section id="transforms">
+        <h2>تحويلات الأشكال</h2>
+        <p>يحرر <strong>تحويل الشكل</strong>، أعلى «إعدادات العملية»، التحديد. شبكته مطلقة: تُظهر أين يوجد التحديد، و<em>تطبيق</em> - أو <kbd>Enter</kbd> في حقل - يكتب ما أدخلته. ويعيد <em>إعادة ضبط</em> إلى موضع الملف الأصلي. لا شيء هنا يغيّر ملفك الأصلي.</p>
+        <dl>
+          <dt>الإزاحة X / Y</dt>
+          <dd>مدى بُعد التحديد عن المكان الذي وضعه فيه ملفه، بالمليمترات.</dd>
+          <dt>الإزاحة Z</dt>
+          <dd>للشبكات فقط: مدى ارتفاع نموذج النقش البارز المستوي عن موضعه على سطح الخامة (السالبة تُغرقه). وفي الإطار الدوار تحرّك X وY وZ الشبكة من مكانها على المحور.</dd>
+          <dt>الدوران X / Y</dt>
+          <dd>للشبكات فقط: يميل النموذج حول محوره X ثم محوره Y، بالدرجات.</dd>
+          <dt>الدوران Z</dt>
+          <dd>مطلق، بالدرجات، حول مركز الشكل، مستقل عن الحجم.</dd>
+          <dt>أسفل-يسار / الظرف / المركز</dt>
+          <dd>في المشهد المستوي، يحرّك <em>أسفل-يسار</em> و<em>المركز</em> التحديد بحيث تقع زاويته السفلية اليسرى، أو مركزه، على نقطة الأصل. وفي الإطار الدوار، يضع <em>الظرف</em> و<em>المركز</em> الشبكة على طول المحور (أعلاه).</dd>
+          <dt>تغيير الحجم والعكس</dt>
+          <dd>الحجم معامل مطلق - 1.0 هو الحجم الأصلي - مع «تطبيق» و«إعادة ضبط» خاصين به. تعكس مربعات اختيار العكس X أو Y بشكل مستقل وتُطبَّق فورًا.</dd>
+        </dl>
+        <p>الحقل الذي لا ينطبق على التحديد - Z ودورانا X/Y على الهندسة ثنائية الأبعاد، وأسفل-يسار في الإطار الدوار، والظرف في الإطار المستوي - يبقى في مكانه معطلًا. ومع فتح العرض ثلاثي الأبعاد، يؤدي التركيز على حقل إزاحة أو دوران إلى رسم سهم على النموذج يُظهر ما تفعله القيمة الموجبة.</p>
+        <p>ما تراه على لوحة الرسم، وما يظهر في العرض ثلاثي الأبعاد، وما يُقطع، كلها الأرقام نفسها.</p>
+      </section>
+
+      <section id="machine-settings">
+        <h2>إعداد الخامة وإعدادات الماكينة</h2>
+        <p>يحمل <strong>إعداد الخامة</strong> الخام: السماكة والعرض والطول، والمادة، ومرجع صفر Z، ونقطة الأصل. اضبط نقطة الأصل بالإزاحة، أو باستخدام <em>المركز</em> و<em>أسفل-اليسار</em>، اللذين يضعانها على التحديد - أو على كل شيء، إذا لم يكن هناك تحديد. ويحدد <em>ملاءمة مع الكائن</em> حجم الخامة حول التحديد؛ والشبكة تضبط السماكة أيضًا. ومن لوحة الرسم، يفعل <kbd>B</kbd> و<kbd>C</kbd> ما يفعله زرا نقطة الأصل.</p>
+        <p>تنطبق <strong>إعدادات الماكينة</strong> على كل عملية: المعالج اللاحق، والوحدات وأرقام الأسطر، وتعويض طول الأداة، ونقطة Z0 المطلقة، والارتفاعات الآمنة وارتفاعات التنقل، والتغذية السريعة، والتبريد والشفط، والمحور الرابع - أي محور في الماكينة يدور حوله الجهاز الدوار، وأي طرف يمسكه الظرف، والمسار، وتوقف الفهرسة، وما يرسمه العرض ثلاثي الأبعاد. كل حقل وقيمه وقيمته الافتراضية مدرجة في <a href="parameters.ar.html#machine-settings" draggable="false">دليل المعاملات</a>.</p>
+        <dl>
+          <dt>معالج ما بعد التشغيل</dt>
+          <dd>لهجة G-code التي تتوقعها وحدة التحكم. اضبطه أولًا: يحدد إعداده أي الإعدادات الأخرى تظهر وبأي قيم تبدأ، ويمكنه قفل بعضها ما دام محددًا.</dd>
+          <dt>تعويض طول الأداة</dt>
+          <dd>يظهر عندما يقدّم المعالج اللاحق أكثر من وضع. <em>جدول أدوات وحدة التحكم</em> يخبر وحدة التحكم بالتعويض الذي تستخدمه بعد كل تبديل؛ و<em>H من T</em> يدع وحدة التحكم تأخذ التعويض من رقم الأداة نفسه؛ و<em>يُقاس وقت التغيير</em> يترك الأمر لماكرو المعالج اللاحق، لأن الماكينة تقيس الأداة أثناء التغيير. اختر ما أُعدّت له وحدة التحكم لديك.</dd>
+          <dt>أرقام الأسطر</dt>
+          <dd>يمكن لأي برنامج أن يحمل أرقام أسطر <code>N</code>، بخطوة تختارها. لكل معالج لاحق قيمته الافتراضية - بعض وحدات التحكم وبرامج إرسال الملفات تريدها، ومعظمها لا يهتم.</dd>
+        </dl>
+
+        <div class="callout callout--warning">
+          <h4>بعض الإعدادات تُبطل العمليات</h4>
+          <p>يحتاج المفهرس 3+1 إلى معالج لاحق يمكنه قيادة المحور A أو B، لذا فإن تغيير المعالج اللاحق يُبطل العمليات المفهرسة المولَّدة. وتغيير المحور الدوار أو جهة الظرف يُبطل كل عملية دوارة. وأي إعداد آخر للماكينة يجعل مسارات الأداة المحسوبة قديمة حتى تحسبها مجددًا.</p>
+        </div>
+
+        <h3>المعاملات التي تستحق الفهم أولًا</h3>
+        <p>النطاقات الكاملة والقيم الافتراضية لكل حقل موجودة في <a href="parameters.ar.html" draggable="false">دليل المعاملات</a>. هذه الأربعة تظهر في كل عمل:</p>
+        <dl>
+          <dt>الأداة</dt>
+          <dd>تختار القاطعة من مكتبة الأدوات؛ ويحدد قطرها كل إزاحة. بالنسبة لريشة V، قطر الأداة هو <strong>المسطح عند الرأس</strong>، وليس العرض الذي تقطع به عند السطح.</dd>
+          <dt>رقم الأداة</dt>
+          <dd>الرقم الذي تتلقاه وحدة التحكم. لا شيء يُخمَّن - المنفذ الذي تستقر فيه القاطعة شيء لا يعرفه سواك، والرقم الخاطئ يعني اصطدامًا. العملية بلا رقم لا تُولَّد. إذا لم يكن لماكينتك مبدّل، فإن 1 في كل عملية صحيح.</dd>
+          <dt>عمق القطع والعمق لكل شوط</dt>
+          <dd>العمق الكلي في الخامة، وأقصى ما يُزال في شوط واحد. تُولَّد لك الأشواط بالعدد اللازم.</dd>
+          <dt>التغذية والغوص والمغزل</dt>
+          <dd>سرعة القطع، وسرعة النزول، وعدد دورات المغزل في الدقيقة. يكون الغوص عادة 30-50% من التغذية. ويوقف توقف المغزل البرنامج حتى يبلغ المغزل سرعته.</dd>
+        </dl>
+      </section>
+
+      <section id="export-manager">
+        <h2>مدير التصدير</h2>
+        <p>«مدير التصدير» هو المكان الذي يجتمع فيه العمل كله: ترتيب تشغيل العمليات، وتغييرات الأداة بينها، والملفات المقسمة، والحركات من عملية إلى التالية. افتحه من مرحلة «المخرجات» لأي عملية، أو عبر «الإجراءات» &rarr; «تصدير الملفات…».</p>
+
+        <ol>
+          <li><strong>راجع الحاويات.</strong> كل ما مر بـ <em>حساب مسارات الأداة</em> مدرج مع نوعه وأداته وعدد أشواطه. حدد ما تريده.</li>
+          <li><strong>رتّبها.</strong> اسحبها إلى الترتيب الذي تريد تشغيلها به - يُعامل الترتيب الذي تضعه على أنه مقصود. (يمكن أيضًا إعادة ترتيب القائمة من لوحة المفاتيح: <kbd>Space</kbd> للإمساك، والأسهم للتحريك، و<kbd>Space</kbd> للإفلات.)</li>
+          <li><strong>اضبط خيارات المخرجات</strong> (أدناه).</li>
+          <li><strong>حساب مسارات الأداة</strong> لبناء البرنامج ومراجعة G-code، مع عدد الأسطر وعدد العمليات والزمن والمسافة المقدّرين.</li>
+          <li><strong>تصدير الملفات</strong> للتنزيل.</li>
+        </ol>
+
+        <h3>خيارات المخرجات</h3>
+        <p>الخيار الذي لا ينطبق على العمل الحالي يظهر باهتًا، مع السبب بجانبه.</p>
+        <dl>
+          <dt>الاسم الأساسي</dt>
+          <dd>يبدأ به كل ملف، متبوعًا بالعملية التي يحملها. إذا تُرك فارغًا، يكون اسم العملية الأولى. ويأتي الامتداد من المعالج اللاحق.</dd>
+          <dt>تصدير كملف واحد</dt>
+          <dd>يجمع العمليات في برنامج واحد، تُقطع بترتيب القائمة.</dd>
+          <dt>تقسيم ملفات الثقب حسب الريشة</dt>
+          <dd>وضع الملفات المتعددة، لأعمال الثقب التي تستخدم أكثر من ريشة: برنامج واحد لكل ريشة، فيحمّل كل ملف قاطعة واحدة بالضبط.</dd>
+          <dt>حزم الملفات في أرشيف .zip واحد</dt>
+          <dd>مفعّل افتراضيًا: يُنزَّل أكثر من ملف كأرشيف واحد مسمى باسم الاسم الأساسي.</dd>
+          <dt>تضمين تعليقات العملية</dt>
+          <dd>كتلة تعليقات تسمي كل عملية في أعلى البرنامج. تعليقات G-code دائمًا بالإنجليزية، محوّلة إلى ASCII بسيط، لتقرأها أي وحدة تحكم.</dd>
+          <dt>تعليقات مفصلة</dt>
+          <dd>تضيف أداة كل عملية وتغذياتها وأعماقها وتداخلها الجانبي وأعمق Z لها إلى تلك الكتلة، فيُقرأ الملف القديم دون المشروع.</dd>
+          <dt>إدراج أوامر تغيير الأداة</dt>
+          <dd>يُصدر T وM6، إضافة إلى تعويض طول الأداة، حيثما يبدّل الملف الأدوات - في ملف مجمّع، أو ثقب متعدد الأدوات. يحتاج معالجًا لاحقًا يدعم تغيير الأدوات.</dd>
+          <dt>تجميع العمليات حسب الأداة</dt>
+          <dd>يعيد ترتيب الملف المجمّع بحيث تعمل العمليات التي تشترك في أداة واحدة متتالية. هذا يتجاوز الترتيب الذي سحبته، لذا لا يُطبَّق أبدًا ما لم تطلبه.</dd>
+          <dt>تحسين مسار الحركة (كامل العمل)</dt>
+          <dd>يعيد ترتيب المسارات لتقصير التنقل بين القطوع. مفعّل افتراضيًا؛ أوقفه للإبقاء على الترتيب المولَّد عند تتبع حركة غير متوقعة.</dd>
+        </dl>
+
+        <h3>الأعمال متعددة الأدوات</h3>
+        <p>مع تفعيل <em>إدراج أوامر تغيير الأداة</em> ومعالج لاحق يدعمها، يُصدَّر العمل متعدد الأدوات كبرنامج واحد مع التبديلات ضمنه. ومن دون ذلك، أوقف <em>تصدير كملف واحد</em> فتحصل على برنامج لكل عملية لتحمّلها بالتتابع.</p>
+
+        <div class="callout callout--warning">
+          <h4>إدارة أرقام الأدوات مسؤوليتك</h4>
+          <p>لا شيء هنا يمكنه معرفة المنفذ الذي توجد فيه القاطعة فعليًا، ولن يتظاهر بذلك. أسند الأرقام، وأبقها مطابقة للماكينة، وافحصها قبل التشغيل. وعندما يحمل رقم واحد مقاسين مختلفين، ينبهك «مدير التصدير» إلى ذلك.</p>
+        </div>
+      </section>
+
+      <section id="tips">
+        <h2>نصائح واستكشاف الأخطاء</h2>
+
+        <h3>تحضير SVG</h3>
+        <ul>
+          <li>حوّل النصوص إلى مسارات قبل التصدير.</li>
+          <li>أغلق أي مسار تنوي تطبيق المحيط أو الجيب أو حفر V عليه. النقش والثقب لا يهتمان بذلك.</li>
+          <li>استخدم الدوائر والأشكال المستطيلة المستديرة - لا القطوع الناقصة - للثقوب والمجاري.</li>
+          <li>اضبط وحدات المستند على المليمترات.</li>
+          <li>تجنب أقنعة القص ونسخ SVG المستنسخة؛ لا يُستورد أي منهما.</li>
+          <li>سطّح التحويلات في Inkscape إذا استُوردت الأشكال في مواضع غير متوقعة.</li>
+        </ul>
+
+        <h3>أفضل الممارسات</h3>
+        <h4>ابدأ بمثال مدمج</h4>
+        <p>حمّل مثالًا من شاشة الترحيب ومرّره حتى النهاية قبل معالجة ملفاتك. تغطي طاولة القهوة القابلة للتجميع مسار 2.5D؛ وتغطي لافتة حفر V وبلاطة النقش البارز المستوية وبيدق التشغيل الدوار المسارات ثلاثية الأبعاد.</p>
+
+        <h4>قارن قطر الأداة بحجم الشكل</h4>
+        <p>إذا لم ينتج الجيب أو المحيط شيئًا، فالأداة أكبر من الشكل. اختر قاطعة أصغر أو كبّر التصميم. وفي الجيب هذا متوقع وليس خطأ - فالجيب يُفترض أن تنفد فيه المادة المراد إزالتها.</p>
+
+        <h4>رتّب العمليات وفق العمل، لا وفق القائمة</h4>
+        <p>الجيوب والتفاصيل الداخلية أولًا ما دامت الخامة صلبة، ثم الثقب، ثم قطوع المحيط أخيرًا حتى لا تتحرك القطع بعد تحريرها. اضبط ذلك الترتيب في «مدير التصدير»؛ فترتيب الحاويات لا يؤثر في المخرجات.</p>
+
+        <h3>المشكلات الشائعة</h3>
+        <h4>لوحة الرسم فارغة أو سوداء</h4>
+        <p><strong>السبب:</strong> تركيب رسومات المتصفح، وهو شائع في الحواسيب المحمولة ذات معالجي رسومات. <strong>الحل:</strong> أعد تشغيل المتصفح؛ فهو يعرض بشكل صحيح عند إعادة التحميل.</p>
+
+        <h4>تحذير «تم اكتشاف مسارات مفتوحة»</h4>
+        <p><strong>السبب:</strong> يحتاج المحيط والجيب وحفر V إلى أشكال مغلقة، وملف SVG لديك يحتوي مسارات غير مغلقة. <strong>الحل:</strong> أغلقها في محرر المتجهات وأعد الاستيراد، أو استخدم «نقش» الذي يقبل المسارات المفتوحة بطبيعته.</p>
+
+        <h4>تُستورد الأشكال في موضع خاطئ</h4>
+        <p><strong>السبب:</strong> تحويلات على العناصر الأم في SVG. <strong>الحل:</strong> سطّح التحويلات في محررك قبل التصدير، أو ببساطة انقل الأشكال في المشهد - لا شيء مدمّر.</p>
+
+        <h4>التوليد بطيء</h4>
+        <p><strong>السبب:</strong> هندسة معقدة، أو دقة ناعمة جدًا على شبكة كبيرة. <strong>الحل (مستوٍ):</strong> أشواط أقل، أو تداخل جانبي أكبر، أو SVG أبسط. <strong>الحل (3D):</strong> استخدم دقة أخشن أولًا، وتأكد أن النتيجة تبدو صحيحة، ثم حسّنها للتشغيل النهائي. وفي العمل الدوار، يتجنب عمق النحت الصريح العمق التلقائي البطيء قرب المحور.</p>
+
+        <h4>الحاوية مُبطَلة</h4>
+        <p><strong>السبب:</strong> تغيّر معامل تعتمد عليه مرحلة سابقة، أو تحرك شكل فيها، أو تغيّر إعداد تقرؤه (المعالج اللاحق في عمل مفهرس، أو المحور الدوار أو جهة الظرف في أي عمل دوار). <strong>الحل:</strong> أعد التوليد من المرحلة المذكورة في الرسالة. لا تُمسح إلا الطبقات التي تلي تغييرك.</p>
+      </section>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="التذييل">
+      <p>
+        <a href="#doc-content" draggable="false">العودة إلى الأعلى</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">دعم التطوير</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">مرخص بموجب AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">بواسطة ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "ar", map = {"en":"guide","pt":"guide.pt.html","es":"guide.es.html","fr":"guide.fr.html","de":"guide.de.html","vi":"guide.vi.html","zh":"guide.zh.html","ar":"guide.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

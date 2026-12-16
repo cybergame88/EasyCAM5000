@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/cnc.html
+    @description CNC Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doc - Guide de fraisage CNC de PCB</title>
+
+  <meta name="description" content="Guide complet de l'usinage d'isolation de PCB : du Gerber au G-code, stratégie de perçage, outils par diamètre, changements d'outil automatiques et les dix post-processeurs.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/cnc">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/cnc">
+  <meta property="og:title" content="EasyTrace5000 Doc - Guide de fraisage CNC de PCB">
+  <meta property="og:description" content="Guide complet de l'usinage d'isolation de PCB : du Gerber au G-code, stratégie de perçage, outils par diamètre, changements d'outil automatiques et les dix post-processeurs.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="fr_FR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "fr",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "Documentation EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc",
+        "name": "EasyTrace5000 Doc - Guide de fraisage CNC de PCB",
+        "inLanguage": "fr",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#article",
+        "headline": "Guide de fraisage CNC EasyTrace5000",
+        "description": "Apprenez à générer du G-code pour l'usinage d'isolation multi-passes, le perçage par débourrage et le fraisage hélicoïdal, l'évidement du cuivre et la découpe de carte.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/cnc",
+        "inLanguage": "fr",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/cnc#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentation", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Guide CNC", "item": "https://cam.eltryus.design/easytrace5000/doc/cnc" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Aller au contenu principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Page d'accueil EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Fil d'Ariane">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.fr.html" draggable="false">Documentation</a></li>
+        <li><span aria-current="page">Guide CNC</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Afficher/masquer le menu de navigation" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navigation principale">
+      <a href="cnc.fr.html" class="active" aria-current="page" draggable="false">Guide CNC</a>
+      <a href="laser.fr.html" draggable="false">Guide laser</a>
+      <a href="operations.fr.html" draggable="false">Opérations</a>
+      <a href="parameters.fr.html" draggable="false">Paramètres</a>
+      <a href="accessibility.fr.html" draggable="false">Accessibilité</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Lancer l'application</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Dépôt GitHub (s'ouvre dans un nouvel onglet)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Changer de thème" aria-label="Changer de thème">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Table des matières">
+      <p class="doc-sidebar-title">Sommaire</p>
+      <ol>
+        <li><a href="#safety" draggable="false">Sécurité et matériau</a></li>
+        <li><a href="#interface" draggable="false">Aperçu de l'interface</a></li>
+        <li><a href="#how-a-job-works" draggable="false">Étapes</a></li>
+        <li>
+          <a href="#workflow" draggable="false">Le flux de travail</a>
+          <ol>
+            <li><a href="#workflow-load" draggable="false">1. Chargement des fichiers</a></li>
+            <li><a href="#workflow-coords" draggable="false">2. Placement de la carte</a></li>
+            <li><a href="#workflow-machine" draggable="false">3. Paramètres machine</a></li>
+            <li><a href="#workflow-offsets" draggable="false">4. Décalages</a></li>
+            <li><a href="#workflow-preview" draggable="false">5. Aperçu</a></li>
+            <li><a href="#workflow-toolpaths" draggable="false">6. Parcours d'outil</a></li>
+            <li><a href="#workflow-export" draggable="false">7. Exportation</a></li>
+          </ol>
+        </li>
+        <li><a href="#double-sided" draggable="false">PCB double face</a></li>
+        <li>
+          <a href="#operations" draggable="false">Paramètres d'opération</a>
+          <ol>
+            <li><a href="#op-isolation" draggable="false">Isolation du cuivre</a></li>
+            <li><a href="#op-drill" draggable="false">Perçage</a></li>
+            <li><a href="#op-clearing" draggable="false">Évidement du cuivre</a></li>
+            <li><a href="#op-cutout" draggable="false">Découpe de carte</a></li>
+            <li><a href="#op-stencil" draggable="false">Pochoir</a></li>
+          </ol>
+        </li>
+        <li><a href="#machine-reference" draggable="false">Référence des paramètres machine</a></li>
+        <li><a href="#posts" draggable="false">Post-processeurs</a></li>
+        <li><a href="#visualization" draggable="false">Options de visualisation</a></li>
+        <li><a href="#tips" draggable="false">Conseils et dépannage</a></li>
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>Le développement avance vite, la documentation peut être obsolète. Procédez avec une certaine prudence.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Guide de fraisage CNC EasyTrace5000</h1>
+        <p class="tagline">Du Gerber et de l'Excellon au G-code, du début à la fin</p>
+      </section>
+
+      <section id="safety">
+        <h2>Sécurité et matériau</h2>
+        <div class="callout callout--warning">
+          <h3>À lire avant d'usiner votre première carte</h3>
+          <p><strong>Évitez le FR4 pour le fraisage à domicile.</strong> Le FR4 standard est un époxy renforcé de fibre de verre. Son fraisage produit une fine poussière de verre dangereuse à respirer et assez abrasive pour user à la fois vos outils et le guidage linéaire de votre machine.</p>
+          <p><strong>Le FR1 (papier phénolique) est fortement recommandé.</strong> Sans fibre de verre, plus sûr à usiner, il prolonge nettement la durée de vie des outils.</p>
+          <p><strong>Aspirez toujours.</strong> Un aspirateur ou un caisson, à chaque fois. Même la poussière de FR1 ne doit pas être inhalée. Des avances et vitesses raisonnables aident aussi : elles produisent des copeaux plutôt que de la poudre.</p>
+        </div>
+      </section>
+
+      <section id="interface">
+        <h2>Aperçu de l'interface</h2>
+        <p>Un canevas central avec une barre latérale de chaque côté. Celle de gauche contient vos fichiers, celle de droite le placement de la carte, les paramètres machine et les paramètres de l'élément sélectionné. Le pied de page affiche l'état, le journal et les options d'affichage.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-interface.svg"></div>
+          <figcaption>(1) Barre d'outils, (2) Arborescence des opérations, (3) Canevas, (4) Panneau des propriétés, (5) Barre d'état</figcaption>
+        </figure>
+
+        <h3>Barre d'outils supérieure</h3>
+        <p>À gauche, le menu Actions : <em>Importer des fichiers…</em>, <em>Exporter les fichiers…</em> (le Gestionnaire d'exportation) et <em>Exporter le SVG du canevas</em>. À droite, les commandes de zoom, la bascule 2D/3D (<kbd>F2</kbd>) et le sélecteur de thème.</p>
+
+        <h3>Barre latérale gauche : arborescence des opérations</h3>
+        <p>Cinq catégories d'opérations, chacune contenant les fichiers source que vous lui attribuez :</p>
+        <dl>
+          <dt>Isolation</dt><dd>Gerbers des couches de cuivre, pour séparer pistes et pastilles.</dd>
+          <dt>Perçage</dt><dd>Fichiers Excellon, ou SVG dont les cercles et oblongs doivent être traités comme des trous.</dd>
+          <dt>Évidement du cuivre</dt><dd>Gerbers pour retirer des plans de masse ou des zones d'exclusion.</dd>
+          <dt>Découpe de carte</dt><dd>Fichiers de contour pour la forme finale de la carte.</dd>
+          <dt>Pochoir</dt><dd>Gerbers de vernis épargne ou de pâte, pour les ouvertures de pâte.</dd>
+        </dl>
+        <p>Cliquez sur l'en-tête d'une catégorie pour ouvrir un sélecteur de fichiers filtré sur les types acceptés par cette opération. Cliquez sur un fichier chargé pour le sélectionner ; ses paramètres apparaissent à droite. Tout ce que vous générez apparaît sous le fichier, chaque élément avec sa propre bascule de visibilité.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-tree.svg"></div>
+          <figcaption>L'arborescence des opérations avec un fichier d'isolation déplié montrant ce qu'il a généré</figcaption>
+        </figure>
+
+        <h3>Canevas central</h3>
+        <p>Faites glisser pour déplacer la vue, utilisez la molette pour zoomer, et les commandes de zoom de la barre d'outils pour ajuster la vue. L'indicateur en bas à gauche affiche la position du curseur en millimètres et le zoom actuel.</p>
+
+        <h3>2D et 3D</h3>
+        <p>Le canevas démarre en 2D. Lorsque vous atteignez l'étape <strong>Parcours d'outil</strong>, il passe de lui-même à la vue 3D, car c'est là qu'un parcours d'outil vaut la peine d'être examiné.</p>
+        <p>Vous n'y êtes pas bloqué. Le bouton de vue à droite de la barre d'outils, ou <kbd>F2</kbd>, bascule entre 2D et 3D à tout moment, avant ou après avoir généré quoi que ce soit.</p>
+
+        <h3>Barre latérale droite</h3>
+        <p>Trois sections repliables. <strong>Placement du circuit</strong> place l'origine machine et fait pivoter ou met en miroir la carte. <strong>Paramètres machine</strong> regroupe tout ce qui affecte chaque fichier de sortie. <strong>Paramètres d'opération</strong> change selon votre sélection et affiche les paramètres de l'étape en cours.</p>
+
+        <h3>Pied de page</h3>
+        <p>Cliquez sur l'icône en forme d'œil pour les réglages de visualisation : ce qui est dessiné, quels calques sont visibles et les options du journal. Cliquez sur la barre d'état pour déplier le journal, premier endroit où regarder quand quelque chose ne s'est pas passé comme prévu.</p>
+      </section>
+
+      <section id="how-a-job-works">
+        <h2>Étapes</h2>
+        <p>Chaque opération est générée par <strong>étapes</strong>. Une étape est ce sur quoi agit le grand bouton de génération : vous réglez les paramètres de cette étape, générez, et obtenez un calque que vous pouvez afficher, masquer et refaire indépendamment. Relancer une étape remplace son propre calque et efface ceux qui suivent, jamais ceux qui précèdent ; changer d'avis sur la profondeur ne vous coûte donc jamais les décalages déjà générés.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-trace-steps.svg"></div>
+          <figcaption>Une opération de fraisage comporte quatre étapes. Le laser et le couteau en comportent deux ; ce guide couvre la fraiseuse.</figcaption>
+        </figure>
+
+        <p>Modifiez quelque chose dont dépend une étape antérieure (le diamètre de l'outil, le placement de la carte) et ce qui en a été généré est barré jusqu'à ce que vous régénériez. Le message indique l'étape à reprendre.</p>
+        <p>Un paramètre machine ne modifie aucune géométrie. Il rend plutôt obsolètes les parcours d'outil calculés : l'opération quitte le Gestionnaire d'exportation jusqu'à ce que vous recalculiez ses parcours d'outil.</p>
+
+        <div class="callout callout--info">
+          <h4>L'étape Parcours d'outil est un aperçu du programme</h4>
+          <p>Ce qu'elle dessine est ce qui est exporté : les mêmes mouvements, le même ordre, les mêmes profondeurs. Seuls le préambule, le postambule et les déplacements entre opérations sont ajoutés plus tard, lorsque le Gestionnaire d'exportation assemble le travail.</p>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <h2>Le flux de travail</h2>
+        <p>Sept étapes. Les étapes 4 à 7 sont les quatre étapes de l'opération ; le reste est une configuration à faire une seule fois.</p>
+
+        <h3 id="workflow-load">1. Chargement des fichiers</h3>
+        <p>Quatre façons de faire, toutes équivalentes :</p>
+        <ul>
+          <li><strong>Fenêtre d'accueil</strong> : charger un exemple intégré, ouvrir la fenêtre de fichiers ou démarrer à vide.</li>
+          <li><strong>Fenêtre d'import de fichiers</strong> : Actions &rarr; Importer des fichiers… (ou <kbd>I</kbd>). Zones de dépôt pour l'isolation, le perçage, l'évidement et la découpe. Les pochoirs s'ajoutent plutôt depuis l'arborescence.</li>
+          <li><strong>Glisser-déposer</strong> n'importe où dans la fenêtre. Les fichiers sont associés à une opération selon leur extension, si bien qu'un Gerber exporté avec les extensions Protel atterrit tout seul dans la bonne catégorie.</li>
+          <li><strong>En-têtes de catégorie</strong> dans l'arborescence des opérations, qui ouvrent un sélecteur filtré sur les types de cette opération.</li>
+        </ul>
+        <p>Chaque opération contient un fichier. Charger un second fichier dans la même catégorie crée une seconde opération du même type.</p>
+
+        <h3 id="workflow-coords">2. Placement de la carte</h3>
+        <p>L'origine définie ici devient (0,0) dans votre G-code. Elle doit correspondre à l'endroit où vous ferez le zéro machine sur le brut physique ; choisissez donc un point facile à retrouver : un coin de la carte, ou son centre.</p>
+        <dl>
+          <dt>Décalage d'origine</dt>
+          <dd>Déplace la position de (0,0) par rapport à la géométrie. Par défaut, c'est le coin inférieur gauche de l'ensemble chargé, et les boutons <em>Centre</em> et <em>Bas-Gauche</em> sautent à ces deux positions. (Depuis le canevas, <kbd>C</kbd> et <kbd>B</kbd> prévisualisent ces deux mêmes positions et <kbd>O</kbd> en valide une.)</dd>
+          <dt>Rotation de la carte</dt>
+          <dd>Fait pivoter toute la géométrie autour de son centre, en degrés ; utile lorsque votre brut est orienté différemment de votre carte.</dd>
+          <dt>Miroir</dt>
+          <dd>Retourne horizontalement ou verticalement, indépendamment. Utilisé pour le cuivre de la face inférieure. Le sens de coupe est corrigé automatiquement, de sorte qu'une carte en miroir est toujours usinée en avalant ou en opposition de la même façon.</dd>
+        </dl>
+        <figure>
+          <div class="doc-figure" data-figure="fig-origin-placement.svg"></div>
+          <figcaption>L'origine est l'endroit où vous ferez le zéro machine. La rotation fait tourner la géométrie autour d'elle.</figcaption>
+        </figure>
+
+        <div class="callout callout--warning">
+          <h4>Modifier le placement invalide le travail généré</h4>
+          <p>L'origine, la rotation et le miroir sont intégrés aux parcours d'outil ; les modifier ensuite invalide donc les opérations qui les utilisaient. Placez la carte avant de générer, et régénérez si vous changez d'avis.</p>
+        </div>
+
+        <h3 id="workflow-machine">3. Paramètres machine</h3>
+        <p>Des réglages globaux qui affectent chaque fichier de sortie ; ils sont détaillés champ par champ dans la <a href="#machine-reference" draggable="false">Référence des paramètres machine</a> ci-dessous. Choisissez d'abord le post-processeur, car il détermine quelles autres options existent.</p>
+
+        <h3 id="workflow-offsets">4. Génération des décalages</h3>
+        <p>Sélectionnez un fichier source et réglez les paramètres géométriques : l'outil et son numéro d'outil, puis les passes pour l'isolation et l'évidement, le côté de coupe pour la découpe, le traitement des trous pour le perçage, les réglages d'ouverture pour un pochoir.</p>
+        <p>Cliquez sur <em>Générer les décalages</em>. Le résultat apparaît sous forme de calque <strong>Décalages</strong> : de fines lignes médianes indiquant où l'outil se déplacera en X et Y. Les géométries courbes restent courbes, si bien qu'une pastille décalée est exportée comme un véritable arc plutôt que comme une suite de minuscules segments.</p>
+        <p>Rien ne concerne encore la profondeur. Cette étape ne définit que la forme de la trajectoire.</p>
+
+        <h3 id="workflow-preview">5. Génération de l'aperçu</h3>
+        <p>Sélectionnez le calque Décalages et réglez les paramètres de profondeur : profondeur de coupe, multi-passes en Z et profondeur par passe, type d'entrée, plus les attaches pour une découpe ou les réglages de cycle pour un perçage.</p>
+        <p>Cliquez sur <em>Générer l'aperçu</em>. Les trajectoires décalées sont redessinées au diamètre réel de l'outil, ce qui vous montre le cuivre réellement enlevé plutôt que la ligne suivie par le centre de la broche.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-offset-vs-preview.svg"></div>
+          <figcaption>Décalages (ligne médiane) et Aperçu (largeur complète de l'outil)</figcaption>
+        </figure>
+
+        <p>L'aperçu est une vérification visuelle : c'est la dernière occasion de repérer un outil trop large pour les espaces de votre carte.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-depth-passes.svg"></div>
+          <figcaption>La profondeur de coupe est répartie sur autant de passes que nécessaire ; la dernière prend ce qui reste</figcaption>
+        </figure>
+
+        <h3 id="workflow-toolpaths">6. Génération des parcours d'outil</h3>
+        <p>Sélectionnez le calque Aperçu et réglez les paramètres machine : vitesse d'avance, vitesse de plongée, vitesse de broche et temporisation, et s'il faut optimiser.</p>
+        <p>Cliquez sur <em>Calculer les parcours d'outil</em>. Le canevas passe en vue 3D pour que vous puissiez examiner le résultat : passes en profondeur, mouvements d'entrée, dégagements et déplacements rapides. Le bouton de vue de la barre d'outils, ou <kbd>F2</kbd>, vous ramène en 2D.</p>
+
+        <h3 id="workflow-export">7. Exportation du G-code</h3>
+        <p>Ouvrez le Gestionnaire d'exportation depuis le nœud Sortie de n'importe quelle opération, ou via Actions &rarr; Exporter les fichiers…. Seules les opérations dont les parcours d'outil sont calculés et à jour y apparaissent.</p>
+        <ol>
+          <li><strong>Sélectionner et ordonner.</strong> Cochez les opérations voulues et faites-les glisser dans l'ordre d'exécution souhaité, en général isolation, évidement, perçage, puis découpe en dernier pour que la carte reste attachée. (La liste se réordonne aussi au clavier : <kbd>Space</kbd> pour saisir, flèches pour déplacer, <kbd>Space</kbd> pour déposer.)</li>
+          <li><strong>Régler les options de sortie</strong> (ci-dessous).</li>
+          <li><strong>Vérifier</strong> : <em>Calculer les parcours d'outil</em> remplit l'aperçu G-code, avec le nombre de lignes, le nombre d'opérations, le temps estimé et la distance totale parcourue.</li>
+          <li><strong>Exporter les fichiers</strong> pour télécharger. L'extension du fichier dépend du post-processeur.</li>
+        </ol>
+
+        <h4>Options de sortie</h4>
+        <p>Une option qui ne peut pas s'appliquer à ce travail est grisée, avec la raison indiquée.</p>
+        <dl>
+          <dt>Nom de base</dt>
+          <dd>Le nom par lequel commence chaque fichier. Laissé vide, c'est le nom du fichier de la première opération. L'extension suit le post-processeur.</dd>
+          <dt>Exporter en un seul fichier</dt>
+          <dd>Combine toutes les opérations sélectionnées en un seul programme. Nécessaire si vous voulez que les changements d'outil soient gérés entre opérations. Un pochoir est toujours un fichier à part : il est découpé dans un autre brut.</dd>
+          <dt>Diviser les fichiers de perçage par mèche</dt>
+          <dd>Mode multi-fichiers uniquement. Écrit un programme par mèche de perçage, de sorte que chaque fichier n'utilise qu'un seul outil.</dd>
+          <dt>Regrouper les fichiers dans un .zip</dt>
+          <dd>Un seul téléchargement au lieu d'un par fichier.</dd>
+          <dt>Inclure les commentaires d'opération</dt>
+          <dd>Ajoute des commentaires identifiant chaque opération dans la sortie. Les commentaires G-code sont toujours écrits en anglais.</dd>
+          <dt>Commentaires détaillés</dt>
+          <dd>Ajoute l'outil, les avances, les profondeurs et le Z le plus bas de chaque opération dans l'en-tête du programme, pour qu'un ancien fichier reste lisible sans le projet.</dd>
+          <dt>Insérer les commandes de changement d'outil</dt>
+          <dd>Émet un changement d'outil chaque fois que le numéro d'outil change, entouré d'un dégagement et d'un arrêt de broche. Grisé pour les post-processeurs qui ne gèrent pas les changements d'outil.</dd>
+          <dt>Grouper les opérations par outil</dt>
+          <dd>Mode fichier unique uniquement. Réordonne les opérations pour que chaque outil ne soit utilisé qu'une fois. Cela remplace l'ordre que vous avez défini par glisser-déposer ; ce n'est donc jamais appliqué sans que vous le demandiez.</dd>
+          <dt>Optimiser l'ordre des trajectoires (travail complet)</dt>
+          <dd>Réordonne les trajectoires de tout le travail pour réduire le temps de déplacement. Activé par défaut.</dd>
+        </dl>
+
+        <div class="callout callout--warning">
+          <h4>Les numéros d'outil sont à votre charge</h4>
+          <p>Rien ici ne peut savoir dans quel emplacement se trouve physiquement un outil, et le logiciel ne prétendra pas le savoir. Attribuez les numéros, gardez-les en accord avec la machine, et vérifiez-les avant de lancer. Une opération qui nécessite un numéro d'outil et n'en a pas refuse de générer plutôt que d'en choisir un à votre place.</p>
+        </div>
+      </section>
+
+      <section id="double-sided">
+        <h2>Fraisage de PCB double face</h2>
+        <p>Pour fraiser le cuivre des deux côtés d'une carte, les deux faces doivent partager exactement la même référence physique sur la table de la machine. EasyTrace5000 automatise cela grâce à une mise en miroir sélective par face, des pions d'alignement sur l'axe et une exportation G-code séparée en deux phases.</p>
+        <ol>
+          <li><strong>Activez PCB double face</strong> dans <em>Placement du circuit</em> et choisissez <strong>Horizontal (miroir X)</strong> ou <strong>Vertical (miroir Y)</strong> comme axe de retournement.</li>
+          <li><strong>Vérifiez les badges <code>TOP</code> / <code>BOT</code></strong> dans l'arborescence des opérations. Le cuivre supérieur est usiné en face 1 ; le cuivre inférieur, les perçages traversants et la découpe de carte sont par défaut en face 2 (<code>BOT</code>).</li>
+          <li><strong>Choisissez une méthode d'alignement :</strong>
+            <ul>
+              <li><em>Pions d'alignement (trous percés) :</em> cliquez sur <em>Créer les pions d'alignement</em> pour placer deux trous de pions directement sur l'axe de retournement, hors des limites de la carte. Comme ils se trouvent sur l'axe de symétrie, retourner la carte ramène chaque trou sur lui-même. Activez <em>Asymétrique (+5mm anti-rotation)</em> pour que la carte ne puisse pas être insérée à l'envers.</li>
+              <li><em>Gabarit fixe / butées :</em> utilisez une équerre ou une butée fixe sur la table sans percer de trous d'alignement. Réglez <em>Coin face 1</em> (par ex. <code>(0, 0)</code>) pour la première face, puis retournez le PCB contre la butée opposée au <em>Coin face 2</em> (par ex. <code>(200, 0)</code>).</li>
+            </ul>
+          </li>
+          <li><strong>Usinez la face 1 (<code>side1-top</code>) :</strong> percez les trous des pions d'alignement dans le PCB et dans la planche martyre en dessous, puis fraisez le cuivre supérieur.</li>
+          <li><strong>Retournez le PCB :</strong> insérez des pions de précision dans les trous de la planche martyre, retournez le PCB selon l'axe choisi sur les pions et bridez-le. Ne refaites pas le zéro en X ni en Y.</li>
+          <li><strong>Usinez la face 2 (<code>side2-bottom-flipped</code>) :</strong> fraisez le cuivre inférieur en miroir, percez les trous des composants et faites la découpe en dernier.</li>
+        </ol>
+
+        <h3>Aperçu de la mise en place</h3>
+        <p>Avec PCB double face activé, EasyTrace5000 dessine le montage pour que vous puissiez vérifier la mise en place avant de couper :</p>
+        <ul>
+          <li><strong>Croquis du panneau de placement :</strong> un schéma en direct sous <em>Méthode d'alignement</em> montre où se trouve la carte pour la face 1 et la face 2, les coins de butée <code>A1</code> / <code>A2</code>, ou les pions et l'axe de retournement, avec les coordonnées machine. Il avertit lorsque la carte est plus grande que l'écart entre les butées ou que la face 2 atteint des coordonnées négatives, et lorsque les pions sont symétriques (la carte pourrait entrer tournée de 180&deg;).</li>
+          <li><strong>Vues 2D et 3D :</strong> le gabarit (ou les pions et l'axe de retournement en pointillés rouges) est dessiné sur le canevas. Deux butées sur une même ligne avec la face 2 à droite sont dessinées comme un <strong>gabarit en U</strong> : une base reliant les deux coins et un bras à chaque extrémité ; sinon, deux butées en L. Les pions sont prévisualisés avant que vous cliquiez sur <em>Créer les pions d'alignement</em>.</li>
+          <li><strong>Face affichée :</strong> <em>Dessus</em> / <em>Dessous (retourné)</em> conservent les coordonnées machine fixes ; en mode gabarit, la carte se déplace donc visiblement de la butée 1 à la butée 2 (par ex. de <code>(0, 0)</code> à <code>(160, 0)</code>). En 3D, seuls les parcours d'outil de la face affichée sont montrés. Changer la face affichée ne modifie jamais le G-code : chaque opération est toujours exportée avec la transformation de sa propre face <code>TOP</code> / <code>BOT</code>.</li>
+        </ul>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-pins.svg"></div>
+          <figcaption>Pions d'alignement sur l'axe de symétrie du retournement, avec un décalage asymétrique de +5mm pour éviter les erreurs de rotation de 180&deg;.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-double-sided-jig.svg"></div>
+          <figcaption>Butées de gabarit fixe : la face 1 s'appuie en (0, 0), la face 2 retourne le même coin physique en (200, 0).</figcaption>
+        </figure>
+      </section>
+
+      <section id="operations">
+        <h2>Paramètres d'opération</h2>
+        <p>Quoi régler pour chaque opération, et pourquoi. Les plages complètes et les valeurs par défaut figurent dans le <a href="parameters.fr.html" draggable="false">Guide des paramètres</a> ; le rôle de chaque opération est décrit dans le <a href="operations.fr.html" draggable="false">Guide des opérations</a>.</p>
+
+        <h3 id="op-isolation">Isolation du cuivre</h3>
+        <p>Creuse un canal de dégagement autour du cuivre pour que pistes et pastilles soient électriquement séparées. Les passes progressent vers l'extérieur depuis le bord du cuivre ; chaque passe supplémentaire élargit la bande dégagée.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-isolation-passes.svg"></div>
+          <figcaption>Les passes d'isolation progressent vers l'extérieur depuis le bord du cuivre</figcaption>
+        </figure>
+
+        <p><strong>Géométrie :</strong> outil et diamètre d'outil (les petits outils, 0.1-0.2 mm, permettent un espacement de pistes plus serré mais cassent facilement) ; nombre de passes ; recouvrement ; combiner les passes.</p>
+        <p><strong>Profondeur :</strong> 0.1 à 0.15 mm est typique pour du cuivre de 35 µm, plus multi-passes en Z et profondeur par passe pour du cuivre plus épais.</p>
+        <p><strong>Machine :</strong> avance 100-400 mm/min, plongée 25-50% de l'avance, broche 10,000-24,000 RPM.</p>
+        <p>Pour une fraise en V, la largeur coupée dépend de la profondeur ; les décalages sont donc calculés à partir de la largeur réellement obtenue à votre profondeur de coupe plutôt que du chiffre indiqué sur l'emballage.</p>
+
+        <h3 id="op-drill">Perçage</h3>
+        <p>Traite les trous issus des fichiers Excellon et des cercles et oblongs SVG. Chaque trou est comparé à l'outil et reçoit automatiquement une stratégie.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-drill-strategy.svg"></div>
+          <figcaption>La stratégie est choisie pour chaque trou selon son diamètre par rapport à l'outil</figcaption>
+        </figure>
+
+        <h4>Fraisage des trous et des rainures</h4>
+        <p>Activez <em>Fraiser les trous</em> et tout trou plus large que l'outil est fraisé plutôt que percé : l'outil descend dans le trou et parcourt un cercle décalé de son propre rayon, en effectuant autant de passes que le recouvrement l'exige pour vider le centre. C'est ainsi qu'on obtient un trou de 3 mm avec une fraise de 1 mm, et c'est plus lent que le perçage ; c'est pourquoi il s'agit d'un choix et non du comportement par défaut.</p>
+        <p>Les rainures oblongues fonctionnent de la même façon, le long d'une ligne au lieu d'un cercle. L'outil suit la ligne médiane de la rainure et s'arrête à un rayon de chaque extrémité, de sorte que la rainure finie correspond à la largeur et à la longueur dessinées.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-mill-holes.svg"></div>
+          <figcaption>Fraisage d'un trou surdimensionné, et fraisage d'une rainure oblongue</figcaption>
+        </figure>
+
+        <p><strong>Perçage multi-outils.</strong> Activez <em>Perçage multi-outils</em> pour ouvrir un tableau avec une ligne par taille de trou. Chaque ligne a sa propre stratégie (débourrage, fraisage ou ignorer), son propre diamètre d'outil et son propre numéro d'outil. <em>Correspondance auto. avec la bibliothèque</em> remplit la stratégie et l'outil pour vous. <em>Copier les numéros T Excellon</em> récupère les numéros de l'en-tête du fichier ; ce sont les indices propres au fichier, pas les emplacements de votre machine, vérifiez-les donc avant de couper. Chaque ligne non ignorée a besoin de son propre outil et de son numéro d'outil : le tableau refuse de générer tant que chacune n'a pas les deux.</p>
+        <p>À l'exportation, un fichier unique contient les changements d'outil en ligne lorsque <em>Insérer les commandes de changement d'outil</em> est activé et que le post-processeur les gère. Sinon, <em>Diviser les fichiers de perçage par mèche</em> écrit un programme par mèche, ce qui permet d'exécuter un perçage multi-outils sur une machine sans changeur.</p>
+        <p><strong>Paramètres clés :</strong> fraisage des trous et recouvrement de fraisage ; cycle de perçage (G81/G82/G83/G73), profondeur de débourrage, temporisation, hauteur de dégagement ; type d'entrée et multi-passes en Z pour les trous fraisés.</p>
+
+        <h3 id="op-clearing">Évidement du cuivre</h3>
+        <p>Retire de grandes surfaces de cuivre (plans de masse, remplissages) au lieu de simplement les isoler. Les passes progressent vers l'intérieur jusqu'à ce que la zone ait disparu. Les îlots à l'intérieur d'un plan sont reconnus et laissés intacts.</p>
+        <p>Ne plus avoir de matière à enlever est ici l'état final voulu ; un message indiquant que la géométrie s'est effondrée à une certaine passe signifie donc que l'opération se termine normalement, pas qu'elle échoue.</p>
+        <p><strong>Paramètres clés :</strong> diamètre d'outil et recouvrement, puis les mêmes réglages de profondeur que pour l'isolation. Les gros outils évident beaucoup plus vite et sont le bon choix, sauf si la zone comporte des détails fins.</p>
+
+        <h3 id="op-cutout">Découpe de carte</h3>
+        <p>Détache la carte du brut le long de son contour, avec des attaches de maintien pour qu'elle ne bouge pas lors de la dernière passe.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-cutout-tabs.svg"></div>
+          <figcaption>Les attaches interrompent la coupe ; leur hauteur est mesurée depuis le fond de coupe</figcaption>
+        </figure>
+
+        <p>Si votre contour présente de petits écarts là où des segments ne se rejoignent pas tout à fait, une invite vous propose de les fermer plutôt que de laisser un chemin ouvert qui produirait un parcours d'outil absurde. Plusieurs cartes dans un même fichier sont traitées comme des contours séparés.</p>
+        <p><strong>Paramètres clés :</strong> côté de coupe (l'extérieur donne une carte correspondant au contour, l'intérieur crée une fenêtre, sur la ligne centre l'outil sur le trait) ; nombre d'attaches (4-6 pour une petite carte), largeur d'attache (la longueur du pont le long du contour) et hauteur d'attache. 2-3 mm de large et 0.3-0.5 mm de haut est un bon point de départ.</p>
+        <p><strong>Profondeur :</strong> l'épaisseur totale du brut, avec multi-passes en Z activé. Découpez la carte en dernier.</p>
+
+        <h3 id="op-stencil">Pochoir</h3>
+        <p>Génère les ouvertures de pâte à braser à partir de la géométrie de vos pastilles, prêtes à découper. En CNC, vous choisissez ce qui le découpe.</p>
+        <p><strong>Sortie pochoir</strong> permet de choisir entre <em>Fraiseuse</em>, qui fraise les ouvertures dans un brut de pochoir fin et exporte du G-code, et <em>Couteau</em>, qui produit un fichier vectoriel avec la compensation de lame appliquée, pour un couteau traînant ou un plotter de découpe vinyle. Ce choix modifie le reste du formulaire, puisqu'un pochoir fraisé a besoin de profondeurs et d'avances, et un pochoir découpé non.</p>
+        <p><strong>Rayon de coin</strong> existe parce qu'un outil rond ne peut pas tourner un angle plus serré que lui-même. Avec un couteau traînant ou un plotter de découpe vinyle, un coin d'ouverture carré peut faire déborder la lame ou déformer l'ouverture ; l'arrondir donne à la lame une forme qu'elle suit plus facilement.</p>
+
+        <figure>
+          <div class="doc-figure" data-figure="fig-stencil-corners.svg"></div>
+          <figcaption>Réglez un rayon plus petit que l'outil et le coin reste carré ; vous recevez un avertissement plutôt qu'une mauvaise surprise silencieuse</figcaption>
+        </figure>
+        <p><strong>Décalage d'ouverture</strong> réduit ou agrandit chaque ouverture. Une petite valeur négative comme -0.05 mm est le point de départ habituel ; elle évite que la pâte ne forme des ponts entre pastilles proches.</p>
+        <p><strong>Trous d'alignement</strong> sont des trous optionnels hors de la carte, pour positionner le pochoir sur le PCB à l'aide de pions. Ils ignorent le décalage d'ouverture et le rayon de coin : ils doivent correspondre à vos pions, pas à votre pâte.</p>
+        <p>Vous préférez découper le pochoir au laser ? C'est expliqué dans le <a href="laser.fr.html#stencil" draggable="false">Guide laser</a>.</p>
+      </section>
+
+      <section id="machine-reference">
+        <h2>Référence des paramètres machine</h2>
+        <p>Ils s'appliquent à toutes les opérations du travail. Chaque champ, ses valeurs et sa valeur par défaut sont listés dans le <a href="parameters.fr.html#machine-settings" draggable="false">Guide des paramètres</a> ; voici à quoi ils servent.</p>
+        <dl>
+          <dt>Post-processeur</dt>
+          <dd>Le dialecte G-code attendu par votre contrôleur. Réglez-le en premier : il détermine quels autres réglages apparaissent, y compris les changements d'outil, la compensation de longueur d'outil, les options rotatives et tout champ supplémentaire requis par ce post-processeur.</dd>
+          <dt>G-code de début / de fin</dt>
+          <dd>Blocs de texte libre émis tout au début et tout à la fin du programme. Utilisez-les pour l'aspiration, l'arrosage, une séquence de prise d'origine, tout ce dont votre machine a besoin autour du travail.</dd>
+          <dt>Unités G-code</dt>
+          <dd>Millimètres ou pouces. Choisir les pouces met la sortie à l'échelle ; cela ne change pas la façon dont vous saisissez les paramètres.</dd>
+          <dt>Épaisseur du PCB</dt>
+          <dd>Utilisée pour les vérifications de profondeur et pour la recommandation de profondeur totale de la découpe.</dd>
+          <dt>Z de sécurité (typiquement 5-15 mm)</dt>
+          <dd>Hauteur de dégagement maximale, utilisée au début et à la fin du programme. Doit passer au-dessus de chaque bride, montage et point haut.</dd>
+          <dt>Z de transition (typiquement 2-5 mm)</dt>
+          <dd>Dégagement plus bas pour les déplacements entre coupes proches. Plus rapide que de remonter au Z de sécurité à chaque fois, mais il doit tout de même passer au-dessus de la pièce et des débris.</dd>
+          <dt>Avance rapide (typiquement 1000-3000 mm/min)</dt>
+          <dd>Vitesse des déplacements de positionnement. Certains contrôleurs l'ignorent et se déplacent à vitesse maximale ; d'autres la respectent.</dd>
+          <dt>Arrosage et Aspiration</dt>
+          <dd>Affichés uniquement pour les post-processeurs qui les gèrent. Activés au début du programme et désactivés à la fin, avec les codes propres au post-processeur. Un bloc de début ou de fin qui les commute déjà est laissé tel quel.</dd>
+          <dt>Numéros de ligne (N)</dt>
+          <dd>Tout programme peut porter des numéros de ligne <code>N</code>, avec l'incrément de votre choix. Chaque post-processeur a sa propre valeur par défaut, mais le choix vous appartient : certains contrôleurs et logiciels d'envoi les veulent, la plupart s'en moquent.</dd>
+          <dt>Compensation de longueur d'outil</dt>
+          <dd>Affichée uniquement pour les post-processeurs qui la gèrent. <em>Table</em> indique au contrôleur quel correcteur utiliser après chaque changement. <em>Table (implicite)</em> laisse le contrôleur déduire le correcteur du numéro d'outil lui-même. <em>Palpeur</em> n'y touche pas, car la machine mesure l'outil pendant le changement. Choisissez ce pour quoi votre contrôleur est configuré.</dd>
+          <dt>4e axe</dt>
+          <dd>Les réglages rotatifs sont partagés avec EasyShape5000. EasyTrace5000 n'a pas d'opérations rotatives et les ignore.</dd>
+          <dt>Champs supplémentaires du post-processeur</dt>
+          <dd>Certains post-processeurs ont besoin de réglages qu'aucun autre n'utilise ; les profils Roland en sont le plus grand exemple. Ils apparaissent ici lorsque ce post-processeur est sélectionné.</dd>
+        </dl>
+        <div class="callout callout--warning">
+          <h4>Les paramètres machine rendent les parcours d'outil obsolètes</h4>
+          <p>Les hauteurs, les unités, l'épaisseur et le post-processeur entrent directement dans les parcours d'outil ; en modifier un ensuite retire donc les opérations du Gestionnaire d'exportation jusqu'à ce que vous recalculiez leurs parcours d'outil. Les décalages et aperçus générés sont conservés.</p>
+        </div>
+      </section>
+
+      <section id="posts">
+        <h2>Post-processeurs</h2>
+        <p>Dix dialectes sont fournis avec la suite, partagés avec EasyShape5000 :</p>
+        <p>GRBL &middot; grblHAL &middot; UCCNC &middot; Mach3 &middot; LinuxCNC &middot; Fanuc &middot; WinPC-NC &middot; Makera (Carvera) &middot; Marlin &middot; Roland RML</p>
+        <p>Chacun définit sa propre extension de fichier, son format d'arc et son dialecte de changement d'outil.</p>
+
+        <div class="callout callout--warning">
+          <h4>Vérifiez un nouveau post-processeur avant de vous y fier</h4>
+          <p>Ils sont utilisés et fonctionnent, mais « contrôleur X, firmware Y » recouvre beaucoup de cas et personne ne peut tout tester seul. Lisez le premier programme produit par un nouveau post-processeur, ou exécutez-le à vide, puis <a href="https://github.com/RicardoJCMarques/EasyCAM5000/discussions" target="_blank" draggable="false">racontez comment cela s'est passé</a> : savoir ce qui fonctionne est aussi utile que savoir ce qui ne fonctionne pas.</p>
+          <p>Les exceptions sont <strong>Fanuc</strong> et <strong>WinPC-NC</strong>, marqués <em>Radioactif</em> dans le sélecteur de post-processeur : peu ou pas de tests jusqu'ici, considérez-les donc comme inachevés. Le sélecteur signale chaque post-processeur encore en cours de vérification, et indique où en est cette vérification.</p>
+        </div>
+      </section>
+
+      <section id="visualization">
+        <h2>Options de visualisation</h2>
+        <p>S'ouvrent avec l'icône en forme d'œil du pied de page. Une partie sert au débogage, mais plusieurs bascules sont utiles au quotidien.</p>
+
+        <h3>Affichage</h3>
+        <dl>
+          <dt>Grille</dt><dd>Grille de référence, dont l'espacement s'adapte au zoom.</dd>
+          <dt>Fil de fer</dt><dd>Contours seulement, sans remplissage. Le moyen le plus rapide de voir ce que contient réellement un fichier.</dd>
+          <dt>Limites de la carte</dt><dd>Rectangle autour de toute la géométrie chargée.</dd>
+          <dt>Règles</dt><dd>Règles millimétriques le long des bords du canevas.</dd>
+        </dl>
+
+        <h3>Visibilité des calques</h3>
+        <p>La géométrie source se divise en régions, pistes, pastilles, perçages et découpes ; ce que vous générez, en décalages et aperçus. Chacun se bascule indépendamment. L'œil à côté de chaque nœud de l'arborescence des opérations masque ce calque précis, et ce réglage est conservé par opération au lieu d'être réinitialisé quand vous régénérez.</p>
+
+        <h3>Avancé</h3>
+        <p>Les autres sont des superpositions de diagnostic : mode de fusion, géométrie prétraitée, reconstruction des arcs, points et arcs de débogage, rendu noir et blanc. Elles servent à comprendre pourquoi un fichier semble incorrect, et on peut sans risque les laisser désactivées.</p>
+
+        <h3>Journal</h3>
+        <p><strong>Débogage verbeux</strong> (ou <kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd>) écrit une journalisation détaillée dans la console du navigateur et dans le journal d'état. Joindre cette sortie à un rapport de bogue augmente fortement les chances qu'il soit corrigé.</p>
+      </section>
+
+      <section id="tips">
+        <h2>Conseils et dépannage</h2>
+
+        <h3>Bonnes pratiques</h3>
+        <h4>Commencez par un exemple</h4>
+        <p>Chargez un exemple intégré et menez-le jusqu'au bout avant de traiter votre propre carte. C'est le moyen le plus rapide d'apprendre à quoi chaque étape doit ressembler.</p>
+
+        <h4>Vérifiez l'origine avant d'exporter</h4>
+        <p>Votre origine doit correspondre à l'endroit où vous ferez le zéro machine sur le brut. Vérifiez-la une dernière fois avant l'exportation finale : c'est de loin la cause la plus fréquente d'une carte ratée.</p>
+
+        <h4>Ordonnez les opérations selon le travail</h4>
+        <p>Isolation, puis évidement, puis perçage, puis découpe en dernier pour que la carte reste attachée pendant tout le reste. Le perçage et la découpe partagent souvent un outil, ce qu'il vaut la peine de prévoir si votre post-processeur ne gère pas le changement d'outil.</p>
+
+        <h3>Problèmes courants</h3>
+        <h4>Le canevas est vide ou noir</h4>
+        <p><strong>Cause :</strong> la composition graphique du navigateur, fréquente sur les portables à deux GPU. <strong>Solution :</strong> redémarrez le navigateur ; l'affichage est correct au rechargement.</p>
+
+        <h4>Les fichiers ne se chargent pas</h4>
+        <p><strong>Cause :</strong> une extension que l'opération n'accepte pas, ou une variante de fichier qui ne peut pas être analysée. <strong>Solution :</strong> consultez le journal dans la barre d'état ; les erreurs y sont signalées avec un numéro de ligne. Réexportez depuis votre outil EDA avec les extensions Protel si le glisser-déposer place les fichiers dans la mauvaise catégorie.</p>
+
+        <h4>La géométrie apparaît pivotée ou en miroir</h4>
+        <p><strong>Cause :</strong> une rotation ou un miroir de carte laissé actif. <strong>Solution :</strong> réinitialisez les deux dans Placement du circuit, puis régénérez tout ce qui avait déjà été généré.</p>
+
+        <h4>Les trous de perçage n'ont pas la bonne taille</h4>
+        <p><strong>Cause :</strong> l'outil est plus grand que le trou ; il perce donc au centre et le trou prend la taille de l'outil. <strong>Solution :</strong> utilisez une mèche plus petite, ou activez Fraiser les trous pour fraiser le trou à la bonne taille.</p>
+
+        <h4>La génération des décalages prend beaucoup de temps</h4>
+        <p><strong>Cause :</strong> beaucoup de géométrie. L'isolation sur une carte dense est le suspect habituel. <strong>Solution :</strong> moins de passes, un recouvrement plus grand, ou évidez le plan avec une opération d'évidement au lieu d'élargir l'isolation.</p>
+
+        <h4>Une opération est invalidée</h4>
+        <p><strong>Cause :</strong> une transformation de la carte, ou un paramètre dont dépend une étape antérieure, a été modifié. <strong>Solution :</strong> régénérez à partir de l'étape indiquée dans le message. Seuls les calques postérieurs à votre modification sont effacés.</p>
+
+        <h4>Une opération manque dans le Gestionnaire d'exportation</h4>
+        <p><strong>Cause :</strong> ses parcours d'outil ne sont pas calculés, ou un paramètre machine a changé après leur calcul. <strong>Solution :</strong> sélectionnez son nœud Aperçu et relancez <em>Calculer les parcours d'outil</em>.</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Pied de page">
+      <p>
+        <a href="#doc-content" draggable="false">Retour en haut</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Soutenir le développement</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Sous licence AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">par ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "fr", map = {"en":"cnc","pt":"cnc.pt.html","es":"cnc.es.html","fr":"cnc.fr.html","de":"cnc.de.html","vi":"cnc.vi.html","zh":"cnc.zh.html","ar":"cnc.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

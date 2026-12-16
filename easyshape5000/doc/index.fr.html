@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/index.html
+    @description EasyShape5000 Documentation
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Doc EasyShape5000 - Guides et référence FAO CNC</title>
+
+  <meta name="description" content="Documentation EasyShape5000 : FAO pour fraiseuse CNC à partir de SVG et STL. Opérations de détourage, poche, perçage, gravure, gravure en V, bas-relief 3D et rotatif 4e axe.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/">
+  <meta property="og:title" content="Doc EasyShape5000 - Guides et référence FAO CNC">
+  <meta property="og:description" content="Documentation EasyShape5000 : FAO pour fraiseuse CNC à partir de SVG et STL. Opérations de détourage, poche, perçage, gravure, gravure en V, bas-relief 3D et rotatif 4e axe.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="fr_FR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "fr",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "Documentation EasyShape5000",
+        "headline": "Documentation EasyShape5000",
+        "description": "Guides et référence pour les flux de fraisage CNC d'EasyShape5000 : détourage, vidage de poche, perçage, gravure, gravure en V, bas-relief 3D et rotatif 4e axe.",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/",
+        "inLanguage": "fr",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg",
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10",
+        "hasPart": [
+          { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article" },
+          { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article" },
+          { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article" },
+          { "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#article" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article",
+        "headline": "Guide du flux de fraisage EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article",
+        "headline": "Guide des opérations EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article",
+        "headline": "Guide des paramètres EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#article",
+        "headline": "Guide d'accessibilité EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/accessibility"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://cam.eltryus.design/easyshape5000/doc/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Aller au contenu principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Page d'accueil EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Fil d'Ariane">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><span aria-current="page">Docs</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Afficher/masquer le menu de navigation" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navigation principale">
+      <a href="guide.fr.html" draggable="false">Guide du flux de travail</a>
+      <a href="operations.fr.html" draggable="false">Opérations</a>
+      <a href="parameters.fr.html" draggable="false">Paramètres</a>
+      <a href="accessibility.fr.html" draggable="false">Accessibilité</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">Lancer l'application</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Dépôt GitHub (s'ouvre dans un nouvel onglet)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Changer de thème" aria-label="Changer de thème">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper">
+    <main id="doc-content" class="doc-main doc-main--wide">
+
+        <div class="callout callout--warning">
+          <p>Le développement avance vite, la documentation peut être dépassée. Procédez avec une certaine prudence.</p>
+        </div>
+
+        <section class="hero">
+          <h1>Documentation EasyShape5000</h1>
+          <p class="tagline">Découpe à plat, gravure en V, bas-relief 3D et rotatif 4e axe, à partir de SVG et STL</p>
+
+          <figure>
+            <img src="../../images/EasyShape5000_workspace.webp" width="1152" height="648" alt="Espace de travail EasyShape5000 avec une géométrie SVG chargée">
+            <figcaption>L'espace de travail EasyShape5000 avec une géométrie SVG chargée</figcaption>
+          </figure>
+
+          <div class="hero-actions">
+            <a href="../" class="btn btn--primary" draggable="false">Lancer l'application</a>
+            <a href="guide.fr.html" class="btn btn--secondary" draggable="false">Guide détaillé du flux de travail</a>
+          </div>
+        </section>
+
+        <section id="introduction">
+          <h2>Qu'est-ce qu'EasyShape5000 ?</h2>
+          <p>EasyShape5000 est un outil de FAO open source, dans le navigateur, pour les fraiseuses CNC. Il lit des dessins SVG et des maillages STL et écrit du G-code : détourages, vidages de poche, perçages et gravures à partir de vecteurs, ainsi que gravure en V, bas-relief 3D et usinage rotatif 4e axe à partir de maillages. Une alternative native au navigateur à Easel ou Carbide Create qui ne s'arrête pas au travail à plat.</p>
+          <p>Comme son application sœur <a href="/easytrace5000/doc/index.fr.html" draggable="false">EasyTrace5000</a>, conçue pour la fabrication de circuits imprimés, tout s'exécute sur votre propre machine. Aucune installation, aucun cloud, aucun compte.</p>
+          <div class="callout callout--info">
+            <h3>État actuel</h3>
+            <p>Le détourage, la poche, le perçage et la gravure sont stables. L'ensemble 3D - gravure en V, bas-relief et rotatif, en continu comme en indexé 3+1 - est plus récent et en cours de test actif, tout comme le changement d'outil automatique. Signalez toute bizarrerie sur <a href="https://github.com/RicardoJCMarques/EasyCAM5000/issues" target="_blank" draggable="false">GitHub</a>.</p>
+          </div>
+        </section>
+
+        <section id="operations">
+          <h2>Opérations</h2>
+          <p>Les opérations sont attribuées <strong>par forme</strong>. Sélectionnez des formes, déposez-les dans un groupe d'opération, réglez les paramètres, générez. Sept produisent des parcours d'outil aujourd'hui.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Opération</th>
+                <th scope="col">Ce qu'elle fait</th>
+                <th scope="col">Source</th>
+                <th scope="col">État</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Détourage de profil</strong></td>
+                <td>Coupe le long d'un contour - à l'extérieur, à l'intérieur ou sur la ligne - avec pattes de maintien optionnelles</td>
+                <td>SVG</td><td>Stable</td>
+              </tr>
+              <tr>
+                <td><strong>Usinage de poche</strong></td>
+                <td>Vide l'intérieur d'une forme fermée, en laissant les formes imbriquées debout comme des îlots</td>
+                <td>SVG</td><td>Stable</td>
+              </tr>
+              <tr>
+                <td><strong>Perçage</strong></td>
+                <td>Transforme les cercles et les oblongs en trous ou en rainures, avec une stratégie choisie selon la taille</td>
+                <td>SVG</td><td>Stable</td>
+              </tr>
+              <tr>
+                <td><strong>Gravure</strong></td>
+                <td>Suit un tracé exactement sans décalage, sur une géométrie ouverte ou fermée</td>
+                <td>SVG</td><td>Stable</td>
+              </tr>
+              <tr>
+                <td><strong>Gravure en V (V-Carve)</strong></td>
+                <td>Gravure à profondeur variable qui suit la largeur de la forme, avec des fonds plats là où la fraise touche le fond</td>
+                <td>SVG</td><td>Bêta</td>
+              </tr>
+              <tr>
+                <td><strong>Bas-relief / Usinage 2.5D</strong></td>
+                <td>Usine un maillage comme une surface, avec des passes d'ébauche et une passe de finition</td>
+                <td>STL</td><td>Bêta</td>
+              </tr>
+              <tr>
+                <td><strong>Rotatif / 4e axe</strong></td>
+                <td>Usinage continu pendant que le brut tourne, ou faces planes à angles fixes (indexé 3+1)</td>
+                <td>STL</td><td>Bêta</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>À quoi sert chacune, les outils qu'elle demande et les paramètres qu'elle expose sont décrits dans le <a href="operations.fr.html" draggable="false">Guide des opérations</a>.</p>
+        </section>
+
+        <section id="supported-formats">
+          <h2>Formats de fichiers pris en charge</h2>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h3>SVG (Scalable Vector Graphics)</h3>
+              <p>Prise en charge complète des tracés, y compris lignes, arcs et courbes de Bézier quadratiques et cubiques. Les structures de groupes d'Inkscape, Illustrator ou Figma sont conservées dans l'arborescence de la scène. Les clones et les tracés de détourage ne sont pas pris en charge.</p>
+            </div>
+            <div class="feature-card">
+              <h3>STL (maillage)</h3>
+              <p>Binaire et ASCII, pour le bas-relief et le rotatif. Le maillage est découpé en tranches à chaque génération, la résolution reste donc un paramètre d'opération, et sa position - X, Y, Z et son inclinaison - relève de la Transformation de forme, pas d'un réglage d'importation.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="quick-start">
+          <h2>Démarrage rapide</h2>
+          <ol>
+            <li><strong>Importer :</strong> glissez-déposez un SVG - ou un STL, pour le bas-relief et le rotatif - sur le canevas, ou utilisez Actions & Importer des fichiers… (<kbd>I</kbd>).</li>
+            <li><strong>Sélectionner :</strong> cliquez sur les formes dans le canevas ou dans l'arborescence de la scène. Maj-clic ou tracez un rectangle de sélection pour en prendre plusieurs.</li>
+            <li><strong>Attribuer :</strong> choisissez une opération dans les onglets à droite. Les formes tombent dans un nouveau groupe.</li>
+            <li><strong>Géométrie :</strong> réglez l'outil, le numéro d'outil, le côté de coupe, le pas latéral et le reste, puis générez.</li>
+            <li><strong>Profondeur :</strong> opérations à plat uniquement - réglez la profondeur de coupe, les passes et l'entrée, puis <em>Générer l'aperçu</em>.</li>
+            <li><strong>Parcours d'outil :</strong> réglez avances et vitesses, puis <em>Calculer les parcours d'outil</em>. Le canevas passe en 3D ; le bouton de vue de la barre d'outils ou <kbd>F2</kbd> vous ramène.</li>
+            <li><strong>Exporter :</strong> ouvrez le Gestionnaire d'exportation, ordonnez vos opérations, choisissez un post-processeur et téléchargez.</li>
+          </ol>
+          <p>Le <a href="guide.fr.html" draggable="false">Guide du flux de travail</a> détaille toutes ces étapes.</p>
+        </section>
+
+        <section id="comparison">
+          <h2>EasyShape ou EasyTrace ?</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">EasyShape5000</th>
+                <th scope="col">EasyTrace5000</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Conçu pour</th><td>le fraisage CNC général</td><td>la fabrication de circuits imprimés</td></tr>
+              <tr><th scope="row">Entrée</th><td>SVG, STL</td><td>Gerber, Excellon, SVG</td></tr>
+              <tr><th scope="row">Modèle de travail</th><td>graphe de scène, une opération par forme</td><td>un fichier par opération</td></tr>
+              <tr><th scope="row">Transformations</th><td>déplacement, rotation, mise à l'échelle, miroir par forme, groupes imbriqués</td><td>origine de la carte, rotation, miroir</td></tr>
+              <tr><th scope="row">Annuler / rétablir</th><td>historique complet</td><td>non</td></tr>
+              <tr><th scope="row">Machines</th><td>fraiseuse CNC</td><td>fraiseuse CNC, laser, vinyle/couteau traînant</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="shortcuts">
+          <h2>Raccourcis clavier</h2>
+          <p>Tout ce qui figure ici a aussi un bouton ou une entrée de menu - ce sont les raccourcis pour quand vous connaissez les lieux.</p>
+          <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Vue</h3>
+                <ul class="key-list">
+                  <li><kbd>F</kbd> / <kbd>=</kbd> / <kbd data-i18n="keys.home">Home</kbd> Ajuster à la vue</li>
+                  <li><kbd>+</kbd> / <kbd>-</kbd> Zoom avant / arrière</li>
+                  <li><kbd>G</kbd> Afficher/masquer la grille</li>
+                  <li><kbd>W</kbd> Afficher/masquer le fil de fer</li>
+                  <li><kbd>B</kbd> / <kbd>C</kbd> Origine en bas à gauche / au centre</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+              <h3>Vue 3D</h3>
+              <ul class="key-list">
+                <li><kbd>F2</kbd> Basculer 2D / 3D</li>
+                <li>Glisser pour orbiter, molette pour zoomer</li>
+              </ul>
+            </div>
+            <div class="feature-card">
+              <h3>Sélection</h3>
+              <ul class="key-list">
+                <li><kbd>Click</kbd> Sélectionner une forme</li>
+                <li><kbd data-i18n="keys.shift">Shift</kbd>+<kbd>Click</kbd> Basculer la sélection</li>
+                <li><kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>A</kbd> Tout sélectionner</li>
+                <li><kbd>Alt</kbd>+<kbd>Click</kbd> Sélectionner à l'intérieur d'un groupe</li>
+              </ul>
+            </div>
+            <div class="feature-card">
+              <h3>Scène</h3>
+              <ul class="key-list">
+                <li><kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd> Grouper</li>
+                <li><kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd> Dégrouper</li>
+                <li><kbd data-i18n="keys.delete">Delete</kbd> Supprimer la sélection</li>
+              </ul>
+            </div>
+            <div class="feature-card">
+              <h3>Édition</h3>
+              <ul class="key-list">
+                <li><kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Z</kbd> Annuler</li>
+                <li><kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>Z</kbd> Rétablir</li>
+                <li><kbd>I</kbd> Importer des fichiers</li>
+              </ul>
+            </div>
+            <div class="feature-card">
+              <h3>Navigation</h3>
+              <ul class="key-list">
+                <li><kbd>F6</kbd> Parcourir les zones de focus</li>
+                <li><kbd>F1</kbd> Écran d'aide</li>
+                <li><kbd data-i18n="keys.escape">Esc</kbd> Fermer / désélectionner</li>
+              </ul>
+              </div>
+          </div>
+        </section>
+
+        <section id="post-processors">
+          <h2>Post-processeurs</h2>
+          <p>Dix dialectes sont fournis avec la suite, partagés avec EasyTrace5000 :</p>
+          <p>GRBL &middot; grblHAL &middot; UCCNC &middot; Mach3 &middot; LinuxCNC &middot; Fanuc &middot; WinPC-NC &middot; Makera (Carvera) &middot; Marlin &middot; Roland RML</p>
+          <p>Chacun définit sa propre extension de fichier, son format d'arc et son dialecte de changement d'outil.</p>
+
+          <div class="callout callout--warning">
+            <h4>Vérifiez un nouveau post avant de vous y fier</h4>
+            <p>Ils sont utilisés et fonctionnent, mais « contrôleur X, firmware Y » couvre beaucoup de terrain et personne ne peut tout tester seul. Lisez le premier programme produit par un nouveau post, ou exécutez-le à vide, puis <a href="https://github.com/RicardoJCMarques/EasyCAM5000/discussions" target="_blank" draggable="false">racontez comment ça s'est passé</a> - ce qui fonctionne est aussi utile à savoir que ce qui ne fonctionne pas.</p>
+            <p>Les exceptions sont <strong>Fanuc</strong> et <strong>WinPC-NC</strong>, marqués <em>Radioactif</em> dans le sélecteur de post : peu ou pas de tests jusqu'ici, considérez-les donc comme inachevés.</p>
+          </div>
+        </section>
+
+        <section id="sponsors" class="sponsors-section">
+          <h2>Sponsors du projet</h2>
+          <p>EasyShape5000 est un logiciel open source soutenu par des sponsors de la communauté.</p>
+
+          <div class="sponsor-grid">
+            <a href="https://fablabbenfica.pt/fabacademyLisboa/" class="sponsor-slot sponsor-slot--filled" target="_blank" rel="noopener noreferrer" title="Fab Academy @ Fab Lab Benfica" draggable="false" aria-label="Visiter la page Fab Academy du Fab Lab Benfica.">
+              <img src="../../images/sponsors/sponsor-FabAcademy@FabLabBenfica.webp" alt="Sponsor - Fab Academy @ Fab Lab Benfica" width="378" height="180" loading="lazy" decoding="async">
+            </a>
+
+            <a href="/#support" class="sponsor-slot sponsor-slot--empty" title="Devenir sponsor" draggable="false" aria-label="Emplacement de sponsor 2 disponible. Cliquez pour ouvrir les options de soutien et de parrainage.">
+              <div class="slot-content" aria-hidden="true">
+                <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+                <span>Votre logo</span>
+              </div>
+            </a>
+
+            <a href="/#support" class="sponsor-slot sponsor-slot--empty" title="Devenir sponsor" draggable="false" aria-label="Emplacement de sponsor 3 disponible. Cliquez pour ouvrir les options de soutien et de parrainage.">
+              <div class="slot-content" aria-hidden="true">
+                <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+                <span>Votre logo</span>
+              </div>
+            </a>
+          </div>
+
+          <p><a href="/#support" draggable="false" aria-label="En savoir plus sur le parrainage">Devenir sponsor &rarr;</a></p>
+          <p class="sponsor-note">Votre logo affiché ici et dans la documentation</p>
+        </section>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Pied de page">
+      <p>
+        <a href="#doc-content" draggable="false">Retour en haut</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Soutenir le développement</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Sous licence AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">par ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "fr", map = {"en":"./","pt":"index.pt.html","es":"index.es.html","fr":"index.fr.html","de":"index.de.html","vi":"index.vi.html","zh":"index.zh.html","ar":"index.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

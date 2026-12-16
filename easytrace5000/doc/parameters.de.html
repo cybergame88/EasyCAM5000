@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/parameters.html
+    @description EasyTrace5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doku - Parameterleitfaden</title>
+
+  <meta name="description" content="Jeder EasyTrace5000-Parameter mit Bereichen und Standardwerten - Werkzeugnummer, Mehrwerkzeug-Bohren, Tiefen, Vorschübe und Lasereinstellungen, nach Stufe gruppiert.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/parameters">
+  <meta property="og:title" content="EasyTrace5000 Doku - Parameterleitfaden">
+  <meta property="og:description" content="Jeder EasyTrace5000-Parameter mit Bereichen und Standardwerten - Werkzeugnummer, Mehrwerkzeug-Bohren, Tiefen, Vorschübe und Lasereinstellungen, nach Stufe gruppiert.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="de_DE">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "de",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "EasyTrace5000-Dokumentation",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "name": "EasyTrace5000 Doku - Parameterleitfaden",
+        "inLanguage": "de",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article",
+        "headline": "EasyTrace5000 Parameterleitfaden",
+        "description": "Jeder EasyTrace5000-Parameter: Bereiche, Standardwerte und Wirkung, gruppiert nach Geometrie, Strategie, Maschine und Laser.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "inLanguage": "de",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Doku", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Parameter", "item": "https://cam.eltryus.design/easytrace5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000-Startseite">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Brotkrümelnavigation">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.de.html" draggable="false">Doku</a></li>
+        <li><span aria-current="page">Parameter</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Navigationsmenü umschalten" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Hauptnavigation">
+      <a href="cnc.de.html" draggable="false">CNC-Leitfaden</a>
+      <a href="laser.de.html" draggable="false">Laser-Leitfaden</a>
+      <a href="operations.de.html" draggable="false">Operationen</a>
+      <a href="parameters.de.html" class="active" aria-current="page" draggable="false">Parameter</a>
+      <a href="accessibility.de.html" draggable="false">Barrierefreiheit</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">App starten</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub-Repository (öffnet in neuem Tab)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de" selected>Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Design umschalten" aria-label="Design umschalten">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Inhaltsverzeichnis">
+      <p class="doc-sidebar-title">Inhalt</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">So liest man diese Seite</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">Maschineneinstellungen</a></li>
+        <li><a href="#stage-geometry" draggable="false">XY-Geometrie</a></li>
+        <li><a href="#stage-strategy" draggable="false">Z-Strategie</a></li>
+        <li><a href="#stage-machine" draggable="false">Vorschübe &amp; Bahnen</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>Die Entwicklung geht schnell voran, die Dokumentation kann veraltet sein. Bitte mit etwas Vorsicht vorgehen.</p>
+      </div>
+
+      <section class="hero">
+        <h1>EasyTrace5000 Parameterleitfaden</h1>
+        <p class="tagline">Jedes Feld, sein Bereich, sein Standardwert und was es bewirkt</p>
+      </section>
+
+      <section id="reading-this-page">
+        <h2>So liest man diese Seite</h2>
+        <p>Die Parameter sind nach dem <strong>Schritt</strong> gruppiert, in dem sie erscheinen, und dann nach der Abschnittsüberschrift, unter der sie im Panel stehen. In dieser Reihenfolge begegnen sie Ihnen in der App: Quellgeometrie, bevor Sie Offsets erzeugen, Z-Strategie vor der Vorschau, Vorschübe &amp; Bahnen vor den Werkzeugbahnen.</p>
+
+        <p>Vier Spalten verdienen eine Erklärung:</p>
+        <dl>
+          <dt>Werte</dt>
+          <dd>Der Bereich, den das Feld akzeptiert, oder die Optionen im Auswahlmenü. Werte außerhalb des Bereichs werden vom Formular abgelehnt statt stillschweigend begrenzt.</dd>
+          <dt>Standard</dt>
+          <dd>Womit eine neue Operation beginnt. Vom Werkzeug abgeleitete Felder haben keinen Standardwert - sie werden aus dem gewählten Werkzeug übernommen.</dd>
+          <dt>Gilt für</dt>
+          <dd>Welche Operationen das Feld anzeigen. Ein Feld, das Sie nicht finden, gehört meist zu einem anderen Operationstyp.</dd>
+          <dt>Angezeigt, wenn</dt>
+          <dd>Mehrere Felder sind bedingt und erscheinen erst, wenn eine andere Einstellung aktiviert ist oder einen bestimmten Wert hat. Wenn ein Parameter hier dokumentiert ist, aber in Ihrem Panel fehlt, ist das der Grund.</dd>
+        </dl>
+
+        <div class="callout callout--info">
+          <h4>Auch die Maschine filtert das Formular</h4>
+          <p>Manche Parameter gibt es nur bei einer Maschinenart. Ein mit einer Maschine gekennzeichnetes Feld erscheint bei den anderen nicht - die Laser-Füllungseinstellungen tauchen nie bei einer Fräsoperation auf, Tiefe und Vorschub nie bei einer Laseroperation. Wo nichts gekennzeichnet ist, ist es ein Fräsfeld.</p>
+        </div>
+
+        <div class="callout callout--info">
+          <h4>Derselbe Text steht in der App</h4>
+          <p>Jede Beschreibung unten ist der Tooltip-Text des jeweiligen Felds - fahren Sie mit der Maus über das <strong>?</strong> neben einer Beschriftung, um ihn direkt zu sehen. Diese Seite und die App lesen aus demselben Sprachpaket, daher können sie nicht auseinanderlaufen.</p>
+        </div>
+
+        <p>Was jede Operation <em>macht</em>, steht im <a href="operations.de.html" draggable="false">Operationsleitfaden</a>. Wie die Stufen zusammenspielen, steht unter <a href="cnc.de.html#how-a-job-works" draggable="false">So funktioniert ein Auftrag</a>.</p>
+
+        <div class="callout callout--warning">
+          <h4>Maschineneinstellungen stehen nicht auf dieser Seite</h4>
+          <p>Postprozessor, Sicherheits- und Verfahr-Z, Eilvorschub, Einheiten, Platinendicke, Zeilennummern, Werkzeuglängenkorrektur und Laser-Spotgröße gelten für den ganzen Auftrag statt pro Operation. Sie werden in der <a href="cnc.de.html#machine-reference" draggable="false">Referenz der Maschineneinstellungen</a> behandelt.</p>
+        </div>
+      </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>Maschineneinstellungen</h2>
+        <p>Diese gelten für jede Operation. Die Standardwerte sind die der App: Die Einrichtung eines Postprozessors kann ein Feld mit einem eigenen Wert beginnen lassen oder es sperren, solange er ausgewählt ist. Eigene Felder eines Postprozessors, etwa seine Start- und Endblöcke, erscheinen darunter.</p>
+        <h3>Postprozessor</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Einstellung</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Postprozessor</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>Wählt die Konfiguration für Ihre CNC-Steuerung: das erzeugte G-Code-Format und die Ausgangswerte dieser Einstellungen. Eine Konfiguration kann auch bestimmte Werte sperren.</td>
+            </tr>
+            <tr>
+              <td><strong>G-Code-Einheiten</strong><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Millimeter (G21) / Zoll (G20)</td>
+              <td>Millimeter (G21)</td>
+              <td>Legt die Maßeinheiten für exportierten G-Code fest (G21 für mm, G20 für Zoll).</td>
+            </tr>
+            <tr>
+              <td><strong>Zeilennummern (N)</strong><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Prefixa G-Code-Blöcke mit Zeilennummern (N10, N20…). Wird nur angezeigt, wenn die Steuerung des Postprozessors diese unterstützt.</td>
+            </tr>
+            <tr>
+              <td><strong>Zeilennummern-Schrittweite</strong><br><span class="param-condition">Angezeigt, wenn Zeilennummern (N) aktiviert ist</span><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>Schrittweite aufeinanderfolgender N-Wörter. Schritt 10 erzeugt N10, N20, N30… und lässt Raum für manuelle Sätze an der Steuerung.</td>
+            </tr>
+            <tr>
+              <td><strong>Werkzeuglängenkorrektur</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Keine / Werkzeugtabelle der Steuerung (G43 Hn) / Steuerungstabelle, H aus T (Tn M06 G43) / Beim Wechsel gemessen (Steuerungsmakro) (je nach Angebot des Postprozessors)</td>
+              <td>vom Postprozessor festgelegt</td>
+              <td>Quelle der Werkzeuglängenkorrektur in Z nach dem Wechsel. 'Steuerungs-Werkzeugtabelle' (G43 Hn). 'H aus T' bezieht das H-Register aus der T-Nummer. 'Beim Wechsel gemessen' nutzt ein Mess-Makro (ohne G43). 'Keine' gibt nichts aus und erfordert manuelles Nullen.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Rohteil</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Einstellung</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rohteildicke</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>1.8</td>
+              <td>Gesamtdicke des Rohmaterials. Wird für die Berechnung der Ausschnittstiefe verwendet.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Höhen &amp; Vorschübe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Einstellung</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sicherheits-Z</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>&mdash;</td>
+              <td>5</td>
+              <td>Maximale Sicherheitshöhe für Eilgangbewegungen und Werkzeugwechsel (G0). Muss Spannmittel und Klemmen sicher überfahren.</td>
+            </tr>
+            <tr>
+              <td><strong>Verfahrhöhe Z</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>&mdash;</td>
+              <td>2</td>
+              <td>Höhe über dem Werkstück (Z=0), auf der sich das Werkzeug im Eilgang zwischen Schnitten bewegt.</td>
+            </tr>
+            <tr>
+              <td><strong>Eilgang-Vorschub</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>&mdash;</td>
+              <td>1000</td>
+              <td>Vorschubgeschwindigkeit (mm/min) für G0-Eilgangsbewegungen (Fahrten im Freien und auf Sicherheitshöhe).</td>
+            </tr>
+            <tr>
+              <td><strong>Kühlmittel</strong><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Keine / Minimalmengenschmierung (Nebel) / Flutkühlung</td>
+              <td>Keine</td>
+              <td>Kühlmittelsteuerung zu Beginn und Ende: Minimalmengenschmierung/Nebel oder Flutkühlung über M7/M8 und M9. 'Keines' überlässt die Steuerung dem Bediener.</td>
+            </tr>
+            <tr>
+              <td><strong>Absaugung</strong><br><span class="param-condition">Angezeigt, wenn der Postprozessor es unterstützt</span><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Schaltet die Staubabsaugung zu Programmbeginn ein und am Ende aus (M10/M11, M331/M332 bei Makera, Hilfsausgang bei WinPC-NC).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>4. Achse</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Einstellung</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Maschinen-Drehachse</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>A - entlang X-Achse / B - entlang Y-Achse</td>
+              <td>A - entlang X-Achse</td>
+              <td>Achse, um die sich das Werkstück dreht: X erzeugt A-Befehle, Y erzeugt B-Befehle. Entspricht der physischen Montage und wird für alle 4-Achs-Operationen genutzt. Nur deklarierte Wörter können exportiert werden.</td>
+            </tr>
+            <tr>
+              <td><strong>Futterseite</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Unteres Ende (Richtung -X / -Y) / Oberes Ende (Richtung +X / +Y)</td>
+              <td>Unteres Ende (Richtung -X / -Y)</td>
+              <td>Welches Ende der Drehachse vom Futter gehalten wird. Die Futter-Grenzparameter jeder Operation gelten dort, die Reitstock-Parameter am Gegenende.</td>
+            </tr>
+            <tr>
+              <td><strong>4-Achs-Routung</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>Drehachsenwort (A/B in Grad) / Drehachsenwort (A/B in mm Bogen) / Achsenersetzung (Y fährt Bogenlänge) (je nach Angebot des Postprozessors)</td>
+              <td>vom Postprozessor festgelegt</td>
+              <td>Wie die Drehachse angesteuert wird. 'Drehachsenwort' sendet Grad auf A oder B ohne Y (CAM übernimmt das Abwickeln), oder Bogenmillimeter für linear kalibrierte Achsen. 'Achsenersetzung' lässt Y Bogenmillimeter auf Referenzradius fahren. Nur vom Postprozessor deklarierte Routen werden angeboten.</td>
+            </tr>
+            <tr>
+              <td><strong>Ausschwingzeit Drehachse</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>Pause nach jeder Indexdrehung, bevor das Werkzeug wieder eintaucht, damit riemengetriebene Achsen ausschwingen können. Beginnt mit dem Wert des Postprozessors; Servo- oder Getriebeachsen benötigen meist keine.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Laserausgabe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Einstellung</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lasersoftware</strong><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>Generisch, LaserGRBL, xTool Studio, LightBurn, RDWorks / Ruida</td>
+              <td>xTool Studio</td>
+              <td>Das Zielprogramm für den Export. Es bestimmt, wie Ebenen gruppiert werden, ob Farben Durchläufe kodieren und welche Farbpalette verwendet wird.</td>
+            </tr>
+            <tr>
+              <td><strong>Laser-Spotgröße</strong><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>0.02</td>
+              <td>Effektive Schnittbreite des Laserstrahls laut Datenblatt. Typische Werte: UV-Laser 0.02-0.08mm, Faserlaser 0.03-0.15mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Exportformat</strong><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>SVG - Vektorgrafik / PNG - Rastergrafik</td>
+              <td>SVG - Vektorgrafik</td>
+              <td>SVG exportiert Vektorbahnen, die Lasersoftware (LightBurn, RDWorks) mit eigenen Leistungs-/Geschwindigkeitsparametern je Farbebene interpretiert. PNG exportiert Rasterbilder mit der gewählten DPI-Zahl - nützlich für direkte Gravurmodi.</td>
+            </tr>
+            <tr>
+              <td><strong>Export-DPI</strong><br><span class="param-condition">Angezeigt, wenn Exportformat auf PNG - Rastergrafik steht</span><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>100 - 4000 DPI</td>
+              <td>1000</td>
+              <td>Auflösung des exportierten PNG-Bildes. Höhere DPI bedeuten feine Details, aber größere Dateien. 1000 DPI ist ideal für Leiterplatten. Passen Sie den Wert an die Gravurauflösung Ihrer Lasersoftware an.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-geometry">
+        <h2>XY-Geometrie</h2>
+        <h3>Schabloneneinstellungen</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Schablonenausgabe</strong><br><span class="param-condition">Maschinenklasse: Fräse, Messer</span></td>
+              <td>CNC-Fräsen (G-Code) / Schleppmesser / CO2-Laser (SVG)</td>
+              <td>CNC-Fräsen (G-Code)</td>
+              <td>Lötschablone (Exp.)</td>
+              <td>Maschine zur Schablonenherstellung. CNC fräst Öffnungen mit G-Code; Schleppmesser schneidet auf Kontur mit Radiuskompensation in SVG. Die Änderung passt verfügbare Parameter an.</td>
+            </tr>
+            <tr>
+              <td><strong>Apertur-Offset</strong><br><span class="param-condition">Maschinenklasse: Fräse, Laser, Messer</span></td>
+              <td>-1 - 1 mm</td>
+              <td>-0.05</td>
+              <td>Lötschablone (Exp.)</td>
+              <td>Verkleinert (negativ) oder vergrößert (positiv) die Schablonenöffnungen. -0.05mm ist gängig, um Lötbrücken zu vermeiden.</td>
+            </tr>
+            <tr>
+              <td><strong>Große Kupferflächen ignorieren</strong><br><span class="param-condition">Maschinenklasse: Fräse, Laser, Messer</span></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>Lötschablone (Exp.)</td>
+              <td>Wenn aktiv, werden breite Leiterbahnen und Masseflächen ignoriert und Öffnungen nur für echte Bauteil-Pads (Flashes) erzeugt.</td>
+            </tr>
+            <tr>
+              <td><strong>Pads mit Bohrung ausschließen</strong><br><span class="param-condition">Maschinenklasse: Fräse, Laser, Messer</span></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>Lötschablone (Exp.)</td>
+              <td>Entfernt automatisch Schablonenöffnungen über bedrahteten Bohrungen, damit keine Lötpaste in Löcher fällt.</td>
+            </tr>
+            <tr>
+              <td><strong>Passbohrungen</strong><br><span class="param-condition">Maschinenklasse: Fräse, Laser, Messer</span></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Lötschablone (Exp.)</td>
+              <td>Erzeugt 4 Passbohrungen außerhalb der Platine, um die Schablone beim manuellen Pastenauftrag mit Passstiften zu fixieren.</td>
+            </tr>
+            <tr>
+              <td><strong>Passstift-Durchmesser</strong><br><span class="param-condition">Angezeigt, wenn Passbohrungen aktiviert ist</span><br><span class="param-condition">Maschinenklasse: Fräse, Laser, Messer</span></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>Lötschablone (Exp.)</td>
+              <td>Nenndurchmesser der Passstifte, die Sie verwenden möchten.</td>
+            </tr>
+            <tr>
+              <td><strong>Passbohrungs-Randabstand</strong><br><span class="param-condition">Angezeigt, wenn Passbohrungen aktiviert ist</span><br><span class="param-condition">Maschinenklasse: Fräse, Laser, Messer</span></td>
+              <td>1 - 25 mm</td>
+              <td>5</td>
+              <td>Lötschablone (Exp.)</td>
+              <td>Abstand der Passbohrungen außerhalb der Platinenkontur.</td>
+            </tr>
+            <tr>
+              <td><strong>Eckenradius der Öffnungen</strong><br><span class="param-condition">Maschinenklasse: Messer</span></td>
+              <td>0 - 2 mm</td>
+              <td>0</td>
+              <td>Lötschablone (Exp.)</td>
+              <td>Verrundet Öffnungsecken, damit ein Schneideplotter oder Schleppmesser folgen kann. Kleinere Radien als die Werkzeugkorrektur bleiben eckig, da ein Fräser keine engeren Ecken als sein eigener Radius schneiden kann.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Werkzeugauswahl</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mehrwerkzeug-Bohren</strong></td>
+              <td>an / aus</td>
+              <td>aus</td>
+              <td>Bohren</td>
+              <td>Weist jeder Zeile der Bohrtabelle eine Strategie, einen Fräser und eine Werkzeugnummer zu. Jeder Loch- und Langlochdurchmesser erhält eine eigene Zeile.</td>
+            </tr>
+            <tr>
+              <td><strong>Werkzeug</strong><br><span class="param-condition">Angezeigt, wenn Mehrwerkzeug-Bohren deaktiviert ist</span></td>
+              <td>Werkzeugbibliothek</td>
+              <td>&mdash;</td>
+              <td>Isolationsfräsen, Kupferfreifräsen, Platinenausschnitt, Bohren, Lötschablone (Exp.)</td>
+              <td>Wählen Sie ein Werkzeug aus der Bibliothek. Dessen Durchmesser wird für alle Berechnungen herangezogen.</td>
+            </tr>
+            <tr>
+              <td><strong>Werkzeugnummer</strong><br><span class="param-condition">Angezeigt, wenn Mehrwerkzeug-Bohren deaktiviert ist</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>Isolationsfräsen, Kupferfreifräsen, Platinenausschnitt, Bohren, Lötschablone (Exp.)</td>
+              <td>Magazinplatz oder Spannzangenposition für diese Operation (das T-Wort im G-Code). Ohne Werkzeugwechsler ist 1 auf allen Operationen sicher.</td>
+            </tr>
+            <tr>
+              <td><strong>Werkzeugdurchmesser</strong><br><span class="param-condition">Angezeigt, wenn Mehrwerkzeug-Bohren deaktiviert ist</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>Isolationsfräsen, Kupferfreifräsen, Platinenausschnitt, Bohren, Lötschablone (Exp.)</td>
+              <td>Effektiver Schnittdurchmesser. Beim Isolationsfräsen und Gravieren wird hier die wirksame Fräsbreite des V-Stichels auf Schnitttiefe vorbelegt.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Schnittparameter</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Anzahl der Durchläufe</strong></td>
+              <td>1 - 30</td>
+              <td>3</td>
+              <td>Isolationsfräsen</td>
+              <td>Anzahl der zu erzeugenden Offset-Bahnen. Mehr Durchläufe räumen mehr Kupfer frei, dauern jedoch länger.</td>
+            </tr>
+            <tr>
+              <td><strong>Bahnüberlappung</strong></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>Isolationsfräsen, Kupferfreifräsen</td>
+              <td>Prozentualer Fräserdurchmesser, um den benachbarte Bahnen überlappen. 50% ist ein bewährter Standard.</td>
+            </tr>
+            <tr>
+              <td><strong>Offsetbahnen kombinieren</strong></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>Isolationsfräsen</td>
+              <td>Fasst alle Offset-Durchläufe in einer Geometrie zusammen. Reduziert G-Code-Komplexität, verliert aber Einzeldurchlauf-Kontrolle.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Isolation</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Isolationsbreite</strong><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>0.05 - 2.5 mm</td>
+              <td>0.3</td>
+              <td>Isolationsfräsen</td>
+              <td>Gesamtbreite des um Leiterbahnen abzutragenden Kupfers, gemessen von der Kante nach außen. Die Anzahl der Laserbahnen wird aus diesem Wert, dem Spotdurchmesser und der Überlappung berechnet.</td>
+            </tr>
+            <tr>
+              <td><strong>Räummarge</strong><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>0 - 10 mm</td>
+              <td>1</td>
+              <td>Kupferfreifräsen</td>
+              <td>Zusätzlicher Rand, der um eine Kupferzone herum abgetragen wird. Gibt dem Strahl an Rändern von Masseflächen Spielraum.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Räumstrategie</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Räumstrategie</strong><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>Gefülltes Polygon - Lasersoftware steuert Füllung / Offset-Bahnen - Konzentrisch, streifenfrei / Schraffur - Richtungsgebundene Linienabdeckung</td>
+              <td>Gefülltes Polygon - Lasersoftware steuert Füllung</td>
+              <td>Isolationsfräsen, Kupferfreifräsen</td>
+              <td>Wie der Laser Flächen füllt, deren Kupfer entfernt werden muss.
+
+• Gefülltes Polygon: Exportiert gefüllte Formen - die Lasersoftware übernimmt das Füllmuster. Nur SVG.
+• Offset-Bahnen: Konzentrische, nach innen schrumpfende Bahnen. Am zuverlässigsten gegen Streifen.
+• Parallelschraffur: Gerade Linien in festem Winkel. Schnell, aber nur in eine Richtung.
+• Schraffur: Senkrecht zueinander liegende Liniensätze. Weitere Durchgänge verschieben den Winkel zueinander.</td>
+            </tr>
+            <tr>
+              <td><strong>Laser-Spotgröße</strong><br><span class="param-condition">Angezeigt, wenn Räumstrategie auf Offset-Bahnen - Konzentrisch, streifenfrei oder Schraffur - Richtungsgebundene Linienabdeckung steht</span><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Isolationsfräsen, Kupferfreifräsen</td>
+              <td>Schreibgeschützte Anzeige der in den Maschineneinstellungen hinterlegten Spotgröße. Offset- und Schraffurstrategien berechnen ihre Abstände darauf basierend.</td>
+            </tr>
+            <tr>
+              <td><strong>Bahnabstandsmodus</strong><br><span class="param-condition">Angezeigt, wenn Räumstrategie auf Offset-Bahnen - Konzentrisch, streifenfrei oder Schraffur - Richtungsgebundene Linienabdeckung steht</span><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>Überlappung % / Linien pro cm / Linien pro Zoll</td>
+              <td>Überlappung %</td>
+              <td>Isolationsfräsen, Kupferfreifräsen</td>
+              <td>Legt fest, wie der Abstand aufeinanderfolgender Laserbahnen definiert wird. Überlappung nutzt einen Prozentsatz des Spots. Linien/cm und LPI bestimmen die Dichte direkt.</td>
+            </tr>
+            <tr>
+              <td><strong>Bahnüberlappung</strong><br><span class="param-condition">Angezeigt, wenn Räumstrategie auf Offset-Bahnen - Konzentrisch, streifenfrei oder Schraffur - Richtungsgebundene Linienabdeckung steht und Bahnabstandsmodus auf Überlappung %</span><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>Isolationsfräsen, Kupferfreifräsen</td>
+              <td>Prozentualer Spotdurchmesser, um den sich benachbarte Bahnen überlappen. Kleinere Werte verbessern den Abtrag, verlängern aber die Dauer. 50% ist ein guter Startwert; auf 30% senken, falls Riefen bleiben.</td>
+            </tr>
+            <tr>
+              <td><strong>Linien pro cm</strong><br><span class="param-condition">Angezeigt, wenn Räumstrategie auf Offset-Bahnen - Konzentrisch, streifenfrei oder Schraffur - Richtungsgebundene Linienabdeckung steht und Bahnabstandsmodus auf Linien pro cm</span><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>1 - 1000 Linien/cm</td>
+              <td>200</td>
+              <td>Isolationsfräsen, Kupferfreifräsen</td>
+              <td>Anzahl der Laserbahnen pro Zentimeter. Höhere Werte erzeugen eine dichtere Abdeckung.</td>
+            </tr>
+            <tr>
+              <td><strong>Linien pro Zoll (LPI)</strong><br><span class="param-condition">Angezeigt, wenn Räumstrategie auf Offset-Bahnen - Konzentrisch, streifenfrei oder Schraffur - Richtungsgebundene Linienabdeckung steht und Bahnabstandsmodus auf Linien pro Zoll</span><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>5 - 2540 Linien/Zoll</td>
+              <td>508</td>
+              <td>Isolationsfräsen, Kupferfreifräsen</td>
+              <td>Anzahl der Laserbahnen pro Zoll. Höhere Werte erzeugen eine dichtere Abdeckung.</td>
+            </tr>
+            <tr>
+              <td><strong>Schraffurdurchläufe</strong><br><span class="param-condition">Angezeigt, wenn Räumstrategie auf Schraffur - Richtungsgebundene Linienabdeckung steht</span><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>1 - 8</td>
+              <td>2</td>
+              <td>Isolationsfräsen, Kupferfreifräsen</td>
+              <td>Anzahl der auszuführenden Schraffurdurchläufe. Jeder Durchlauf wird zum Basiswinkel gedreht, um gleichmäßige Abdeckung ohne Riefen zu erzielen.</td>
+            </tr>
+            <tr>
+              <td><strong>Schraffurwinkel</strong><br><span class="param-condition">Angezeigt, wenn Räumstrategie auf Schraffur - Richtungsgebundene Linienabdeckung steht</span><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>0 - 180 °</td>
+              <td>45</td>
+              <td>Isolationsfräsen, Kupferfreifräsen</td>
+              <td>Winkel der Schraffurlinien in Grad. Bei paralleler Schraffur laufen die Linien in diesem Winkel. Bei Kreuzschraffur läuft der zweite Satz senkrecht (Winkel + 90°). 45° ist ein bewährter Standardwert - er kreuzt sowohl horizontale als auch vertikale Leiterbahnen.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Schnittparameter</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Schnittseite</strong><br><span class="param-condition">Maschinenklasse: Laser</span></td>
+              <td>Außen (Schnittspalt nach außen) / Innen (Schnittspalt nach innen) / Auf Linie (keine Kompensation)</td>
+              <td>Außen (Schnittspalt nach außen)</td>
+              <td>Platinenausschnitt, Bohren</td>
+              <td>Wo die Schnittfuge des Lasers relativ zur Platinenkontur liegt.
+
+• Außen: Der Laser schneidet außerhalb der Linie (die Platine behält ihre volle Größe).
+• Innen: Der Laser schneidet innerhalb der Linie (die Platine schrumpft um die Schnittfuge).
+• Auf Linie: Der Laser folgt exakt der Linie (die Platine schrumpft auf jeder Seite um die halbe Schnittfuge).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Ausschnitt-Einstellungen</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Schnittseite</strong></td>
+              <td>Außen / Innen / Auf Pfad (Mittellinie)</td>
+              <td>Außen</td>
+              <td>Platinenausschnitt</td>
+              <td>Wo das Werkzeug relativ zur Kontur läuft. Außen entfernt Material um die Form herum. Innen räumt innerhalb. Auf Pfad zentriert das Werkzeug auf der Linie.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Bohrstrategie</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bohrungen fräsen</strong><br><span class="param-condition">Angezeigt, wenn Mehrwerkzeug-Bohren deaktiviert ist</span></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>Bohren</td>
+              <td>Wenn aktiv, werden für Bohrungen, die größer als der Fräser sind, Kreisfräsbahnen erzeugt. Wenn inaktiv, wird im Zentrum zentriert/gebohrt.</td>
+            </tr>
+            <tr>
+              <td><strong>Bahnüberlappung</strong><br><span class="param-condition">Angezeigt, wenn Mehrwerkzeug-Bohren deaktiviert und Bohrungen fräsen aktiviert ist</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>Bohren</td>
+              <td>Prozentualer Werkzeugdurchmesser-Überlapp bei jedem konzentrischen Fräsring in übergroßen Bohrungen.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>Z-Strategie</h2>
+        <h3>Schnittstrategie</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Eintauchtyp</strong></td>
+              <td>Eintauchen (vertikal)</td>
+              <td>Eintauchen (vertikal)</td>
+              <td>Isolationsfräsen, Kupferfreifräsen, Platinenausschnitt, Lötschablone (Exp.)</td>
+              <td>Wie das Werkzeug ins Material eintaucht. Eintauchen: vertikal. Rampe: diagonal. Helix: abwärts spiralförmig.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Tiefe &amp; Durchläufe</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Schnitttiefe</strong></td>
+              <td>-10 - 0 mm</td>
+              <td>-0.1</td>
+              <td>Isolationsfräsen, Kupferfreifräsen, Platinenausschnitt, Bohren, Lötschablone (Exp.)</td>
+              <td>Finale Zieltife für alle Schnitte relativ zur Materialoberfläche (Z=0). Sollte ein negativer Wert sein (z. B. -0.05mm).</td>
+            </tr>
+            <tr>
+              <td><strong>Mehrtiefenschnitt</strong></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>Isolationsfräsen, Kupferfreifräsen, Platinenausschnitt, Lötschablone (Exp.)</td>
+              <td>Aktiviert mehrere Durchläufe auf verschiedenen Tiefen für tiefe Schnitte. Schont das Werkzeug.</td>
+            </tr>
+            <tr>
+              <td><strong>Tiefe pro Durchlauf</strong><br><span class="param-condition">Angezeigt, wenn Mehrtiefenschnitt aktiviert ist</span></td>
+              <td>0.001 - 5 mm</td>
+              <td>0.1</td>
+              <td>Isolationsfräsen, Kupferfreifräsen, Platinenausschnitt, Lötschablone (Exp.)</td>
+              <td>Inkrementelle Zustellung pro Durchlauf bei Mehrfachtiefen-Schnitten. Kleiner = schonender fürs Werkzeug.</td>
+            </tr>
+            <tr>
+              <td><strong>Mehrebenen-Fräsen</strong><br><span class="param-condition">Angezeigt, wenn Bohrungen fräsen aktiviert ist</span></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>Bohren</td>
+              <td>Größere Bohrungen in mehreren Z-Ebenen statt in einem Volltiefenschnitt fräsen. Schonend für kleine Fräser.</td>
+            </tr>
+            <tr>
+              <td><strong>Tiefe pro Durchlauf</strong><br><span class="param-condition">Angezeigt, wenn Bohrungen fräsen und Mehrebenen-Fräsen aktiviert sind</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>0.5</td>
+              <td>Bohren</td>
+              <td>Materialabtrag pro Z-Ebene beim Fräsen einer größeren Bohrung.</td>
+            </tr>
+            <tr>
+              <td><strong>Eintauchmethode</strong><br><span class="param-condition">Angezeigt, wenn Bohrungen fräsen aktiviert ist</span></td>
+              <td>Helix (spiralförmig) / Eintauchen (vertikal)</td>
+              <td>Helix (spiralförmig)</td>
+              <td>Bohren</td>
+              <td>Wie der Fräser in die Bohrung eintaucht. Helix fährt spiralförmig sanft ein; Eintauchen senkt vertikal ab (erfordert Zentrumschnitt).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Ausschnitt-Einstellungen</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Anzahl der Haltestege</strong></td>
+              <td>0 - 12</td>
+              <td>0</td>
+              <td>Platinenausschnitt</td>
+              <td>Anzahl der Haltestege, die das Werkstück beim Konturfräsen im Rohteil sichern.</td>
+            </tr>
+            <tr>
+              <td><strong>Stegbreite</strong></td>
+              <td>0.1 - 10 mm</td>
+              <td>0.5</td>
+              <td>Platinenausschnitt</td>
+              <td>Länge jedes Haltestegs in mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Steghöhe</strong></td>
+              <td>0.1 - 5 mm</td>
+              <td>0.5</td>
+              <td>Platinenausschnitt</td>
+              <td>Dicke des verbleibenden Haltestegs. -0.5mm bei einem Schnitt auf -1.8mm hinterlässt einen 0.5mm dicken Steg.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Bohrstrategie</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Zustelltiefe (Peck)</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>Bohren</td>
+              <td>Bohrtiefe vor jedem Spanbruch/Rückzug beim Tieflochbohren. Mit Zyklen ist dies das Q-Wort von G83/G73; ohne Zyklen erzeugt EasyCAM die Schleife selbst. 0 oder Zyklus 'Keiner' bohrt in einem Zug. Eine Bohrwerkzeug-Zeile kann einen eigenen Wert definieren.</td>
+            </tr>
+            <tr>
+              <td><strong>Verweilzeit</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>Bohren</td>
+              <td>Pausendauer am Grund der Bohrung (Sekunden). Verbessert Spanauswurf und reduziert Gratbildung.</td>
+            </tr>
+            <tr>
+              <td><strong>Rückzugshöhe</strong></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Bohren</td>
+              <td>Rückzugshöhe zwischen Bohrungen. Sollte die Platine sicher freigeben, aber Leerwege minimieren.</td>
+            </tr>
+            <tr>
+              <td><strong>Bohrzyklus</strong></td>
+              <td>Keiner (G0 + G1) / G81 - Einfaches Bohren / G82 - Bohren mit Verweilzeit / G83 - Entspanen (Vollrückzug) / G73 - Spanbrechen</td>
+              <td>Keiner (G0 + G1)</td>
+              <td>Bohren</td>
+              <td>Vorprogrammierter Bohrzyklus. G83 (Tieflochbohren) zieht das Werkzeug periodisch zurück, um Späne zu entfernen.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>Vorschübe &amp; Bahnen</h2>
+        <h3>Vorschübe &amp; Drehzahlen</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Vorschubgeschwindigkeit</strong></td>
+              <td>1 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>alle Operationen</td>
+              <td>Geschwindigkeit, mit der sich das Werkzeug beim Schneiden bewegt (mm/min oder in/min).</td>
+            </tr>
+            <tr>
+              <td><strong>Eintauchvorschub</strong></td>
+              <td>1 - 2000 mm/min</td>
+              <td>&mdash;</td>
+              <td>alle Operationen</td>
+              <td>Geschwindigkeit, mit der das Werkzeug ins Material eintaucht (mm/min oder in/min). Meist geringer als der Vorschub.</td>
+            </tr>
+            <tr>
+              <td><strong>Spindeldrehzahl</strong></td>
+              <td>100 - 30000 RPM</td>
+              <td>10000</td>
+              <td>alle Operationen</td>
+              <td>Drehzahl der Frässpindel (U/min). Höhere Drehzahlen für kleinere Werkzeugdurchmesser.</td>
+            </tr>
+            <tr>
+              <td><strong>Spindelanlaufzeit</strong></td>
+              <td>0 - 60 s</td>
+              <td>1</td>
+              <td>alle Operationen</td>
+              <td>Wartezeit in Sekunden nach Spindelanlauf. Wichtig für schwere Spindeln mit hoher Massenträgheit zum Hochlaufen.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Bahneinstellungen</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Werte</th><th scope="col">Standard</th><th scope="col">Gilt für</th><th scope="col">Wirkung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Werkzeugbahnen optimieren</strong><br><span class="param-condition">Maschinenklasse: Fräse</span></td>
+              <td>an / aus</td>
+              <td>an</td>
+              <td>alle Operationen</td>
+              <td>Sortiert und bereinigt Bahnen zur Minimierung von Leerfahrten. Zur Fehlersuche deaktivieren, um die Originalreihenfolge zu sehen.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Fußzeile">
+      <p>
+        <a href="#doc-content" draggable="false">Nach oben</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Entwicklung unterstützen</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">AGPLv3-lizenziert</a> |
+        <a href="https://www.eltryus.design/" draggable="false">von ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "de", map = {"en":"parameters","pt":"parameters.pt.html","es":"parameters.es.html","fr":"parameters.fr.html","de":"parameters.de.html","vi":"parameters.vi.html","zh":"parameters.zh.html","ar":"parameters.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

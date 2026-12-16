@@ -146,7 +146,7 @@
       <a href="/easyshape5000/" draggable="false">Mở ứng dụng</a>
       <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Kho GitHub (mở trong tab mới)">GitHub</a>
 
-      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="vi" selected>Tiếng Việt</option><option value="zh">中文</option></select><!-- doc-i18n:/nav -->
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi" selected>Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
 
       <button id="theme-toggle" class="btn btn--icon" title="Đổi giao diện" aria-label="Đổi giao diện">
         <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
@@ -1590,7 +1590,7 @@
 <!-- doc-i18n:start -->
 <script>
 (function () {
-  var here = "vi", map = {"en":"accessibility","vi":"accessibility.vi.html","zh":"accessibility.zh.html"}, KEY = 'cam-language';
+  var here = "vi", map = {"en":"accessibility","pt":"accessibility.pt.html","es":"accessibility.es.html","fr":"accessibility.fr.html","de":"accessibility.de.html","vi":"accessibility.vi.html","zh":"accessibility.zh.html","ar":"accessibility.ar.html"}, KEY = 'cam-language';
   var q = new URLSearchParams(location.search).get('lang');
   try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
   var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}

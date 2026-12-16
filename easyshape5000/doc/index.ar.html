@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/index.html
+    @description EasyShape5000 Documentation
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>توثيق EasyShape5000 - أدلة ومرجع CAM لماكينات CNC</title>
+
+  <meta name="description" content="توثيق EasyShape5000: برنامج CAM لراوتر CNC من ملفات SVG وSTL. عمليات المحيط والجيب والثقب والنقش وحفر V والنقش البارز ثلاثي الأبعاد والتشغيل الدوار على المحور الرابع.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/">
+  <meta property="og:title" content="توثيق EasyShape5000 - أدلة ومرجع CAM لماكينات CNC">
+  <meta property="og:description" content="EasyShape5000 documentation: CNC router CAM from SVG and STL. Profile, pocket, drill, engrave, V-carve, 3D relief and 4th-axis rotary operations.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="ar_AR">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "توثيق EasyShape5000",
+        "headline": "توثيق EasyShape5000",
+        "description": "أدلة ومرجع لسير عمل التفريز بـ CNC في EasyShape5000: قطع المحيط، وتفريغ الجيوب، والثقب، والنقش، وحفر V، والنقش البارز ثلاثي الأبعاد، والتشغيل الدوار على المحور الرابع.",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg",
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-06-17",
+        "dateModified": "2026-11-10",
+        "hasPart": [
+          { "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article" },
+          { "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article" },
+          { "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article" },
+          { "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#article" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/guide#article",
+        "headline": "دليل سير عمل التفريز في EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/guide"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/operations#article",
+        "headline": "دليل العمليات في EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/operations"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/parameters#article",
+        "headline": "دليل المعاملات في EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/parameters"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#article",
+        "headline": "دليل إمكانية الوصول في EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/accessibility"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "التوثيق", "item": "https://cam.eltryus.design/easyshape5000/doc/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="الصفحة الرئيسية لـ EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><span aria-current="page">التوثيق</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="تبديل قائمة التنقل" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="التنقل الرئيسي">
+      <a href="guide.ar.html" draggable="false">دليل سير العمل</a>
+      <a href="operations.ar.html" draggable="false">العمليات</a>
+      <a href="parameters.ar.html" draggable="false">المعاملات</a>
+      <a href="accessibility.ar.html" draggable="false">إمكانية الوصول</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">تشغيل التطبيق</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="مستودع GitHub (يفتح في علامة تبويب جديدة)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar" selected>العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="تبديل السمة" aria-label="تبديل السمة">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper">
+    <main id="doc-content" class="doc-main doc-main--wide">
+
+        <div class="callout callout--warning">
+          <p>التطوير يسير بسرعة، وقد يكون التوثيق قديمًا. تابع بشيء من الحذر.</p>
+        </div>
+
+        <section class="hero">
+          <h1>توثيق EasyShape5000</h1>
+          <p class="tagline">القطع المستوي وحفر V والنقش البارز ثلاثي الأبعاد والتشغيل الدوار على المحور الرابع، من SVG وSTL</p>
+
+          <figure>
+            <img src="../../images/EasyShape5000_workspace.webp" width="1152" height="648" alt="مساحة عمل EasyShape5000 مع هندسة SVG محمّلة">
+            <figcaption>مساحة عمل EasyShape5000 مع هندسة SVG محمّلة</figcaption>
+          </figure>
+
+          <div class="hero-actions">
+            <a href="../" class="btn btn--primary" draggable="false">تشغيل التطبيق</a>
+            <a href="guide.ar.html" class="btn btn--secondary" draggable="false">دليل سير العمل المفصّل</a>
+          </div>
+        </section>
+
+        <section id="introduction">
+          <h2>ما هو EasyShape5000؟</h2>
+          <p>EasyShape5000 أداة CAM مفتوحة المصدر تعمل في المتصفح لماكينات راوتر CNC. تقرأ رسومات SVG وشبكات STL وتكتب G-code: قطع المحيط وتفريغ الجيوب والثقب والنقش من المتجهات، وحفر V والنقش البارز ثلاثي الأبعاد والتشغيل الدوار على المحور الرابع من الشبكات. بديل يعمل أصلًا في المتصفح لـ Easel أو Carbide Create لا يتوقف عند الأعمال المستوية.</p>
+          <p>مثل تطبيقه الشقيق <a href="/easytrace5000/doc/index.ar.html" draggable="false">EasyTrace5000</a> المصمَّم لتصنيع لوحات الدوائر المطبوعة (PCB)، يعمل كل شيء على جهازك. لا تثبيت، ولا سحابة، ولا حسابات.</p>
+          <div class="callout callout--info">
+            <h3>الحالة الراهنة</h3>
+            <p>المحيط والجيب والثقب والنقش مستقرة. أما المجموعة ثلاثية الأبعاد - حفر V والنقش البارز والتشغيل الدوار بنمطيه المستمر والمفهرس 3+1 - فهي أحدث وقيد الاختبار النشط، وكذلك التغيير التلقائي للأدوات. أبلغ عن أي شيء غريب على <a href="https://github.com/RicardoJCMarques/EasyCAM5000/issues" target="_blank" draggable="false">GitHub</a>.</p>
+          </div>
+        </section>
+
+        <section id="operations">
+          <h2>العمليات</h2>
+          <p>تُسنَد العمليات <strong>لكل شكل</strong>. حدد الأشكال، وأسقطها في حاوية عملية، واضبط المعاملات، ثم ولِّد. سبع عمليات تنتج مسارات أداة حاليًا.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">العملية</th>
+                <th scope="col">الوظيفة</th>
+                <th scope="col">المصدر</th>
+                <th scope="col">الحالة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>قطع المحيط</strong></td>
+                <td>يقطع على امتداد محيط - من الخارج أو الداخل أو على الخط - مع ألسنة تثبيت اختيارية</td>
+                <td>SVG</td><td>مستقر</td>
+              </tr>
+              <tr>
+                <td><strong>تفريغ الجيب</strong></td>
+                <td>يفرّغ داخل شكل مغلق، تاركًا الأشكال المتداخلة قائمة كجزر</td>
+                <td>SVG</td><td>مستقر</td>
+              </tr>
+              <tr>
+                <td><strong>ثقب الثقوب</strong></td>
+                <td>يحوّل الدوائر والأشكال المستطيلة المستديرة إلى ثقوب أو مجارٍ، مع استراتيجية تُختار لكل حجم</td>
+                <td>SVG</td><td>مستقر</td>
+              </tr>
+              <tr>
+                <td><strong>نقش</strong></td>
+                <td>يتبع المسار تمامًا دون إزاحة، على هندسة مفتوحة أو مغلقة</td>
+                <td>SVG</td><td>مستقر</td>
+              </tr>
+              <tr>
+                <td><strong>حفر V</strong></td>
+                <td>حفر متغير العمق يتبع عرض الشكل، مع أرضيات مسطحة حيث تبلغ الريشة أقصى عمقها</td>
+                <td>SVG</td><td>تجريبي</td>
+              </tr>
+              <tr>
+                <td><strong>نقش بارز / نحت 2.5D</strong></td>
+                <td>ينحت شبكة كسطح، مع أشواط تخشين وشوط تنعيم</td>
+                <td>STL</td><td>تجريبي</td>
+              </tr>
+              <tr>
+                <td><strong>تشغيل دوار / المحور الرابع</strong></td>
+                <td>تشغيل مستمر أثناء دوران الخام، أو أوجه مسطحة بزوايا ثابتة (مفهرس 3+1)</td>
+                <td>STL</td><td>تجريبي</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>الغرض من كل عملية والأدوات التي تحتاجها والمعاملات التي تتيحها موجودة في <a href="operations.ar.html" draggable="false">دليل العمليات</a>.</p>
+        </section>
+
+        <section id="supported-formats">
+          <h2>تنسيقات الملفات المدعومة</h2>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h3>SVG (رسومات متجهة قابلة للتحجيم)</h3>
+              <p>دعم كامل للمسارات بما فيها الخطوط والأقواس ومنحنيات Bézier التربيعية والتكعيبية. تُحفظ بنى المجموعات من Inkscape أو Illustrator أو Figma في شجرة المشهد. النسخ المستنسخة (Clones) ومسارات القص غير مدعومة.</p>
+            </div>
+            <div class="feature-card">
+              <h3>STL (شبكة)</h3>
+              <p>ثنائي وASCII، لأعمال النقش البارز والتشغيل الدوار. تُقطَّع الشبكة في كل مرة تولّد فيها، لذا تبقى الدقة معاملًا للعملية، وموضعها - X وY وZ وميلها - من شأن «تحويل الشكل» لا إعدادًا للاستيراد.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="quick-start">
+          <h2>البدء السريع</h2>
+          <ol>
+            <li><strong>الاستيراد:</strong> اسحب وأفلت ملف SVG - أو STL للنقش البارز والتشغيل الدوار - على اللوحة، أو استخدم «الإجراءات» ثم «استيراد الملفات…» (<kbd>I</kbd>).</li>
+            <li><strong>التحديد:</strong> انقر على الأشكال في اللوحة أو في شجرة المشهد. استخدم Shift مع النقر أو اسحب مستطيل تحديد لاختيار عدة أشكال.</li>
+            <li><strong>الإسناد:</strong> اختر عملية من علامات التبويب على اليمين. تُسقط الأشكال في حاوية جديدة.</li>
+            <li><strong>الهندسة:</strong> اضبط «الأداة» و«رقم الأداة» و«جهة القطع» و«التداخل الجانبي» وما تبقى، ثم ولِّد.</li>
+            <li><strong>العمق:</strong> للعمليات المستوية فقط - اضبط عمق القطع والأشواط والدخول، ثم <em>توليد المعاينة</em>.</li>
+            <li><strong>مسارات الأداة:</strong> اضبط السرعات ومعدلات التغذية، ثم <em>حساب مسارات الأداة</em>. تنتقل اللوحة إلى العرض ثلاثي الأبعاد؛ ويعيدك زر العرض في شريط الأدوات أو <kbd>F2</kbd>.</li>
+            <li><strong>التصدير:</strong> افتح «مدير التصدير»، ورتّب عملياتك، واختر معالجًا لاحقًا، ثم نزّل الملف.</li>
+          </ol>
+          <p>يشرح <a href="guide.ar.html" draggable="false">دليل سير العمل</a> كل ذلك بالتفصيل.</p>
+        </section>
+
+        <section id="comparison">
+          <h2>EasyShape أم EasyTrace؟</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">EasyShape5000</th>
+                <th scope="col">EasyTrace5000</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">مصمَّم لـ</th><td>التفريز العام بـ CNC</td><td>تصنيع لوحات PCB</td></tr>
+              <tr><th scope="row">المدخلات</th><td>SVG, STL</td><td>Gerber, Excellon, SVG</td></tr>
+              <tr><th scope="row">نموذج العمل</th><td>مخطط مشهد، عملية لكل شكل</td><td>ملف واحد لكل عملية</td></tr>
+              <tr><th scope="row">التحويلات</th><td>نقل وتدوير وتحجيم وعكس لكل شكل، ومجموعات متداخلة</td><td>أصل اللوحة، والتدوير، والعكس</td></tr>
+              <tr><th scope="row">تراجع / إعادة</th><td>سجل كامل</td><td>لا</td></tr>
+              <tr><th scope="row">الماكينات</th><td>راوتر CNC</td><td>راوتر CNC، ليزر، سكين فينيل/سحب</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="shortcuts">
+          <h2>اختصارات لوحة المفاتيح</h2>
+          <p>لكل ما هنا زر أو عنصر قائمة أيضًا - هذه هي الاختصارات بعد أن تألف التطبيق.</p>
+          <div class="feature-grid">
+            <div class="feature-card">
+                <h3>العرض</h3>
+                <ul class="key-list">
+                  <li><kbd>F</kbd> / <kbd>=</kbd> / <kbd data-i18n="keys.home">Home</kbd> ملاءمة العرض</li>
+                  <li><kbd>+</kbd> / <kbd>-</kbd> تكبير / تصغير</li>
+                  <li><kbd>G</kbd> تبديل الشبكة</li>
+                  <li><kbd>W</kbd> تبديل الإطار السلكي</li>
+                  <li><kbd>B</kbd> / <kbd>C</kbd> نقطة الأصل إلى أسفل اليسار / المركز</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+              <h3>العرض ثلاثي الأبعاد</h3>
+              <ul class="key-list">
+                <li><kbd>F2</kbd> التبديل بين 2D / 3D</li>
+                <li>اسحب للدوران، واستخدم العجلة للتكبير</li>
+              </ul>
+            </div>
+            <div class="feature-card">
+              <h3>التحديد</h3>
+              <ul class="key-list">
+                <li><kbd>Click</kbd> تحديد شكل</li>
+                <li><kbd data-i18n="keys.shift">Shift</kbd>+<kbd>Click</kbd> تبديل التحديد</li>
+                <li><kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>A</kbd> تحديد الكل</li>
+                <li><kbd>Alt</kbd>+<kbd>Click</kbd> التحديد داخل مجموعة</li>
+              </ul>
+            </div>
+            <div class="feature-card">
+              <h3>المشهد</h3>
+              <ul class="key-list">
+                <li><kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>G</kbd> تجميع</li>
+                <li><kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>G</kbd> فك التجميع</li>
+                <li><kbd data-i18n="keys.delete">Delete</kbd> حذف المحدد</li>
+              </ul>
+            </div>
+            <div class="feature-card">
+              <h3>التحرير</h3>
+              <ul class="key-list">
+                <li><kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd>Z</kbd> تراجع</li>
+                <li><kbd data-i18n="keys.ctrl">Ctrl</kbd>+<kbd data-i18n="keys.shift">Shift</kbd>+<kbd>Z</kbd> إعادة</li>
+                <li><kbd>I</kbd> استيراد الملفات</li>
+              </ul>
+            </div>
+            <div class="feature-card">
+              <h3>التنقل</h3>
+              <ul class="key-list">
+                <li><kbd>F6</kbd> التنقل بين مناطق التركيز</li>
+                <li><kbd>F1</kbd> شاشة المساعدة</li>
+                <li><kbd data-i18n="keys.escape">Esc</kbd> إغلاق / إلغاء التحديد</li>
+              </ul>
+              </div>
+          </div>
+        </section>
+
+        <section id="post-processors">
+          <h2>المعالجات اللاحقة</h2>
+          <p>تأتي مع الحزمة عشر لهجات، مشتركة مع EasyTrace5000:</p>
+          <p>GRBL &middot; grblHAL &middot; UCCNC &middot; Mach3 &middot; LinuxCNC &middot; Fanuc &middot; WinPC-NC &middot; Makera (Carvera) &middot; Marlin &middot; Roland RML</p>
+          <p>يحدد كل منها امتداد الملف وتنسيق الأقواس ولهجة تغيير الأداة الخاصة به.</p>
+
+          <div class="callout callout--warning">
+            <h4>افحص المعالج اللاحق الجديد قبل الاعتماد عليه</h4>
+            <p>هذه المعالجات مستخدمة وتعمل، لكن عبارة «وحدة التحكم X، البرنامج الثابت Y» تغطي نطاقًا واسعًا ولا يستطيع شخص واحد اختبارها كلها. اقرأ أول برنامج ينتجه معالج لاحق جديد، أو شغّله في الهواء، ثم <a href="https://github.com/RicardoJCMarques/EasyCAM5000/discussions" target="_blank" draggable="false">أخبرنا كيف سار الأمر</a> - فمعرفة ما يعمل مفيدة بقدر معرفة ما لا يعمل.</p>
+            <p>الاستثناءان هما <strong>Fanuc</strong> و<strong>WinPC-NC</strong>، الموسومان بـ <em>مشعّ</em> في منتقي المعالج اللاحق: لم يُختبرا إلا قليلًا أو لم يُختبرا بعد، فتعامل معهما على أنهما غير مكتملين.</p>
+          </div>
+        </section>
+
+        <section id="sponsors" class="sponsors-section">
+          <h2>رعاة المشروع</h2>
+          <p>EasyShape5000 برنامج مفتوح المصدر يدعمه رعاة من المجتمع.</p>
+
+          <div class="sponsor-grid">
+            <a href="https://fablabbenfica.pt/fabacademyLisboa/" class="sponsor-slot sponsor-slot--filled" target="_blank" rel="noopener noreferrer" title="Fab Academy @ Fab Lab Benfica" draggable="false" aria-label="زُر صفحة Fab Academy في Fab Lab Benfica.">
+              <img src="../../images/sponsors/sponsor-FabAcademy@FabLabBenfica.webp" alt="راعٍ - Fab Academy @ Fab Lab Benfica" width="378" height="180" loading="lazy" decoding="async">
+            </a>
+
+            <a href="/#support" class="sponsor-slot sponsor-slot--empty" title="كن راعيًا" draggable="false" aria-label="خانة رعاية متاحة 2. انقر لفتح خيارات الدعم والرعاية.">
+              <div class="slot-content" aria-hidden="true">
+                <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+                <span>شعارك</span>
+              </div>
+            </a>
+
+            <a href="/#support" class="sponsor-slot sponsor-slot--empty" title="كن راعيًا" draggable="false" aria-label="خانة رعاية متاحة 3. انقر لفتح خيارات الدعم والرعاية.">
+              <div class="slot-content" aria-hidden="true">
+                <svg class="cam-icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"></use></svg>
+                <span>شعارك</span>
+              </div>
+            </a>
+          </div>
+
+          <p><a href="/#support" draggable="false" aria-label="اعرف المزيد عن أن تصبح راعيًا">كن راعيًا &larr;</a></p>
+          <p class="sponsor-note">شعارك معروض هنا وفي التوثيق</p>
+        </section>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="التذييل">
+      <p>
+        <a href="#doc-content" draggable="false">العودة إلى الأعلى</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">دعم التطوير</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">مرخص بموجب AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">بواسطة ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "ar", map = {"en":"./","pt":"index.pt.html","es":"index.es.html","fr":"index.fr.html","de":"index.de.html","vi":"index.vi.html","zh":"index.zh.html","ar":"index.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

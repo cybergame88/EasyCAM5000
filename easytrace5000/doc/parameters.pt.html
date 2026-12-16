@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easytrace5000/doc/parameters.html
+    @description EasyTrace5000 Parameter Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyTrace5000 Doc - Guia de Parâmetros</title>
+
+  <meta name="description" content="Todos os parâmetros do EasyTrace5000 com intervalos e valores predefinidos - número da ferramenta, furação multiferramenta, profundidades, avanços e definições de laser, agrupados por etapa.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easytrace5000/doc/parameters">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easytrace5000/doc/parameters">
+  <meta property="og:title" content="EasyTrace5000 Doc - Guia de Parâmetros">
+  <meta property="og:description" content="Todos os parâmetros do EasyTrace5000 com intervalos e valores predefinidos - número da ferramenta, furação multiferramenta, profundidades, avanços e definições de laser, agrupados por etapa.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-trace.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="pt_PT">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "pt",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easytrace5000/#app",
+        "name": "EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs",
+        "name": "Documentação do EasyTrace5000",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "name": "EasyTrace5000 Doc - Guia de Parâmetros",
+        "inLanguage": "pt",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-trace.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#article",
+        "headline": "Guia de Parâmetros do EasyTrace5000",
+        "description": "Todos os parâmetros do EasyTrace5000: intervalos, valores predefinidos e o que fazem, agrupados por Geometria, Estratégia, Máquina e Laser.",
+        "image": "https://cam.eltryus.design/images/social-trace.jpg",
+        "url": "https://cam.eltryus.design/easytrace5000/doc/parameters",
+        "inLanguage": "pt",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easytrace5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easytrace5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2025-01-16",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easytrace5000/doc/parameters#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyTrace5000", "item": "https://cam.eltryus.design/easytrace5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Documentação", "item": "https://cam.eltryus.design/easytrace5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Parâmetros", "item": "https://cam.eltryus.design/easytrace5000/doc/parameters" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#doc-content" class="skip-link">Saltar para o Conteúdo Principal</a>
+
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="Página inicial do EasyCAM5000">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Navegação estrutural">
+      <ol>
+        <li><a href="/easytrace5000/" draggable="false">EasyTrace5000</a></li>
+        <li><a href="index.pt.html" draggable="false">Documentação</a></li>
+        <li><span aria-current="page">Parâmetros</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Alternar Menu de Navegação" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Navegação Principal">
+      <a href="cnc.pt.html" draggable="false">Guia CNC</a>
+      <a href="laser.pt.html" draggable="false">Guia Laser</a>
+      <a href="operations.pt.html" draggable="false">Operações</a>
+      <a href="parameters.pt.html" class="active" aria-current="page" draggable="false">Parâmetros</a>
+      <a href="accessibility.pt.html" draggable="false">Acessibilidade</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easytrace5000/" draggable="false">Abrir a Aplicação</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="Repositório GitHub (abre num novo separador)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt" selected>Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Alternar Tema" aria-label="Alternar Tema">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <nav class="doc-sidebar" id="toc" aria-label="Índice">
+      <p class="doc-sidebar-title">Conteúdo</p>
+      <ol>
+        <li><a href="#reading-this-page" draggable="false">Como Ler Esta Página</a></li>
+<!-- PARAMS-TOC:BEGIN - generated by build-doc-params.js, do not edit -->
+        <li><a href="#machine-settings" draggable="false">Configurações da Máquina</a></li>
+        <li><a href="#stage-geometry" draggable="false">Geometria XY</a></li>
+        <li><a href="#stage-strategy" draggable="false">Estratégia Z</a></li>
+        <li><a href="#stage-machine" draggable="false">Avanços e Percursos</a></li>
+<!-- PARAMS-TOC:END -->
+      </ol>
+    </nav>
+
+    <main id="doc-content" class="doc-main">
+      <div class="callout callout--warning">
+        <p>O desenvolvimento avança depressa e a documentação pode estar desatualizada. Proceda com alguma cautela.</p>
+      </div>
+
+      <section class="hero">
+        <h1>Guia de Parâmetros do EasyTrace5000</h1>
+        <p class="tagline">Cada campo, o seu intervalo, o seu valor predefinido e o que altera</p>
+      </section>
+
+      <section id="reading-this-page">
+        <h2>Como Ler Esta Página</h2>
+        <p>Os parâmetros estão agrupados pela <strong>etapa</strong> em que aparecem e depois pelo título da secção sob a qual se encontram no painel. É a ordem pela qual os encontra na aplicação: Geometria de Origem antes de gerar os desvios, Estratégia Z antes da pré-visualização, Avanços e Percursos antes dos percursos de ferramenta.</p>
+
+        <p>Quatro colunas merecem explicação:</p>
+        <dl>
+          <dt>Valores</dt>
+          <dd>O intervalo que o campo aceita, ou as opções da lista pendente. Entradas fora do intervalo são rejeitadas pelo formulário em vez de serem silenciosamente limitadas.</dd>
+          <dt>Predefinição</dt>
+          <dd>O valor com que uma operação nova começa. Os campos derivados da ferramenta não têm predefinição - são preenchidos a partir da ferramenta que escolher.</dd>
+          <dt>Aplica-se a</dt>
+          <dd>Quais as operações que mostram o campo. Um campo que não encontra é normalmente um que pertence a outro tipo de operação.</dd>
+          <dt>Visível quando</dt>
+          <dd>Vários campos são condicionais e só aparecem quando outra definição está ativa, ou tem um valor específico. Se um parâmetro está documentado aqui mas falta no seu painel, é por isso.</dd>
+        </dl>
+
+        <div class="callout callout--info">
+          <h4>A máquina também filtra o formulário</h4>
+          <p>Alguns parâmetros só existem num tipo de máquina. Um campo marcado com uma máquina não aparece nas outras - as definições de preenchimento laser nunca surgem numa operação de fresadora, e a profundidade e o avanço nunca surgem numa operação laser. Onde nada está marcado, o campo é de fresadora.</p>
+        </div>
+
+        <div class="callout callout--info">
+          <h4>O mesmo texto está na aplicação</h4>
+          <p>Cada descrição abaixo é o texto de ajuda desse campo - passe o cursor sobre o <strong>?</strong> ao lado de qualquer rótulo para o ver no local. Esta página e a aplicação leem do mesmo pacote de textos, por isso não podem divergir.</p>
+        </div>
+
+        <p>Para o que cada operação <em>faz</em>, consulte o <a href="operations.pt.html" draggable="false">Guia de Operações</a>. Para a forma como as etapas se encaixam, consulte <a href="cnc.pt.html#how-a-job-works" draggable="false">Como Funciona um Trabalho</a>.</p>
+
+        <div class="callout callout--warning">
+          <h4>As configurações da máquina não estão nesta página</h4>
+          <p>Pós-processador, Z seguro e de deslocação, avanço rápido, unidades, espessura da PCB, números de linha, compensação de comprimento da ferramenta e diâmetro do ponto laser aplicam-se a todo o trabalho e não a cada operação. São abordados na <a href="cnc.pt.html#machine-reference" draggable="false">Referência das Configurações da Máquina</a>.</p>
+        </div>
+      </section>
+
+<!-- PARAMS:BEGIN - generated by build-doc-params.js, do not edit -->
+      <section id="machine-settings">
+        <h2>Configurações da Máquina</h2>
+        <p>Aplicam-se a todas as operações. Os valores predefinidos são os da aplicação: a configuração de um pós-processador pode iniciar um campo com o seu próprio valor, ou bloqueá-lo enquanto estiver selecionado. Os campos próprios de um pós-processador, como os blocos de início e de fim, aparecem por baixo dele.</p>
+        <h3>Pós-Processador</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Definição</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pós-Processador</strong><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>Grbl, Makera (Carvera), grblHAL, UCCNC, Marlin, Mach3, LinuxCNC, Roland (RML), Fanuc, WinPC-NC</td>
+              <td>Grbl</td>
+              <td>Seleciona a configuração para o seu controlador CNC: o G-code que escreve e os valores com que estas definições começam. Uma configuração também pode bloquear algumas delas.</td>
+            </tr>
+            <tr>
+              <td><strong>Unidades de G-code</strong><br><span class="param-condition">Visível quando o pós-processador o suporta</span><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>Milímetros (G21) / Polegadas (G20)</td>
+              <td>Milímetros (G21)</td>
+              <td>Define as unidades do ficheiro G-code exportado (G21 para mm, G20 para polegadas).</td>
+            </tr>
+            <tr>
+              <td><strong>Números de Linha (N)</strong><br><span class="param-condition">Visível quando o pós-processador o suporta</span><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>ligado / desligado</td>
+              <td>desligado</td>
+              <td>Prefixa os blocos de G-code com números de linha (N10, N20…). Só aparece quando o controlador do pós-processador os aceita.</td>
+            </tr>
+            <tr>
+              <td><strong>Incremento dos Números de Linha</strong><br><span class="param-condition">Visível quando Números de Linha (N) está ligado</span><br><span class="param-condition">Visível quando o pós-processador o suporta</span><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>1 - 1000</td>
+              <td>10</td>
+              <td>Intervalo entre números de linha consecutivos (palavras N). Um incremento de 10 produz N10, N20, N30… deixando espaço para inserir blocos manuais no controlador da máquina.</td>
+            </tr>
+            <tr>
+              <td><strong>Compensação de Comprimento da Ferramenta</strong><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>Nenhum / Tabela de ferramentas do controlador (G43 Hn) / Tabela de ferramentas, H a partir de T (Tn M06 G43) / Medido no momento da troca (macro do controlador) (conforme o pós-processador oferece)</td>
+              <td>definido pelo pós-processador</td>
+              <td>De onde o controlador obtém o comprimento Z da nova ferramenta após uma troca. 'Tabela de ferramentas do controlador' pressupõe que mediu cada ferramenta para a tabela de compensações do controlador. 'H a partir de T': o controlador obtém o registo de compensação da palavra T. 'Medido no momento da troca' significa que uma macro do controlador apalpa a ferramenta e assume o Z, pelo que não é emitido G43. 'Nenhum' não emite nada e é o utilizador que volta a zerar o Z na nova fresa.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Material Bruto</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Definição</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Espessura do Bruto</strong></td>
+              <td>&ge; 0.1 mm</td>
+              <td>1.8</td>
+              <td>A espessura total do seu material bruto. Usada nos cálculos de profundidade do recorte.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Alturas e Avanços</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Definição</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Z Seguro</strong><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>&mdash;</td>
+              <td>5</td>
+              <td>Altura segura máxima para movimentos rápidos e trocas de ferramenta (G0). Tem de ultrapassar todos os grampos e fixações.</td>
+            </tr>
+            <tr>
+              <td><strong>Z de Deslocação</strong><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>&mdash;</td>
+              <td>2</td>
+              <td>Altura acima da placa (Z=0) a que a ferramenta se desloca entre percursos de corte.</td>
+            </tr>
+            <tr>
+              <td><strong>Avanço Rápido</strong><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>&mdash;</td>
+              <td>1000</td>
+              <td>O avanço (mm/min) para movimentos rápidos G0 (deslocação e movimentos para o Z seguro).</td>
+            </tr>
+            <tr>
+              <td><strong>Refrigeração</strong><br><span class="param-condition">Visível quando o pós-processador o suporta</span><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>Nenhum / Névoa (Mist) / Inundação (Flood)</td>
+              <td>Nenhum</td>
+              <td>Refrigeração que o programa liga no início e desliga no fim: névoa ou inundação, nos códigos próprios do pós-processador (M7/M8 e M9 na maioria). Nenhum deixa a refrigeração a cargo do operador.</td>
+            </tr>
+            <tr>
+              <td><strong>Aspiração</strong><br><span class="param-condition">Visível quando o pós-processador o suporta</span><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>ligado / desligado</td>
+              <td>desligado</td>
+              <td>Liga a aspiração ou extração de pó no início do programa e desliga-a no fim, nos códigos próprios do pós-processador (M10/M11 na maioria, M331/M332 na Makera, uma saída auxiliar no WinPC-NC).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>4.º Eixo</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Definição</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Eixo Rotativo da Máquina</strong><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>A - ao longo de X da área de trabalho / B - ao longo de Y da área de trabalho</td>
+              <td>A - ao longo de X da área de trabalho</td>
+              <td>Em torno de que eixo da máquina o rotativo gira: X dá uma palavra A, Y uma palavra B. Corresponde à forma como o rotativo está montado, por isso todas as operações de 4.º eixo o usam, e alterá-lo marca-as para regeneração. Só podem ser exportadas palavras que o pós-processador declare.</td>
+            </tr>
+            <tr>
+              <td><strong>Lado da Bucha</strong><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>Extremidade inferior (sentido -X / -Y) / Extremidade superior (sentido +X / +Y)</td>
+              <td>Extremidade inferior (sentido -X / -Y)</td>
+              <td>Em que extremidade do eixo rotativo fica a bucha. As definições de limite do lado da bucha de cada operação aplicam-se nessa extremidade, e as do lado da contraponta na outra.</td>
+            </tr>
+            <tr>
+              <td><strong>Rota do 4.º Eixo</strong><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>Palavra rotativa (A/B em graus) / Palavra rotativa (A/B em mm de arco) / Substituição de eixo (Y com comprimento de arco) (conforme o pós-processador oferece)</td>
+              <td>definido pelo pós-processador</td>
+              <td>Como o 4.º eixo chega à máquina. 'Palavra rotativa' envia A ou B e descarta Y - o CAM faz o enrolamento - em graus, ou em milímetros de arco para um rotativo calibrado em unidades lineares. 'Substituição de eixo' mantém Y com milímetros de arco no raio de referência, para um rotativo ligado ao driver Y com passos/mm calibrados. Só são oferecidas as rotas que o seu pós-processador declara.</td>
+            </tr>
+            <tr>
+              <td><strong>Tempo de Estabilização do Eixo Rotativo</strong><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>0 - 5 s</td>
+              <td>0</td>
+              <td>Pausa após cada rotação de indexação, antes de a ferramenta voltar a entrar no material, para que um rotativo de correia possa estabilizar. Começa com o valor do pós-processador; rotativos com servo ou engrenagens geralmente não precisam de nenhuma.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Saída Laser</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Definição</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Software de Laser</strong><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>Genérico, LaserGRBL, xTool Studio, LightBurn, RDWorks / Ruida</td>
+              <td>xTool Studio</td>
+              <td>O programa em que vai abrir o ficheiro exportado. Decide como as camadas são agrupadas, se as cores codificam passagens e que paleta é usada.</td>
+            </tr>
+            <tr>
+              <td><strong>Diâmetro do Ponto Focal (Spot)</strong><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>0.02</td>
+              <td>A largura de corte efetiva do seu feixe laser. O fabricante deve indicá-la na ficha técnica. Valores típicos: laser UV 0.02-0.08mm, laser de fibra 0.03-0.15mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Formato de Exportação</strong><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>SVG - Vetorial / PNG - Imagem Raster</td>
+              <td>SVG - Vetorial</td>
+              <td>O SVG exporta percursos vetoriais que o software de laser (LightBurn, RDWorks) interpreta com as suas próprias definições de potência/velocidade por camada de cor. O PNG exporta uma imagem raster no DPI especificado - útil para modos de gravação direta de imagem.</td>
+            </tr>
+            <tr>
+              <td><strong>DPI de Exportação</strong><br><span class="param-condition">Visível quando Formato de Exportação é PNG - Imagem Raster</span><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>100 - 4000 DPI</td>
+              <td>1000</td>
+              <td>Resolução da imagem PNG exportada. Um DPI mais alto dá mais detalhe, mas ficheiros maiores. 1000 DPI é adequado para a maioria dos trabalhos de PCB. Faça-o corresponder à resolução de gravação do seu software de laser.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-geometry">
+        <h2>Geometria XY</h2>
+        <h3>Definições de Estêncil</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Saída do Estêncil</strong><br><span class="param-condition">Classe de máquina: fresadora, lâmina</span></td>
+              <td>Fresadora CNC (G-code) / Vinil / Laser CO2 (SVG)</td>
+              <td>Fresadora CNC (G-code)</td>
+              <td>Estêncil de Solda (Exp.)</td>
+              <td>Onde o estêncil é cortado. A fresadora fresa as aberturas e exporta G-code; a lâmina corta sobre a linha com compensação da lâmina e exporta um ficheiro vetorial. Alterar isto muda os parâmetros e as etapas que a operação tem.</td>
+            </tr>
+            <tr>
+              <td><strong>Desvio da Abertura</strong><br><span class="param-condition">Classe de máquina: fresadora, laser, lâmina</span></td>
+              <td>-1 - 1 mm</td>
+              <td>-0.05</td>
+              <td>Estêncil de Solda (Exp.)</td>
+              <td>Reduz (negativo) ou aumenta (positivo) as aberturas do estêncil. -0.05mm é um valor comum para evitar pontes de solda.</td>
+            </tr>
+            <tr>
+              <td><strong>Ignorar Regiões Grandes</strong><br><span class="param-condition">Classe de máquina: fresadora, laser, lâmina</span></td>
+              <td>ligado / desligado</td>
+              <td>ligado</td>
+              <td>Estêncil de Solda (Exp.)</td>
+              <td>Se ativado, ignora grandes áreas de cobre e pistas, gerando aberturas apenas para as ilhas reais dos componentes (flashes).</td>
+            </tr>
+            <tr>
+              <td><strong>Excluir Ilhas com Furo</strong><br><span class="param-condition">Classe de máquina: fresadora, laser, lâmina</span></td>
+              <td>ligado / desligado</td>
+              <td>ligado</td>
+              <td>Estêncil de Solda (Exp.)</td>
+              <td>Remove automaticamente as aberturas do estêncil situadas diretamente sobre furos passantes, para evitar que a pasta de solda caia nos furos.</td>
+            </tr>
+            <tr>
+              <td><strong>Furos de Registo</strong><br><span class="param-condition">Classe de máquina: fresadora, laser, lâmina</span></td>
+              <td>ligado / desligado</td>
+              <td>desligado</td>
+              <td>Estêncil de Solda (Exp.)</td>
+              <td>Gera 4 furos circulares de alinhamento fora dos limites da placa para ajudar a fixar o estêncil com pinos durante a aplicação manual.</td>
+            </tr>
+            <tr>
+              <td><strong>Diâmetro dos Furos de Registo</strong><br><span class="param-condition">Visível quando Furos de Registo está ligado</span><br><span class="param-condition">Classe de máquina: fresadora, laser, lâmina</span></td>
+              <td>0.5 - 10 mm</td>
+              <td>3</td>
+              <td>Estêncil de Solda (Exp.)</td>
+              <td>O diâmetro físico dos pinos/cavilhas de registo que pretende usar.</td>
+            </tr>
+            <tr>
+              <td><strong>Margem dos Furos de Registo</strong><br><span class="param-condition">Visível quando Furos de Registo está ligado</span><br><span class="param-condition">Classe de máquina: fresadora, laser, lâmina</span></td>
+              <td>1 - 25 mm</td>
+              <td>5</td>
+              <td>Estêncil de Solda (Exp.)</td>
+              <td>A que distância fora do limite calculado da placa colocar os furos de registo.</td>
+            </tr>
+            <tr>
+              <td><strong>Raio de Canto da Abertura</strong><br><span class="param-condition">Classe de máquina: lâmina</span></td>
+              <td>0 - 2 mm</td>
+              <td>0</td>
+              <td>Estêncil de Solda (Exp.)</td>
+              <td>Arredonda cada canto das aberturas para que uma lâmina de arrasto ou plotter de vinil o consiga seguir. Um raio menor do que a compensação da lâmina sai em ângulo reto, porque uma ferramenta redonda não consegue cortar um canto mais apertado do que ela própria.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Seleção de Ferramenta</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Furação Multiferramenta</strong></td>
+              <td>ligado / desligado</td>
+              <td>desligado</td>
+              <td>Furação</td>
+              <td>Atribui uma estratégia, uma ferramenta e um número de ferramenta a cada linha da tabela de furação. Cada tamanho de furo e cada tamanho de ranhura tem a sua própria linha.</td>
+            </tr>
+            <tr>
+              <td><strong>Ferramenta</strong><br><span class="param-condition">Visível quando Furação Multiferramenta está desligado</span></td>
+              <td>biblioteca de ferramentas</td>
+              <td>&mdash;</td>
+              <td>Isolamento de Pistas, Remoção de Cobre, Recorte da Placa, Furação, Estêncil de Solda (Exp.)</td>
+              <td>Selecione uma ferramenta da sua biblioteca. O diâmetro da ferramenta será usado nos cálculos.</td>
+            </tr>
+            <tr>
+              <td><strong>Número da Ferramenta</strong><br><span class="param-condition">Visível quando Furação Multiferramenta está desligado</span></td>
+              <td>1 - 99</td>
+              <td>1</td>
+              <td>Isolamento de Pistas, Remoção de Cobre, Recorte da Placa, Furação, Estêncil de Solda (Exp.)</td>
+              <td>A posição do magazine, o alojamento do carrossel ou a pinça onde está a ferramenta desta operação - a palavra T que o seu controlador vai receber. Se a sua máquina não tem trocador de ferramentas, deixar 1 em todas as operações é seguro.</td>
+            </tr>
+            <tr>
+              <td><strong>Diâmetro da Ferramenta</strong><br><span class="param-condition">Visível quando Furação Multiferramenta está desligado</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>&mdash;</td>
+              <td>Isolamento de Pistas, Remoção de Cobre, Recorte da Placa, Furação, Estêncil de Solda (Exp.)</td>
+              <td>O diâmetro de corte da ferramenta - o maior círculo que corta. No isolamento de cobre e na gravação é preenchido com a largura efetiva da fresa em V à profundidade necessária, porque é isso que o desvio tem de usar.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Definições de Corte</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Número de Passagens</strong></td>
+              <td>1 - 30</td>
+              <td>3</td>
+              <td>Isolamento de Pistas</td>
+              <td>Número de passagens de desvio a criar. Mais passagens removem mais cobre, mas demoram mais.</td>
+            </tr>
+            <tr>
+              <td><strong>Passo Lateral</strong></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>Isolamento de Pistas, Remoção de Cobre</td>
+              <td>Percentagem do diâmetro da ferramenta a sobrepor em cada passagem. 50% é um bom valor predefinido.</td>
+            </tr>
+            <tr>
+              <td><strong>Combinar Percursos de Desvio</strong></td>
+              <td>ligado / desligado</td>
+              <td>ligado</td>
+              <td>Isolamento de Pistas</td>
+              <td>Junta todas as passagens de desvio numa única geometria. Reduz a complexidade do G-code, mas perde o controlo individual de cada passagem.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Isolamento</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Largura de Isolamento</strong><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>0.05 - 2.5 mm</td>
+              <td>0.3</td>
+              <td>Isolamento de Pistas</td>
+              <td>Largura total de cobre a remover em redor das pistas, medida a partir da aresta da pista para fora. O número de passagens laser é calculado automaticamente a partir deste valor, do diâmetro do ponto e da percentagem de passo lateral.</td>
+            </tr>
+            <tr>
+              <td><strong>Margem de Remoção</strong><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>0 - 10 mm</td>
+              <td>1</td>
+              <td>Remoção de Cobre</td>
+              <td>Margem extra removida em redor de uma região de cobre, para além do seu próprio contorno. Dá espaço ao feixe nas arestas de uma área de cobre.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Estratégia de Remoção</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Estratégia de Remoção</strong><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>Polígono Preenchido - O software laser controla o preenchimento / Percursos de Desvio - Concêntrico, sem estrias / Preenchimento por Hachura - Cobertura direcional por linhas</td>
+              <td>Polígono Preenchido - O software laser controla o preenchimento</td>
+              <td>Isolamento de Pistas, Remoção de Cobre</td>
+              <td>Como o laser preenche as áreas onde o cobre tem de ser removido.
+
+• Polígono Preenchido: exporta formas sólidas - o seu software de laser trata do padrão de preenchimento. Apenas SVG.
+• Percursos de Desvio: percursos concêntricos que encolhem para dentro. O mais fiável para evitar estrias.
+• Hachura Paralela: linhas retas num ângulo fixo. Rápido, mas numa só direção.
+• Hachura: conjuntos de linhas perpendiculares. Mais passagens alteram o ângulo entre si.</td>
+            </tr>
+            <tr>
+              <td><strong>Diâmetro do Ponto Focal (Spot)</strong><br><span class="param-condition">Visível quando Estratégia de Remoção é Percursos de Desvio - Concêntrico, sem estrias ou Preenchimento por Hachura - Cobertura direcional por linhas</span><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>0.01 - 1 mm</td>
+              <td>&mdash;</td>
+              <td>Isolamento de Pistas, Remoção de Cobre</td>
+              <td>Lembrete só de leitura do diâmetro do ponto definido nas Configurações da Máquina, onde é alterado. As estratégias de desvio e de hachura espaçam as passagens a partir dele.</td>
+            </tr>
+            <tr>
+              <td><strong>Modo de Espaçamento de Passagens</strong><br><span class="param-condition">Visível quando Estratégia de Remoção é Percursos de Desvio - Concêntrico, sem estrias ou Preenchimento por Hachura - Cobertura direcional por linhas</span><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>Passo Lateral % / Linhas por cm / Linhas por polegada</td>
+              <td>Passo Lateral %</td>
+              <td>Isolamento de Pistas, Remoção de Cobre</td>
+              <td>Escolha como definir a distância entre passagens laser consecutivas. O Passo Lateral usa uma percentagem do diâmetro do ponto. Linhas/cm e LPI definem a densidade diretamente.</td>
+            </tr>
+            <tr>
+              <td><strong>Passo Lateral</strong><br><span class="param-condition">Visível quando Estratégia de Remoção é Percursos de Desvio - Concêntrico, sem estrias ou Preenchimento por Hachura - Cobertura direcional por linhas e Modo de Espaçamento de Passagens é Passo Lateral %</span><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>10 - 99 %</td>
+              <td>50</td>
+              <td>Isolamento de Pistas, Remoção de Cobre</td>
+              <td>Percentagem do diâmetro do ponto em que percursos adjacentes se sobrepõem. Valores mais baixos (mais sobreposição) removem melhor o cobre, mas aumentam o tempo de processamento. 50% é um bom ponto de partida; reduza para 30% se aparecerem estrias.</td>
+            </tr>
+            <tr>
+              <td><strong>Linhas por cm</strong><br><span class="param-condition">Visível quando Estratégia de Remoção é Percursos de Desvio - Concêntrico, sem estrias ou Preenchimento por Hachura - Cobertura direcional por linhas e Modo de Espaçamento de Passagens é Linhas por cm</span><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>1 - 1000 lines/cm</td>
+              <td>200</td>
+              <td>Isolamento de Pistas, Remoção de Cobre</td>
+              <td>Número de passagens laser por centímetro. Valores mais altos produzem uma cobertura mais densa.</td>
+            </tr>
+            <tr>
+              <td><strong>Linhas por Polegada (LPI)</strong><br><span class="param-condition">Visível quando Estratégia de Remoção é Percursos de Desvio - Concêntrico, sem estrias ou Preenchimento por Hachura - Cobertura direcional por linhas e Modo de Espaçamento de Passagens é Linhas por polegada</span><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>5 - 2540 lines/inch</td>
+              <td>508</td>
+              <td>Isolamento de Pistas, Remoção de Cobre</td>
+              <td>Número de passagens laser por polegada. Valores mais altos produzem uma cobertura mais densa.</td>
+            </tr>
+            <tr>
+              <td><strong>Passagens de Hachura</strong><br><span class="param-condition">Visível quando Estratégia de Remoção é Preenchimento por Hachura - Cobertura direcional por linhas</span><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>1 - 8</td>
+              <td>2</td>
+              <td>Isolamento de Pistas, Remoção de Cobre</td>
+              <td>Quantas passagens de hachura executar. Cada passagem adicional é rodada em relação ao ângulo base, para que a cobertura fique uniforme em vez de criar estrias numa só direção.</td>
+            </tr>
+            <tr>
+              <td><strong>Ângulo de Hachura</strong><br><span class="param-condition">Visível quando Estratégia de Remoção é Preenchimento por Hachura - Cobertura direcional por linhas</span><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>0 - 180 °</td>
+              <td>45</td>
+              <td>Isolamento de Pistas, Remoção de Cobre</td>
+              <td>Ângulo das linhas de hachura em graus. Na hachura paralela, as linhas seguem este ângulo. Na hachura cruzada, o segundo conjunto é perpendicular (ângulo + 90°). 45° é um bom valor predefinido - cruza tanto pistas horizontais como verticais.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Definições de Corte</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lado de Corte</strong><br><span class="param-condition">Classe de máquina: laser</span></td>
+              <td>Exterior (Kerf para fora) / Interior (Kerf para dentro) / Sobre a Linha (Sem compensação)</td>
+              <td>Exterior (Kerf para fora)</td>
+              <td>Recorte da Placa, Furação</td>
+              <td>Onde fica o kerf do laser em relação ao contorno da placa.
+
+• Exterior: o laser corta fora da linha (a placa mantém o tamanho total).
+• Interior: o laser corta dentro da linha (a placa encolhe o kerf).
+• Sobre a Linha: o laser segue a linha exata (a placa encolhe meio kerf de cada lado).</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Definições de Recorte</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lado de Corte</strong></td>
+              <td>Exterior / Interior / Sobre a Linha (Linha de Centro)</td>
+              <td>Exterior</td>
+              <td>Recorte da Placa</td>
+              <td>Onde a ferramenta se posiciona em relação ao contorno do polígono. Exterior remove material à volta da forma. Interior remove por dentro. Sobre a Linha centra a ferramenta na linha.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Estratégia de Furação</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fresar Furos</strong><br><span class="param-condition">Visível quando Furação Multiferramenta está desligado</span></td>
+              <td>ligado / desligado</td>
+              <td>ligado</td>
+              <td>Furação</td>
+              <td>Se ativado, gera percursos de fresagem circulares dentro de furos maiores do que a ferramenta. Se desativado, gera uma furação simples/pica-pau no centro.</td>
+            </tr>
+            <tr>
+              <td><strong>Passo Lateral</strong><br><span class="param-condition">Visível quando Furação Multiferramenta está desligado e Fresar Furos está ligado</span></td>
+              <td>10 - 90 %</td>
+              <td>50</td>
+              <td>Furação</td>
+              <td>Percentagem do diâmetro da ferramenta a sobrepor em cada anel concêntrico de fresagem dentro de furos sobredimensionados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-strategy">
+        <h2>Estratégia Z</h2>
+        <h3>Estratégia de Corte</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tipo de Entrada</strong></td>
+              <td>Mergulho (Vertical)</td>
+              <td>Mergulho (Vertical)</td>
+              <td>Isolamento de Pistas, Remoção de Cobre, Recorte da Placa, Estêncil de Solda (Exp.)</td>
+              <td>Como a ferramenta entra no material. Mergulho: a direito para baixo. Rampa: na diagonal. Hélice: desce em espiral.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Profundidade e Passagens</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Profundidade de Corte</strong></td>
+              <td>-10 - 0 mm</td>
+              <td>-0.1</td>
+              <td>Isolamento de Pistas, Remoção de Cobre, Recorte da Placa, Furação, Estêncil de Solda (Exp.)</td>
+              <td>Profundidade final pretendida para todos os cortes, relativa à superfície do material (Z=0). Deve ser um valor negativo (p. ex., -0.05mm).</td>
+            </tr>
+            <tr>
+              <td><strong>Corte em Múltiplos Níveis Z</strong></td>
+              <td>ligado / desligado</td>
+              <td>ligado</td>
+              <td>Isolamento de Pistas, Remoção de Cobre, Recorte da Placa, Estêncil de Solda (Exp.)</td>
+              <td>Ativa várias passagens a diferentes profundidades para cortes profundos. Reduz o esforço sobre a ferramenta.</td>
+            </tr>
+            <tr>
+              <td><strong>Profundidade por Passagem</strong><br><span class="param-condition">Visível quando Corte em Múltiplos Níveis Z está ligado</span></td>
+              <td>0.001 - 5 mm</td>
+              <td>0.1</td>
+              <td>Isolamento de Pistas, Remoção de Cobre, Recorte da Placa, Estêncil de Solda (Exp.)</td>
+              <td>Profundidade incremental de cada passagem no corte em múltiplos níveis. Menor = mais suave para a ferramenta.</td>
+            </tr>
+            <tr>
+              <td><strong>Fresagem em Múltiplos Níveis Z</strong><br><span class="param-condition">Visível quando Fresar Furos está ligado</span></td>
+              <td>ligado / desligado</td>
+              <td>ligado</td>
+              <td>Furação</td>
+              <td>Fresa furos sobredimensionados em vários níveis Z em vez de uma única passagem à profundidade total. Mais suave para fresas pequenas.</td>
+            </tr>
+            <tr>
+              <td><strong>Profundidade por Passagem</strong><br><span class="param-condition">Visível quando Fresar Furos está ligado e Fresagem em Múltiplos Níveis Z está ligado</span></td>
+              <td>0.01 - 10 mm</td>
+              <td>0.5</td>
+              <td>Furação</td>
+              <td>Material removido por nível Z ao fresar um furo sobredimensionado.</td>
+            </tr>
+            <tr>
+              <td><strong>Método de Entrada</strong><br><span class="param-condition">Visível quando Fresar Furos está ligado</span></td>
+              <td>Hélice (Entrada em espiral) / Mergulho (Vertical)</td>
+              <td>Hélice (Entrada em espiral)</td>
+              <td>Furação</td>
+              <td>Como a fresa entra num furo sobredimensionado. A hélice desce em espiral e carrega a ferramenta suavemente; o mergulho desce a direito e exige uma fresa de corte central.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Definições de Recorte</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Número de Pontes</strong></td>
+              <td>0 - 12</td>
+              <td>0</td>
+              <td>Recorte da Placa</td>
+              <td>Número de pequenas pontes a deixar por cortar, que seguram a placa no lugar.</td>
+            </tr>
+            <tr>
+              <td><strong>Comprimento das Pontes</strong></td>
+              <td>0.1 - 10 mm</td>
+              <td>0.5</td>
+              <td>Recorte da Placa</td>
+              <td>O comprimento de cada ponte de fixação em mm.</td>
+            </tr>
+            <tr>
+              <td><strong>Altura das Pontes</strong></td>
+              <td>0.1 - 5 mm</td>
+              <td>0.5</td>
+              <td>Recorte da Placa</td>
+              <td>A espessura da ponte. Um valor de -0.5mm num corte de -1.8mm deixa uma ponte com 0.5mm de espessura.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Estratégia de Furação</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Profundidade de Pica-Pau (Peck)</strong></td>
+              <td>0 - 5 mm</td>
+              <td>0</td>
+              <td>Furação</td>
+              <td>Profundidade de cada pica-pau antes de a broca recuar para libertar as aparas. Com ciclos fixos é a palavra Q de G83 e G73; num pós-processador sem eles, o EasyCAM escreve o próprio ciclo de pica-pau. 0, ou Ciclo Fixo Nenhum, fura num só mergulho. Uma linha de Ferramentas de Furação pode definir o seu próprio valor.</td>
+            </tr>
+            <tr>
+              <td><strong>Tempo de Espera (Dwell)</strong></td>
+              <td>0 - 10 s</td>
+              <td>0</td>
+              <td>Furação</td>
+              <td>Duração da pausa no fundo do furo (segundos). Permite libertar as aparas e reduz as rebarbas.</td>
+            </tr>
+            <tr>
+              <td><strong>Altura de Retração</strong></td>
+              <td>0 - 10 mm</td>
+              <td>0.5</td>
+              <td>Furação</td>
+              <td>Altura para onde recuar entre furos. Deve ultrapassar a placa, mas minimizar o tempo de deslocação.</td>
+            </tr>
+            <tr>
+              <td><strong>Ciclo Fixo</strong></td>
+              <td>Nenhum (G0 + G1) / G81 - Furação Simples / G82 - Furação com Temporização (Dwell) / G83 - Pica-Pau (Retração Total) / G73 - Pica-Pau (Quebra de Aparas)</td>
+              <td>Nenhum (G0 + G1)</td>
+              <td>Furação</td>
+              <td>Ciclo de furação pré-programado. O G83 (furação pica-pau) recua periodicamente para libertar as aparas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="stage-machine">
+        <h2>Avanços e Percursos</h2>
+        <h3>Avanços e Velocidades</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Avanço de Trabalho</strong></td>
+              <td>1 - 5000 mm/min</td>
+              <td>&mdash;</td>
+              <td>todas as operações</td>
+              <td>Velocidade a que a ferramenta se move durante o corte (mm/min ou in/min).</td>
+            </tr>
+            <tr>
+              <td><strong>Avanço de Mergulho</strong></td>
+              <td>1 - 2000 mm/min</td>
+              <td>&mdash;</td>
+              <td>todas as operações</td>
+              <td>Velocidade a que a ferramenta desce no material (mm/min ou in/min). Normalmente mais lenta do que o avanço de trabalho.</td>
+            </tr>
+            <tr>
+              <td><strong>Velocidade do Fuso</strong></td>
+              <td>100 - 30000 RPM</td>
+              <td>10000</td>
+              <td>todas as operações</td>
+              <td>Velocidade de rotação do fuso (RPM). Velocidades mais altas para ferramentas mais pequenas.</td>
+            </tr>
+            <tr>
+              <td><strong>Tempo de Arranque do Fuso</strong></td>
+              <td>0 - 60 s</td>
+              <td>1</td>
+              <td>todas as operações</td>
+              <td>Tempo de espera em segundos. Essencial para fusos de elevada inércia que precisam de mais tempo para atingir a velocidade.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Opções de Percurso</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">Parâmetro</th><th scope="col">Valores</th><th scope="col">Predefinição</th><th scope="col">Aplica-se a</th><th scope="col">O que faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Otimizar Percursos de Ferramenta</strong><br><span class="param-condition">Classe de máquina: fresadora</span></td>
+              <td>ligado / desligado</td>
+              <td>ligado</td>
+              <td>todas as operações</td>
+              <td>Reordena e simplifica o percurso de ferramenta final para reduzir o tempo de deslocação. Desligue para manter os percursos exatamente pela ordem em que foram gerados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+<!-- PARAMS:END -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Rodapé">
+      <p>
+        <a href="#doc-content" draggable="false">Voltar ao Topo</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false">GitHub</a> |
+        <a href="/#support" draggable="false">Apoiar o Desenvolvimento</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false">Licença AGPLv3</a> |
+        <a href="https://www.eltryus.design/" draggable="false">por ELTRYUS</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+            const div = document.createElement('div');
+            div.innerHTML = svgText;
+            const svg = div.querySelector('svg');
+            if (svg) {
+              svg.setAttribute('aria-hidden', 'true');
+              svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+              document.body.insertBefore(svg, document.body.firstChild);
+            }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile menu toggle
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "pt", map = {"en":"parameters","pt":"parameters.pt.html","es":"parameters.es.html","fr":"parameters.fr.html","de":"parameters.de.html","vi":"parameters.vi.html","zh":"parameters.zh.html","ar":"parameters.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>

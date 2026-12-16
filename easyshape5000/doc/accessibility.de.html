@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!--!
+    @file        easyshape5000/doc/accessibility.html
+    @description EasyShape5000 Accessibility Guide
+    @author      Eltryus - Ricardo Marques
+    @copyright   2025-2026 Eltryus - Ricardo Marques
+    @see         {@link https://github.com/RicardoJCMarques/EasyCAM5000}
+
+    SPDX-FileCopyrightText: 2025-2026 Eltryus - Ricardo Marques
+    SPDX-License-Identifier: AGPL-3.0-or-later
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EasyShape5000 Doku - Leitfaden zur Barrierefreiheit</title>
+
+  <meta name="description" content="Informationen zur Barrierefreiheit von EasyShape5000. Details zu Tastaturnavigation, Fokusverwaltung, Screenreader-Unterstützung und WCAG-2.1-Konformität.">
+  <meta name="author" content="Eltryus">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <link rel="canonical" href="https://cam.eltryus.design/easyshape5000/doc/accessibility">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cam.eltryus.design/easyshape5000/doc/accessibility">
+  <meta property="og:title" content="EasyShape5000 Doku - Leitfaden zur Barrierefreiheit">
+  <meta property="og:description" content="Tastatursteuerung und Barrierefreiheits-Konformität von EasyShape5000.">
+  <meta property="og:image" content="https://cam.eltryus.design/images/social-shape.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EasyCAM5000">
+  <meta property="og:locale" content="de_DE">
+
+  <link rel="icon" type="image/png" href="../../images/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../../images/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.eltryus.design/#organization",
+        "name": "Eltryus",
+        "url": "https://www.eltryus.design/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cam.eltryus.design/#website",
+        "name": "EasyCAM5000",
+        "alternateName": "Eltryus EasyCAM5000 Suite",
+        "url": "https://cam.eltryus.design/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.eltryus.design/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://cam.eltryus.design/easyshape5000/#app",
+        "name": "EasyShape5000",
+        "url": "https://cam.eltryus.design/easyshape5000/"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs",
+        "name": "EasyShape5000 Dokumentation",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#webpage",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/accessibility",
+        "name": "EasyShape5000 Doku - Leitfaden zur Barrierefreiheit",
+        "inLanguage": "de",
+        "isPartOf": { "@id": "https://cam.eltryus.design/#website" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "mainEntity": { "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#article" },
+        "breadcrumb": { "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#breadcrumb" },
+        "primaryImageOfPage": "https://cam.eltryus.design/images/social-shape.jpg"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#article",
+        "headline": "EasyShape5000 Leitfaden zur Barrierefreiheit",
+        "description": "Informationen zur Barrierefreiheit von EasyShape5000. Details zu Tastaturnavigation, Fokusverwaltung, Screenreader-Unterstützung und WCAG-2.1-Konformität.",
+        "image": "https://cam.eltryus.design/images/social-shape.jpg",
+        "url": "https://cam.eltryus.design/easyshape5000/doc/accessibility",
+        "inLanguage": "de",
+        "mainEntityOfPage": { "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#webpage" },
+        "isPartOf": { "@id": "https://cam.eltryus.design/easyshape5000/doc/#docs" },
+        "about": { "@id": "https://cam.eltryus.design/easyshape5000/#app" },
+        "author": { "@id": "https://www.eltryus.design/#organization" },
+        "publisher": { "@id": "https://www.eltryus.design/#organization" },
+        "datePublished": "2026-09-04",
+        "dateModified": "2026-11-10"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://cam.eltryus.design/easyshape5000/doc/accessibility#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "EasyCAM5000", "item": "https://cam.eltryus.design/" },
+          { "@type": "ListItem", "position": 2, "name": "EasyShape5000", "item": "https://cam.eltryus.design/easyshape5000/" },
+          { "@type": "ListItem", "position": 3, "name": "Doku", "item": "https://cam.eltryus.design/easyshape5000/doc/" },
+          { "@type": "ListItem", "position": 4, "name": "Barrierefreiheit", "item": "https://cam.eltryus.design/easyshape5000/doc/accessibility" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#doc-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <!-- Header -->
+  <header class="doc-header">
+    <div class="doc-brand"><a href="/" aria-label="EasyCAM5000 Startseite">EasyCAM5000</a></div>
+
+    <nav class="doc-breadcrumb" aria-label="Brotkrümelnavigation">
+      <ol>
+        <li><a href="/easyshape5000/" draggable="false">EasyShape5000</a></li>
+        <li><a href="index.de.html" draggable="false">Doku</a></li>
+        <li><span aria-current="page">Barrierefreiheit</span></li>
+      </ol>
+    </nav>
+
+    <button class="doc-menu-toggle" aria-label="Navigationsmenü umschalten" aria-expanded="false">
+      <svg class="icon-menu cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      <svg class="icon-close cam-icon" width="24" height="24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+
+    <nav class="doc-nav" aria-label="Hauptnavigation">
+      <a href="guide.de.html" draggable="false">Arbeitsablauf</a>
+      <a href="operations.de.html" draggable="false">Operationen</a>
+      <a href="parameters.de.html" draggable="false">Parameter</a>
+      <a href="accessibility.de.html" class="active" aria-current="page" draggable="false">Barrierefreiheit</a>
+      <span class="separator" aria-hidden="true"></span>
+      <a href="/easyshape5000/" draggable="false">App starten</a>
+      <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub-Repository (öffnet in neuem Tab)">GitHub</a>
+
+      <!-- doc-i18n:nav --><select class="doc-lang-select" data-doc-lang-select aria-label="Language" title="Language" style="width:auto;height:1.9rem;padding:0 1.6rem 0 .5rem;font-size:.8rem;margin:0 .25rem"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de" selected>Deutsch</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ar">العربية</option></select><!-- doc-i18n:/nav -->
+
+      <button id="theme-toggle" class="btn btn--icon" title="Design umschalten" aria-label="Design umschalten">
+        <svg class="cam-icon" width="16" height="16"><use href="#icon-sun"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="doc-wrapper has-sidebar">
+    <!-- Sidebar TOC -->
+    <nav class="doc-sidebar" id="toc" aria-label="Inhaltsverzeichnis">
+      <p class="doc-sidebar-title">Inhalt</p>
+      <ol>
+        <li>
+          <a href="#keyboard-navigation-overview" draggable="false">Überblick Tastaturnavigation</a>
+        </li>
+        <li>
+          <a href="#zone-specific-controls" draggable="false">Bereichsspezifische Steuerung</a>
+        </li>
+        <li>
+          <a href="#the-3d-viewport" draggable="false">Die 3D-Ansicht</a>
+        </li>
+        <li>
+          <a href="#modals-dialogs" draggable="false">Modale Fenster &amp; Dialoge</a>
+        </li>
+        <li>
+          <a href="#screen-reader-support" draggable="false">Screenreader-Unterstützung</a>
+        </li>
+        <li>
+          <a href="#wcag-21-compliance" draggable="false">WCAG-2.1-Konformität</a>
+        </li>
+        <li>
+          <a href="#known-limitations" draggable="false">Bekannte Einschränkungen</a>
+        </li>
+        <li>
+          <a href="#reporting-issues" draggable="false">Probleme melden</a>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="doc-content" class="doc-main">
+      <section class="hero">
+        <h1>EasyShape5000 Leitfaden zur Barrierefreiheit</h1>
+        <p class="tagline">Tastaturnavigation, Screenreader-Unterstützung und WCAG-Konformität</p>
+      </section>
+
+      <p>
+        EasyShape5000 ist so gestaltet, dass es allein mit der Tastatur bedienbar und mit assistiven Technologien kompatibel ist. Dieses Dokument beschreibt die Tastatursteuerung, die Fokusverwaltung und die Bemühungen um WCAG-2.1-Konformität.
+      </p>
+      <h2 id="keyboard-navigation-overview">
+        Überblick Tastaturnavigation
+      </h2>
+      <p>
+        Die Oberfläche ist mit einer <strong>Fokusbereich</strong>-Strategie vollständig per Tastatur bedienbar. Das reduziert wiederholtes Tabben, da man direkt zwischen den großen Arbeitsbereichen springen kann.
+      </p>
+      <h3 id="global-navigation">
+        Globale Navigation
+      </h3>
+      <p>
+        Diese Tastenkürzel funktionieren überall, um durch die Struktur der Anwendung zu navigieren.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Taste
+            </th>
+            <th align="left">
+              Aktion
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>F6</code>
+            </td>
+            <td align="left">
+              Fokus vorwärts durch die Bereiche bewegen: <strong>Werkzeugleiste</strong> → <strong>Szene &amp; Operationen</strong> → <strong>Zeichenfläche</strong> → <strong>Einstellungen</strong>
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>F6</code>
+            </td>
+            <td align="left">
+              Fokus rückwärts durch die Bereiche bewegen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Tab</code>
+            </td>
+            <td align="left">
+              Fokus zum nächsten interaktiven Element im aktuellen Bereich bewegen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Fokus zum vorherigen interaktiven Element bewegen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F1</code>
+            </td>
+            <td align="left">
+              Das modale Fenster Hilfe &amp; Tastenkürzel öffnen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              Zwischen der 2D-Zeichenfläche und der 3D-Ansicht umschalten
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>Alt</code> + <code>D</code>
+            </td>
+            <td align="left">
+              Ausführliche Debug-Protokollierung umschalten
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Hinweis:</strong> Ein <strong>Sprunglink</strong> erscheint beim ersten Druck auf <code>Tab</code> nach dem Laden der Seite, um direkt zur Zeichenfläche zu springen. Jeder Druck auf <code>F6</code> kündigt über den Statusbereich an, in welchem Bereich der Fokus gelandet ist. Das ist hier wichtig, weil die linke Seitenleiste zwei unabhängige Panels enthält.
+        </p>
+      </blockquote>
+      <h3 id="editing-and-selection">
+        Bearbeiten und Auswählen
+      </h3>
+      <p>
+        Diese gelten überall, wo der Fokus ist, außer in einem Textfeld.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Taste
+            </th>
+            <th align="left">
+              Aktion
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>Z</code>
+            </td>
+            <td align="left">
+              Rückgängig
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>Shift</code> + <code>Z</code> / <code>Ctrl</code> + <code>Y</code>
+            </td>
+            <td align="left">
+              Wiederholen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>A</code>
+            </td>
+            <td align="left">
+              Alle Objekte der obersten Ebene in der Szene auswählen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>G</code>
+            </td>
+            <td align="left">
+              Die Auswahl gruppieren
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Ctrl</code> + <code>Shift</code> + <code>G</code>
+            </td>
+            <td align="left">
+              Gruppierung der Auswahl aufheben
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              Die ausgewählten Formen löschen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>I</code>
+            </td>
+            <td align="left">
+              Den Dialog „Dateien hinzufügen“ öffnen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>B</code> / <code>C</code>
+            </td>
+            <td align="left">
+              Den Nullpunkt auf die linke untere Ecke oder die Mitte der Auswahl setzen, oder von allem, wenn nichts ausgewählt ist
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Einzeltasten-Kürzel sind bereichsgebunden. Im Szenenbaum oder im Operationen-Panel entfernt <code>Delete</code> den fokussierten Knoten statt der Auswahl auf der Zeichenfläche. In einer Eigenschaftszeile der rechten Seitenleiste wird überhaupt kein Einzeltasten-Kürzel ausgelöst, sodass ein versehentlicher Tastendruck beim Navigieren mit den Pfeiltasten durch ein Formular keine Arbeit zerstören kann.
+      </p>
+      <h2 id="zone-specific-controls">
+        Bereichsspezifische Steuerung
+      </h2>
+      <p>
+        Jeder Bereich hat eigene Interaktionen, sobald er den Fokus erhält.
+      </p>
+      <h3 id="toolbar">
+        Werkzeugleiste
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Taste
+            </th>
+            <th align="left">
+              Aktion
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code> / <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Zwischen den Schaltflächen der Werkzeugleiste wechseln
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Die fokussierte Schaltfläche aktivieren oder ihr Dropdown beim ersten Eintrag öffnen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Zwischen den Einträgen eines geöffneten Dropdowns wechseln (umlaufend)
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              Zum ersten oder letzten Eintrag eines Dropdowns springen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              Das Dropdown schließen und den Fokus an seine Schaltfläche zurückgeben
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Tab</code> <em>(in einem Dropdown)</em>
+            </td>
+            <td align="left">
+              Es schließen und weitergehen
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Hilfetexte sind jedem Feld als Beschreibung zugeordnet statt einer eigenen Schaltfläche, sodass ein Screenreader sie vorliest, wenn das Feld den Fokus erhält. Das <code>?</code>-Symbol neben einer Beschriftung ist dekorativ und kein Tabstopp.
+      </p>
+      <h3 id="scene-tree-left-sidebar-lower-panel">
+        Szenenbaum (linke Seitenleiste, unteres Panel)
+      </h3>
+      <p>
+        Der Szenenbaum ist ein ARIA-Baum mit <strong>wanderndem Tabindex</strong> (roving tabindex). Drücken Sie <code>Tab</code>, um hineinzugelangen, und verwenden Sie dann die Pfeiltasten. Gruppen lassen sich beliebig tief verschachteln; der Baum meldet die Ebene jedes Eintrags und seine Position im Zweig.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Taste
+            </th>
+            <th align="left">
+              Aktion
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Fokus zum vorherigen oder nächsten sichtbaren Eintrag bewegen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>→</code>
+            </td>
+            <td align="left">
+              Eine eingeklappte Gruppe ausklappen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>←</code>
+            </td>
+            <td align="left">
+              Eine ausgeklappte Gruppe einklappen oder den Fokus zum übergeordneten Eintrag bewegen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              Zum ersten oder letzten Eintrag im Baum springen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              Den fokussierten Eintrag auswählen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> / <code>Ctrl</code> + <code>Enter</code>
+            </td>
+            <td align="left">
+              Die Auswahl erweitern oder umschalten
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              Den fokussierten Eintrag entfernen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>V</code>
+            </td>
+            <td align="left">
+              Sichtbarkeit des fokussierten Eintrags umschalten
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>L</code>
+            </td>
+            <td align="left">
+              Sperre des fokussierten Eintrags umschalten
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Die Schaltflächen einer Zeile sind über ihr Tastenkürzel statt über <code>Tab</code> erreichbar, damit eine Datei mit hundert Formen der Seitenleiste nicht dreihundert Tabstopps hinzufügt.
+      </p>
+      <h3 id="operations-panel-left-sidebar-upper-panel">
+        Operationen-Panel (linke Seitenleiste, oberes Panel)
+      </h3>
+      <p>
+        Jede Operation ist ein Container. Ihre Kopfzeile ist ein Baumeintrag, und jedes von ihr erzeugte Artefakt - Offsets, Vorschau, Werkzeugbahnen - ist ein untergeordneter Baumeintrag mit eigenem Sichtbarkeitsschalter.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Taste
+            </th>
+            <th align="left">
+              Aktion
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Fokus durch Container-Kopfzeilen und Stufenknoten bewegen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>→</code>
+            </td>
+            <td align="left">
+              Fokus von einer Container-Kopfzeile zu ihrem ersten Stufenknoten bewegen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>←</code>
+            </td>
+            <td align="left">
+              Fokus von einem Stufenknoten zurück zu seiner Container-Kopfzeile bewegen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>End</code>
+            </td>
+            <td align="left">
+              Zum ersten oder letzten Eintrag im Panel springen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              Den fokussierten Container oder die Stufe auswählen und ihre Eigenschaften öffnen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Delete</code> / <code>Backspace</code>
+            </td>
+            <td align="left">
+              Den fokussierten Container löschen oder die fokussierte Stufe leeren
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>V</code>
+            </td>
+            <td align="left">
+              Sichtbarkeit des fokussierten Containers oder der Stufe umschalten
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Eine ungültig gewordene Stufe wird optisch durchgestrichen und als ungültig angekündigt, sodass der Zustand nicht allein von der Farbe abhängt.
+      </p>
+      <h3 id="canvas-controls">
+        Steuerung der Zeichenfläche
+      </h3>
+      <p>
+        Diese Steuerung ist aktiv, wenn der Bereich <strong>Zeichenfläche</strong> den Fokus hat.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Taste
+            </th>
+            <th align="left">
+              Aktion
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> / <code>←</code> / <code>→</code>
+            </td>
+            <td align="left">
+              Ansicht verschieben
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Arrow</code>
+            </td>
+            <td align="left">
+              Schneller verschieben
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>+</code> / <code>-</code>
+            </td>
+            <td align="left">
+              Vergrößern / Verkleinern
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>F</code> / <code>=</code>
+            </td>
+            <td align="left">
+              Gesamte Geometrie in die Ansicht einpassen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>G</code>
+            </td>
+            <td align="left">
+              Sichtbarkeit des Gitters umschalten
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              Zwischen der 2D-Zeichenfläche und der 3D-Ansicht wechseln
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="property-panel-right-sidebar">
+        Eigenschaften-Panel (rechte Seitenleiste)
+      </h3>
+      <p>
+        Dieses Panel enthält die Parametereingaben für den ausgewählten Stufenknoten. Die angezeigten Felder ändern sich mit der Stufe, die Tasten bleiben aber überall gleich.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Taste
+            </th>
+            <th align="left">
+              Aktion
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code> / <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Zum nächsten oder vorherigen Feld wechseln
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↓</code> / <code>↑</code>
+            </td>
+            <td align="left">
+              Zwischen Eigenschaftszeilen wechseln
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> / <code>Space</code>
+            </td>
+            <td align="left">
+              Das Steuerelement der fokussierten Zeile bearbeiten
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↓</code> / <code>↑</code> <em>(in einem Zahlenfeld oder Dropdown)</em>
+            </td>
+            <td align="left">
+              Den Wert schrittweise ändern, wie es das Steuerelement normalerweise tut
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Enter</code> <em>(beim Bearbeiten)</em>
+            </td>
+            <td align="left">
+              Den Wert übernehmen und zur nächsten Zeile wechseln
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code> <em>(beim Bearbeiten)</em>
+            </td>
+            <td align="left">
+              Den Fokus an die Zeile zurückgeben; der eingegebene Wert gilt trotzdem
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <em>(Formtransformation)</em>
+            </td>
+            <td align="left">
+              Ein Feld, das für die Auswahl nicht gilt - Z und die X/Y-Drehungen bei allem außer einem einzelnen Mesh - bleibt an seinem Platz, deaktiviert
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="the-3d-viewport">
+        Die 3D-Ansicht
+      </h2>
+      <p>
+        Anders als in EasyTrace5000, wo 3D eine optionale Vorschau ist, sind drei EasyShape-Operationen per Definition dreidimensional: <strong>V-Carve</strong>, <strong>Relief</strong> und <strong>Drehachse</strong>. Das Generieren einer davon schaltet den Arbeitsbereich automatisch in die 3D-Ansicht, da es keine 2D-Kontur gibt, die ihr Ergebnis darstellt.
+      </p>
+      <p>
+        Die Kamera ist vollständig per Tastatur bedienbar, sobald die Ansicht den Fokus hat. Drücken Sie <code>F2</code>, um in 3D zu wechseln, und dann <code>F6</code>, bis der Fokus die Ansicht erreicht.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Taste
+            </th>
+            <th align="left">
+              Aktion
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code> / <code>←</code> / <code>→</code>
+            </td>
+            <td align="left">
+              Kamera umkreisen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + Pfeiltasten
+            </td>
+            <td align="left">
+              Kameraziel verschieben
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>+</code> / <code>-</code>
+            </td>
+            <td align="left">
+              Vergrößern / Verkleinern
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Page Up</code> / <code>Page Down</code>
+            </td>
+            <td align="left">
+              Vergrößern / Verkleinern
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Home</code> / <code>F</code>
+            </td>
+            <td align="left">
+              Das Modell in die Ansicht einpassen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>F2</code>
+            </td>
+            <td align="left">
+              Zur 2D-Zeichenfläche zurückkehren
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Die Ansicht ist als beschrifteter Bereich ausgezeichnet, sodass ihr Zweck und ihre Tastenbelegung beim Betreten angekündigt werden. Was ihr noch fehlt, ist eine Textentsprechung dessen, was sie zeichnet - siehe <a href="#known-limitations">Bekannte Einschränkungen</a>.
+      </p>
+      <h2 id="modals-dialogs">
+        Modale Fenster &amp; Dialoge
+      </h2>
+      <p>
+        Solange ein modales Fenster geöffnet ist, bleibt der Fokus darin gefangen, bis es geschlossen wird, und globale Navigationstasten (<code>F6</code>) sind deaktiviert. Beim Schließen kehrt der Fokus zu dem Element zurück, das das Fenster geöffnet hat. Wenn der Inhalt eines modalen Fensters scrollt, landet der Fokus auf dem scrollbaren Inhalt, sodass Pfeiltasten und <code>Page Up</code> / <code>Page Down</code> sofort funktionieren.
+      </p>
+      <h3 id="general-navigation">
+        Allgemeine Navigation
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Taste
+            </th>
+            <th align="left">
+              Aktion
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Tab</code>
+            </td>
+            <td align="left">
+              Vorwärts durch Eingaben und Schaltflächen wechseln
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Shift</code> + <code>Tab</code>
+            </td>
+            <td align="left">
+              Rückwärts durch Eingaben und Schaltflächen wechseln
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Den Inhalt eines langen modalen Fensters scrollen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              Das modale Fenster schließen oder die aktuelle Aktion abbrechen
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="confirmations">
+        Bestätigungen
+      </h3>
+      <p>
+        Das Löschen einer Form lässt sich mit <code>Ctrl</code> + <code>Z</code> rückgängig machen und geschieht sofort. Das Löschen einer <strong>Operation</strong> lässt sich nicht rückgängig machen, daher wird vorher nachgefragt. Die Bestätigung ist ein Warndialog, seine Schaltflächen sind per <code>Tab</code> erreichbar, <code>Escape</code> bricht ab, und der Fokus kehrt in jedem Fall zu dem Knoten zurück, auf dem Sie waren.
+      </p>
+      <h3 id="sortable-lists-export-manager">
+        Sortierbare Listen (Export-Manager)
+      </h3>
+      <p>
+        Die Operationsliste des Export-Managers ist per Drag-and-drop sortierbar, mit einer vollständigen Tastaturentsprechung:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">
+              Taste
+            </th>
+            <th align="left">
+              Aktion
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">
+              <code>Space</code>
+            </td>
+            <td align="left">
+              Den fokussierten Eintrag zum Umsortieren <strong>greifen</strong>
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>↑</code> / <code>↓</code>
+            </td>
+            <td align="left">
+              Den gegriffenen Eintrag in der Liste nach oben oder unten bewegen
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Space</code>
+            </td>
+            <td align="left">
+              Den Eintrag an seiner neuen Position <strong>ablegen</strong>
+            </td>
+          </tr>
+          <tr>
+            <td align="left">
+              <code>Escape</code>
+            </td>
+            <td align="left">
+              Das Greifen abbrechen und die Position zurücksetzen
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="drill-tooling-table">
+        Bohrwerkzeug-Tabelle
+      </h3>
+      <p>
+        Die Bohrtabelle pro Durchmesser ist ein modales Raster. <code>Tab</code> wechselt zwischen Zellen, und <code>Escape</code> schließt das Fenster. Jede Eingabe und jedes Dropdown hat einen zugänglichen Namen, der sowohl den Lochdurchmesser als auch die Spalte nennt, sodass eine Zelle nie als bloße Zahl angekündigt wird.
+      </p>
+      <h2 id="screen-reader-support">
+        Screenreader-Unterstützung
+      </h2>
+      <h3 id="live-regions">
+        Live-Regionen
+      </h3>
+      <ul>
+        <li>
+          <strong>Statusbereich</strong>: Eine höfliche (polite) Region trägt gewöhnliche Fortschritts- und Abschlussmeldungen; eine separate dringliche (assertive) Region trägt Fehler, damit die Dringlichkeit nicht verloren geht.
+        </li>
+        <li>
+          Der sichtbare Statustext ist selbst keine Live-Region. Sein Ruhezustand, der einige Sekunden nach jeder Meldung wiederhergestellt wird, ist daher still, statt erneut angekündigt zu werden.
+        </li>
+        <li>
+          Statusmeldungen kündigen das Laden von Dateien, den Generierungsfortschritt, den Abschluss von Stufen und Fehler an.
+        </li>
+        <li>
+          Während eine lange Aufgabe läuft, sperrt eine Fortschrittsüberlagerung die Seite: Nichts anderes kann bearbeitet, abgelegt oder gestartet werden, <code>Escape</code> oder ihre Schaltfläche Abbrechen stoppt die Aufgabe, ihr Fortschritt wird über eine höfliche Statusregion angekündigt, und am Ende kehrt der Fokus dorthin zurück, wo er war.
+        </li>
+        <li>
+          Das Statusprotokoll enthält den vollständigen Verlauf und ist per Tastatur erreichbar: Mit <code>Tab</code> zum Winkelpfeil links in der Statusleiste wechseln und <code>Enter</code> drücken.
+        </li>
+      </ul>
+      <h3 id="semantic-structure">
+        Semantische Struktur
+      </h3>
+      <ul>
+        <li>
+          Haupt-Landmarks: <code>&lt;header&gt;</code> (Werkzeugleiste), <code>&lt;main&gt;</code> (Zeichenfläche), <code>&lt;aside&gt;</code> (Seitenleisten), <code>&lt;footer&gt;</code> (Statusleiste)
+        </li>
+        <li>
+          Beide linken Panels sind ARIA-Bäume mit jeweils eigener Beschriftung, und die Baum-Rolle entfällt, solange ein Panel leer ist, damit es nie Kinder beansprucht, die es nicht hat
+        </li>
+        <li>
+          Die Überschriftenhierarchie wird innerhalb der Abschnitte eingehalten
+        </li>
+        <li>
+          Formularbeschriftungen sind über <code>for</code>/<code>id</code> mit den Eingaben verknüpft, Hilfetexte über <code>aria-describedby</code>
+        </li>
+      </ul>
+      <h3 id="button-labels">
+        Beschriftung von Schaltflächen
+      </h3>
+      <p>
+        Alle reinen Symbol-Schaltflächen haben <code>aria-label</code>-Attribute, die ihre Funktion beschreiben:
+      </p>
+      <ul>
+        <li>
+          &quot;Ansicht einpassen&quot;, &quot;Vergrößern&quot;, &quot;Verkleinern&quot;
+        </li>
+        <li>
+          &quot;Sichtbarkeit umschalten&quot;, &quot;Löschen&quot; usw.
+        </li>
+      </ul>
+      <h3 id="svg-icons">
+        SVG-Symbole
+      </h3>
+      <p>
+        Dekorative Symbole werden beim Einfügen in die Seite mit <code>aria-hidden=&quot;true&quot;</code> markiert, auch Symbole, die nach dem Laden in Baumzeilen und Stufenknoten eingefügt werden. Symbole, die für sich allein eine Bedeutung tragen, erhalten stattdessen einen zugänglichen Namen.
+      </p>
+      <h2 id="wcag-21-compliance">
+        WCAG-2.1-Konformität
+      </h2>
+      <p>
+        EasyShape5000 strebt Konformität mit <strong>WCAG 2.1 Stufe AA</strong> an. Obwohl die Anwendung für Tastaturnutzer voll funktionsfähig ist, haben manche visuellen Aspekte (etwa die 3D-Ansicht) naturgemäße Einschränkungen.
+      </p>
+      <h3 id="implemented-guidelines">
+        Umgesetzte Richtlinien
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              Richtlinie
+            </th>
+            <th>
+              Beschreibung
+            </th>
+            <th>
+              Status
+            </th>
+            <th>
+              Hinweise zur Umsetzung
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>1.1.1</strong>
+            </td>
+            <td>
+              Nicht-Text-Inhalt
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Reine Symbol-Schaltflächen haben <code>aria-label</code>-Attribute; dekorative Symbole verwenden <code>aria-hidden=&quot;true&quot;</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.3.1</strong>
+            </td>
+            <td>
+              Info und Beziehungen
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Semantische HTML5-Landmarks und ARIA-Baumrollen für beide linken Panels, einschließlich Gruppenverschachtelung, Ebene und Position in der Menge.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.3.2</strong>
+            </td>
+            <td>
+              Bedeutungstragende Reihenfolge
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Die DOM-Reihenfolge entspricht dem visuellen Layout; die Fokusreihenfolge verläuft logisch durch Seitenleisten und Zeichenfläche.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.1</strong>
+            </td>
+            <td>
+              Benutzung von Farbe
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Ungültig gewordene Stufen tragen zusätzlich zur Farbänderung eine Durchstreichung und versteckten Text; Statusmeldungen verwenden Textbeschriftungen ebenso wie Farbe.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.13</strong>
+            </td>
+            <td>
+              Inhalt bei Hover oder Fokus
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Tooltips bleiben bei Fokus bestehen, sind mit der Maus erreichbar, mit <code>Escape</code> schließbar und verdecken keine aktiven Inhalte.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.1</strong>
+            </td>
+            <td>
+              Tastatur
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Alle interaktiven Elemente - Schaltflächen, Eingaben, beide Bäume, die 2D-Zeichenfläche und die 3D-Kamera - sind per Tastatur zugänglich.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.2</strong>
+            </td>
+            <td>
+              Keine Tastaturfalle
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Modale Dialoge halten den Fokus absichtlich fest, solange sie geöffnet sind, geben ihn beim Schließen aber korrekt frei.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.1.4</strong>
+            </td>
+            <td>
+              Tastenkürzel mit Zeichentasten
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Einzeltasten-Kürzel sind an den Bereich gebunden, dem sie gehören, und in Formularen und bei Texteingaben vollständig deaktiviert.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.2.2</strong>
+            </td>
+            <td>
+              Pausieren, Beenden, Ausblenden
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Keine Inhalte bewegen sich oder aktualisieren sich unbegrenzt automatisch; Bewegung wird bei <code>prefers-reduced-motion</code> unterdrückt.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.1</strong>
+            </td>
+            <td>
+              Blöcke umgehen
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Ein Link &quot;Zur Zeichenfläche springen&quot; erscheint beim ersten Druck auf Tab.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.3</strong>
+            </td>
+            <td>
+              Fokusreihenfolge
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Panels behalten einen wandernden Tabindex, der der Auswahl folgt und einen Neuaufbau des Baums übersteht; beim Schließen eines modalen Fensters kehrt der Fokus zum auslösenden Element zurück.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.6</strong>
+            </td>
+            <td>
+              Überschriften und Beschriftungen
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Aussagekräftige Überschriften kennzeichnen alle wichtigen Arbeitsbereiche; Eingaben haben zugeordnete <code>&lt;label&gt;</code>-Elemente.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.4.7</strong>
+            </td>
+            <td>
+              Fokus sichtbar
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Kontrastreiche CSS-Fokusringe (<code>:focus-visible</code>) erscheinen an allen interaktiven Elementen.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.5.3</strong>
+            </td>
+            <td>
+              Beschriftung im Namen
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Zugängliche Namen entsprechen dem sichtbaren Text; <code>aria-label</code> wird nur für reine Symbol-Steuerelemente verwendet, wo es dem sichtbaren Tooltip entspricht.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>2.5.8</strong>
+            </td>
+            <td>
+              Zielgröße (Minimum)
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Symbol-Schaltflächen sind mindestens 28 mal 28 CSS-Pixel groß.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.2.1</strong>
+            </td>
+            <td>
+              Bei Fokus
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Das Fokussieren einer Eingabe oder eines Baumeintrags löst nie einen Kontextwechsel aus.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.2.2</strong>
+            </td>
+            <td>
+              Bei Eingabe
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Parameteränderungen aktualisieren die Vorschau oder erfordern eine ausdrückliche Bestätigung; keine unerwarteten Seitenneuladungen.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.3.1</strong>
+            </td>
+            <td>
+              Fehlererkennung
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Ungültige Parameter werden mit <code>aria-invalid</code> markiert und im Statusbereich beschrieben.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>3.3.4</strong>
+            </td>
+            <td>
+              Fehlervermeidung
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Formänderungen lassen sich rückgängig machen; das Löschen einer Operation, das sich nicht rückgängig machen lässt, erfordert eine Bestätigung.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>4.1.2</strong>
+            </td>
+            <td>
+              Name, Rolle, Wert
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Eigene Steuerelemente verwenden korrekte ARIA-Rollen, und die Zustände ausgeklappt, ausgewählt und Ebene werden mit dem DOM synchron gehalten.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>4.1.3</strong>
+            </td>
+            <td>
+              Statusmeldungen
+            </td>
+            <td>
+              ✓
+            </td>
+            <td>
+              Dynamische Aktualisierungen werden über höfliche und dringliche Live-Regionen angekündigt.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 id="partial-or-planned-support">
+        Teilweise oder geplante Unterstützung
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              Richtlinie
+            </th>
+            <th>
+              Beschreibung
+            </th>
+            <th>
+              Status
+            </th>
+            <th>
+              Hinweise
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>1.1.1</strong>
+            </td>
+            <td>
+              Nicht-Text-Inhalt (3D-Ansicht)
+            </td>
+            <td>
+              Teilweise
+            </td>
+            <td>
+              Die 3D-Ansicht ist ein WebGPU-Canvas ohne nicht-visuelle Entsprechung. Eine Textausgabe von Werkzeugbahn-Kennzahlen an jedem Stufenknoten - Tiefenbereich, Begrenzungsrahmen, Anzahl der Durchgänge, Verfahrweg, geschätzte Zeit - ist geplant und hier wichtiger als in EasyTrace5000, da drei Operationstypen nur in 3D dargestellt werden.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.3</strong>
+            </td>
+            <td>
+              Kontrast (Minimum)
+            </td>
+            <td>
+              Teilweise
+            </td>
+            <td>
+              Der meiste Standardtext erreicht 4.5:1, einige Sekundär- und Hinweistexte in den standardmäßigen dunklen und hellen Designs jedoch nicht. Dunkle und helle Hochkontrast-Designs sind enthalten und werden auf dem Willkommensbildschirm gewählt.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.10</strong>
+            </td>
+            <td>
+              Umbruch
+            </td>
+            <td>
+              Teilweise
+            </td>
+            <td>
+              Der Arbeitsbereich ist für ein Querformat ausgelegt und bricht nicht in eine einzelne Spalte um; unterhalb von etwa 768 CSS-Pixeln erscheint stattdessen eine Warnleiste. Da Browser-Zoom den Viewport beim Vergrößern verengt, wird dies bei hohem Zoom auf einem breiten Bildschirm erreicht. Einklappbare Seitenpanels sind geplant. Bis dahin vergrößern reiner Text-Zoom oder die Anzeigeskalierung des Betriebssystems, ohne den Viewport zu verengen.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.4.11</strong>
+            </td>
+            <td>
+              Nicht-Text-Kontrast
+            </td>
+            <td>
+              Teilweise
+            </td>
+            <td>
+              Einige UI-Rahmen und deaktivierte Zustände in den Standard-Designs können unter 3:1 liegen; die Hochkontrast-Designs sind die Alternative.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>1.2.x</strong>
+            </td>
+            <td>
+              Zeitbasierte Medien
+            </td>
+            <td>
+              N/A
+            </td>
+            <td>
+              Die Anwendung enthält keine Audio- oder Videoinhalte.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="known-limitations">
+        Bekannte Einschränkungen
+      </h2>
+      <ol>
+        <li>
+          <p>
+            <strong>3D-Ansicht</strong>: V-Carve, Relief und Drehachse werden nur in 3D dargestellt. Die Kamera ist per Tastatur bedienbar, die gezeichnete Geometrie hat aber noch keine Textentsprechung, sodass ein nicht-visueller Nutzer diese Operationen zwar generieren und exportieren, aber nicht prüfen kann. Dies ist die größte offene Lücke und als geplante Arbeit erfasst.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Interaktion mit der Zeichenfläche</strong>: Die 2D-Vorschau auf der Zeichenfläche ist rein visuell. Objektdaten sind über den Szenenbaum und das Eigenschaften-Panel verfügbar, räumliche Beziehungen erfordern aber eine visuelle Prüfung.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Schmale Viewports und hoher Zoom</strong>: Siehe Richtlinie 1.4.10 oben. Ein Tablet ins Querformat zu drehen oder das Fenster zu verbreitern stellt den vollständigen Arbeitsbereich wieder her.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Ankündigungen pro Operation</strong>: Generierungsmeldungen nennen die Stufe, aber noch nicht, welche Operation sie erzeugt hat, was mehrdeutig ist, wenn mehrere in der Warteschlange stehen.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Datei-Upload per Drag-and-drop</strong>: Erfordert ein Zeigegerät. Alternative: die Ablagebereiche mit <code>Enter</code> aktivieren oder die Import-Schaltfläche und das Tastenkürzel <code>I</code> verwenden.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Formen auf der Zeichenfläche verschieben</strong>: Ziehen erfolgt mit dem Zeigegerät. Die Felder der Formtransformation in der rechten Seitenleiste sind die Tastaturentsprechung.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Touch-Geräte</strong>: Zoomen, Verschieben und Umkreisen per Touch funktionieren, aber die Tastaturnavigation ist der primäre Weg zur Barrierefreiheit.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Audio</strong>: EasyShape5000 erzeugt keinen Ton. Jede Zustandsänderung wird als Text gemeldet, sodass keine Information allein über Audio vermittelt wird.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>EasyTrace5000</strong>: Dieser Leitfaden behandelt nur EasyShape5000.
+          </p>
+        </li>
+      </ol>
+      <h2 id="reporting-issues">
+        Probleme melden
+      </h2>
+      <p>
+        Wenn Sie auf Barrieren stoßen, melden Sie diese bitte über <strong>GitHub Issues</strong>.
+      </p>
+      <p>
+        Für diese Meldungen gibt es eine eigene Vorlage, damit die nötigen technischen Details enthalten sind.
+      </p>
+      <ol>
+        <li>
+          Rufen Sie die <a href="https://github.com/RicardoJCMarques/EasyCAM5000/issues/new/choose">Seite für neue Issues</a> auf
+        </li>
+        <li>
+          Wählen Sie die Vorlage <strong>Accessibility Report</strong>
+        </li>
+        <li>
+          Füllen Sie die erforderlichen Angaben aus (Browser, Betriebssystem, assistive Technologie)
+        </li>
+      </ol>
+      <h2 id="resources">
+        Ressourcen
+      </h2>
+      <ul>
+        <li>
+          <a href="https://www.w3.org/WAI/WCAG21/quickref/">WCAG-2.1-Richtlinien</a>
+        </li>
+        <li>
+          <a href="https://www.w3.org/WAI/ARIA/apg/">WAI-ARIA Authoring Practices</a>
+        </li>
+        <li>
+          <a href="https://webaim.org/techniques/keyboard/">WebAIM Tastaturtests</a>
+        </li>
+      </ul>
+
+    </main>
+    <!-- Footer -->
+    <footer class="doc-footer" aria-label="Fußzeile">
+      <p>
+        <a href="#doc-content" draggable="false" aria-label="Zurück nach oben scrollen">Nach oben</a> |
+        <a href="https://github.com/RicardoJCMarques/EasyCAM5000" target="_blank" draggable="false" aria-label="GitHub-Repository (öffnet in neuem Tab)">GitHub</a> |
+        <a href="/#support" draggable="false" aria-label="Entwicklung durch Sponsoring unterstützen">Entwicklung unterstützen</a> |
+        <a href="../../LICENSE" target="_blank" draggable="false" aria-label="AGPLv3-Lizenz (öffnet in neuem Tab)">AGPLv3-lizenziert</a> |
+        <a href="https://www.eltryus.design/" draggable="false" aria-label="Eltryus, Entwickler von EasyCAM5000">von ELTRYUS</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="../../themes/theme-loader.js"></script>
+  <script defer src="../../images/figures.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load the SVG Sprite
+      fetch('../../images/icons/sprite.svg')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(svgText => {
+          const div = document.createElement('div');
+          div.innerHTML = svgText;
+          const svg = div.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position: absolute; width: 0; height: 0; visibility: hidden;';
+            document.body.insertBefore(svg, document.body.firstChild);
+          }
+        })
+        .catch(err => console.warn('Failed to load icon sprite:', err));
+      // Theme toggle. Every theme but the default is a file, slow to
+      // arrive off localhost: the button waits for it, and the icon
+      // follows each change, including a saved theme that lands after
+      // this runs.
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn && window.ThemeLoader) {
+        const useEl = themeBtn.querySelector('use');
+        const syncIcon = () => useEl?.setAttribute('href', document.documentElement.getAttribute('data-theme-base') === 'light' ? '#icon-moon' : '#icon-sun');
+        window.addEventListener('themechange', syncIcon);
+        syncIcon();
+        themeBtn.addEventListener('click', async () => {
+          themeBtn.disabled = true;
+          try {
+            await window.ThemeLoader.toggleTheme();
+          } catch (error) {
+            console.error('Theme toggle failed:', error);
+          } finally {
+            themeBtn.disabled = false;
+          }
+        });
+      }
+      // Mobile Menu Logic
+      const menuBtn = document.querySelector('.doc-menu-toggle');
+      const nav = document.querySelector('.doc-nav');
+      if (menuBtn && nav) {
+        const useEl = menuBtn.querySelector('use');
+        menuBtn.addEventListener('click', () => {
+          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !isExpanded);
+          nav.classList.toggle('is-open');
+          if (useEl) useEl.setAttribute('href', !isExpanded ? '#icon-close' : '#icon-menu');
+        });
+      }
+    });
+  </script>
+<!-- doc-i18n:start -->
+<script>
+(function () {
+  var here = "de", map = {"en":"accessibility","pt":"accessibility.pt.html","es":"accessibility.es.html","fr":"accessibility.fr.html","de":"accessibility.de.html","vi":"accessibility.vi.html","zh":"accessibility.zh.html","ar":"accessibility.ar.html"}, KEY = 'cam-language';
+  var q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem(KEY, q); } catch (e) {}
+  var want; try { want = q || localStorage.getItem(KEY); } catch (e) {}
+  want = want && want.split('-')[0];
+  var go = function (l) {
+    var target = map[l] || (here !== 'en' ? map.en : null);
+    if (target) location.replace(target + location.hash);
+  };
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-doc-lang-select]')) return;
+    var l = e.target.value;
+    try { localStorage.setItem(KEY, l); } catch (e2) {}
+    if (l !== here) go(l);
+  });
+  if (want && want !== here) go(want);
+})();
+</script>
+<!-- doc-i18n:end -->
+</body>
+</html>
