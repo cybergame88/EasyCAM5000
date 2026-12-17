@@ -2406,6 +2406,10 @@
     "stencilRegMargin": {
       "label": "Marge d'alignement",
       "help": "Distance à laquelle placer les trous d'alignement hors des limites calculées de la carte."
+    },
+    "maskEdgeInset": {
+      "label": "Retrait du bord du masque",
+      "help": "Décale la passe la plus extérieure de cette distance vers l'intérieur de chaque ouverture du masque, pour que l'outil gratte seulement le masque sur la pastille sans entamer le bord du cuivre. 0 coupe jusqu'au bord de l'ouverture."
     },
     "stepOver": {
       "label": "Recouvrement",

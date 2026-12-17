@@ -3078,6 +3078,10 @@
     "restToolNumber": {
       "label": "Rest Tool Number",
       "help": "T number the rest pass calls, so the controller swaps cutters between the two passes."
+    },
+    "maskEdgeInset": {
+      "label": "Mask Edge Inset",
+      "help": "Moves the outermost pass this far inside each mask opening, so the cutter only scrapes the mask off the pad and does not bite into the copper edge. 0 cuts right to the opening edge."
     },
     "stepOver": {
       "label": "Step Over",

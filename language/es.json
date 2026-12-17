@@ -2406,6 +2406,10 @@
     "stencilRegMargin": {
       "label": "Margen de orificios de registro",
       "help": "Distancia fuera del contorno de la placa a la que se colocarán los orificios de registro."
+    },
+    "maskEdgeInset": {
+      "label": "Retranqueo del borde de máscara",
+      "help": "Desplaza la pasada más exterior esta distancia hacia dentro de cada apertura de la máscara, para que la herramienta solo raspe la máscara del pad sin morder el borde de cobre. 0 corta hasta el borde de la apertura."
     },
     "stepOver": {
       "label": "Paso lateral",

@@ -2406,6 +2406,10 @@
     "stencilRegMargin": {
       "label": "Margem dos Furos de Registo",
       "help": "Distância exterior aos limites calculados da placa para colocação dos furos de registo."
+    },
+    "maskEdgeInset": {
+      "label": "Recuo da Borda da Máscara",
+      "help": "Afasta a passagem mais exterior esta distância para dentro de cada abertura da máscara, para que a fresa apenas raspe a máscara do pad sem cortar a borda de cobre. 0 corta até à borda da abertura."
     },
     "stepOver": {
       "label": "Passo Lateral (Stepover)",

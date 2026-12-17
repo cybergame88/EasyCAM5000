@@ -238,6 +238,17 @@
       "operationTypes": ["isolation", "clearing", "soldermask"],
       "default": 50
     },
+    "maskEdgeInset": {
+      "type": "number",
+      "unit": "mm",
+      "step": 0.01,
+      "min": 0,
+      "max": 0.5,
+      "default": 0.05,
+      "stage": "geometry",
+      "category": "offset",
+      "operationTypes": ["soldermask"]
+    },
     "combineOffsets": {
       "type": "checkbox",
       "default": true,

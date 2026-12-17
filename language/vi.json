@@ -2960,6 +2960,10 @@
     "restToolNumber": {
       "label": "Số dao dọn",
       "help": "Số T mà lượt dọn gọi, để bộ điều khiển đổi dao giữa hai lượt."
+    },
+    "maskEdgeInset": {
+      "label": "Lùi mép mask",
+      "help": "Đường dao ngoài cùng lùi vào trong mỗi lỗ mở mask một khoảng này, để dao chỉ cạo lớp phủ trên pad mà không ăn vào viền đồng. 0 = cắt sát mép lỗ mở."
     },
     "stepOver": {
       "label": "Bước ngang",

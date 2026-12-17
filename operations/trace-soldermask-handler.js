@@ -20,6 +20,17 @@
 
     shouldGuardCircleCollapse() { return false; }
 
+    /**
+     * Every pass moves inward by maskEdgeInset, so the outermost pass
+     * stays that far inside the opening: the cutter scrapes the mask off
+     * the pad without biting into the copper edge.
+     */
+    passDistance(passIndex, ctx) {
+      const d = super.passDistance(passIndex, ctx);
+      if (d === null || d === undefined) return d;
+      return d + ctx.sign * (ctx.settings.maskEdgeInset || 0);
+    }
+
     resolveSourceTopology(operation) {
       return this.resolveContourTopology(operation.primitives, { mergeNesting: true });
     }

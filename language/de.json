@@ -2406,6 +2406,10 @@
     "stencilRegMargin": {
       "label": "Passbohrungs-Randabstand",
       "help": "Abstand der Passbohrungen außerhalb der Platinenkontur."
+    },
+    "maskEdgeInset": {
+      "label": "Masken-Randabstand",
+      "help": "Versetzt die äußerste Bahn um diesen Abstand nach innen in jede Maskenöffnung, damit das Werkzeug nur den Lack vom Pad schabt und nicht in die Kupferkante schneidet. 0 schneidet bis an den Öffnungsrand."
     },
     "stepOver": {
       "label": "Bahnüberlappung",

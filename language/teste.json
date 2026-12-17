@@ -2406,6 +2406,10 @@
     "stencilRegMargin": {
       "help": "How far outside the calculated board boundary to place the registration holes.",
       "label": "Registration Margin"
+    },
+    "maskEdgeInset": {
+      "label": "Mask Edge Inset",
+      "help": "Moves the outermost pass this far inside each mask opening, so the cutter only scrapes the mask off the pad and does not bite into the copper edge. 0 cuts right to the opening edge."
     },
     "stepOver": {
       "label": "Step Over",

@@ -382,7 +382,8 @@
         isLaser: isLaser,
         hatchAngle: params.laserHatchAngle,
         hatchPasses: params.laserHatchPasses,
-        isolationWidth: isLaser ? params.laserIsolationWidth : null
+        isolationWidth: isLaser ? params.laserIsolationWidth : null,
+        maskEdgeInset: operation.type === 'soldermask' ? Math.max(0, params.maskEdgeInset || 0) : 0
       };
     }
 
